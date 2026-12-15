@@ -3,6 +3,7 @@
 import {build} from 'esbuild'
 import {readFileSync,readdirSync,writeFileSync,mkdirSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
+import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {relative} from 'node:path'
 const client={}
@@ -58,6 +59,7 @@ const entries={
  'api/post.js':api,
  ...Object.fromEntries(['vercel.json','package.json','package-lock.json','media.json','scripts/build.mjs','scripts/sw.js'].map(k=>[k,readFileSync(k)]))
 }
+execFileSync(process.execPath,['scripts/build.mjs','--check-client'],{input:entries['client.gz']})
 const manifest=JSON.parse(entries['package.json'])
 const lock=JSON.parse(entries['package-lock.json'])
 delete manifest.devDependencies

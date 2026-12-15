@@ -4,16 +4,20 @@ import {dirname} from 'node:path'
 import {gunzipSync} from 'node:zlib'
 const md=b=>createHash('sha256').update(b).digest('hex')
 const remote=existsSync('client.gz')
-if(remote){
-  const files=JSON.parse(gunzipSync(readFileSync('client.gz')).toString('utf8'))
+// Run the production path checks during packaging too, without writing to public/.
+const validateOnly=process.argv[2]==='--check-client'
+if(remote||validateOnly){
+  const files=JSON.parse(gunzipSync(readFileSync(validateOnly?0:'client.gz')).toString('utf8'))
   for(const [key,value] of Object.entries(files)){
    const card=/^art\/(workshop|postcard|crew1-small)\.webp$/.test(key)
-   if(!card&&!/^[a-zA-Z0-9_/-]+\.(html|css|js|svg|webmanifest|json|txt)$/.test(key))throw Error('file '+key)
+   if(!card&&key!=='project.schema.json'&&!/^[a-zA-Z0-9_/-]+\.(html|css|js|svg|webmanifest|json|txt)$/.test(key))throw Error('file '+key)
+   if(validateOnly)continue
    const path='public/'+key
    mkdirSync(dirname(path),{recursive:true})
    writeFileSync(path,value,card?'base64':'utf8')
   }
 }
+if(validateOnly)process.exit(0)
 const map=JSON.parse(readFileSync('media.json','utf8'))
 // Only the streamed trailer is pulled for publishing. The high resolution master
 // stays in pitch/ and neither video is part of the offline game's asset list.
