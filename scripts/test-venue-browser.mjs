@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
+import jsQR from 'jsqr'
 import {eventScore} from '../public/event-score.js'
 import {startPractice} from './dev.mjs'
 const app=await startPractice()
@@ -62,6 +63,60 @@ try{
  assert.equal(await page.locator('#kub .first').getAttribute('href'),'/stamp.html?lang=th')
  await page.locator('video').evaluate(v=>{v.muted=true;return v.play()})
  await page.waitForFunction(()=>document.querySelector('video').currentTime>0.08)
+ // The test clock applies only to the stage preview. No score or wallet calls.
+ const pitch=await browser.newPage({viewport:{width:320,height:660},isMobile:true,hasTouch:true})
+ const writes=[]
+ pitch.on('request',r=>{if(r.method()==='POST')writes.push(r.url())})
+ await pitch.clock.setFixedTime(new Date('2026-12-15T08:00:00Z'))
+ await pitch.goto(app.url+'/pitch.html#play')
+ for(const [second,expected] of [[7,'16.67'],[4,'19.27'],[7,'16.67']]){
+  const button=pitch.locator('#timing button[value="'+second+'"]')
+  await button.tap()
+  await button.locator('b').filter({hasText:expected+' วิ'}).waitFor({timeout:5000})
+ }
+ const link='https://postwing.vercel.app/?express='+eventScore.id+'&lang=en'
+ assert.ok(await pitch.locator('#timing').isVisible())
+ const image=await pitch.locator('#challenge img').evaluate(async el=>{
+  await el.decode()
+  const c=document.createElement('canvas')
+  c.width=c.height=328
+  const ctx=c.getContext('2d')
+  ctx.drawImage(el,0,0)
+  return [...ctx.getImageData(0,0,328,328).data]
+ })
+ assert.equal(jsQR(Uint8ClampedArray.from(image),328,328)?.data,link)
+ assert.equal(await pitch.locator('#race-link').getAttribute('href'),link)
+ await pitch.clock.setFixedTime(new Date('2027-02-01T08:00:00Z'))
+ await pitch.reload()
+ assert.equal(await pitch.locator('#challenge').getAttribute('href'),'/?express=1')
+ assert.equal(await pitch.locator('#challenge img').getAttribute('src'),'/express.png')
+ assert.deepEqual(writes,[])
+ await pitch.close()
+ assert.equal(await page.locator('#next a.primary').getAttribute('href'),'/business.html')
+ await page.goto(app.url+'/business.html')
+ const total=page.locator('output')
+ await layout()
+ assert.match(await total.innerText(),/6,000 บาท[\s\S]*50 บาท/)
+ await page.locator('#goal summary').tap()
+ const goal=page.locator('#goal-result')
+ assert.match(await goal.innerText(),/300 บัญชีเล่นจบ.*ถึงเป้า/)
+ await page.locator('#budget').fill('49')
+ assert.match(await goal.innerText(),/307 บัญชีเล่นจบ.*อีก 7 บัญชี/)
+ await page.locator('#budget').fill('0')
+ assert.match(await goal.innerText(),/ตั้งแต่ 1 บาท/)
+ await page.locator('#budget').fill('50')
+ await page.locator('#players').fill('0')
+ assert.match(await total.innerText(),/ยังไม่มีบัญชี/)
+ await page.locator('#price').fill('8,000')
+ assert.match(await total.innerText(),/ต้นทุนสูงกว่าค่าจ้าง[\s\S]*1,000 บาท/)
+ await page.locator('#price').fill('-1')
+ assert.match(await total.innerText(),/จำนวนเต็ม/)
+ await page.locator('#price').fill('9000')
+ await page.locator('#players').fill('300')
+ assert.match(await total.innerText(),/0 บาท[\s\S]*30 บาท/)
+ await page.locator('details').last().locator('summary').tap()
+ await layout()
+ assert.equal(await page.locator('script[src*="kub"]').count(),0)
  // Exercise the manual address form without any cached registration from a previous test.
  const fresh=async r=>{
   const response=await r.fetch()
@@ -131,5 +186,5 @@ try{
  assert.ok((await page.locator('#mainnet a.primary').getAttribute('href')).includes('id='+id))
  assert.deepEqual(requests.map(r=>[r.action,r.id]),['prepare','status','register','register'].map(action=>[action,id]))
  assert.deepEqual(errors,[])
- console.log('PASS mobile form limits, clipboard, artwork, pitch video, signed score, wallet missing, wrong chain, insufficient balance and cancel without sending')
+ console.log('PASS mobile form limits, clipboard, artwork, pitch video, timing replay, event QR and expiry, pricing, signed score, wallet missing, wrong chain, insufficient balance and cancel without sending')
 }finally{await browser?.close();await app.close()}

@@ -10,7 +10,7 @@ main{margin:0;width:100%;padding:0}
 section{border:0;border-radius:0;margin:0;background:none;box-shadow:none;padding:6vw;min-height:100svh;scroll-snap-align:start;display:grid;align-items:center;grid-template-columns:42fr 58fr;gap:4vw;position:relative;isolation:isolate}
 section:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0f2545f7,#0a214987),var(--art,url(/art/sky.webp)) center/cover;z-index:-1}
 section+section{border-top:6px solid #fdc65c}
-section#hook:before{background:linear-gradient(90deg,#061737ed,#09214b9c 36%,transparent 76%),url(/art/sky.webp) center/cover}#hook img{max-width:480px;width:80%;border:none;box-shadow:none;border-radius:0;margin-bottom:2vh}#hook h1{font-size:clamp(34px,4vw,72px)} @media(max-width:800px) and (orientation:portrait){section#hook{align-content:end;min-height:95svh}section#hook:before{background:linear-gradient(0deg,#061737 0%,#09214bc9 38%,transparent 72%),url(/art/cover.webp) center 18%/cover}#hook img{max-width:56%}}section:nth-child(even){--art:url(/art/port.webp)}
+section#hook:before{background:linear-gradient(90deg,#061737ed,#09214b9c 36%,transparent 76%),url(/art/sky.webp) center/cover}#hook img{max-width:480px;width:80%;border:none;box-shadow:none;border-radius:0;margin-bottom:2vh}#hook h1{font-size:clamp(34px,4vw,72px)} @media(max-width:800px) and (orientation:portrait){section#hook{align-content:end;min-height:95svh}section#hook:before{background:linear-gradient(0deg,#061737 0%,#09214bc9 38%,transparent 72%),url(/art/cover.webp) center 18%/cover}#hook img{position:absolute;top:5svh;left:6vw;width:min(43vw,192px)}#hook p{font-size:17px;margin:10px 0 16px}#hook span{font-size:12px}}section:nth-child(even){--art:url(/art/port.webp)}
 #ai{--art:url(/art/forge.webp)}
 #next{--art:url(/art/dispatch.webp)}
 span{font:800 clamp(14px,1.3vw,26px)/1.35 Note,sans-serif;color:#90ecff;letter-spacing:.07em}
@@ -20,6 +20,8 @@ b{color:#a0f5e3}
 a{color:#fff;text-underline-offset:5px}
 img,video{width:100%;display:block;border-radius:18px;border:3px solid #fff6d8;box-shadow:0 8px 0 #061833}
 video{height:77svh;width:auto;max-width:100%;justify-self:center;background:#061833}
+#next figure{margin:0;justify-self:center}
+#next figcaption{text-align:center;font:600 clamp(17px,1.6vw,31px) Post,Note,sans-serif;margin-top:20px;color:#ffda77}
 #next img{max-width:min(46svh,75vw);justify-self:center}
 nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .stamp{padding:4vw;background:#12294ad4;outline:2px dashed #acdfec;border-radius:16px}
@@ -30,6 +32,14 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .stamp a{font-size:clamp(16px,1.45vw,26px)}
 @media(max-width:800px) and (orientation:portrait){section{grid-template-columns:1fr;align-content:center;gap:25px;padding:34px 6vw}video{height:49svh}#next img{max-width:65vw}h1,h2{margin:12px 0}}
 @media(max-width:520px) and (orientation:portrait){
+ #next{padding:18px 5vw;gap:14px}
+ #next h2{font-size:30px;margin:8px 0}
+ #next p{font-size:16px;margin:6px 0 10px}
+ #next nav{gap:7px 13px}
+ #next nav a{font-size:14px}
+ #next .primary{padding:10px 9px}
+ #next figcaption{font-size:16px;margin-top:14px}
+ #next img{max-width:min(62vw,34svh);margin:auto}
  #kub{padding:20px 5vw;gap:15px}
  #kub h2{font-size:29px;line-height:1.06;margin:7px 0}
  #kub p{font-size:15px;margin:5px 0 10px}
@@ -40,25 +50,55 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
  #kub .stamp strong{font-size:45px}
  #kub span{font-size:12px}
 }
-@media print{@page{size:16in 9in;margin:0}*{print-color-adjust:exact}section{height:9in;min-height:0;break-after:page}section:last-child{break-after:auto}}
-</style></head><body><main>
+#timing{margin:16px 0}
+#timing button{background:#122e50bf;color:#fff5db;border:2px solid #74e1df;box-shadow:0 3px #071c34;display:grid;gap:1px;font-size:16px;padding:10px 5px}
+#timing button:is(:hover,:focus-visible,.revealed){background:#ffda77;color:#0d2746;border-color:#ffe9ac}
+#timing button b{font:600 clamp(22px,2.1vw,34px)/1.25 Post,Note,sans-serif;color:inherit}
+#timing div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#timing output{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#timing small{color:#e4f7ff;font-size:15px}
+#challenge{display:block;width:fit-content;margin:auto}
+#challenge:focus-visible{outline:4px solid #ffda77;outline-offset:5px}
+@media(max-width:520px) and (orientation:portrait){
+ #ai,#bonus{padding:20px 5vw;gap:14px}
+ #ai h2,#bonus h2{font-size:29px;margin:7px 0}
+ #ai p,#bonus p{font-size:16px;margin:9px 0}
+ #ai nav,#bonus nav{gap:6px 13px}
+ #ai nav a,#bonus nav a{font-size:14px}
+ #play{gap:12px;padding:20px 5vw}
+ #play h2{font-size:30px;margin:8px 0}
+ #play p{font-size:16px;margin:6px 0}
+ #play video{height:42svh}
+ #play nav{gap:12px}
+ #timing{margin:8px 0}
+ #timing button{padding:6px;font-size:14px}
+ #timing small{font-size:13px}
+}
+@media(min-width:801px) and (max-width:1450px){h2{font-size:3.75vw}}
+@media print{#timing{display:none}@page{size:16in 9in;margin:0}*{print-color-adjust:exact}section{height:9in;min-height:0;break-after:page}section:last-child{break-after:auto}}
+</style><script type="module" src="/pitch.js"></script></head><body><main>
 <section id="hook"><div>
-<img src="/art/wordmark.svg" alt="POSTWING"><span>COSQUEUE &nbsp; 01 / 06</span><h1>ไปรษณีย์สองฟ้า</h1>
-<p>ต้องส่งจดหมาย 5 ฉบับ แต่เรียกตัวช่วยได้ครั้งเดียว<br>คุณจะใช้ตอนไหน?</p>
+<img src="/art/wordmark.svg" alt="POSTWING"><span>COSQUEUE &nbsp; 01 / 06</span><h1>จดหมาย 5 ฉบับ<br>17.73 วินาที</h1>
+<p>ทีมเราทำได้ในรอบฝึก<br>คุณจะส่งได้เร็วกว่านี้ไหม?</p>
 <nav><a class="primary" href="/watch.html" target="_blank" rel="noopener">ดูเทรลเลอร์</a><a href="#play">เล่นหนึ่งรอบ ↓</a></nav></div></section>
-<section id="play"><div><span>02 / 06 &nbsp; LIVE DEMO</span><h2>รออีกนิด<br>หรือกางโล่เลย?</h2><p>กด Guard ตอนแถบเป็นสีเขียวเพื่อสะท้อนการโจมตี พอส่งครบแล้ว แชร์ QR ให้เพื่อนลองทำลายสถิติ</p><nav><a class="primary" target="_blank" rel="noopener" href="/?express=1">Play with tips ↗</a><a href="#kub">ตรวจผล ↓</a></nav></div>
+<section id="play"><div><span>02 / 06 &nbsp; LIVE DEMO</span><h2>กด Gust ตอนไหน?</h2>
+<p>ถ้าเปลี่ยนแค่จังหวะปล่อยลมผลักศัตรู<br>จดหมายจะถึงเร็วขึ้นไหม?</p>
+<div id="timing" hidden><div>
+<button type="button" value="4">วินาทีที่ 4<b>ดูเวลา</b></button>
+<button type="button" value="7">วินาทีที่ 7<b>ดูเวลา</b></button>
+</div><small>จำลองบนเครื่อง ไม่บันทึกคะแนน</small><output aria-live="polite"></output></div><nav><a class="primary" target="_blank" rel="noopener" href="/?express=1">เล่นด่านวันนี้ ↗</a><a href="#kub">ตรวจผล ↓</a></nav></div>
 <video playsinline controls preload="metadata" src="/express.mp4" aria-label="รอบตัวอย่างแนวตั้ง ส่งครบห้าฉบับ"></video></section>
-<section id="kub"><div><span>03 / 06 &nbsp; KUB MAINNET</span><h2>ด่านเดียวกัน<br>ตรวจคะแนนได้</h2>
-<p>KUB กำหนดด่าน เกมเล่นซ้ำเพื่อตรวจคะแนน แล้ว ExpressBook ตรวจลายเซ็นและกันคะแนนซ้ำ</p>
+<section id="kub"><div><span>03 / 06 &nbsp; KUB MAINNET</span><h2>เพื่อนเช็กคะแนน<br>เราได้ยังไง?</h2>
+<p>เซิร์ฟเวอร์เล่นซ้ำตามที่เรากด แล้วเซ็นรับรองผล สัญญาบน KUB ตรวจลายเซ็นและรับผลรอบนั้นเพียงครั้งเดียว</p>
 <nav><a class="primary" href="https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659" target="_blank" rel="noopener">ดูธุรกรรมใน KUB Scan ↗</a><a href="#ai">สร้างตัวละคร ↓</a></nav></div>
 <div class="stamp"><span>15 DEC 2026 &nbsp; GUIDED FLIGHT</span><strong>2,902</strong><p>ส่งครบ 5 ฉบับใน 17.73 วินาที</p><p>บันทึกบน KUB Mainnet แล้วที่บล็อก #37892570</p><nav><a href="/?express=1&amp;ranks=1" target="_blank" rel="noopener">ดูอันดับวันนี้ ↗</a><a href="/?express=QXHAEQXDTMB8BCTA9J">ดูผลการเล่น</a></nav><a class="first" href="/stamp.html?lang=th" target="_blank" rel="noopener"><img src="/art/first-stamp.svg" alt=""><div><b>แสตมป์ NFT ดวงแรก ↗</b><small>ส่งให้เพื่อนได้ ตัวละครยังอยู่ทีมเดิม</small></div></a></div></section>
-<section id="ai"><div><span>04 / 06 &nbsp; BUILT WITH AI</span><h2>พิมพ์หนึ่งประโยค<br>ได้ตัวละครใหม่</h2>
-<p>DeepSeek จับคู่คำกับรูปร่างและบทบาทในคลัง ตัวละครพูดด้วยเสียงที่เราทำไว้กับ ElevenLabs</p>
-<p>Codex ช่วยทำระบบผสมและทดสอบสัญญา เลือก 2 ตัวเพื่อลุ้นลูกผสม 1 ใน 5 แบบ เกมจำว่าใครเจอก่อน</p><nav><a href="/?merge=1" target="_blank" rel="noopener" class="primary">Merge couriers ↗</a><a href="/?merge=1&amp;discoveries=1" target="_blank" rel="noopener">สมุดส่วนรวม ↗</a><a href="#bonus">ดูเบื้องหลัง ↓</a></nav></div>
+<section id="ai"><div><span>04 / 06 &nbsp; BUILT WITH AI</span><h2>ใครจะมาช่วย<br>ส่งจดหมาย?</h2>
+<p>พิมพ์ “แมวส้มที่วิ่งเร็วเหมือนสายฟ้า” ให้ DeepSeek จับคู่กับตัวละครในคลัง เราทำเสียงด้วย ElevenLabs</p>
+<p>Codex ช่วยสร้างระบบผสมตัวละครและทดสอบสัญญาบน KUB</p><nav><a href="/?merge=1" target="_blank" rel="noopener" class="primary">Merge couriers ↗</a><a href="/?merge=1&amp;discoveries=1" target="_blank" rel="noopener">สมุดส่วนรวม ↗</a><a href="#bonus">ดูเบื้องหลัง ↓</a></nav></div>
 <img src="/submission/2.jpg" alt="ออกแบบผู้ส่งสารจากคำบรรยายแมวส้ม"></section>
 <section id="bonus"><div><span>05 / 06 &nbsp; SOLANA × USDT</span><h2>ใครจะโผล่มา<br>ที่สะพาน?</h2>
 <p><a href="https://explorer.solana.com/block/481484566">บล็อก Solana</a> จับคู่กับ KUB เพื่อจัดคลื่นศัตรู</p>
-<p>รายการ Bridged USDT ของชุมชนเลือกผู้ช่วยให้ทุกคนใช้ฟรี ผู้ถือได้ลายซองทองโดยไม่ต้องโอน</p><nav><a class="primary" href="/?express=CNHDUF369REUMEV6YM">ดูพยาน Solana</a><a href="#next">เที่ยวถัดไป ↓</a></nav></div>
+<p>รายการ Bridged USDT ของชุมชนเลือกผู้ช่วยให้ทุกคนใช้ฟรี ผู้ถือได้ลายซองทองโดยไม่ต้องโอน</p><nav><a class="primary" href="/?express=CNHDUF369REUMEV6YM">ดูพยาน Solana</a><a href="#next">ใครจ่ายค่าเกม ↓</a></nav></div>
 <img src="/submission/3.jpg" alt="สนามสองฟ้าและผู้ช่วยจากกิจกรรม USDT"></section>
-<section id="next"><div><span>06 / 06 &nbsp; NEXT FLIGHT</span><h2>คุณทำได้เร็วกว่า<br>17.73 วินาทีไหม?</h2><p>สแกนแล้วเลือก Free play</p><p>เที่ยวหน้าเราอยากให้ทั้งห้องช่วยกันส่งจดหมายฉบับเดียวไปถึงเกาะสุดท้าย</p><nav><a class="primary" href="/?express=1">รับคำท้า</a><a href="#hook">กลับต้นเรื่อง ↑</a><a href="https://github.com/palmzamak2547/postwing-express">Source</a></nav></div>
-<img src="/express.png" alt="QR แข่งไปรษณีย์สองฟ้า"></section></main></body></html>
+<section id="next"><div><span>06 / 06 &nbsp; แผนธุรกิจ</span><h2>ผู้จัดงานจ่าย<br>คนดูเล่นฟรี</h2><p>เราอยากลองจัดแข่งก่อนคอนเสิร์ต ให้แฟนเพลงส่งจดหมายถึงศิลปิน</p><p>ผู้จัดจ้างเราทำด่านกับแสตมป์ประจำงาน เราวัดผลจากยอดเล่นจบและเล่นซ้ำ</p><nav><a class="primary" href="/business.html" target="_blank" rel="noopener">ลองคำนวณต้นทุน ↗</a><a href="/?express=1" id="race-link">แข่งกับเรา</a></nav></div>
+<figure><a href="/?express=1" id="challenge"><img src="/express.png" alt="สแกนเพื่อเล่นด่านวันนี้"></a><figcaption>สแกนแล้วเลือก Free play</figcaption></figure></section></main></body></html>

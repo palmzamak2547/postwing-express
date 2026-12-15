@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102949">
+<title>POSTWING / ใครจ่าย และได้อะไร</title>
+<link rel="icon" href="/art/favicon.png">
+<link rel="stylesheet" href="/venue.css">
+<style>
+body{background:linear-gradient(110deg,#061e43fa,#0a3264ce),url(/art/port.webp) center/cover fixed;color:#fffaf0;min-height:100svh}
+header,main{width:min(92%,1090px)}
+header{padding:17px 0}
+header img{display:block;width:145px}
+main{display:grid;gap:clamp(24px,4vw,72px);grid-template-columns:1fr 1.04fr;align-items:center;min-height:calc(100svh - 90px)}
+.flag{color:#8aefd8;letter-spacing:.08em}
+h1{color:#ffcf61;font-size:clamp(38px,5vw,68px);line-height:1.13;margin:10px 0 22px}
+article p{font-size:clamp(17px,1.7vw,22px);line-height:1.54}
+.example{display:flex;align-items:center;gap:20px;color:#fff5d2;text-underline-offset:4px;line-height:1.6;margin:20px 0}
+.example img{width:clamp(84px,10vw,124px);transform:rotate(-6deg);box-shadow:0 6px 12px #061b3d88}
+section{color:#102949;margin:0;padding:clamp(16px,2.2vw,28px)}
+section p{font-size:15px;color:#425a72}
+section h2{margin:0}
+.tag{margin:4px 0 12px}
+.row{flex-wrap:nowrap;gap:15px;padding:9px 0;border-top:1px dashed #a7b3bd}
+label{margin:0;font-size:16px;line-height:1.4}
+input{width:43%;font:750 18px Note,sans-serif;text-align:right;min-width:95px;padding:8px 12px}
+input:focus-visible{outline:3px solid #3182b2;outline-offset:2px}
+input[aria-invalid="true"]{border-color:#b5391a}
+output{display:block;margin:11px 0 0;padding:15px 17px;border-radius:13px;background:#d8f4e9;color:#0d5447;font-weight:800}
+output strong{display:block;font:600 clamp(29px,3vw,39px)/1.35 Post,Note,sans-serif;overflow-wrap:anywhere}
+output span{font-size:14px}
+output.loss{background:#ffe8d6;color:#7d3217}
+details{margin:15px 0 0;padding:12px 0 0}
+details p{margin-bottom:0}
+summary{color:#234f78;min-height:35px}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:8px}h1{margin:5px 0 14px}article p{font-size:16px}.example{font-size:15px;margin:12px 0 18px}header img{width:126px}header a{font-size:16px}label{font-size:15px}}
+</style>
+<script type="module" src="/business.js"></script></head>
+<body>
+<header><a href="/?express=1"><img src="/art/wordmark.svg" alt="POSTWING"></a><a href="/pitch.html#next">กลับไปที่สไลด์</a></header>
+<main>
+<article>
+<span class="flag">แผนธุรกิจ / COSQUEUE</span>
+<h1>ผู้จัดงานจ่าย<br>คนดูเล่นฟรี</h1>
+<p>ก่อนวงขึ้นเวที แฟนเพลงสแกน QR แข่งกันส่งจดหมายถึงศิลปิน แล้วส่งโปสการ์ดท้าเพื่อนเล่นด่านเดียวกัน</p>
+<p>เราอยากเริ่มที่คอนเสิร์ตหนึ่งงาน คิดราคาเหมารวมค่าทำด่าน แสตมป์ที่ระลึก และรายงานยอดเล่นจบกับยอดเล่นซ้ำ</p>
+<a class="example" href="/stamp.html?lang=th"><img src="/art/first-stamp.svg" alt=""><span>ดูแสตมป์ดวงแรกบน KUB ↗</span></a>
+</article>
+<section aria-labelledby="business-title">
+<h2 id="business-title">จัดหนึ่งงาน เหลือเท่าไร?</h2>
+<p class="tag">ตัวเลขสมมติสำหรับลองคำนวณ ปรับได้ทุกช่อง</p>
+<div class="row"><label for="price">ค่าจ้างจากผู้จัด (บาท)</label><input id="price" value="15,000" type="text" inputmode="numeric" maxlength="7"></div>
+<div class="row"><label for="cost">ต้นทุนของทีม (บาท)</label><input id="cost" value="9,000" type="text" inputmode="numeric" maxlength="7"></div>
+<div class="row"><label for="players">จำนวนบัญชีที่เล่นจบ<br>นับครั้งเดียวต่อบัญชี</label><input id="players" value="300" type="text" inputmode="numeric" maxlength="7"></div>
+<output aria-live="polite" for="price cost players"></output>
+<details id="goal"><summary>ต้องมีคนเล่นจบเท่าไรถึงจะคุ้ม?</summary>
+<p>ให้ผู้จัดกำหนดงบที่รับได้ต่อบัญชีที่เล่นจบ เรานับแต่ละบัญชีครั้งเดียว แม้กลับมาเล่นซ้ำ</p>
+<div class="row"><label for="budget">งบต่อบัญชี (บาท)</label><input id="budget" value="50" type="text" inputmode="numeric" maxlength="7"></div>
+<p id="goal-result" role="status"></p></details>
+<details><summary>ราคาและต้นทุนมาจากไหน?</summary>
+<p>สมมติว่ามีค่าทำภาพ 4,000 บาท ค่าปรับด่าน 3,000 บาท และค่าดูแลเกมระหว่างงาน 2,000 บาท ยอดที่เหลือยังไม่หักค่าใช้จ่ายประจำและภาษี</p>
+<p><a href="https://emotionevolve.com/en/services/event" target="_blank" rel="noopener">Emotion Evolve ↗</a> ลงราคาเกมมือถือผ่าน QR เริ่มที่ 15,000 บาท ไม่รวมจอ คิดตามขนาดงาน เป็นราคาอ้างอิงของผู้ให้บริการรายเดียว ทีมเรายังไม่ได้ขายงานนี้</p></details>
+<details><summary>ทำไมต้องใช้ KUB แล้วทีมได้อะไร?</summary>
+<p>เพื่อนเปิดดูคะแนนที่บันทึกไว้บน KUB ได้ ใครได้แสตมป์ไปก็ยังเห็นว่าใครค้นพบลูกผสมนั้นก่อน ทุกคนเล่นฟรีได้โดยไม่ต้องมีกระเป๋า</p>
+<p>คนที่เลือกบันทึกคะแนน สร้างหรือส่งแสตมป์ จ่ายค่าแก๊สเป็น KUB ให้เครือข่าย ส่วนรายได้ที่เราวางแผนไว้คือค่าจ้างจากผู้จัด</p>
+<p>เกมใช้ข้อมูลการโอน USDT บน KUB เลือกตัวช่วยฟรี ผู้ถือที่ยืนยันกระเป๋าได้ลายซองพิเศษ เกมยังไม่รับชำระเงินด้วย USDT</p>
+<p><a href="/kub.html?lang=th">ดูคะแนนที่บันทึกไว้</a> &nbsp; <a href="/stamp.html?lang=th">ดูแสตมป์จริง</a></p></details>
+</section>
+</main></body></html>

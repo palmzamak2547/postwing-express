@@ -16,7 +16,7 @@
 
 [เปิดแสตมป์ดวงแรก](https://postwing.vercel.app/stamp.html) โดยไม่เชื่อมกระเป๋า หรือเปิด[หน้าแสตมป์ที่ตรวจเจ้าของ](https://postwing.vercel.app/kub.html?stamp=0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243) แล้วแตะ **Get postcard** เพื่อบันทึกรูปลงมือถือ [คะแนนรอบเวที](https://postwing.vercel.app/kub.html) ทำโปสการ์ดได้ด้วย QR ในรูปใช้รหัสแสตมป์หรือรหัสเที่ยวบินเท่านั้น ไม่มีที่อยู่ผู้รับหรือรหัสเข้าเกม
 
-[แข่งรอบสด](https://postwing.vercel.app/?express=1)  [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html)  [เทรลเลอร์](pitch/POSTWING-First-Flight.mp4)  [เดโม 1 รอบ](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html)  [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
+[แผนธุรกิจ](docs/BUSINESS.md)  [ลองคำนวณต้นทุนต่องาน](https://postwing.vercel.app/business.html)  [แข่งรอบสด](https://postwing.vercel.app/?express=1)  [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html)  [เทรลเลอร์](pitch/POSTWING-First-Flight.mp4)  [เดโม 1 รอบ](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html)  [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
 
 เปิดขาไปแล้วแตะปุ่มที่สว่างทั้งหกครั้ง ส่งห้าฉบับให้ทันก่อนสะพานแตก จากนั้นเล่นอิสระหรือส่งใบผลให้เพื่อนแข่งสนามเดิม อ่าน [กติกาและจุดแก้](docs/EXPRESS.md) กับ [คู่มือตรวจผล](docs/VERIFY-EXPRESS.md) และ [สัญญา ExpressBook](docs/EXPRESS-BOOK.md)
 
