@@ -24,11 +24,18 @@ for(const [file,source] of Object.entries(client)){
    if(!client[path])throw Error('missing worker '+path)
  }
 }
-for(const page of ['watch','book','team','kub','arrival','wallet-locale','event-score','stamp-view','receipt-card','qr','business','pitch'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
+for(const page of ['watch','book','team','kub','arrival','wallet-locale','event-score','stamp-view','receipt-card','qr','business'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
 for(const thumb of ['workshop','postcard','crew1-small']){
  const file='art/'+thumb+'.webp'
  client[file]=readFileSync('public/'+file).toString('base64')
 }
+// Avoid a blocking stylesheet and a second round trip for QR and score on stage.
+const pitch=await build({...opts,entryPoints:['public/pitch.js'],external:['./pitch-race.js'],platform:'browser',target:'es2021'})
+client['pitch.js']=pitch.outputFiles[0].text
+const style='<link rel="stylesheet" href="/venue.css">'
+const css=client['venue.css'].replaceAll('@font-face{','@font-face{font-display:swap;')
+if(!client['pitch.html'].includes(style)||/<\/style/i.test(css))throw Error('pitch stylesheet')
+client['pitch.html']=client['pitch.html'].replace(style,()=>'<style>'+css+'</style>')
 // Keep the timing experiment independent of the game entry point. Load it only on demand.
 const experiment=await build({...opts,entryPoints:['public/pitch-race.js'],platform:'browser',target:'es2021'})
 client['pitch-race.js']=experiment.outputFiles[0].text
@@ -77,4 +84,3 @@ for(const [file,bytes] of Object.entries(entries)){
 mkdirSync('.postwing',{recursive:true})
 writeFileSync('.postwing/build.json',JSON.stringify(rows))
 console.log(rows.map(({file,size})=>[file,size]),Object.keys(client))
-

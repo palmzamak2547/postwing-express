@@ -4,15 +4,18 @@
 <meta name="theme-color" content="#102848"><title>POSTWING Twin Sky Express CosQueue</title>
 <link rel="describedby" type="application/json" href="/project.json">
 <link rel="describedby" type="text/plain" href="https://postwing.vercel.app/llms.txt">
+<link rel="modulepreload" href="/pitch.js" fetchpriority="high">
 <link rel="icon" href="/art/favicon.png"><link rel="stylesheet" href="/venue.css">
 <style>
 html{scroll-snap-type:y proximity;background:#102848}
 body{background:#102848;color:#fff5db;counter-reset:num}
 main{margin:0;width:100%;padding:0}
 section{border:0;border-radius:0;margin:0;background:none;box-shadow:none;padding:6vw;min-height:100svh;scroll-snap-align:start;display:grid;align-items:center;grid-template-columns:42fr 58fr;gap:4vw;position:relative;isolation:isolate}
-section:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0f2545f7,#0a214987),var(--art,url(/art/sky.webp)) center/cover;z-index:-1}
+section:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0f2545f7,#0a214987),var(--art,var(--sky,url(/art/sky.webp))) center/cover;z-index:-1}
 section+section{border-top:6px solid #fdc65c}
-section#hook:before{background:linear-gradient(90deg,#061737ed,#09214b9c 36%,transparent 76%),url(/art/sky.webp) center/cover}#hook img{max-width:480px;width:80%;border:none;box-shadow:none;border-radius:0;margin-bottom:2vh}#hook h1{font-size:clamp(34px,4vw,72px)} @media(max-width:800px) and (orientation:portrait){section#hook{align-content:end;min-height:95svh}section#hook:before{background:linear-gradient(0deg,#061737 0%,#09214bc9 38%,transparent 72%),url(/art/cover.webp) center 18%/cover}#hook img{position:absolute;top:5svh;left:6vw;width:min(43vw,192px)}#hook p{font-size:17px;margin:10px 0 16px}#hook span{font-size:12px}}section:nth-child(even){--art:url(/art/port.webp)}
+section#hook:before{background:linear-gradient(90deg,#061737ed,#09214b9c 36%,transparent 76%),url(/art/sky.webp) center/cover}#hook img{max-width:480px;width:80%;border:none;box-shadow:none;border-radius:0;margin-bottom:2vh}#hook h1{font-size:clamp(34px,4vw,72px)} @media(max-width:800px) and (orientation:portrait){section#hook{align-content:end;min-height:95svh}section#hook:before{background:linear-gradient(0deg,#061737 0%,#09214bc9 38%,transparent 72%),url(/art/cover-s.webp) center 18%/cover}#hook img{position:absolute;top:5svh;left:6vw;width:min(43vw,192px)}#hook p{font-size:17px;margin:10px 0 16px}#hook span{font-size:12px}}section:nth-child(even){--art:url(/art/port.webp)}
+@media(max-width:800px){section{--sky:url(/art/sky-s.webp)}}
+#ai>img,#bonus>img{aspect-ratio:16/9}
 #ai{--art:url(/art/forge.webp)}
 #next{--art:url(/art/dispatch.webp)}
 span{font:800 clamp(14px,1.3vw,26px)/1.35 Note,sans-serif;color:#90ecff;letter-spacing:.07em}
@@ -97,10 +100,10 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 <section id="ai"><div><span>04 / 06 &nbsp; BUILT WITH AI</span><h2>ใครจะมาช่วย<br>ส่งจดหมาย?</h2>
 <p>พิมพ์ “แมวส้มที่วิ่งเร็วเหมือนสายฟ้า” ให้ DeepSeek จับคู่กับตัวละครในคลัง เราทำเสียงด้วย ElevenLabs</p>
 <p>Codex ช่วยสร้างระบบผสมตัวละครและทดสอบสัญญาบน KUB</p><nav><a href="/?merge=1" target="_blank" rel="noopener" class="primary">Merge couriers ↗</a><a href="/?merge=1&amp;discoveries=1" target="_blank" rel="noopener">สมุดส่วนรวม ↗</a><a href="#bonus">ดูเบื้องหลัง ↓</a></nav></div>
-<img src="/submission/2.jpg" alt="ออกแบบผู้ส่งสารจากคำบรรยายแมวส้ม"></section>
+<img loading="lazy" decoding="async" src="/submission/2.jpg" alt="ออกแบบผู้ส่งสารจากคำบรรยายแมวส้ม"></section>
 <section id="bonus"><div><span>05 / 06 &nbsp; SOLANA × USDT</span><h2>ใครจะโผล่มา<br>ที่สะพาน?</h2>
 <p><a href="https://explorer.solana.com/block/481484566">บล็อก Solana</a> จับคู่กับ KUB เพื่อจัดคลื่นศัตรู</p>
 <p>รายการ Bridged USDT ของชุมชนเลือกผู้ช่วยให้ทุกคนใช้ฟรี ผู้ถือได้ลายซองทองโดยไม่ต้องโอน</p><nav><a class="primary" href="/?express=CNHDUF369REUMEV6YM">ดูพยาน Solana</a><a href="#next">ใครจ่ายค่าเกม ↓</a></nav></div>
-<img src="/submission/3.jpg" alt="สนามสองฟ้าและผู้ช่วยจากกิจกรรม USDT"></section>
+<img loading="lazy" decoding="async" src="/submission/3.jpg" alt="สนามสองฟ้าและผู้ช่วยจากกิจกรรม USDT"></section>
 <section id="next"><div><span>06 / 06 &nbsp; แผนธุรกิจ</span><h2>ผู้จัดงานจ่าย<br>คนดูเล่นฟรี</h2><p>เราอยากลองจัดแข่งก่อนคอนเสิร์ต ให้แฟนเพลงส่งจดหมายถึงศิลปิน</p><p>ผู้จัดจ้างเราทำด่านกับแสตมป์ประจำงาน เราวัดผลจากยอดเล่นจบและเล่นซ้ำ</p><nav><a class="primary" href="/business.html" target="_blank" rel="noopener">ลองคำนวณต้นทุน ↗</a><a href="/?express=1" id="race-link">แข่งกับเรา</a></nav></div>
 <figure><a href="/?express=1" id="challenge"><img src="/express.png" alt="สแกนเพื่อเล่นด่านวันนี้"></a><figcaption>สแกนแล้วเลือก Free play</figcaption></figure></section></main></body></html>

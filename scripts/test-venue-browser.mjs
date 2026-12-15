@@ -58,6 +58,13 @@ try{
  await page.locator('.finish .replay').tap()
  await page.waitForFunction(()=>document.querySelector('.finish').hidden)
  await page.goto(app.url+'/pitch.html')
+ // Exercise the off-screen slides too. Artwork below the fold loads on approach.
+ for(const slide of ['ai','bonus']){
+  const picture=page.locator('#'+slide+' > img')
+  await picture.scrollIntoViewIfNeeded()
+  await picture.evaluate(img=>img.decode())
+ }
+ await page.locator('#hook').scrollIntoViewIfNeeded()
  await layout()
  assert.equal(await page.locator('section').count(),6)
  assert.equal(await page.locator('#kub .first').getAttribute('href'),'/stamp.html?lang=th')
