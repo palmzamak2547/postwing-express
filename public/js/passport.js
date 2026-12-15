@@ -30,9 +30,9 @@ function letter(u,last){
  t('ตอนออกจาก'+home+' นึกว่าจะกลัวสะพานยาว ๆ พอได้'+motif+' ก็ลืมกลัวไปเลย','When I left '+home+', I worried about the long bridges. Then I '+motif+' and forgot to be scared.')
 }
 function letterPanel(u,b){
- if(!b.covered)return html`<p class="log-prompt">${t('ตั้งเป็นหัวหน้าช่องแรก ส่งลงสนาม แล้วชนะด่านเนื้อเรื่องเพื่อรับจดหมายฉบับแรก','Lead from slot one, deploy and win a campaign route to open the first letter.')}</p>`
- const part=last=>html`<article class="log-letter"><b>${icon('post')} ${last?t('จดหมายจากเกาะสุดท้าย','The last island'):t('เที่ยวบินแรกในฐานะหัวหน้า','First flight as leader')}</b><p>${esc(letter(u,last))}</p><em>${esc(tr(u.name))}</em></article>`
- return (b.covered===12?part(true):'')+part(false)+(b.covered<12?html`<p class="log-prompt">${icon('lock')} ${t('เก็บตราอีก ','Visit ')+(12-b.covered)+t(' เกาะเพื่ออ่านจดหมายฉบับที่สอง',' more islands to open the last letter.')}</p>`:'')
+ if(!b.covered)return html`<p class="log-prompt">${t('วางตัวละครนี้ไว้ช่องแรก ส่งลงสนามแล้วชนะด่านเนื้อเรื่องเพื่อรับจดหมายฉบับแรก','Make this courier captain, deploy them and win a Story stage to unlock the first letter.')}</p>`
+ const part=last=>html`<article class="log-letter"><b>${icon('post')} ${last?t('จดหมายจากเกาะสุดท้าย','The last island'):t('ชัยชนะครั้งแรกของหัวหน้าทีม','First flight as leader')}</b><p>${esc(letter(u,last))}</p><em>${esc(tr(u.name))}</em></article>`
+ return (b.covered===12?part(true):'')+part(false)+(b.covered<12?html`<p class="log-prompt">${icon('lock')} ${t('สะสมตราให้ครบอีก ','Visit ')+(12-b.covered)+t(' เกาะเพื่ออ่านจดหมายฉบับที่สอง',' more islands to open the last letter.')}</p>`:'')
 }
 function die(b,i){
  const level=b.grades[i],name=tr(ISLANDS[i].name)
@@ -63,7 +63,7 @@ function printMarks(b,zone=document){
 }
 export function openBook(raw){
  const id=idOf(raw)
- if(!S.p.units[id])return toast(t('ปลดล็อกเพื่อนคนนี้ก่อน','Recruit this courier first.'))
+ if(!S.p.units[id])return toast(t('ปลดล็อกตัวละครนี้ก่อน','Recruit this courier first.'))
  go('passport',id,[S.view,...S.args])
 }
 view('passport',(id,back)=>{
@@ -72,11 +72,11 @@ view('passport',(id,back)=>{
  const dest=route(p,b),name=esc(tr(u.name)),current=b.cover
  const next=dest?(1+Math.floor(dest[0]/15))+'–'+(dest[0]%15+1)+' '+tr(TIERS[dest[1]]):''
  const leadButton=!isLeader?button('place:'+id,t('เลือกช่องหัวหน้าทีม','Pick the leader slot'),'gold full','crown'):
-   dest?button('go:brief:campaign:'+dest.join(':'),t('บินต่อ ','Fly ')+next,'gold full','next'):button('go:map',t('ครบทั้ง 12 เกาะระดับตำนาน','Legend on all 12 islands'),'gold full','crown')
+   dest?button('go:brief:campaign:'+dest.join(':'),t('เล่นด่าน ','Fly ')+next,'gold full','next'):button('go:map',t('ผ่านครบ 12 เกาะในระดับตำนาน','Legend on all 12 islands'),'gold full','crown')
  const rec=Object.keys(p.seals||{}).filter(k=>p.seals[k].marks).length
- page(t('สมุดเดินทาง','Flight book'),html`<div class="logbook bind-${current}">
+ page(t('สมุดเดินทาง','Travel journal'),html`<div class="logbook bind-${current}">
   <article class="log-left">
-   <div class="log-mast"><b>POSTWING</b><span>${t('สมุดหัวหน้า','CAPTAIN')} ${b.covered}/12</span></div>
+   <div class="log-mast"><b>POSTWING</b><span>${t('หัวหน้าทีม','CAPTAIN')} ${b.covered}/12</span></div>
    <div class="log-owner">${unitCanvas(u,'log-pose','idle')}<div><h2>${name}</h2>
     <p>${skin(current)} Lv.${u.level}</p>
     <div class="log-counters">${[1,2,3].map(n=>html`<span>${grade(n)} <b>${b.grades.filter(k=>k===n).length}</b></span>`).join('')}</div></div>
@@ -85,7 +85,7 @@ view('passport',(id,back)=>{
   </article>
   <article class="log-right">
    <div class="row"><h3>${t('ตราไปรษณีย์','Postmarks')}</h3><b>${b.covered} / 12</b></div>
-   <p class="small muted">${t('ส่งหัวหน้าลงสนามแล้วชนะ เก็บตราระดับสูงสุดของแต่ละเกาะ','Deploy the leader and win. Each island keeps the highest tier won.')}</p>
+   <p class="small muted">${t('ส่งหัวหน้าทีมลงสนามแล้วชนะเพื่อรับตรา แต่ละเกาะจะเก็บเฉพาะตราระดับสูงสุดที่ได้','Deploy the leader and win. Each island keeps the highest tier won.')}</p>
    <div class="log-stamps">${ISLANDS.map((_,i)=>die(b,i)).join('')}</div>
    ${leadButton}
   </article>
@@ -106,13 +106,13 @@ on('log-stop',raw=>{
    <div class="log-peek"><img src="/art/isle${i}.webp" alt=""><canvas width="156" height="156" data-stop="${i}"></canvas></div>
    <b>${grade(level)} ${tr(ISLANDS[i].ruleName)}</b>
    <p>${tr(ISLANDS[i].hint)}</p>
-   ${!lead?button('place:'+b.id,t('จัดลงช่องแรก','Put in slot one'),'gold','team'):TIERS.map((tier,j)=>gate(p,i,j)?button('go:map:'+i+':'+j,tr(tier)+' '+(i+1)+'–1',j===level?'gold':'frost','map'):html`<span class="small muted">${icon('lock')} ${tr(tier)} ${t('ยังไม่เปิด','Locked')}</span>`).join('')}`)
+   ${!lead?button('place:'+b.id,t('ตั้งเป็นหัวหน้าทีม','Put in slot one'),'gold','team'):TIERS.map((tier,j)=>gate(p,i,j)?button('go:map:'+i+':'+j,tr(tier)+' '+(i+1)+'–1',j===level?'gold':'frost','map'):html`<span class="small muted">${icon('lock')} ${tr(tier)} ${t('ยังไม่เปิด','Locked')}</span>`).join('')}`)
  printMarks(b,popup)
 })
 on('log-shelf',()=>{
  const p=S.p
  const books=Object.keys(p.units).map(id=>passport(p,idOf(id))).sort((a,b)=>b.covered-a.covered||b.gold-a.gold)
- dialog(t('สมุดของเพื่อนร่วมทีม','Crew books'),html`<div class="log-shelf">${books.map(({id,covered,cover})=>{
+ dialog(t('สมุดของตัวละคร','Crew books'),html`<div class="log-shelf">${books.map(({id,covered,cover})=>{
   const u=fromBook(p,id);return html`<button data-do="log-open:${id}" class="bind-${cover}">${faceOf(u)}<b>${esc(tr(u.name))}</b><span>${covered}/12</span></button>`
  }).join('')}</div>`,'log-library')
 })
@@ -121,14 +121,14 @@ function covers(b,index=b.cover){
  const [need,price]=bindings[index],owned=!!(b.owned&(1<<index))
  const locked=need>b.covered,afford=owned||S.p.coin>=price
  const u=fromBook(S.p,b.id)
- const cta=index===b.cover?t('กำลังใช้อยู่','In use'):locked?t('ต้องมีตรา ','Requires ')+need+t(' เกาะ',' islands'):owned?t('ใช้ปกนี้','Use this cover'):
+ const cta=index===b.cover?t('กำลังใช้อยู่','In use'):locked?t('ต้องเก็บตราจาก ','Requires ')+need+t(' เกาะ',' islands'):owned?t('ใช้ปกนี้','Use this cover'):
  !afford?t('ขาดอีก ','Need ')+fmt(price-S.p.coin)+t(' เหรียญ',' coins'):t('ปลดล็อกและใช้ ','Unlock for ')+fmt(price)+' '+icon('coin')
  dialog(t('ปกสมุดเดินทาง','Choose a cover'),html`
    <div class="log-cover bind-${index}">${faceOf(u)}<div><b>${skin(index)}</b><p>${esc(tr(u.name))} ${b.covered}/12</p></div></div>
    <div class="log-swatches">${bindings.map((v,i)=>html`<button data-do="log-see:${i}" class="bind-${i}" aria-label="${skin(i)}" aria-pressed="${i===index}">${b.covered<v[0]?icon('lock'):i===b.cover?icon('check'):''}</button>`).join('')}</div>
    <div class="row"><b>${t('เหรียญที่มี','Balance')} ${fmt(S.p.coin)}</b><span class="flex">${owned?t('มีแล้ว','Owned'):fmt(price)+' '+icon('coin')}</span></div>
    ${button('log-buy:'+index,cta,'gold full',locked?'lock':'',locked||!afford||index===b.cover?'disabled':'')}
-   <p class="small muted">${t('เปลี่ยนปกกับกรอบรูปของคนนี้เท่านั้น สลับปกที่มีแล้วได้ฟรี ไม่มีผลต่อพลัง','Changes this courier’s cover and frame. Switch owned covers for free. No stat changes.')}</p>`,'log-buy')
+   <p class="small muted">${t('ใช้ได้กับตัวละครนี้เท่านั้น เปลี่ยนปกและกรอบรูปที่มีแล้วได้ฟรี ค่าพลังยังเท่าเดิม','Changes this courier’s cover and frame. Switch owned covers for free. No stat changes.')}</p>`,'log-buy')
 }
 on('log-covers',()=>covers(bookNow()))
 on('log-see',i=>covers(bookNow(),+i))

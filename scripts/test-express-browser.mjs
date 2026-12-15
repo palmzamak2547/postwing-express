@@ -28,6 +28,7 @@ try{
  assert.match(await page.locator('#popup').innerText(),/37879893/)
  await tap('close')
  await tap('language:en')
+ assert.equal(new URL(page.url()).searchParams.get('lang'),'en')
  await tap('ex-leg:1')
  await tap('ex-fly:guide')
  await tap('speed')
@@ -37,7 +38,7 @@ try{
   await next.tap({timeout:16000})
  }
  await page.waitForSelector('#ex-status',{timeout:16000})
- assert.match(await page.locator('#ex-status').innerText(),/^Practice flights are unsigned$/)
+ assert.match(await page.locator('#ex-status').innerText(),/^Practice scores are not certified\.$/)
  assert.equal(await page.locator('[data-do="ex-wallet"]').count(),0)
  assert.equal(await page.locator('.ex-card').evaluate(el=>el.scrollHeight<=el.clientHeight+1),true)
  await tap('ex-watch')
@@ -67,7 +68,7 @@ try{
  await page.context().clearCookies()
  await tap('ex-fly:guide')
  for(let i=0;i<6;i++)await page.locator('[data-do].teach:enabled').tap({timeout:18000})
- await page.getByText('Replay matched, signature unavailable').waitFor({timeout:18000})
+ await page.getByText('Score verified. Certificate unavailable.').waitFor({timeout:18000})
  assert.equal(opens,1)
  assert.equal(finishes,2)
  // Only a local provider stub is present. Refuse every call outside the preview.

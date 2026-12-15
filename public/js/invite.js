@@ -85,27 +85,27 @@ function historyLine(u){
  const old=receipt(),signed=validProof(old?.pid)
  const eligible=!!S.p.forged[u.id]||u.evolved
  const current=signed&&Number(old.form)===Number(u.evolved)
- const note=current?t('ประวัตินับเฉพาะครั้งที่เกมลงนามใบยืมแล้ว','Only signed loans appear in this history.')
-  :signed?t('ใบเดิมเป็นของร่างก่อนเปลี่ยน ขอใบใหม่ได้ในคลังตรา','History covers the earlier form. Claim a new receipt in KUB proofs.')
-  :eligible?t('ยืมได้เลย ขอใบผู้สร้างก่อนเพื่อนลงสนามเพื่อเก็บประวัติ','Ready to lend. Claim a receipt before deployment to record loans.')
-  :t('ยืมได้เลย เปลี่ยนร่างก่อนขอใบผู้สร้างเพื่อเก็บประวัติ','Ready to lend. Evolve first to claim a receipt and track loans.')
+ const note=current?t('ประวัติจะแสดงเฉพาะครั้งที่เกมยืนยันการยืมแล้ว','Only verified assists appear in your history.')
+  :signed?t('ใบรับรองเดิมใช้กับร่างก่อนหน้า ขอใบใหม่ได้ที่ “ประวัติ KUB”','The old certificate covers your Captain’s previous form. Get a new one in KUB records.')
+  :eligible?t('เพื่อนยืมได้เลย ถ้าอยากเก็บประวัติการยืม ให้ขอใบรับรองผู้สร้างก่อนเพื่อนเริ่มด่าน','Friends can borrow now. To track assists, get a creator certificate before your friend starts.')
+  :t('เพื่อนยืมได้เลย ถ้าอยากเก็บประวัติการยืม ให้เปลี่ยนร่างแล้วขอใบรับรองผู้สร้าง','Friends can borrow now. To track assists, evolve your Captain and get a creator certificate.')
  return html`<div class="loan-record"><p>${note}</p>
- ${signed?button('invite-history',t('ดูประวัติช่วยเพื่อน','Loan history'),'trim','stamp'):
- eligible?button('go:notary:'+u.id,t('ขอใบผู้สร้าง','Claim receipt'),'trim','stamp'):''}</div>`
+ ${signed?button('invite-history',t('ดูประวัติการยืม','Assist history'),'trim','stamp'):
+ eligible?button('go:notary:'+u.id,t('ขอใบรับรองผู้สร้าง','Get creator certificate'),'trim','stamp'):''}</div>`
 }
 function openInvite(){
  if(demo())return
- const title=t('ชวนเพื่อนยืมตัว','Lend your leader')
+ const title=t('ให้เพื่อนยืมหัวหน้าทีม','Lend your Captain')
  if(!shareable()){
-  dialog(title,html`<p>${t('เชื่อมต่อเกมเพื่อรับรหัสเพื่อนก่อนส่งคำชวน','Connect to get a friend code before inviting anyone.')}</p>
+  dialog(title,html`<p>${t('เชื่อมต่ออินเทอร์เน็ตเพื่อรับรหัสเพื่อนก่อนส่งคำชวน','Connect to get a friend code before inviting anyone.')}</p>
   ${button('invite-retry',t('เชื่อมต่ออีกครั้ง','Reconnect'),'gold','wifi')}`)
   return
  }
  const u=leader(),native=typeof navigator.share==='function'
- const label=typeof u.id==='string'?t('หัวหน้าทีมจาก AI','AI-created leader'):t('หัวหน้าทีม','Team leader')
+ const label=typeof u.id==='string'?t('หัวหน้าทีมที่คุณสร้าง','Custom Captain'):t('หัวหน้าทีม','Captain')
  const url=shareURL()
- const how=connected()&&!inQueue()?t('ในแคมเปญ เพื่อนยืมหัวหน้าทีมคนปัจจุบันได้เที่ยวละ 1 ครั้ง','Friends can call your current leader once per campaign flight.')
- :t('ในแคมเปญ เพื่อนยืมหัวหน้าทีมที่ซิงก์ล่าสุดได้เที่ยวละ 1 ครั้ง','Friends can call your last synced leader once per campaign flight.')
+ const how=connected()&&!inQueue()?t('เพื่อนเรียกหัวหน้าทีมของคุณมาช่วยในด่านเนื้อเรื่องได้รอบละ 1 ครั้ง ตัวละครยังอยู่กับคุณ','Friends can call your Captain once per Story battle. Your Captain stays on your team.')
+ :t('เพื่อนเรียกหัวหน้าทีมที่บันทึกออนไลน์ล่าสุดมาช่วยในด่านเนื้อเรื่องได้รอบละ 1 ครั้ง','Friends can call your last synced Captain once per Story battle.')
  dialog(title,html`<div class="loan-ticket">
  <div class="loan-info">
   <div class="loan-leader flex">${faceOf(u)}<div class="grow"><small>${label}</small>
@@ -113,7 +113,7 @@ function openInvite(){
   <p>${how}</p>
  </div>
  <div class="loan-scan">
-  <canvas id="loan-qr" width="328" height="328" role="img" aria-label="${t('สแกนเพื่อยืมหัวหน้าทีม','Scan to borrow this leader')}"></canvas>
+  <canvas id="loan-qr" width="328" height="328" role="img" aria-label="${t('สแกนเพื่อยืมหัวหน้าทีม','Scan to borrow this Captain')}"></canvas>
   <b class="selectable" dir="ltr" title="${t('รหัสเพื่อน','Friend code')}">${codeText(S.id)}</b>
  </div>
  <div class="loan-actions">
@@ -146,7 +146,7 @@ async function sendLink(share){
   if(share){
    if(navigator.userActivation?.isActive===false)return
    await navigator.share({title:'POSTWING',url:shareURL(),
-    text:t('มาช่วยกันส่งจดหมาย ยืมหัวหน้าทีมฉันไปบินด้วยได้เลย!','Borrow my team leader for your next POSTWING flight!')})
+    text:t('ยืมหัวหน้าทีมฉันไปช่วยผ่านด่านได้เลย!','Borrow my Captain for your next POSTWING battle!')})
    return
   }
   await navigator.clipboard.writeText(shareURL())

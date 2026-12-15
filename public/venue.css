@@ -40,6 +40,11 @@ button:active{transform:translateY(2px)}
 
 .num{display:inline-grid;place-items:center;width:1.45em;height:1.45em;font:600 .83em/1 Post,sans-serif;border-radius:50%;background:var(--navy);color:var(--gold);font-style:normal;vertical-align:middle;margin-right:.2em}
 textarea[rows="1"]{min-height:46px}
+#wallet-language{padding:6px 10px;min-width:44px;min-height:40px;margin:0 0 0 8px;background:#fffdf1;font-size:15px}
+header:has(#wallet-language){gap:5px}
+header:has(#wallet-language) a:first-child{margin-right:auto}
+header:has(#wallet-language) a:not(:first-child){font-size:16px}
+@media(max-width:360px){header:has(#wallet-language) img{width:113px;height:auto}}
 header a:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #da6716;outline-offset:4px}
 .banner{background:linear-gradient(75deg,#081e44ee 8%,#102e5970 60%,transparent 95%),url(/art/sky-s.webp) center/cover}
 .banner p{max-width:68%;font-weight:750;text-shadow:0 1px 3px #0c254f}

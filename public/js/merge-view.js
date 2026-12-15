@@ -19,16 +19,16 @@ const parentsText=r=>r.parents.map((key,i)=>(key===r.guest?.id?tr(r.guest.name):
 
 const validHash=value=>typeof value==='string'&&/^0x[a-f0-9]{64}$/i.test(value)
 const hasFamily=r=>[r.left,r.right,r.child].every(validHash)
-const familyButton=id=>button('family-ids:'+id,t('รหัสครอบครัว','Family IDs'),'trim family-key','ticket')
+const familyButton=id=>button('family-ids:'+id,t('ดูรหัสพ่อแม่และลูก','Family IDs'),'trim family-key','ticket')
 const hashLine=(hash,number='')=>html`<code id="courier-hash${number}" class="selectable courier-hash">${esc(hash)}</code>`
 on('courier-id',async key=>{
  const id=idOf(key),title=t('รหัสประจำตัว','Courier ID')
  if(!Object.hasOwn(S.p.units,id))throw Error('unit')
  if(S.judge){
-   dialog(title,html`<p>${t('กลับบัญชีจริงเพื่อดูรหัสของเพื่อนในทีม','Leave demo mode to see your couriers’ IDs.')}</p>${button('normal',t('กลับบัญชีจริง','Leave demo'),'gold','home')}`)
+   dialog(title,html`<p>${t('ออกจากโหมดทดลองเพื่อดูรหัสตัวละครของคุณ','Exit the demo to see your courier IDs.')}</p>${button('normal',t('ออกจากโหมดทดลอง','Leave demo'),'gold','home')}`)
    return
  }
- dialog(title,html`<p id="id-loading" role="status">${t('กำลังเปิดสมุด','Opening passport')}</p>`)
+ dialog(title,html`<p id="id-loading" role="status">${t('กำลังโหลดรหัสตัวละคร…','Loading courier ID…')}</p>`)
  const loading=$('id-loading')
  try{
    if((!connected()||inQueue())&&!await sync())throw Error('offline')
@@ -49,11 +49,11 @@ on('courier-id',async key=>{
      ${navigator.share?button('courier-share:'+id,t('แชร์','Share'),'trim','share'):''}
     </div>
     ${S.p.merges?.[id]&&hasFamily(S.p.merges[id])?familyButton(id):''}
-    ${button('go:merge:'+id,t('เลือกเป็นคู่ผสม','Merge with this courier'),'gold','sparkle')}`)
+    ${button('go:merge:'+id,t('เลือกตัวนี้ไปผสม','Merge with this courier'),'gold','sparkle')}`)
  }catch(e){
    if(!loading.isConnected)return
    const note=e.message==='rate'?t('พักสักครู่แล้วลองอีกครั้ง','Try again in a moment.'):
-    t('ต่อเน็ตแล้วซิงก์ทีมเพื่อดูรหัส','Go online and sync your crew to view the ID.')
+    t('เช็กอินเทอร์เน็ตแล้วลองโหลดรหัสอีกครั้ง','Go online and sync your crew to view the ID.')
    dialog(title,html`<p>${note}</p>${button('courier-id:'+id,t('ลองอีกครั้ง','Try again'),'gold','replay')}`)
  }
 })
@@ -77,17 +77,17 @@ on('family-ids',id=>{
  const r=S.p.merges?.[id]
  if(!r||!hasFamily(r))return
  const people=[...r.parents,id]
- dialog(t('รหัสครอบครัว','Family IDs'),html`<div class="family-hashes">
+ dialog(t('ดูรหัสพ่อแม่และลูก','Family IDs'),html`<div class="family-hashes">
    ${[r.left,r.right,r.child].map((hash,i)=>{
      const key=people[i],guest=key===r.guest?.id
-     const label=i===2?t('ลูก','Child'):t('ต้นแบบ ','Parent ')+(i+1)
+     const label=i===2?t('ลูก','Child'):t('ตัวที่ ','Parent ')+(i+1)
      const person=guest?tr(r.guest.name):name(key)
      return html`<div>
       <div class="row"><span>${label}</span><b>${esc(person)}</b>${button('courier-copy:'+i,t('คัดลอก','Copy'),'trim frost','copy')}</div>
       ${hashLine(hash,i)}
      </div>`
    }).join('')}
-  </div>${button('courier-id:'+id,t('รหัสประจำตัวลูก','Child passport'),'gold','ticket')}`)
+  </div>${button('courier-id:'+id,t('รหัสประจำตัวลูก','Hybrid ID'),'gold','ticket')}`)
 })
 
 export function lineage(p,id){
@@ -96,13 +96,13 @@ export function lineage(p,id){
    ${stampTypes.includes(r.variant)?html`<strong>${typeName(r.variant)}</strong>`:''}
    <b>${esc(parentsText(r))}</b>
    ${r.guest?html`<small class="merge-credit">${t('ยืม ','Borrowed ')}${esc(tr(r.guest.name))} ${t('จาก','from')} ${esc(r.guest.owner)}</small>`:''}
-   ${r.first===true?html`<small class="merge-first">${icon('crown')}${t('คนแรกที่พบ','First to discover')}</small>`:''}
+   ${r.first===true?html`<small class="merge-first">${icon('crown')}${t('คุณเจอลูกผสมแบบนี้เป็นคนแรก!','You found this hybrid first!')}</small>`:''}
    ${hasFamily(r)?familyButton(id):''}
   </div>`
 }
 export function familyActions(id){
  const r=S.p.merges[id]
- const seal=r.recipe&&!S.judge?html`<a class="btn trim frost merge-seal" href="/kub.html?family=${encodeURIComponent(id)}">${icon('kub')}${t('ประทับตรา KUB','Seal on KUB')}</a>`:''
+ const seal=r.recipe&&!S.judge?html`<a class="btn trim frost merge-seal" href="/kub.html?family=${encodeURIComponent(id)}">${icon('kub')}${t('บันทึกลง KUB','Save on KUB')}</a>`:''
  return html`<div class="merge-links">${seal}${button('merge-share:'+id,t('แชร์','Share'),'trim','share')}</div>`
 }
 on('merge-share',id=>{
@@ -110,11 +110,11 @@ on('merge-share',id=>{
  const leader=id===S.p.team[0]&&!S.judge
  const invite=leader?html`
    <div class="merge-consent">
-    <b>${t('ชวนผสมกับ','Invite a friend to merge with')} ${esc(name(id))}</b>
-    <p>${t('ใครก็ตามที่มีลิงก์เห็นรหัสเพื่อนของคุณ ผสมฟรีและเก็บลูกไว้ได้ หัวหน้ายังอยู่กับคุณ','Anyone with the link can see your friend code, merge for free and keep the child. You keep your captain.')}</p>
-    <small>${t('ลิงก์หมดอายุใน 24 ชม. หรือเมื่อเปลี่ยนหัวหน้า','Expires in 24 hours or when you change captains.')}</small>
-    ${button('merge-invite:'+id,t('สร้างลิงก์ชวนผสม','Create invite link'),'gold','team')}
-   </div>`:html`<p class="small muted">${t('ตั้งเป็นหัวหน้าทีมเพื่อชวนเพื่อนมาผสม','Make this courier your captain to invite a friend.')}</p>`
+    <b>${t('ให้เพื่อนยืม','Let friends borrow')} ${esc(name(id))}</b>
+    <p>${t('ทุกคนที่มีลิงก์จะเห็นรหัสเพื่อนของคุณและยืมตัวนี้ไปผสมได้ คุณยังเก็บตัวเดิมไว้ ส่วนเพื่อนจะได้ลูกผสม','Anyone with the link can see your friend code and borrow this courier. They keep the hybrid. You keep your captain.')}</p>
+    <small>${t('ลิงก์ใช้ได้ 24 ชั่วโมง เปลี่ยนหัวหน้าทีมเพื่อยกเลิกได้ทันที','Expires in 24 hours or when you change captains.')}</small>
+    ${button('merge-invite:'+id,t('สร้างลิงก์ให้เพื่อนยืม','Create invite link'),'gold','team')}
+   </div>`:html`<p class="small muted">${t('ตั้งตัวนี้เป็นหัวหน้าทีมก่อน จึงจะให้เพื่อนยืมไปผสมได้','Make this courier your captain to invite a friend.')}</p>`
  dialog(t('แชร์','Share'),html`${button('merge-share-result:'+id,t('แชร์ผล','Share result'),'frost','share')}${invite}`)
 })
 on('merge-invite',async id=>{
@@ -127,9 +127,9 @@ on('merge-invite',async id=>{
  const url=new URL('/',location.origin)
  url.searchParams.set('merge','1')
  url.hash=new URLSearchParams({invite}).toString()
- dialog(t('ชวนผสม','Merge invitation'),html`
+ dialog(t('ให้เพื่อนยืมตัวละคร','Merge invitation'),html`
   <div class="merge-result">${faceOf(fromBook(S.p,id))}<h2>${esc(name(id))}</h2></div>
-  <label for="merge-url">${t('ลิงก์ใช้ได้ 24 ชม. หรือจนเปลี่ยนหัวหน้า','Valid for 24 hours or until your captain changes.')}</label>
+  <label for="merge-url">${t('ลิงก์ใช้ได้ 24 ชั่วโมง หรือจนกว่าคุณจะเปลี่ยนหัวหน้าทีม','Valid for 24 hours or until your captain changes.')}</label>
   <input id="merge-url" type="url" readonly value="${esc(url.href)}">
   ${navigator.share?button('merge-send-invite',t('แชร์ลิงก์','Share link'),'gold','share'):''}
   ${button('merge-copy-invite',t('คัดลอกลิงก์','Copy link'),navigator.share?'frost':'gold','copy')}`)
@@ -155,7 +155,7 @@ on('merge-share-result',async id=>{
    catch(e){if(e.name==='AbortError')return}
  }
  try{await navigator.clipboard.writeText(text);toast(t('คัดลอกผลแล้ว','Result copied'))}
- catch{dialog(t('แชร์ผลผสม','Share result'),html`<p class="selectable merge-copy">${esc(text)}</p>`)}
+ catch{dialog(t('แชร์ลูกผสม','Share result'),html`<p class="selectable merge-copy">${esc(text)}</p>`)}
 })
 
 // The unopened letter is static artwork. Only saved discoveries supply portraits.
@@ -173,10 +173,10 @@ const letter=()=>html`<svg viewBox="0 0 218 116" class="merge-letter" aria-hidde
 function stamps(all){
  const groups=stampTypes.map(n=>all.filter(([,r])=>r.variant===n))
  return html`<div class="merge-album">
-  <div class="merge-caption"><b>${t('ตราที่ค้นพบ','Stamps found')}</b><b>${groups.filter(g=>g.length).length}/5</b></div>
+  <div class="merge-caption"><b>${t('ลูกผสมที่ค้นพบ','Hybrid types found')}</b><b>${groups.filter(g=>g.length).length}/5</b></div>
   <div class="merge-stamps">${groups.map((group,i)=>{
    const n=i+1,found=group.length>0
-   const label=typeName(n)+(found?t(' ดูผลผสม',' View results'):t(' ยังไม่พบ',' Undiscovered'))
+   const label=typeName(n)+(found?t(' ดูลูกผสม',' View results'):t(' ยังไม่พบ',' Undiscovered'))
    return html`<button class="merge-stamp ${found?'found':''}" data-do="merge-stamp:${n}" aria-label="${label}" aria-haspopup="dialog">
     ${found?faceOf(fromBook(S.p,group.at(-1)[0])):html`<span aria-hidden="true">?</span>`}
     <b>${n}</b></button>`
@@ -187,31 +187,31 @@ on('merge-stamp',key=>{
  const list=group.map(([id,r])=>html`<button class="merge-found" data-do="merge-open:${id}">
    ${faceOf(fromBook(S.p,id))}<span><b>${esc(name(id))}</b><small>${esc(parentsText(r))}</small></span>${icon('next')}
   </button>`).join('')
- dialog(typeName(key),list||html`<p>${t('ยังไม่เจอตรานี้ ลองผสมคู่ใหม่ดูนะ','Still sealed. Try a new pair to find this stamp.')}</p>`)
+ dialog(typeName(key),list||html`<p>${t('ยังไม่เคยได้แบบนี้ ลองเปลี่ยนคู่ดูนะ','You haven’t found this type yet. Try a different pair.')}</p>`)
 })
 function openDiscovery(id){
  if(!S.p.merges?.[id])return
  const u=fromBook(S.p,id)
- dialog(t('ผลผสม','Your discovery'),html`
+ dialog(t('ลูกผสม','Your hybrid'),html`
    <div class="merge-result">${faceOf(u)}<h2>${esc(tr(u.name))}</h2>${unitLabel(u)}</div>
    ${lineage(S.p,id)}${familyActions(id)}
-   ${button('go:person:'+id,t('ดูเพื่อน','View courier'),'gold','team')}`)
+   ${button('go:person:'+id,t('ดูตัวละคร','View courier'),'gold','team')}`)
 }
 on('merge-open',openDiscovery)
 
 function inviteScreen(message,error=''){
  const retry=['guest','offline','rate'].includes(error)
  present('workshop merge-page',html`<div class="special-art">${workshopArt()}</div>
-  ${header(t('คำชวนผสม','Merge invite'),'go:merge','')}
+  ${header(t('ยืมตัวละครจากเพื่อน','Merge invite'),'go:merge','')}
   <div class="merge-wrap scroll"><div class="panel merge-card merge-wait">
     ${letter()}<h2 class="merge-notice" role="status">${message}</h2>
     ${retry?button('merge-retry',t('ลองอีกครั้ง','Retry'),'gold','replay'):''}
-    ${button('merge-exit',t('ผสมกับเพื่อนในทีม','Merge with my crew'),'frost','team')}
+    ${button('merge-exit',t('ใช้ตัวละครของฉัน','Use my own couriers'),'frost','team')}
   </div></div>`)
 }
 function inviteError(code){
  const text=code==='friend'?t('นี่คือลิงก์ของคุณเอง','This is your own invite'):
-  code==='offline'||code==='guest'?t('ต่อเน็ตเพื่อเปิดคำชวน','Go online to open this invite'):
+  code==='offline'||code==='guest'?t('เชื่อมต่ออินเทอร์เน็ตเพื่อยืมตัวละคร','Go online to open this invite'):
   code==='rate'?t('ลองอีกครั้งในอีกสักครู่','Try again in a moment'):
   t('คำชวนนี้ใช้ไม่ได้แล้ว','This invite is no longer valid')
  inviteScreen(text,code)
@@ -219,7 +219,7 @@ function inviteError(code){
 async function previewInvite(token){
  const args=S.args
  const active=()=>S.view==='merge'&&S.args===args
- inviteScreen(t('กำลังเปิดคำชวน','Opening invite'))
+ inviteScreen(t('กำลังโหลดตัวละครของเพื่อน…','Opening invite'))
  try{
    if(!token)throw Error('expired')
    await initNetwork()
@@ -264,29 +264,29 @@ view('merge',()=>{
    return html`<button type="button" data-do="merge-parent:${slot}" aria-haspopup="dialog">
     ${faceOf(u)}<b>${esc(tr(u.name))}</b><small>${t('เปลี่ยน','Change')}</small></button>`
  }
- const action=existing?button('merge-open:'+existing,t('ดูผลเดิม','View discovery'),'gold punch','post'):
-   S.judge?button('normal',t('กลับบัญชีจริง','Leave demo'),'gold punch','home'):
+ const action=existing?button('merge-open:'+existing,t('ดูลูกผสมของคู่นี้','See this hybrid'),'gold punch','post'):
+   S.judge?button('normal',t('ออกจากโหมดทดลอง','Leave demo'),'gold punch','home'):
    !connected()?button('merge-sync',t('เชื่อมต่ออีกครั้ง','Reconnect'),'gold punch','replay'):
    full?button('go:team',t('ดูทีม','View crew'),'gold punch','team'):
    !left?button('go:team:book',t('ดูสมุดสะสม','View collection'),'gold punch','post'):
-   button('merge-confirm',t('ผสมแล้วเปิดซอง','Merge & reveal'),'gold punch','sparkle')
- const note=existing?t('คู่นี้เคยผสมแล้ว','Already discovered'):
-   S.judge?t('ผสมได้ในบัญชีจริง','Merge outside demo mode'):
-   !connected()?t('ต่อเน็ตเพื่อเปิดซอง','Go online to merge'):
-   full?t('ช่องสร้างเพื่อนเต็มแล้ว','Your forge is full'):
-   !left?t('วันนี้ครบ 5 คู่แล้ว พรุ่งนี้ลองใหม่ได้','Five today. Come back tomorrow.'):
-   invitation?t('ผสมฟรี ลูกอยู่กับคุณ','Free. Keep the child.'):
-   t('เพื่อนทั้งสองยังอยู่','Keep both couriers')
+   button('merge-confirm',t('ผสมตัวละคร','Merge couriers'),'gold punch','sparkle')
+ const note=existing?t('คู่นี้ผสมไปแล้ว','Already merged'):
+   S.judge?t('ออกจากโหมดทดลองก่อนผสม','Exit the demo to merge'):
+   !connected()?t('ต้องออนไลน์จึงจะผสมได้','Go online to merge'):
+   full?t('เก็บตัวที่สร้างและผสมครบ 40 ตัวแล้ว','Collection full (40/40)'):
+   !left?t('วันนี้ผสมครบแล้ว พรุ่งนี้ผสมได้อีก','Five today. Come back tomorrow.'):
+   invitation?t('คุณจะได้ลูกผสมฟรี','You keep the hybrid'):
+   t('ตัวเดิมทั้งคู่ยังอยู่','Keep both parents')
  present('workshop merge-page',html`<div class="special-art">${workshopArt()}<div class="magic-dust"></div></div>
-  ${header(invitation?t('ผสมกับเพื่อน','Friend merge'):t('ผสมเพื่อน','Merge couriers'),invitation?'go:merge':'go:forge',button('merge-help',t('วิธีผสม','How it works'),'trim frost','info'))}
+  ${header(invitation?t('ยืมตัวละครมาผสม','Borrow & merge'):t('ผสมตัวละคร','Merge couriers'),invitation?'go:merge':'go:forge',button('language:'+t('en','th'),t('EN','ไทย'),'trim frost')+button('merge-help',t('วิธีผสม','Help'),'trim frost','info'))}
   <div class="merge-wrap scroll"><div class="panel merge-card">
    <div class="merge-mystery">${letter()}${stamps(all)}</div>
    <div class="merge-controls">
     <div class="merge-pair">${parent(0)}${icon('plus')}${parent(1)}</div>
     <div class="merge-caption"><span>${note}</span><b>${t('วันนี้เหลือ ','Left today ')}${left}/${MERGE_LIMIT}</b></div>
     ${action}
-    ${invitation?button('merge-exit',t('เลือกคู่ในทีมแทน','Pick from my crew'),'trim frost','team'):''}
-    ${!S.judge&&!connected()?html`<p class="muted small">${t('เล่นแบบผู้เยี่ยมชมได้ ไม่ต้องต่อกระเป๋า','Guests welcome. No wallet needed.')}</p>`:''}
+    ${invitation?button('merge-exit',t('เลือกจากตัวละครของฉัน','Use my own team'),'trim frost','team'):''}
+    ${!S.judge&&!connected()?html`<p class="muted small">${t('เล่นได้โดยไม่ต้องสมัครบัญชีหรือเชื่อมกระเป๋า','Guests welcome. No wallet needed.')}</p>`:''}
    </div>
   </div></div>`)
  // A quick tap on the title can beat the guest session response.
@@ -298,14 +298,14 @@ view('merge',()=>{
  }
 })
 on('merge-help',()=>dialog(t('วิธีผสม','How it works'),html`
- <p>${t('เลือกเพื่อนสองตัวแล้วเปิดซอง ลุ้นตราหนึ่งในห้าแบบ','Pick two couriers. Open the envelope to discover one of five stamps.')}</p>
- <p>${t('ผสมฟรีวันละ 5 คู่ ดูผลเดิมได้ทุกเมื่อโดยไม่เสียสิทธิ์','Merge five new pairs a day for free. Revisiting a pair costs no turns.')}</p>
- <p>${t('ลูกจะเป็นหัวหน้าทีมและผสมต่อได้ เพื่อนเดิมเก็บเลเวลกับอุปกรณ์ไว้','The new captain can merge again. Both parents keep their levels and gear.')}</p>`))
+ <p>${t('เลือกตัวละคร 2 ตัวเพื่อลุ้นลูกผสม 1 ใน 5 แบบ แม้หน้าตาเหมือนกัน แต่ละตัวมีรหัสต่างกัน จึงอาจได้ลูกคนละแบบ','Pick two couriers to discover one of five hybrid types. Even identical-looking couriers have unique IDs and can produce different results.')}</p>
+ <p>${t('ผสมฟรีวันละ 5 คู่ แต่ละคู่ผสมได้ครั้งเดียว กดดูผลเดิมได้ฟรี','Merge up to five pairs a day for free. Each pair can merge once. View past results anytime.')}</p>
+ <p>${t('ลูกผสมจะเป็นหัวหน้าทีมทันทีและนำไปผสมต่อได้ ตัวเดิมทั้งคู่ยังอยู่ เลเวลและอุปกรณ์ยังครบ','Your hybrid becomes captain and can merge again. You keep both parents, their levels and their gear.')}</p>`))
 on('merge-parent',slot=>{
  if(S.args[2]&&slot==='1')return
  const ids=pair()
  const options=Object.keys(S.p.units).map(idOf).filter(id=>id!==ids[1-slot])
- dialog(t('เลือกเพื่อน','Pick a courier'),html`<div class="merge-picker">${options.map(id=>{
+ dialog(t('เลือกตัวละคร','Pick a courier'),html`<div class="merge-picker">${options.map(id=>{
    const u=fromBook(S.p,id)
    return html`<button type="button" data-do="merge-pick:${slot}:${id}" aria-pressed="${id===ids[slot]}">${faceOf(u)}<b>${esc(tr(u.name))}</b>${unitLabel(u)}</button>`
  }).join('')}</div>`)
@@ -320,7 +320,7 @@ on('merge-sync',async()=>{
  const args=S.args,ok=await sync()
  if(S.view!=='merge'||S.args!==args)return
  go('merge',...args)
- if(!ok)toast(t('ยังออฟไลน์อยู่ เปิดดูตราที่เก็บไว้ได้','Offline. You can still view saved stamps.'))
+ if(!ok)toast(t('ยังออฟไลน์อยู่ ดูลูกผสมที่เคยได้ก่อนได้','You’re offline. You can still see your hybrids.'))
 })
 on('merge-confirm',async()=>{
  const previous=S.p.team.slice(),args=S.args
@@ -336,8 +336,8 @@ on('merge-confirm',async()=>{
    return
   }
   if(S.view==='merge'&&S.args===args)go('merge',...args)
-  if(e.message==='offline'||e.message==='guest')toast(t('ต่อเน็ตแล้วลองเปิดซองอีกครั้ง','Reconnect to open your envelope.'))
-  else if(e.message==='limit')toast(Object.keys(S.p.forged).length>=40?t('ช่องสร้างเพื่อนเต็มแล้ว','Your forge is full'):t('วันนี้ผสมครบ 5 คู่แล้ว','Daily merge limit reached.'))
+  if(e.message==='offline'||e.message==='guest')toast(t('เช็กอินเทอร์เน็ตแล้วลองผสมอีกครั้ง','Reconnect to open your envelope.'))
+  else if(e.message==='limit')toast(Object.keys(S.p.forged).length>=40?t('เก็บตัวที่สร้างและผสมครบ 40 ตัวแล้ว','Collection full (40/40)'):t('วันนี้ผสมครบ 5 คู่แล้ว','Daily merge limit reached.'))
   else throw e
  }
 })

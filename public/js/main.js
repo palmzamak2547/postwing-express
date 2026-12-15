@@ -5,7 +5,7 @@ document.addEventListener('pointerdown',touched,{capture:true,once:true})
 document.addEventListener('keydown',touched,{capture:true,once:true})
 let gameModule
 const requestGame=()=>gameModule??=import('./game.js').catch(e=>{gameModule=null;throw e})
-const titleNetwork=()=>icon('kub')+'KUB × Solana'
+const titleNetwork=()=>icon('kub')+t('ด่านพิเศษ KUB','KUB challenge')
 const mark=(id,glyph,s)=>{const el=$(id);if(el){el.innerHTML=icon(glyph);el.title=s;el.setAttribute('aria-label',s)}}
 on('updateTitle',()=>{
  mark('mute-btn',S.prefs.muted?'mute':'sound',S.prefs.muted?t('เปิดเสียง','Unmute'):t('ปิดเสียง','Mute'))
@@ -17,13 +17,13 @@ on('takeoff',async dest=>{
  takingOff=true
  const screen=document.querySelector('.title')
  screen?.setAttribute('aria-busy','true')
- const timer=setTimeout(()=>{if(S.view==='title')toast(t('กำลังจัดถุงจดหมาย…','Sorting the mail…'))},400)
+ const timer=setTimeout(()=>{if(S.view==='title')toast(t('กำลังโหลดเกม…','Loading game…'))},400)
  try{
    const {enter}=await requestGame()
    await enter(dest)
  }catch(e){
    console.warn('Launch:',e.message?.slice(0,90))
-   if(S.view==='title')dialog(t('ยังโหลดเส้นทางไม่ครบ','Route still loading'),html`<p>${t('เชื่อมต่ออินเทอร์เน็ตสักครู่ แล้วลองเปิดเส้นทางอีกครั้ง','Connect briefly to load this route, then try again.')}</p>${button('reload',t('โหลดใหม่','Reload'),'gold','replay')}`)
+   if(S.view==='title')dialog(t('โหลดเกมไม่สำเร็จ','Couldn’t load the game'),html`<p>${t('เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง','Check your connection and try again.')}</p>${button('reload',t('โหลดใหม่','Reload'),'gold','replay')}`)
    else throw e
  }finally{takingOff=false;clearTimeout(timer);screen?.removeAttribute('aria-busy')}
 })
@@ -32,11 +32,11 @@ on('about',()=>{
  const a=S.anchor
  const fresh=a?.number&&a.day===new Date(Date.now()+25200000).toISOString().slice(0,10)
  dialog(icon('kub')+' KUB Testnet',html`
- <p>${t('บล็อกแรกหลังเที่ยงคืนเวลาไทยเป็นตัวตั้งต้นของด่านประจำวัน ผู้เล่นทุกคนจึงได้รับโจทย์จากข้อมูลเดียวกัน','The first block of the Bangkok day seeds a shared challenge. Everyone starts from the same public record.')}</p>
+ <p>${t('ทุกคนได้เล่นด่านเดียวกัน เกมจะเปลี่ยนด่านทุกเที่ยงคืนตามเวลาไทย โดยใช้ข้อมูลจาก KUB Testnet','The first block of the Bangkok day seeds a shared challenge. Everyone starts from the same public record.')}</p>
  ${a?.number?html`<div class="panel proof-card stack"><b>${fresh?t('บล็อกวันนี้','Today’s block'):t('ข้อมูลล่าสุดที่บันทึกไว้','Last saved block')} ${esc(a.day)}</b>
  <a class="big" href="https://testnet.kubscan.com/block/${Number(a.number)}" target="_blank" rel="noopener">#${Number(a.number)} ↗</a>
- <span class="small break selectable">${esc(a.hash)}</span></div>`:html`<p>${t('กำลังรอข้อมูลบล็อก เล่นด่านฝึกได้ทุกเวลา','Waiting for the day’s block. Training is always available.')}</p>`}
- <p class="muted">${t('เกมตรวจผลการแข่งขันซ้ำและลงชื่อดิจิทัลให้ การมินต์จะสำเร็จเมื่อมีใบยืนยันธุรกรรมเท่านั้น เล่นได้โดยไม่ใช้กระเป๋า','The server replays and signs match results. A mint needs an on-chain transaction receipt. No wallet is needed to play.')}</p>
+ <span class="small break selectable">${esc(a.hash)}</span></div>`:html`<p>${t('กำลังโหลดด่านวันนี้ ระหว่างนี้เล่นด่านฝึกได้','Waiting for the day’s block. Training is always available.')}</p>`}
+ <p class="muted">${t('เล่นได้โดยไม่ต้องเชื่อมกระเป๋า เกมจะตรวจผลให้อัตโนมัติ ถ้าเลือกสร้าง NFT ต้องรอให้เครือข่ายยืนยันก่อน','The server replays and signs match results. A mint needs an on-chain transaction receipt. No wallet is needed to play.')}</p>
  ${button('takeoff:daily',t('ด่านประจำวัน','Daily challenge'),'gold','compass')}`)
 })
 view('title',()=>{
@@ -52,11 +52,11 @@ view('title',()=>{
     <div class="brand"><h1 class="full"><img src="/art/wordmark.svg" width="684" height="217" alt="POSTWING"></h1>
     <div class="strap">${icon('star')}${t('หน่วยส่งสารข้ามฟ้า','SKY MAIL SQUADRON')}${icon('star')}</div></div>
     <div class="title-actions">
-    ${button('takeoff:start',seen?t('ออกบินต่อ','Continue'):t('เริ่มออกบิน','Take flight'),'gold','play','id="takeoff"')}
-    ${button('takeoff:forge',t('สร้างเพื่อนด้วย AI','Forge a courier'),'coral','forge')}
+    ${button('takeoff:start',seen?t('เล่นต่อ','Continue'):t('เริ่มเล่น','Play'),'gold','play','id="takeoff"')}
+    ${button('takeoff:forge',t('สร้างตัวละครด้วย AI','Create a courier'),'coral','forge')}
     </div>
   </div>
-  <div class="title-foot"><button class="network" id="net-tag" data-do="takeoff:express">${titleNetwork()}</button><button data-do="takeoff:judge">${icon('ticket')}${t('โหมดกรรมการ','Judge demo')}</button></div>`)
+  <div class="title-foot"><button class="network" id="net-tag" data-do="takeoff:express">${titleNetwork()}</button><button data-do="takeoff:judge">${icon('ticket')}${t('โหมดทดลอง','Try demo')}</button></div>`)
  execute('updateTitle')
  sound.music('home')
 })
@@ -71,7 +71,7 @@ function warm(){
    if(!takingOff&&query.get('judge')!=='1'&&query.get('stage')!=='1'&&query.get('friend')&&S.view==='title')await mod.enter('friends')
    if(S.view==='title'){
      execute('updateTitle')
-     if(S.p?.totals?.wins&&$('takeoff'))$('takeoff').innerHTML=icon('play')+t('ออกบินต่อ','Continue')
+     if(S.p?.totals?.wins&&$('takeoff'))$('takeoff').innerHTML=icon('play')+t('เล่นต่อ','Continue')
    }
    if(!takingOff&&query.get('stage')==='1'&&S.view==='title')await mod.enter('stage')
    if(!takingOff&&query.get('judge')==='1'&&S.view==='title')await mod.enter('judge')

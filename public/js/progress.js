@@ -40,11 +40,11 @@ export function syncDay(p,day){
 }
 export const starsOf=(p,island,tier)=>sum(Array.from({length:15},(_,i)=>p.stars[tier*180+island*15+i]||0))
 const tasks={
- wins:['ชนะเที่ยวบิน','Win flights'],sent:['ส่งจดหมายในเที่ยวที่ชนะ','Letters in wins'],kills:['หยุดศัตรูในเที่ยวที่ชนะ','Knockouts in wins'],
- tries:['เล่นเที่ยวบินจนจบ','Finish flights'],perfect:['สะท้อนในเที่ยวที่ชนะ','Parries in wins'],levels:['ฝึกผู้ส่งสาร','Train couriers'],ranks:['ฝึกท่า','Train talents'],
- summons:['เปิดซอง','Open envelopes'],gear:['อัปเกรดอุปกรณ์','Upgrade gear'],crafted:['สร้างเพื่อน','Forge a courier'],
- evolved:['เปลี่ยนร่าง','Evolve couriers'],raids:['ชนะบอสเรด','Win raids'],ranked:['ประลองกับทีมผู้เล่น','Face player teams'],three:['คว้าสามดาว','Three-star clears'],modes:['ชนะภารกิจพิเศษ','Special wins'],
- borrow:['เรียกเพื่อนช่วยแล้วชนะ','Win with Assist'],clear:['ผ่านด่านครั้งแรก','First clears'],owned:['สะสมผู้ส่งสาร','Collect couriers'],stars:['สะสมดาว','Collect stars'],tower:['ผ่านชั้นหอคอย','Clear tower floors']
+ wins:['ชนะการต่อสู้','Win battles'],sent:['ส่งจดหมายในรอบที่ชนะ','Deliver letters in battles you win'],kills:['กำจัดศัตรูในรอบที่ชนะ','Defeat enemies in battles you win'],
+ tries:['เล่นจนจบรอบ','Finish battles'],perfect:['สะท้อนการโจมตีในรอบที่ชนะ','Reflect attacks in battles you win'],levels:['อัปเลเวลตัวละคร','Level up couriers'],ranks:['อัปเลเวลสกิล','Upgrade skills'],
+ summons:['เปิดซอง','Open envelopes'],gear:['อัปเกรดอุปกรณ์','Upgrade gear'],crafted:['สร้างตัวละคร','Create a courier'],
+ evolved:['เปลี่ยนร่าง','Evolve couriers'],raids:['ชนะในโหมดบุกบอส','Win raids'],ranked:['ประลองกับผู้เล่นอื่น','Play against other teams'],three:['คว้าสามดาว','Earn 3 stars in a stage'],modes:['ชนะด่านพิเศษ','Win special stages'],
+ borrow:['เรียกตัวช่วยแล้วชนะ','Win with Assist'],clear:['ผ่านด่านครั้งแรก','Clear new stages'],owned:['สะสมตัวละคร','Collect couriers'],stars:['สะสมดาว','Collect stars'],tower:['ผ่านด่านในหอคอย','Clear tower floors']
 }
 export function missions(p){
  const picks=[['wins',1],['sent',8],['tries',5],['kills',15],['perfect',1],['levels',1],['three',1],['modes',1],['gear',1],['ranks',1]]

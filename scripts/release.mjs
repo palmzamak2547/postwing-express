@@ -18,7 +18,7 @@ for(const [file,source] of Object.entries(client)){
    if(!client[path])throw Error('missing worker '+path)
  }
 }
-for(const page of ['watch','book','team','kub','arrival'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
+for(const page of ['watch','book','team','kub','arrival','wallet-locale'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
 for(const thumb of ['workshop','postcard','crew1-small']){
  const file='art/'+thumb+'.webp'
  client[file]=readFileSync('public/'+file).toString('base64')

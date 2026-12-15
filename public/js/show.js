@@ -16,7 +16,7 @@ import {drawQR} from './invite.js'
 import {paintCourier,pose} from './courier.js'
 
 const cueOrder=[0,1,6,2,3,4,5]
-const showNames=()=>[[t('สร้าง','Forge'),'forge'],[t('บอส','Boss'),'swords'],[t('วันนี้','Daily'),'compass'],[t('แข่ง','PvP'),'play'],['KUB','kub'],['QR','send'],[t('ซ้อม','Drill'),'replay']]
+const showNames=()=>[[t('สร้าง','Create'),'forge'],[t('บอส','Boss'),'swords'],[t('วันนี้','Daily'),'compass'],[t('แข่ง','Arena'),'play'],['KUB','kub'],['QR','send'],[t('ซ้อม','Practice'),'replay']]
 let at=0,until=0,remaining=180000,timer=0
 const updateTime=()=>{
  const el=$('show-time')
@@ -27,7 +27,7 @@ const updateTime=()=>{
  el.dataset.playing=until?'on':'off'
  el.classList.toggle('last',seconds<=30)
  el.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
- el.title=until?t('พักนาฬิกา','Pause countdown'):t('เริ่มจับเวลา','Start countdown')
+ el.title=until?t('หยุดเวลาชั่วคราว','Pause countdown'):t('เริ่มจับเวลา','Start countdown')
  el.setAttribute('aria-label',el.title+' '+el.textContent)
 }
 const stop=()=>{
@@ -56,7 +56,7 @@ function jump(event){
 }
 function show(n){
  if(!S.leaveShow||!S.judge||!S.p?.demo)return
- if(S.making)return toast(t('รอเพื่อนออกจากโรงพิมพ์สักครู่','The letterpress is finishing up.'))
+ if(S.making)return toast(t('กำลังสร้างตัวละคร รอสักครู่','Creating your courier…'))
  if(popup.open)close(true)
  at=n
  document.querySelectorAll('#show-bar [data-cue]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.cue===String(n)?'true':'false'))
@@ -99,9 +99,9 @@ on('show-daily',()=>{
    <span class="owl-caption"><b>DeepSeek</b> ${t('ตัวอย่างที่บันทึกไว้','Recorded example')} ${icon('sound')}</span>
    <span class="owl-quote">${t('“นกฮูกจากเชียงใหม่คอย<strong>พันแผล</strong>ให้เพื่อนทุกตัว”','“An owl from Chiang Mai who <strong>bandages</strong> friends.”')}</span>
    <span class="owl-row"><canvas width="240" height="220" aria-hidden="true"></canvas>
-    <span><small>${t('ร่างในเครื่อง','Local draft')}</small><b>${tr(ROLES[draft.role].name)}</b></span>
+    <span><small>${t('ก่อนใช้ AI','Before AI')}</small><b>${tr(ROLES[draft.role].name)}</b></span>
     ${icon('next')}
-    <span><small>${t('ลงสนาม','Final role')}</small><b>${tr(ROLES[unit.role].name)}</b></span></span>
+    <span><small>${t('หลังใช้ AI','After AI')}</small><b>${tr(ROLES[unit.role].name)}</b></span></span>
  </button>`
  grid.prepend(pair);pair.appendChild(director)
  const c=pair.querySelector('canvas').getContext('2d')
@@ -144,13 +144,13 @@ view('invite',(relay=false)=>{
   <div class="invite-wrap scroll"><section>
    ${relay?html`<div class="invite-score"><canvas id="invite-bird" width="320" height="320" aria-label="${t('ข้าวนิลจัง','Onyx Bee')}"></canvas><strong>13.13<small>${t(' วิ','s')}</small></strong></div>
    <h1>${t('ส่ง 3 ฉบับได้เร็วกว่านี้ไหม?','Can you deliver three faster?')}</h1>
-   <p>${t('สแกนแล้วแตะ “แข่งกับเวลา” อย่าลืมเรียกเพื่อน','Scan, tap “Race the clock” and call your helper.')}</p>`:
+   <p>${t('สแกนแล้วกด “แข่งกับเวลา” อย่าลืมกดตัวช่วย','Scan, tap “Race the clock” and use Assist.')}</p>`:
    html`<img src="/art/wordmark.svg" width="684" height="217" class="invite-mark" alt="POSTWING">
    <h1>${t('ใครจะส่งได้ไวกว่า 17.7 วินาที?','Can you beat 17.7 seconds?')}</h1>
-   <p>${t('สแกนแล้วแตะ “เล่นอิสระ” เรียกผู้ช่วย USDT ได้ครั้งเดียว','Scan for Free flight. Call your USDT helper once.')}</p>`}
+   <p>${t('สแกนแล้วแตะ “เล่นอิสระ” เรียกตัวช่วย USDT ฟรีได้ 1 ครั้ง','Scan to play. Tap USDT for one free assist.')}</p>`}
   </section>
-  <a class="invite-link" target="_blank" rel="noopener noreferrer" aria-label="${relay?t('เปิดใบยืมนกเงือกจากตรังในแท็บใหม่','Open the Trang relay in a new tab'):t('เปิดเกมในแท็บใหม่','Open the game in a new tab')}" href="${relay?publicRelay:publicExpress}"><img width="350" height="350" id="invite-code" alt="${relay?t('QR แข่งกับข้าวนิลจัง','QR for the Onyx Bee race'):'QR'}"><b>${relay?t('ใบยืมนกเงือกจากตรัง','The Trang relay'):'postwing.vercel.app'}</b></a>
-  <div class="invite-actions">${button('show-restart',t('ซ้อมอีกครั้ง','Rehearse again'),'trim navy','replay')}${button('show-invite-swap',relay?t('QR สองฟ้า','Express QR'):t('แข่ง 13.13 วิ','Race 13.13s'),'trim sea','swords','id="show-swap" aria-keyshortcuts="R"')}${button('show-play',t('หน้าเกม','Play now'),'trim gold','play')}</div>
+  <a class="invite-link" target="_blank" rel="noopener noreferrer" aria-label="${relay?t('เปิดด่านนกเงือกจากตรังในแท็บใหม่','Open the Trang relay in a new tab'):t('เปิดเกมในแท็บใหม่','Open the game in a new tab')}" href="${relay?publicRelay:publicExpress}"><img width="350" height="350" id="invite-code" alt="${relay?t('QR แข่งกับข้าวนิลจัง','QR for the Onyx Bee race'):'QR'}"><b>${relay?t('ด่านนกเงือกจากตรัง','Trang relay'):'postwing.vercel.app'}</b></a>
+  <div class="invite-actions">${button('show-restart',t('ซ้อมอีกครั้ง','Practice again'),'trim navy','replay')}${button('show-invite-swap',relay?t('QR สองฟ้า','Express QR'):t('แข่ง 13.13 วิ','Race 13.13s'),'trim sea','swords','id="show-swap" aria-keyshortcuts="R"')}${button('show-play',t('เล่นเกม','Play now'),'trim gold','play')}</div>
   </div>`)
  const canvas=document.createElement('canvas')
  canvas.width=canvas.height=328

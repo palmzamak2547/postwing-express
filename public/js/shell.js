@@ -18,7 +18,7 @@ export function header(title,back='go:home',right=bar()){
  return html`<header class="port-top"><div class="flex grow">${button(back,html`<span class="sr">${t('กลับ','Back')}</span>`,'back','next','data-back')}<h1>${title}</h1>${S.judge?html`<button class="demo-label" data-do="normal">${icon('ticket')} DEMO</button>`:''}</div>${right}</header>`
 }
 const navItems=[
- ['map','map','แผนที่','Map'],['team','team','ทีม','Crew'],['home','home','ฐาน','Home'],['summon','summon','เปิดซอง','Summon'],['modes','compass','ท้าทาย','Play']
+ ['map','map','แผนที่','Map'],['team','team','จัดทีม','Team'],['home','home','หน้าหลัก','Home'],['summon','summon','เปิดซอง','Summon'],['modes','compass','โหมดอื่น','Modes']
 ]
 export const nav=(active=S.view)=>html`<nav class="tab-dock" aria-label="${t('เมนูหลัก','Main')}"><div>${navItems.map(([id,g,a,b])=>html`<button data-do="go:${id}" class="dock-${id} ${active===id?'here':''}" ${active===id?'aria-current="page"':''}><span>${icon(g)}</span>${t(a,b)}</button>`).join('')}</div></nav>`
 export function page(title,body,opts={}){
@@ -94,7 +94,7 @@ export function motion(extras=null,onDispose=null){
  document.addEventListener('pw-motion',syncMotion)
  teardown(()=>{document.removeEventListener('pw-motion',syncMotion);cancelAnimationFrame(handle);onDispose?.()})
 }
-export const syncText=()=>S.judge?t('โหมดกรรมการ','Judge demo'):S.busyNetwork&&navigator.onLine?t('รอคิวซิงก์','Sync queued'):S.offline||!navigator.onLine?t('ออฟไลน์','Offline'):S.connecting?t('กำลังเชื่อมต่อ','Connecting'):inQueue()?t('รอซิงก์ ','Pending ')+inQueue():t('บันทึกแล้ว','Saved')
+export const syncText=()=>S.judge?t('โหมดทดลอง','Demo'):S.busyNetwork&&navigator.onLine?t('รอบันทึก','Save pending'):S.offline||!navigator.onLine?t('ออฟไลน์','Offline'):S.connecting?t('กำลังเชื่อมต่อ','Connecting'):inQueue()?t('รอบันทึก ','Pending ')+inQueue():t('บันทึกแล้ว','Saved')
 export function updateBadges(){
  if(S.p)for(const el of document.querySelectorAll('[data-funds]'))el.textContent=fmt(S.p[el.dataset.funds])
  if($('link-state'))$('link-state').innerHTML=icon(S.offline?'offline':S.judge?'ticket':'wifi')+syncText()
@@ -107,7 +107,7 @@ export function updateBadges(){
  }
 }
 on('afterSync',updateBadges)
-on('sync',async()=>{const ok=await sync();updateBadges();toast(ok?t('ข้อมูลล่าสุดพร้อมแล้ว','Up to date'):S.busyNetwork?t('เครือข่ายนี้มีคนใช้มาก เล่นต่อแล้วซิงก์อีกครั้งภายหลัง','Busy network. Play now and sync again later.'):t('ยังออฟไลน์อยู่','Still offline'))})
+on('sync',async()=>{const ok=await sync();updateBadges();toast(ok?t('บันทึกข้อมูลแล้ว','Up to date'):S.busyNetwork?t('มีคนเล่นเยอะตอนนี้ เล่นต่อได้ แล้วค่อยบันทึกอีกครั้ง','Busy network. Play now and sync again later.'):t('ยังเชื่อมต่อไม่ได้','Still offline'))})
 export function confirm(title,desc,yes,label=t('ตกลง','Confirm')){
  dialog(title,html`<p>${desc}</p><div class="row">${button('close',t('ยกเลิก','Cancel'),'grow')}${button(yes,label,'gold grow','check')}</div>`)
 }

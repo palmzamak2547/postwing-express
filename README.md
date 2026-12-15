@@ -2,7 +2,9 @@
 
 [เล่นทันที](https://postwing.vercel.app/)  [เดโม 3 นาที](https://postwing.vercel.app/?stage=1&lang=th)  [English demo](https://postwing.vercel.app/?stage=1&lang=en)  [บัญชีทดลอง](https://postwing.vercel.app/?judge=1)  [ตัวอย่างเกม](https://postwing.vercel.app/watch.html)
 
-เริ่มจากปุ่ม **เริ่มออกบิน** ส่งมอสคุ้มกัน แล้วส่งปิ๊ปตาม เมื่อต้องรับมือบอส ให้ดูว่าปุ่มไหนสว่างตอนแถบเตือนเป็นสีเขียว ใช้โล่กับส่งด่วนคนละจังหวะ ดาวที่ได้เปิดเส้นทางและจดหมายตอบกลับ ถ้าอยากพาเพื่อนที่คิดเองลงสนาม เลือก **สร้างเพื่อนด้วย AI** ตั้งแต่หน้าปกได้เลย
+กด **Play** แล้วแตะ Moss ให้ช่วยกันศัตรู จากนั้นส่ง Pip ไปส่งจดหมาย พอแถบเป็นสีเขียวให้กด **Guard** ถ้าอยากสร้างตัวละครเอง เลือก **Create a courier** ที่หน้าแรก
+
+ครั้งแรกเกมจะเปิดเป็น[ภาษาอังกฤษ](https://postwing.vercel.app/?lang=en) แตะ [ไทย](https://postwing.vercel.app/?lang=th) เพื่อเปลี่ยนภาษา เกมจะจำภาษาที่เลือกไว้ในเบราว์เซอร์นี้
 
 ## Twin Sky Express  AI Arcade 2026
 

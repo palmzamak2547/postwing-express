@@ -66,7 +66,7 @@ export async function previewBook(unit,b){
  popup.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true})
  dialog(t('โปสการ์ดของ','Postcard from')+' '+esc(tr(unit.name)),html`
   <img class="log-card" src="${url}" width="1080" height="1350" alt="${esc(tr(unit.name))} ${b.covered}/12">
-  <a class="btn gold full" id="log-png" download="POSTWING-${unit.key||'Captain'}-${b.covered}.png" href="${url}">${icon('download')}${t('บันทึก PNG','Save PNG')}</a>
-  <p class="small muted">${t('คิวอาร์เปิดเกม ไม่มีข้อมูลบัญชี ถ้าปุ่มไม่ทำงาน ให้กดรูปค้างเพื่อบันทึก','The QR opens the game. No account details. You can also hold the image to save it.')}</p>`,'log-print')
+  <a class="btn gold full" id="log-png" download="POSTWING-${unit.key||'Captain'}-${b.covered}.png" href="${url}">${icon('download')}${t('บันทึกรูป','Save PNG')}</a>
+  <p class="small muted">${t('สแกน QR เพื่อเปิดเกมได้เลย ไม่มีข้อมูลบัญชีของคุณ ถ้าบันทึกไม่ได้ ให้แตะรูปค้างไว้','The QR opens the game. No account details. You can also hold the image to save it.')}</p>`,'log-print')
 }
 

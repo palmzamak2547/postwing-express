@@ -21,7 +21,7 @@ function describe({kind,units,stage,result,score}) {
     const place = places[u.origin-1]
     const origin = place ? t(...place) : ''
     const detail = [tr(ROLES[u.role].name),tr(TALENTS[u.skill].name),origin].filter(Boolean).join(separator)
-    return {title,detail,heading:u.evolved ? t('ตราผู้สร้างร่างพิเศษ','Evolved creator stamp') : t('ตราผู้สร้าง','Creator stamp'),
+    return {title,detail,heading:u.evolved ? t('ใบรับรองผู้สร้างร่างพิเศษ','Evolved courier') : t('ใบรับรองผู้สร้าง','Creator certificate'),
       scene:typeof u.id==='string' ? 'forge' : 'port'}
   }
   const island = ISLANDS[stage.island], scene = 'isle'+island.id
@@ -30,10 +30,10 @@ function describe({kind,units,stage,result,score}) {
     const route = tr(island.name)+' '+(island.id+1)+'–'+(stage.index+1)
     const mail = result.delivered+'/'+stage.target+t(' ฉบับ',' letters')
     const time = (result.ticks/HZ).toFixed(1)+t(' วิ','s')
-    return {title,scene,heading:t('ผู้ช่วย','On loan')+separator+outcome,detail:[route,mail,time].join(separator)}
+    return {title,scene,heading:t('ตัวช่วย','Assist')+separator+outcome,detail:[route,mail,time].join(separator)}
   }
-  return {title,scene,heading:t('อารีนา','Arena')+separator+outcome,
-    detail:[tr(island.name),fmt(result.score)+t(' แต้ม',' pts'),t('เรตติ้ง ','Rating ')+fmt(score)].join(separator)}
+  return {title,scene,heading:t('ประลอง','Arena')+separator+outcome,
+    detail:[tr(island.name),fmt(result.score)+t(' แต้ม',' pts'),t('คะแนนอันดับ ','Rating ')+fmt(score)].join(separator)}
 }
 
 async function art(name) {
@@ -176,7 +176,7 @@ function receipt(p,pid,practice) {
   for(let i=0;i<3;i++)p.group(376,1015+i*14,0,()=>{
     p.line('M0 0Q23 -14 46 0T92 0T138 0T184 0T230 0T276 0',blue,3)
   })
-  label(c,practice?t('สแกนท้าทีมเดิม','Race this team'):t('สแกนดูใบรับรอง','Scan receipt'),515,1103,41,290)
+  label(c,practice?t('สแกนเพื่อท้าสถิติ','Try this team'):t('สแกนดูใบรับรอง','Scan to verify'),515,1103,41,290)
   label(c,'#'+pid.slice(0,8).toUpperCase(),515,1166,41,286,blue)
   label(c,'postwing.vercel.app',515,1227,28,298,INK,'Note')
   // The production URL is intentionally independent of the current location,
@@ -213,8 +213,8 @@ async function printPostcard(card,copy) {
 // A practice postcard is a local keepsake. Its QR always opens the original
 // signed proof, never the time on this phone or a newly-issued credential.
 export async function preview(card,practice=null) {
-  dialog(practice?t('ส่งคำท้าด้วยเวลาของฉัน','My practice challenge'):t('โปสการ์ดที่ระลึก','Souvenir postcard'),html`
-    <div id="nt-postcard" role="status">${t('กำลังพิมพ์โปสการ์ด…','Printing postcard…')}</div>`, 'nt-modal nt-souvenir-modal')
+  dialog(practice?t('แชร์เวลาท้าเพื่อน','Challenge a friend'):t('โปสการ์ดที่ระลึก','Postcard'),html`
+    <div id="nt-postcard" role="status">${t('กำลังสร้างโปสการ์ด…','Printing postcard…')}</div>`, 'nt-modal nt-souvenir-modal')
   const target=$('nt-postcard')
   try {
     const copy=describe(card)
@@ -230,24 +230,24 @@ export async function preview(card,practice=null) {
     const url=URL.createObjectURL(blob)
     popup.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true})
     const alt=[copy.heading,copy.title,copy.detail].join(separator)
-    const enlarge=t('ขยาย QR','Enlarge QR')
+    const enlarge=t('ขยาย QR','Zoom in on QR')
     target.removeAttribute('role')
     target.innerHTML=html`
       <div id="nt-card-art"><img src="${url}" alt="${esc(alt)}" width="1080" height="1350"></div>
       <div class="stack">
         <div class="nt-card-buttons">
           <a class="btn gold" href="${url}" download="POSTWING-${practice?'practice-'+practice.ticks+'-':''}${card.pid.slice(0,10)}.png">
-            ${icon('download')}${t('บันทึก PNG','Save PNG')}
+            ${icon('download')}${t('บันทึกรูป','Save image')}
           </a>
           <button class="btn" type="button" aria-expanded="false" aria-controls="nt-card-qr">${enlarge}</button>
         </div>
-        <p class="muted">${practice?t('เวลาซ้อมในเครื่อง ไม่จัดอันดับ สแกน QR เพื่อลองทีมเดิม','Local practice, unranked. Scan to try the same team.'):t('สร้างภาพในเครื่อง สแกน QR ดูใบสาธารณะ','Made on this device. The QR opens a public receipt.')}</p>
+        <p class="muted">${practice?t('เวลารอบซ้อมนี้ไม่มีผลต่ออันดับ สแกน QR เพื่อลองเล่นด้วยทีมเดิม','Practice doesn’t affect your rank. Scan the QR code to try the same team.'):t('สร้างภาพบนเครื่องนี้ ทุกคนที่สแกน QR จะดูใบรับรองได้','Made on this device. Anyone can scan the QR code to see the record.')}</p>
       </div>`
     // Enlarge the exact code from the PNG without re-rendering the artwork.
     qr.hidden=true
     qr.id='nt-card-qr'
     qr.setAttribute('role','img')
-    qr.setAttribute('aria-label',t('QR ใบรับรองสาธารณะ','Public receipt QR'))
+    qr.setAttribute('aria-label',t('QR สำหรับดูใบรับรอง','Public record QR code'))
     $('nt-card-art').append(qr)
     const zoom=target.querySelector('button')
     zoom.addEventListener('click',()=>{
@@ -257,6 +257,6 @@ export async function preview(card,practice=null) {
       zoom.textContent=qr.hidden?enlarge:t('ดูการ์ด','Show card')
     })
   } catch {
-    if(target.isConnected)target.textContent=t('โหลดภาพไม่ครบ ลองเปิดโปสการ์ดอีกครั้งเมื่อออนไลน์','Art unavailable. Please try again when online.')
+    if(target.isConnected)target.textContent=t('โหลดภาพไม่ครบ ลองเปิดโปสการ์ดอีกครั้งเมื่อออนไลน์','Couldn’t load the images. Go online and try again.')
   }
 }

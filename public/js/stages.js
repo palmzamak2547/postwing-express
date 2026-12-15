@@ -37,6 +37,71 @@ const counterText = {
   area:text('กวาดฝูงก่อนจะถึงฐาน','Sweep crowds before they reach home.'),
   trick:text('นักพลิกเกมช่วยเจาะเกราะ','Bring a trickster through armor.')
 }
+// Express tickets commit to the whole stage, including the original wording.
+// Translate briefing copy at display time, keeping saved and signed stages intact.
+const counterTips = {
+  guard:'ส่งตัวละครสายโล่หน้าไปรับการโจมตี',
+  medic:'ส่งหน่วยพยาบาลไปรักษาทีมแนวหน้า',
+  runner:'ส่งสายลมกรดไปจัดการศัตรูที่ยิงไกล',
+  ace:'ใช้ตาเหยี่ยวจัดการศัตรูที่บินได้',
+  area:'ใช้ตัวละครสายกวาดกลุ่มโจมตีหลายตัวพร้อมกัน',
+  trick:'ใช้นักพลิกเกมเจาะเกราะศัตรู'
+}
+const ruleDetails = {
+  sun:'ตัวละครจะวิ่งเร็วขึ้นเมื่อผ่านครึ่งทาง',
+  tide:'ทุกคนเดินช้าลงกลางสะพาน ยึดสะพานไว้เพื่อฟื้นพลังงานเร็วขึ้น',
+  wind:'เมื่อลมแรง ศัตรูที่บินได้จะเร็วขึ้น สายลมกรดยังวิ่งฝ่าลมได้',
+  shade:'หมอกลดระยะโจมตี อยู่ใกล้ตัวละครสายโล่หน้าเพื่อยิงได้ไกลเท่าเดิม',
+  sap:'ตัวละครที่พลังชีวิตเหลือน้อยกว่าครึ่งจะวิ่งช้าลง',
+  reef:'ศัตรูได้เกราะป้องกันเมื่อผ่านครึ่งทาง',
+  frost:'โดนโจมตีครบ 3 ครั้งจะวิ่งช้าลง กดรักษาเพื่อละลายน้ำแข็ง',
+  clock:'ศัตรูวิ่งเร็วขึ้นทุก 8 วินาที กดเร่งพลังเพื่อให้ทีมวิ่งเร็วขึ้น',
+  parade:'ศัตรูที่บินได้จะเร็วขึ้น เมื่อส่งจดหมายสำเร็จ ทีมของเราจะวิ่งเร็วขึ้น',
+  storm:'ฟ้าผ่าโดนตัวที่ยืนใกล้กันได้ เว้นจังหวะก่อนส่งตัวถัดไป',
+  orbit:'ทุกตัวจะถูกดึงเข้ากลางสนาม ยกเว้นตัวที่บินได้',
+  dawn:'กลางวันศัตรูมีเกราะ กลางคืนศัตรูวิ่งเร็วขึ้น สลับกันทุก 10 วินาที'
+}
+const ruleDetailsEN = {
+  sun:'Couriers run faster after the halfway point.',
+  tide:'The bridge slows movement. Hold it to refill Energy faster.',
+  wind:'Headwinds speed up flying enemies. Runners resist the wind.',
+  shade:'Fog shortens attack range. Stay near a Guard to see farther.',
+  sap:'Couriers below half HP move more slowly.',
+  reef:'Enemies gain a shield halfway across the bridge.',
+  frost:'Every third hit slows a courier. Tap Heal to clear the frost.',
+  clock:'Enemies speed up every 8s. Tap Boost to speed up your team.',
+  parade:'Flying enemies move faster. Each delivery speeds up your team.',
+  storm:'Lightning jumps between nearby couriers. Space out deployments.',
+  orbit:'Gravity pulls everyone toward the middle except flying enemies.',
+  dawn:'Light changes every 10s. Enemies gain armor by day and speed at night.'
+}
+const counterTipsEN = {
+  guard:'Deploy a Guard to block the charge.',
+  medic:'Deploy a Medic to heal your front line.',
+  runner:'Use a Runner to reach ranged enemies.',
+  ace:'Deploy an Ace to target flying enemies.',
+  area:'Deploy a Sweeper to hit groups of enemies.',
+  trick:'Use a Trickster to break through armor.'
+}
+export function stageDescription(s) {
+  const rule=ISLANDS[s.weatherId]
+  return rule&&rule.desc.th===s.desc.th&&ruleDetails[s.rule]?text(ruleDetails[s.rule],rule.desc.en===s.desc.en?ruleDetailsEN[s.rule]:s.desc.en):s.desc
+}
+export function stageHint(s) {
+  const {hint}=s
+  if(s.intro&&hint.th===ISLANDS[0].hint.th)
+    return text('ให้ตัวถือโล่นำหน้า ตามด้วยตัววิ่งเร็ว กดกางโล่ตอนแถบเป็นสีเขียว','Deploy a Guard, then a Runner. Tap Guard when the bar turns green.')
+  if(s.urgent)return text('ส่งให้ทัน '+s.limit+' วิ ตัวละครสายลมกรดส่งได้ครั้งละ 2 ฉบับ','Finish in '+s.limit+'s. Runners deliver two letters at once.')
+  if(s.bossWard&&s.boss!=null){
+    const skill=COUNTER_NAMES[BOSSES[s.boss].reply]
+    if(hint.th.startsWith('ใช้'+skill.th+'ช่วงท้ายสัญญาณ'))
+      return text('ทำลายเกราะบอสโดยกด “'+skill.th+'” ตอนแถบสีเขียว หรือกำจัดตัวคุ้มกัน','Break the boss shield by tapping '+skill.en+' when the bar turns green or defeating the escort.')
+  }
+  const role=s.counters?.[0],tip=counterText[role]
+  if(tip&&hint.th.endsWith(' · '+tip.th))
+    return text('เจอ'+hint.th.split(' · ')[0]+' ให้'+counterTips[role],hint.en.split(' · ')[0]+' ahead! '+counterTipsEN[role])
+  return hint
+}
 const modeTitles = {
   tower: text('หอไปรษณีย์','Mail tower'), raid:text('บุกถิ่น','Raid'),
   daily:text('ส่งด่วนวันนี้','Daily express'),weekly:text('ภารกิจสัปดาห์นี้','Weekly route'),

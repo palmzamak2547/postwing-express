@@ -15,7 +15,7 @@ const lang=query.get('lang')
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const motionChosen=options.motionChosen??(options.calm===true)
 export const S={view:'title',args:[],p:null,judge:false,connected:false,offline:!navigator.onLine,connecting:true,anchor:local('anchor',null),rev:0,
- prefs:{localInk:!!options.localInk,lang:['en','th'].includes(lang)?lang:options.lang==='en'?'en':'th',motionChosen,calm:motionChosen?!!options.calm:reduceMotion.matches,numbers:options.numbers??true,hints:options.hints??true,music:options.music??.59,effects:options.effects??.77,muted:options.muted??false,practice:options.practice??false,speed:[.5,1,1.5,2].includes(options.speed)?options.speed:1,replaySpeed:[.5,1,1.5,2].includes(options.replaySpeed)?options.replaySpeed:1,vibrate:options.vibrate??false},
+ prefs:{localInk:!!options.localInk,lang:['en','th'].includes(lang)?lang:options.lang==='th'?'th':'en',motionChosen,calm:motionChosen?!!options.calm:reduceMotion.matches,numbers:options.numbers??true,hints:options.hints??true,music:options.music??.59,effects:options.effects??.77,muted:options.muted??false,practice:options.practice??false,speed:[.5,1,1.5,2].includes(options.speed)?options.speed:1,replaySpeed:[.5,1,1.5,2].includes(options.replaySpeed)?options.replaySpeed:1,vibrate:options.vibrate??false},
  data:{},faces:new Map(),b:null,demoSaved:null,selected:0,links:[],messages:[],install:null}
 export function applyPrefs(){
  const p=S.prefs
@@ -55,7 +55,11 @@ export const line=()=>'<hr class="line">'
 export const stars=(n,total=3)=>html`<span class="stars" role="img" aria-label="${n}${t(' จาก ',' out of ')}${total}${t(' ดาว',' stars')}">${Array.from({length:total},(_,i)=>icon('star',i<n?'lit':'')).join('')}</span>`
 export const toggle=(prop,name)=>html`<button type="button" class="option" role="switch" aria-checked="${!!S.prefs[prop]}" data-do="pref:${prop}">${name}<span class="toggle ${S.prefs[prop]?'on':''}"></span></button>`
 export const earnLabels={coin:{th:'เหรียญ',en:'Coins'},stamp:{th:'แสตมป์',en:'Stamps'},thread:{th:'ด้ายทอง',en:'Thread'},plume:{th:'ขนนก',en:'Plumes'}}
-export const coins=(m,withLabel=false)=>Object.entries(m||{}).filter(([,v])=>v>0).map(([key,n])=>html`<span class="money ${key}" title="${tr(earnLabels[key])}">${icon(key)}${fmt(n)}<small class="${withLabel?'earn-label':'sr'}">${tr(earnLabels[key])}</small></span>`).join('')
+function itemCountLabel(key,n){
+ const label=tr(earnLabels[key])
+ return S.prefs.lang==='en'&&n===1&&label.endsWith('s')?label.slice(0,-1):label
+}
+export const coins=(m,withLabel=false)=>Object.entries(m||{}).filter(([,v])=>v>0).map(([key,n])=>html`<span class="money ${key}" title="${itemCountLabel(key,n)}">${icon(key)}${fmt(n)}<small class="${withLabel?'earn-label':'sr'}">${itemCountLabel(key,n)}</small></span>`).join('')
 const launchIds=[0,1,2,3,16,17,4,5,6]
 export const avatar=(unit,cls='',alt=true)=>{const u=typeof unit==='number'?{id:unit}:unit||{id:0},id=u.id
  const small=cls==='dispatch'||S.view==='merge'
@@ -115,7 +119,7 @@ export function execute(cmd,el){
   }
  }catch(e){oops(e)}
 }
-const errors={contact:['ลบเบอร์โทร อีเมล หรือเลขประจำตัวก่อนนะ ใช้เรื่องแต่งได้เลย','Remove contact or ID details first. Try an imaginary character.'],funds:['ของยังไม่พอ เล่นอีกเที่ยวเพื่อหาเพิ่ม','Play another route to earn more supplies.'],limit:['ถึงขีดจำกัดแล้ว','Limit reached.'],locked:['ยังไม่ปลดล็อกเส้นทางนี้','Route locked.'],offline:['เชื่อมต่อไม่ได้ตอนนี้ เล่นเส้นทางเดิมต่อได้','Offline. Your campaign is still available.'],conflict:['ข้อมูลเพิ่งเปลี่ยน ซิงก์แล้ว ลองอีกครั้ง','Progress synced. Please try again.'],rate:['ส่งคำขอติดกันไปนิด พักสักครู่แล้วลองอีกครั้ง','Too many requests. Try again shortly.'],friend:['ไม่พบรหัสเพื่อน ลองตรวจรหัสอีกครั้ง','Courier code not found.'],used:['รับไปแล้ว','Already collected.'],guest:['ยังไม่ได้เชื่อมบัญชี ลองใหม่เมื่อออนไลน์','Account offline. Try again when connected.'],unsafe:['ลองบอกสี สัตว์ หรือพลังของเพื่อนในทีม','Try an animal, a color or a helpful power.'],account:['รหัสเข้าสู่ระบบไม่ถูกต้อง','That sign-in code did not match.'],proof:['ตรวจใบรับรองไม่ผ่าน','Could not verify the certificate.'],expired:['คู่แข่งเปลี่ยนทีมแล้ว เลือกคู่ใหม่อีกครั้ง','That battle has expired. Pick an opponent again.']}
+const errors={contact:['ลบเบอร์โทร อีเมล หรือเลขประจำตัวออกก่อน','Remove contact or ID details first. Try an imaginary character.'],funds:['ของไม่พอ เล่นด่านหรือทำภารกิจเพื่อหาเพิ่ม','Not enough supplies. Play a stage or complete a mission to earn more.'],limit:['ใช้สิทธิ์ครบแล้ว','Limit reached.'],locked:['ยังไม่ปลดล็อก','Route locked.'],offline:['เชื่อมต่อไม่ได้ ยังเล่นด่านเนื้อเรื่องได้','You’re offline. You can still play Story stages.'],conflict:['เกมอัปเดตข้อมูลแล้ว ลองอีกครั้ง','Progress synced. Please try again.'],rate:['รอสักครู่แล้วลองอีกครั้ง','Too many requests. Try again shortly.'],friend:['ไม่พบผู้เล่น ลองเช็กรหัสเพื่อนอีกครั้ง','Friend code not found.'],used:['รับไปแล้ว','Already collected.'],guest:['เชื่อมต่อบัญชีไม่ได้ เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง','Account offline. Try again when connected.'],unsafe:['ลองเปลี่ยนคำบรรยาย เช่น แมวสีส้มที่รักษาได้','Try an animal, a color or a helpful power.'],account:['รหัสเข้าสู่ระบบไม่ถูกต้อง','That sign-in code did not match.'],proof:['ตรวจใบรับรองไม่ผ่าน','Could not verify the certificate.'],expired:['คู่แข่งเปลี่ยนทีมแล้ว เลือกคู่ใหม่อีกครั้ง','That battle has expired. Pick an opponent again.']}
 export function oops(err){
  const detail=errors[err.message]
  if(!detail&&err.name!=='AbortError')console.warn('POSTWING',String(err.message).slice(0,90))
@@ -130,19 +134,32 @@ on('pref',key=>{
  for(const b of document.querySelectorAll('[data-do="pref:'+key+'"]')){b.setAttribute('aria-checked',S.prefs[key]);b.querySelector('.toggle')?.classList.toggle('on',S.prefs[key])}
  if(S.view==='title')handlers.get('updateTitle')?.()
 })
-on('language',lang=>{if(!['en','th'].includes(lang))return;const showing=popup.open;S.prefs.lang=lang;applyPrefs();refresh();if(showing)execute('settings')})
+on('language',lang=>{
+ if(!['en','th'].includes(lang))return
+ const showing=popup.open
+ S.prefs.lang=lang
+ // A language link sets the initial choice. A later tap must survive a reload.
+ if(query.has('lang')){
+   query.set('lang',lang)
+   const url=new URL(location.href)
+   url.searchParams.set('lang',lang)
+   history.replaceState(history.state,'',url)
+ }
+ applyPrefs();refresh()
+ if(showing)execute('settings')
+})
 on('settings',()=>{
  const s=S.prefs
  const slide=(k,name)=>html`<label class="option">${name}<input type="range" class="slider" data-volume="${k}" value="${Math.round(s[k]*100)}" style="--value:${s[k]*100}%" min="0" max="100"></label>`
- dialog(t('ตั้งค่าการบิน','Flight settings'),html`
+ dialog(t('ตั้งค่าเกม','Settings'),html`
    <div class="pill-toggle"><button data-do="language:th" class="${s.lang==='th'?'on':''}">ไทย</button><button data-do="language:en" class="${s.lang==='en'?'on':''}">English</button></div>
    ${toggle('muted',t('ปิดเสียงทั้งหมด','Mute all'))}${slide('music',t('ดนตรี','Music'))}${slide('effects',t('เสียงพูดและเอฟเฟกต์','Voice & effects'))}
-   ${line()}${toggle('calm',t('ลดภาพเคลื่อนไหว','Reduce motion'))}${toggle('numbers',t('ตัวเลขระหว่างสู้','Combat numbers'))}${toggle('hints',t('คำแนะนำโค้ช','Coaching tips'))}
-   ${toggle('practice',t('โหมดสบาย','Relaxed difficulty'))}
-   <p class="muted">${t('เฉพาะแคมเปญ แตะเก็บตราได้ตั้งแต่เริ่มเตือน โบนัสฟื้นพลังและลดความเสียหายจะลดลงเมื่อทีมเก่งกว่าด่านมาก','Campaign only. Collect stamps from the start of a warning. Energy and defense boosts taper off when your team far exceeds the suggested level.')}</p>
-   ${(S.waiting||S.refreshReady)&&!['flight','result'].includes(S.view)?button('apply-update',t('เปิดเวอร์ชันใหม่','Load updated game'),'sea','replay'):''}
+   ${line()}${toggle('calm',t('ลดภาพเคลื่อนไหว','Reduce motion'))}${toggle('numbers',t('แสดงตัวเลขความเสียหาย','Show damage'))}${toggle('hints',t('คำแนะนำระหว่างเล่น','Coaching tips'))}
+   ${toggle('practice',t('โหมดช่วยเล่น','Easy mode'))}
+   <p class="muted">${t('ใช้ได้เฉพาะด่านเนื้อเรื่อง กดเก็บตราได้ทันทีที่มีสัญญาณเตือน พลังงานฟื้นเร็วขึ้นและทีมโดนโจมตีเบาลง ถ้าเลเวลทีมสูงกว่าด่านมาก เกมจะช่วยน้อยลง','Story only. Earn stamps as soon as a warning appears. Your team gains energy faster and takes less damage. These boosts shrink as you outlevel a stage.')}</p>
+   ${(S.waiting||S.refreshReady)&&!['flight','result'].includes(S.view)?button('apply-update',t('อัปเดตเกม','Load updated game'),'sea','replay'):''}
    ${S.install?button('install',t('ติดตั้งบนเครื่อง','Install game'),'sea','download'):''}
-   ${button('close',t('เรียบร้อย','Done'),'gold','check')}`)
+   ${button('close',t('เสร็จแล้ว','Done'),'gold','check')}`)
 })
 on('install',async()=>{if(S.install){await S.install.prompt();S.install=null;close()}})
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.install=e})

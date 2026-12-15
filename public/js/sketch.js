@@ -19,7 +19,7 @@ function sample(kind){
 }
 const freeCall=slot=>Object.values(S.p?.forged||{}).every(u=>u.name.th!==nameBook[slot-1]?.th&&u.name.en!==nameBook[slot-1]?.en)
 export function printName(){
- return html`<h2 class="call-slot"><button id="ink-name" type="button" data-do="call-book" aria-haspopup="dialog">${icon('note')}<span>${t('ชื่อเล่น','Name')}</span>${icon('next')}</button></h2>`
+ return html`<h2 class="call-slot"><button id="ink-name" type="button" data-do="call-book" aria-haspopup="dialog">${icon('note')}<span>${t('เลือกชื่อ','Pick name')}</span>${icon('next')}</button></h2>`
 }
 export function selectedName(input,raw=input.value){
  const call=readName(raw)
@@ -31,7 +31,7 @@ function nameLabel(input){
  const el=$('ink-name')
  if(!el)return
  const {slot,asked}=selectedName(input)
- el.querySelector('span').textContent=slot?tr(nameBook[slot-1]):asked?t('ใช้ชื่ออื่น','Rename'):t('ชื่อเล่น','Name')
+ el.querySelector('span').textContent=slot?tr(nameBook[slot-1]):asked?t('เปลี่ยนชื่อ','Rename'):t('เลือกชื่อ','Pick name')
  el.classList.toggle('chosen',!!slot)
  el.classList.toggle('unavailable',!slot&&asked)
  el.setAttribute('aria-label',t('เลือกชื่อเล่น','Pick a name')+(slot?' '+tr(nameBook[slot-1]):''))
@@ -40,9 +40,9 @@ on('call-book',()=>{
  const input=$('dream')
  if(!input||S.making)return
  const {slot}=selectedName(input)
- dialog(t('สมุดชื่อเล่น','Nickname book'),html`
-   <p class="small">${t('ใช้ชื่อจากสมุดได้ 64 ชื่อ ชื่อที่ใช้แล้วจะเป็นสีจาง ถ้าไม่เลือก เราจะตั้งชื่อให้เอง','Choose from 64 names. Taken names are dimmed. Leave it to us for a surprise.')}</p>
-   <div class="name-basket"><button data-do="call-pick:0" aria-pressed="${!slot}">${t('ตั้งให้เลย','Surprise me')}</button>
+ dialog(t('เลือกชื่อเล่น','Pick a name'),html`
+   <p class="small">${t('เลือกได้จาก 64 ชื่อ ชื่อสีจางมีตัวละครใช้แล้ว','Choose one of 64 names. Dimmed names are already taken.')}</p>
+   <div class="name-basket"><button data-do="call-pick:0" aria-pressed="${!slot}">${t('ให้เกมตั้งชื่อ','Name it for me')}</button>
    ${nameBook.map((name,i)=>html`<button type="button" data-do="call-pick:${i+1}" aria-pressed="${slot===i+1}" ${freeCall(i+1)?'':'disabled'}>${esc(tr(name))}</button>`).join('')}</div>`,'animal-book')
 })
 on('call-pick',id=>{
@@ -55,8 +55,7 @@ on('call-pick',id=>{
  $('ink-name')?.focus({preventScroll:true})
 })
 export function printChoice(){
- const n=partNames.kind.length
- return html`<button type="button" data-do="cast-book" class="cast-book" aria-haspopup="dialog">${icon('stamp')}${t('สัตว์ '+n+' แบบ',n+' animals')}${icon('next')}</button>`
+ return html`<button type="button" data-do="cast-book" class="cast-book" aria-haspopup="dialog">${icon('stamp')}${t('เลือกสัตว์','Pick animal')}${icon('next')}</button>`
 }
 export function inkFrame(){
  return html`<div class="press-study" id="press-study" aria-hidden="true">
@@ -84,11 +83,11 @@ export function sketchPad(){
      remember({...ink,id:'local-ink'})
      const name=tr(kindLabels[ink.kind])
      frame.querySelector('canvas')?.setAttribute('aria-label',name)
-     label.textContent=t('แบบร่าง ','Sketch ')+name
+     label.textContent=t('ตัวอย่าง ','Preview of ')+name
      afterPaint(frame)
    }else{
      frame.querySelector('canvas')?.removeAttribute('aria-label')
-     label.textContent=t('เลือกแบบที่ใกล้เคียงให้','Closest available match')
+     label.textContent=t('เกมจะเลือกสัตว์ที่ใกล้เคียงให้','We’ll pick a similar animal.')
    }
    if(!S.prefs.calm&&typeof frame.animate==='function')frame.animate([{opacity:.35},{opacity:1}],{duration:190})
  }
@@ -126,7 +125,7 @@ export function describeMatch(raw,kit){
 }
 export function matchedText(match){
  if(!match||match.exact||!kindLabels[match.kind])return ''
- return html`<div class="match-note">${icon('stamp')} ${t('แบบใกล้เคียง ','Closest match ')}${esc(tr(kindLabels[match.kind]))}</div>`
+ return html`<div class="match-note">${icon('stamp')} ${t('สัตว์ที่ใกล้เคียงที่สุดคือ ','Closest match is ')}${esc(tr(kindLabels[match.kind]))}</div>`
 }
 on('cast-book',()=>{
  const input=$('dream')
@@ -135,14 +134,14 @@ on('cast-book',()=>{
  try{current=identifyKind(input.value)}catch{}
  const first=['dog','cat','whale','dragon','pangolin','rabbit','hornbill','elephant','owl','monkey','buffalo','redpanda','betta','crocodile']
  const kinds=[...new Set([...first.filter(k=>kindLabels[k]),...partNames.kind])]
- dialog(t('เลือกสัตว์','Choose an animal'),html`<p class="small">${t('แตะรูปแล้วเติมสี บ้านเกิด หรือพลัง','Choose an animal, then add a color, hometown or power.')}</p>
+ dialog(t('เลือกสัตว์','Choose an animal'),html`<p class="small">${t('แตะรูปสัตว์ แล้วพิมพ์สีหรือพลังที่อยากได้','Tap an animal, then describe its color or power.')}</p>
  <div class="print-cast">${kinds.map(k=>html`<button data-do="cast-pick:${k}" aria-pressed="${current===k}" aria-label="${esc(tr(kindLabels[k]))}">${faceOf(sample(k))}<span>${esc(tr(kindLabels[k]))}</span></button>`).join('')}</div>`,'animal-book')
 })
 on('cast-pick',(kind)=>{
  const input=$('dream')
  if(!input||!Object.hasOwn(kindLabels,kind)||S.making)return
  const next=replaceKind(input.value,kind,S.prefs.lang).trim()
- if(next.length>input.maxLength)return toast(t('ลดความยาวของประโยคก่อนเลือกสัตว์','Shorten your sentence to fit this animal.'))
+ if(next.length>input.maxLength)return toast(t('ข้อความยาวเกินไป ลองลบออกบางคำแล้วเลือกสัตว์อีกครั้ง','Shorten your description, then pick an animal again.'))
  close()
  input.value=next
  input.dispatchEvent(new Event('input'))

@@ -1,4 +1,5 @@
 // Shared simulation. No timers, DOM, wall clock, network or global random state.
+import { stageHint } from './stages.js'
 import { HZ, text, ROLES } from './battle/catalog.js'
 import { COUNTER_NAMES } from './battle/world.js'
 import { MAX_LOG, createBattle, checkOutcome, tickSide } from './battle/state.js'
@@ -97,104 +98,104 @@ export function coach(g,places=1) {
   const unit=(u,lang)=>(u.name?.[lang]||ROLES[u.role].name[lang])+(lang==='th'?' ช่อง ':' in slot ')+(team.indexOf(u)+1)
   const lead=guard||team.slice().sort((a,b)=>b.hp-a.hp)[0]
   const dash=runner||team.slice().sort((a,b)=>b.speed-a.speed)[0]
-  if(g.outcome==='playing')return g.stage.hint
+  if(g.outcome==='playing')return stageHint(g.stage)
   if(g.enemy&&g.reason==='bridge'){
     const heldLonger=g.held>g.enemy.held,draw=g.held===g.enemy.held
     if(draw&&!runner)return text(
-      'เสมอทั้งจดหมายและเวลาคุมสะพาน ฝ่ายรับชนะ ลองเปิดด้วย'+unit(dash,'th'),
-      'An exact tie goes to the defense. Open with '+unit(dash,'en')+'.')
+      'ส่งได้เท่ากันและยึดสะพานนานเท่ากัน ฝ่ายรับจึงชนะ ลองส่ง'+unit(dash,'th'),
+      'The defender wins an exact tie. Deploy '+unit(dash,'en')+'.')
     if(!draw&&!heldLonger&&!guard)return text(
-      'ส่งได้เท่ากัน คู่แข่งยึดกลางนานกว่า ลองเพิ่มโล่หน้าในทีมเพื่อยึดสะพานแต่ต้น',
-      'Level on letters. Add a guard to your squad and take the bridge early.')
-    return draw?text('ส่งได้เท่ากัน คุมสะพานเท่ากัน ฝ่ายรับจึงชนะ ลองส่งลมกรดออกนำ','Letters and hold time tied. The defense wins the tie. Open with a runner.'):heldLonger?
+      'ส่งได้เท่ากัน แต่คู่แข่งยึดสะพานนานกว่า ลองเพิ่มโล่หน้าแล้วส่งลงสนามก่อน',
+      'You tied on letters but lost the bridge. Add a guard to hold it longer.')
+    return draw?text('ส่งได้เท่ากันและยึดสะพานนานเท่ากัน ฝ่ายรับจึงชนะ ลองส่งสายลมกรดก่อน','The defender wins an exact tie. Deploy a runner first.'):heldLonger?
       text('ส่งเท่ากัน แต่ทีมเราคุมกลางสะพานได้นานกว่า รักษาแนวไว้ได้ดีมาก','Tied on letters. Your team held the bridge longer and won.'):
-      text('ส่งได้เท่ากัน แต่คู่แข่งยึดกลางได้นานกว่า ส่งโล่ไปคุมทางไว้','Tied on letters. The rival held the bridge longer. Send a guard to hold the middle.')
+      text('คู่แข่งยึดสะพานนานกว่า รอบหน้าลองส่งสายโล่หน้าไปยึดสะพาน','Your rival held the bridge longer. Deploy a guard to hold the middle.')
   }
   if(g.outcome==='win'){
     if(g.stage.postmark?.bonus&&g.nextStamp){
       const skill=COUNTER_NAMES[g.nextStamp]??text('กางโล่','Guard')
-      return text('ส่งถึงแล้ว! รอบหน้าลองเก็บ “'+skill.th+'” ไว้แตะตอนแถบเขียว รับตราเพื่อลุ้นดาวดวงที่สาม',
-        'Delivered! Save '+skill.en+' for green next time. A stamp helps earn the third star.')
+      return text('ส่งครบแล้ว! รอบหน้าลองเก็บสกิล “'+skill.th+'” ไว้กดตอนแถบเขียว เพื่อเก็บตราให้ได้ดาวดวงที่สาม',
+        'Next time, tap '+skill.en+' when the bar turns green to earn a stamp for your third star.')
     }
     if(!g.enemy&&g.tick>g.stage.par*HZ&&(!runner||!guard))return text(
-      'ถึงใน '+seconds+' วิ พอแนวเปิด ส่ง'+unit(dash,'th')+' ให้ทัน '+g.stage.par+' วิ',
+      'ใช้เวลา '+seconds+' วิ พอทางโล่งให้ส่ง'+unit(dash,'th')+' ให้ทัน '+g.stage.par+' วิ',
       'Delivered in '+seconds+'s. Send '+unit(dash,'en')+' through the gap to beat '+g.stage.par+'s.')
     if(!g.enemy&&g.tick>g.stage.par*HZ)return text(
-      'ถึงใน '+seconds+' วิ ลองส่งลมกรดแทรกหลังแนวโล่ให้ทัน '+g.stage.par+' วิ',
-      'Delivered in '+seconds+'s. Slip a runner behind a guard to beat '+g.stage.par+'s.')
+      'ใช้เวลา '+seconds+' วิ ลองส่งสายลมกรดตามหลังโล่หน้าให้ทัน '+g.stage.par+' วิ',
+      'Delivered in '+seconds+'s. Deploy a runner behind a guard to finish in '+g.stage.par+'s.')
     if(a.perfect>0)return text(
-      'สะท้อนได้ '+a.perfect+' ครั้ง! ใช้พลังที่ได้คืนส่งคนต่อทันที',
-      a.perfect+' perfect block'+(a.perfect===1?'':'s')+'! Spend the recovered energy on a follow-up.')
+      'สะท้อนได้ '+a.perfect+' ครั้ง! ใช้พลังงานที่ได้คืนส่งตัวละครต่อได้เลย',
+      a.perfect+' perfect block'+(a.perfect===1?'':'s')+'! Use the extra Energy to deploy another courier.')
     if(g.stage.id===0&&g.stage.mode==='campaign'&&a.missed>0)return text(
-      'ส่งครบแล้ว! รอบหน้าลองสะท้อนให้ได้ 1 ครั้ง แตะโล่ตอนแถบเป็นสีเขียว',
-      'All delivered! Try one perfect block next time. Tap Guard when the bar turns green.')
+      'ส่งครบแล้ว! รอบหน้าลองกดกางโล่ตอนแถบเป็นสีเขียว เพื่อสะท้อนการโจมตี',
+      'All delivered! Next time, tap Guard when the bar turns green to reflect the attack.')
     if(g.hp<g.maxHp*.75)return text(
-      'ฐานโดนไป '+a.baseDamage+' หน่วย เก็บสกิลรักษาไว้ซ่อมก่อนส่งฉบับสุดท้าย',
-      'Home took '+a.baseDamage+' damage. Save a heal before the final delivery.')
+      'ฐานเสียพลังไป '+a.baseDamage+' หน่วย กดรักษาเพื่อซ่อมฐานก่อนส่งฉบับสุดท้าย',
+      'Your base lost '+a.baseDamage+' HP. Tap Heal before the final delivery.')
     return text('ส่งสำเร็จ '+g.delivered+' ฉบับ ใน '+seconds+' วิ ลองทุบสถิติอีกครั้ง!',
       g.delivered+' letters in '+seconds+'s. Can you trim another second?')
   }
   const danger=a.warningHits>0&&a.missed>0&&a.warningHits>=Math.max(g.maxHp*.22,a.baseDamage-a.warningHits)
   if(danger&&g.nextStamp){
     const key=COUNTER_NAMES[g.nextStamp]??text('กางโล่','Guard')
-    return text('พลาด '+a.missed+' จังหวะ ฐานเสีย '+a.warningHits+' หน่วย เก็บ “'+key.th+'” ไว้แตะตอนแถบเขียวเพื่อรับตรา',
-      'Missed '+a.missed+'. Warnings cost '+a.warningHits+' HP. Save '+key.en+' for green to get the next stamp.')
+    return text('พลาด '+a.missed+' จังหวะ ฐานเสียพลัง '+a.warningHits+' หน่วย เก็บ “'+key.th+'” ไว้กดตอนแถบสีเขียวเพื่อเก็บตรา',
+      'Your base lost '+a.warningHits+' HP to missed blocks. Tap '+key.en+' when the bar turns green for the next stamp.')
   }
   if(!a.deploys||a.firstDeploy>6*HZ){
     // Even a custom squad with no runner or no guard gets a playable opener.
     const options=[a.air>0&&ace,runner,pick('medic'),area,ace,pick('trick'),...team]
     const second=options.find(u=>u&&u!==lead)
     const late=a.deploys?Math.floor(a.firstDeploy/HZ):0
-    return text((late?'ส่งตัวแรกตอน '+late+' วิ ช้าไปนิด':'ยังไม่ได้ส่งใคร')+' ลองเปิดด้วย'+unit(lead,'th')+' แล้วส่ง'+unit(second,'th')+' ตาม',
-      (late?'First dispatch at '+late+'s.':'No couriers deployed.')+' Open with '+unit(lead,'en')+', then '+unit(second,'en')+'.')
+    return text((late?'ส่งตัวแรกตอน '+late+' วิ ช้าไปนิด':'ยังไม่ได้ส่งตัวละครลงสนาม')+' ลองเริ่มด้วย'+unit(lead,'th')+' แล้วส่ง'+unit(second,'th')+' ตาม',
+      (late?'First deployment at '+late+'s.':'No couriers deployed.')+' Deploy '+unit(lead,'en')+', then '+unit(second,'en')+'.')
   }
   if(g.nextStamp&&(g.delivered===g.target||g.reason==='clock'&&g.stats.missed||g.stats.perfect>0&&g.stats.perfect>g.stamps)){
     const skill=COUNTER_NAMES[g.nextStamp]??text('กางโล่','Guard')
     const count=g.stamps+'/'+g.stage.postmark.order.length
-    return text('เก็บตราได้ '+count+' ดวง รอแถบเขียวแล้วแตะ “'+skill.th+'” เก็บสกิลนี้ไว้ก่อน',
-      count+' stamps. Save '+skill.en+' for the green signal to earn the next one.')
+    return text('เก็บตราได้ '+count+' ดวง คราวหน้าเก็บสกิล “'+skill.th+'” ไว้กดตอนแถบสีเขียว',
+      count+' stamps. Tap '+skill.en+' when the bar turns green to earn the next stamp.')
   }
   if(a.air>g.maxHp*.16&&a.air>=a.warningHits){
     const sky=ace||team.find(u=>u.skill==='dive')
     return sky?text(
-      'ตัวบินตีฐานไป '+a.air+' หน่วย ส่ง'+unit(sky,'th')+' ดัก หรือเก็บส่งด่วนไว้รับมือ',
-      'Flyers dealt '+a.air+' to home. Send '+unit(sky,'en')+' or save Express.'):text(
-      'ตัวบินตีฐานไป '+a.air+' หน่วย ลองเพิ่มตาเหยี่ยวในทีม หรือเก็บส่งด่วนไว้รับมือ',
-      'Flyers dealt '+a.air+' to home. Add an ace to your squad or save Express.')
+      'ศัตรูที่บินได้ทำให้ฐานเสียพลัง '+a.air+' หน่วย ส่ง'+unit(sky,'th')+' ดักไว้ หรือใช้สกิลส่งด่วน',
+      'Flying enemies cost your base '+a.air+' HP. Send '+unit(sky,'en')+' or save Express.'):text(
+      'ศัตรูที่บินได้ทำให้ฐานเสียพลัง '+a.air+' หน่วย ลองเพิ่มตาเหยี่ยวในทีม หรือใช้สกิลส่งด่วน',
+      'Flying enemies cost your base '+a.air+' HP. Add an ace to your team or use Express.')
   }
   if(a.missed>0&&a.warningHits>g.maxHp*.22)return text(
-    'พลาดไป '+a.missed+' ครั้ง แตะโล่หรือสกิลที่สว่างตอนแถบเขียวเพื่อสะท้อนกลับ',
-    a.missed+' missed. Tap Guard or the lit counter on green to reflect.')
+    'พลาดไป '+a.missed+' ครั้ง พอแถบเป็นสีเขียว ให้กดกางโล่หรือสกิลที่สว่างเพื่อสะท้อนกลับ',
+    a.missed+' missed. Tap Guard or the glowing skill when the bar turns green.')
   if(g.enemy&&g.enemy.delivered>g.delivered&&(!guard||!area))return text(
-    'อีกทีมส่งได้ '+g.enemy.delivered+' ฉบับ ส่ง'+unit(lead,'th')+' ยึดสะพานก่อนเร่งส่ง',
+    'อีกทีมส่งได้ '+g.enemy.delivered+' ฉบับ ส่ง'+unit(lead,'th')+' ไปยึดสะพานก่อน',
     'They delivered '+g.enemy.delivered+'. Hold the bridge with '+unit(lead,'en')+' before rushing.')
   if(g.enemy && g.enemy.delivered>g.delivered)return text(
-    'อีกทีมส่งได้ '+g.enemy.delivered+' ฉบับ ลองวางโล่หน้าตัวกวาดกลุ่มก่อนเร่งส่ง',
-    'They delivered '+g.enemy.delivered+'. Set up a guard and a sweeper before rushing.')
+    'อีกทีมส่งได้ '+g.enemy.delivered+' ฉบับ ลองส่งสายโล่หน้าก่อน ตามด้วยสายกวาดกลุ่ม',
+    'They delivered '+g.enemy.delivered+'. Deploy a guard, then a sweeper.')
   if(g.stage.mode==='campaign'&&!g.nextStamp&&a.perfect&&a.breaches&&a.baseDamage>a.warningHits*2&&g.held<.24*g.tick){
     const time=(g.held/HZ).toFixed(1)
     const th='สะท้อน '+a.perfect+' ครั้ง แต่คุมสะพานได้ '+time+' วิ '
-    const en=a.perfect+' parries. Bridge held for '+time+'s. '
+    const en=a.perfect+' perfect block'+(a.perfect===1?'':'s')+'. Bridge held for '+time+'s. '
     const role=k=>g.team.some(u=>u.role===k)
-    if(!role('guard'))return text(th+'ลองเพิ่มโล่หน้ามายืนรับแรงปะทะ',en+'Add a guard to anchor the front line.')
-    if(!role('medic'))return text(th+'ลองเพิ่มหน่วยพยาบาล โล่หน้าจะรับการรักษาเพิ่ม 35%',en+'Pair your guard with a medic for 35% more healing.')
-    if(g.team[0].role!=='guard')return text(th+'ลองให้โล่หน้านำทีม เพิ่มพลังชีวิต 12%',en+'Move your guard to slot 1 for 12% more team health.')
+    if(!role('guard'))return text(th+'ลองเพิ่มโล่หน้ามายืนรับแรงปะทะ',en+'Add a guard to protect the team.')
+    if(!role('medic'))return text(th+'เพิ่มหน่วยพยาบาลเพื่อให้โล่หน้าได้รับการรักษาเพิ่ม 35%',en+'Pair your guard with a medic for 35% more healing.')
+    if(g.team[0].role!=='guard')return text(th+'วางโล่หน้าไว้ช่องแรกเพื่อเพิ่มพลังชีวิตทั้งทีม 12%',en+'Move your guard to slot 1 for 12% more team health.')
     if(!role('trick'))return text(th+'ลองเพิ่มนักพลิกเกมในทีมเพื่อทลายเกราะ',en+'Add a trickster to pierce armor behind your guard.')
-    if(!role('area'))return text(th+'ลองเพิ่มสายกวาดกลุ่มคู่กับนักพลิกเกมเพื่อชะลอศัตรู',en+'Add a sweeper alongside your trickster to slow the crowd.')
-    return text(th+'รอให้โล่รับแรงก่อน ส่งกวาดกลุ่มแล้วเสริมพยาบาล',en+'Let the guard take point. Follow with a sweeper and a medic.')
+    if(!role('area'))return text(th+'เพิ่มสายกวาดกลุ่มเพื่อโจมตีศัตรูที่ติดสถานะช้าได้แรงขึ้น 25%',en+'Add a sweeper to deal 25% more damage to slowed enemies.')
+    return text(th+'ส่งโล่หน้าก่อน ตามด้วยสายกวาดกลุ่มและหน่วยพยาบาล',en+'Deploy a guard first, then a sweeper and a medic.')
   }
   if(g.reason==='clock'&&g.stage.urgent)return text(
-    'ตกเที่ยวสุดท้าย ขาด '+g.seal+' ฉบับ '+(runner?'ส่ง'+unit(runner,'th')+' ตอนแนวเปิด':'ลองเพิ่มลมกรดในทีม')+' เพื่อส่งครั้งละ 2 ฉบับ',
-    'Missed by '+g.seal+' letters. '+(runner?'Send '+unit(runner,'en')+' through a gap':'Add a runner to your squad')+' to deliver two at a time.')
+    'หมดเวลา ขาดอีก '+g.seal+' ฉบับ '+(runner?'ส่ง'+unit(runner,'th')+' ตอนทางโล่ง':'ลองเพิ่มสายลมกรดในทีม')+' เพื่อส่งครั้งละ 2 ฉบับ',
+    'You needed '+g.seal+' more letter'+(g.seal===1?'':'s')+'. '+(runner?'Send '+unit(runner,'en')+' through a gap':'Add a runner to your team')+' to deliver two at a time.')
   if(a.capped>5*HZ)return text(
-    'พลังเต็มค้าง '+Math.floor(a.capped/HZ)+' วิ ลงคนหรืออัปพลังทันทีที่พร้อม',
-    'Energy sat full for '+Math.floor(a.capped/HZ)+'s. Dispatch or upgrade income.')
+    'พลังงานเต็มอยู่ '+Math.floor(a.capped/HZ)+' วิ ลองส่งตัวละครหรือกดเร่งพลังก่อนพลังงานเต็ม',
+    'Energy was full for '+Math.floor(a.capped/HZ)+'s. Deploy a courier or tap Boost.')
   if(g.reason==='clock')return text(
-    'เหลืออีก '+g.seal+' ฉบับ อัปพลังช่วงต้น แล้วส่ง'+unit(dash,'th')+' ตอนแนวเปิด',
-    g.seal+' letters short. Invest early, then send '+unit(dash,'en')+' through the opening.')
+    'เหลืออีก '+g.seal+' ฉบับ กดเร่งพลังตั้งแต่ต้นเกม แล้วส่ง'+unit(dash,'th')+' ตอนทางโล่ง',
+    g.seal+' letter'+(g.seal===1?'':'s')+' short. Tap Boost early, then deploy '+unit(dash,'en')+' through the opening.')
   if(first>=0&&first<10)return text(
-    'ฐานโดนตั้งแต่วินาทีที่ '+first+' ลองส่ง'+unit(lead,'th')+' ก่อนอัปพลัง',
-    'First breach at '+first+'s. Send '+unit(lead,'en')+' before investing.')
-  return text('เสียคนส่งไป '+a.lost+' คน '+g.stage.hint.th,
-    a.lost+' couriers fell. '+g.stage.hint.en)
+    'ฐานถูกโจมตีตั้งแต่วินาทีที่ '+first+' ลองส่ง'+unit(lead,'th')+' ก่อนกดเร่งพลัง',
+    'Your base took a hit at '+first+'s. Deploy '+unit(lead,'en')+' before using Boost.')
+  return text('ตัวละครหมดแรง '+a.lost+' ตัว '+stageHint(g.stage).th,
+    a.lost+' courier'+(a.lost===1?'':'s')+' fell. '+stageHint(g.stage).en)
 }

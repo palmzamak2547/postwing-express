@@ -26,6 +26,8 @@ try{
  assert.doesNotMatch(await page.locator('.merge-page').innerText(),/%/)
  assert.equal(await page.locator('.merge-receipt,.merge-seal').count(),0)
  await shot('merge-start')
+ await tap('language:th')
+ assert.equal(await page.locator('[data-do=merge-confirm]').innerText(),'ผสมตัวละคร')
  await tap('merge-parent:0')
  await tap('merge-pick:0:2')
  await page.waitForFunction(()=>!document.querySelector('dialog[open]'))
@@ -109,7 +111,7 @@ try{
  await tap('merge-open:'+id)
  await page.locator('.merge-seal').tap()
  await page.waitForURL('**/kub.html?family=*')
- assert.equal(await page.locator('h1').innerText(),'สมุดสายตระกูล')
+ assert.equal(await page.locator('h1').innerText(),'Family registry')
  const packets=await page.evaluate(async id=>{
   const post=body=>fetch('/api/post',{method:'POST',headers:{'Content-Type':'application/json','X-Postwing':'1'},
     body:JSON.stringify({op:'family',action:'mobile',id,...body})}).then(r=>r.json())
@@ -117,7 +119,7 @@ try{
  },id)
  assert.deepEqual(packets.map(v=>v.error),['input','unit','input'])
  await page.locator('#message.error').waitFor()
- assert.match(await page.locator('#message').innerText(),/แก๊ส/)
+ assert.match(await page.locator('#message').innerText(),/gas/i)
  assert.equal(await page.locator('#pair').isVisible(),false)
  assert.deepEqual(errors,[])
  console.log('PASS blind reveal, parent selection, lane, album, 320px guest invite, borrowed lineage, separate wallet')

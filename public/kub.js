@@ -1,3 +1,4 @@
+import {t,WalletNotice} from './wallet-locale.js'
 // Wallet requests only follow an explicit tap. Query parameters select a signed
 // flight, never a recipient, transaction, RPC, pairing URI or callback.
 const el=id=>document.getElementById(id)
@@ -14,7 +15,7 @@ const addr=x=>typeof x==='string'&&/^0x[a-f0-9]{40}$/i.test(x)
 const hash=x=>typeof x==='string'&&/^0x[a-f0-9]{64}$/i.test(x)
 const key='pw.kub.96.'+(family?'family.':'')+id
 const share='https://postwing.vercel.app/kub.html'+(id===sample?'':'?id='+encodeURIComponent(id))
-const valid=(x,msg='ข้อมูลไม่ตรงกับเกม หยุดก่อนส่งรายการ')=>{if(!x)throw Error(msg)}
+const valid=(x,msg=t('ข้อมูลไม่ตรงกับเกม ระบบหยุดไว้ก่อนส่งรายการ','Game data does not match. Nothing was sent.'))=>{if(!x)throw new WalletNotice(msg)}
 const units=n=>{const x=BigInt(n);return Number(x)/1e18<.000001&&x>0n?'<0.000001 KUB':Number(x)/1e18+' KUB'}
 const scan=h=>'https://kubscan.com/tx/'+h
 let wallet,from,view,pending,busy=false,timer,approved,relayWallet=false,kubProvider,revision=0
@@ -45,25 +46,25 @@ function changed(){
 function failure(e){
  const declined=[4001,5000,5001,5002].includes(Number(e?.code))
  if(declined&&pending&&!pending.hash)store(null)
- const message=declined?'ยกเลิกในกระเป๋าแล้ว':/^[ก-๙]/.test(e?.message)?e.message:'เชื่อมต่อไม่ได้ ตรวจเครือข่ายหรือเปิดหน้านี้อีกครั้ง'
+ const message=declined?t('ยกเลิกในกระเป๋าแล้ว','Cancelled in your wallet.'):e instanceof WalletNotice?e.message:t('เชื่อมต่อไม่ได้ ตรวจเครือข่ายหรือเปิดหน้านี้อีกครั้ง','Could not connect. Check your network or reopen the page.')
  view=null;show('pair',false);show('native',false)
  if(pending)waiting()
- else{button('ตรวจอีกครั้ง',refresh);show('options',!wallet)}
+ else{button(t('ตรวจอีกครั้ง','Try again'),refresh);show('options',!wallet)}
  msg(message,true)
 }
 async function run(fn){
  if(busy)return
- clearTimeout(timer);busy=true;el('next').disabled=true;el('recover').disabled=true
+ el('wallet-language').disabled=true;clearTimeout(timer);busy=true;el('next').disabled=true;el('recover').disabled=true
  el('next').setAttribute('aria-busy','true')
  try{await fn()}catch(e){failure(e)}
- finally{busy=false;el('next').disabled=false;el('recover').disabled=false;el('next').removeAttribute('aria-busy')}
+ finally{el('wallet-language').disabled=false;busy=false;el('next').disabled=false;el('recover').disabled=false;el('next').removeAttribute('aria-busy')}
 }
 async function api(action,rest={}){
  const r=await fetch('/api/post',{method:'POST',cache:'no-store',signal:AbortSignal.timeout(24000),
   headers:{'Content-Type':'application/json','X-Postwing':'1'},body:JSON.stringify({op:family?'family':'express-book',id,action,...rest})})
- valid(r.ok,r.status===429?'พักสักครู่แล้วตรวจอีกครั้ง':'ตรวจใบส่งไม่ได้ กรุณาเปิดลิงก์เดิม')
+ valid(r.ok,r.status===429?t('พักสักครู่แล้วตรวจอีกครั้ง','Wait a moment and try again.'):t('ตรวจคะแนนไม่ได้ ลองเปิดลิงก์ผลการเล่นเดิม','Could not verify your score. Open the original result link.'))
  const packet=await r.json()
- if(family&&packet.error)throw Error(packet.error==='guest'||packet.error==='unit'?'กลับไปเปิดจากบัญชีที่ผสมในเบราว์เซอร์เดิม':'ยังตรวจตรานี้ไม่ได้ ลองอีกครั้ง')
+ if(family&&packet.error)throw new WalletNotice(packet.error==='guest'||packet.error==='unit'?t('เปิดลิงก์นี้ด้วยบัญชีและเบราว์เซอร์ที่ใช้ผสมตัวละคร','Use the same account and browser you used to merge.'):t('ยังตรวจข้อมูลลูกผสมไม่ได้ ลองอีกครั้ง','Could not verify this hybrid. Try again.'))
  return packet
 }
 function validateFamily(f,data){
@@ -75,7 +76,7 @@ function validateFamily(f,data){
 }
 async function read(){
  const {mobile:m}=await api('mobile',from?{from}:{})
- valid(m&&m.stage!=='unavailable','ยังประเมินค่าแก๊สไม่ได้ ลองตรวจอีกครั้ง')
+ valid(m&&m.stage!=='unavailable',t('ยังประเมินค่าแก๊สไม่ได้ ลองตรวจอีกครั้ง','Could not estimate gas. Try again.'))
  valid(m.address===book&&m.factory===factory&&m.flight.id===id&&hash(m.flight.digest))
  if(family)validateFamily(m.flight,m.stage==='register'?m.tx?.data:null)
  else valid(m.flight.score>0)
@@ -96,7 +97,7 @@ async function read(){
 }
 async function identity(provider,connect=false){
  const accounts=await provider.request({method:connect?'eth_requestAccounts':'eth_accounts'})
- valid(addr(accounts?.[0]),'เชื่อมกระเป๋าอีกครั้ง')
+ valid(addr(accounts?.[0]),t('เชื่อมกระเป๋าอีกครั้ง','Reconnect your wallet.'))
  if(Number(await provider.request({method:'eth_chainId'}))!==96&&connect){
   try{await provider.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x60'}]})}
   catch(e){
@@ -105,21 +106,21 @@ async function identity(provider,connect=false){
     nativeCurrency:{name:'KUB',symbol:'KUB',decimals:18},rpcUrls:['https://rpc.bitkubchain.io'],blockExplorerUrls:['https://kubscan.com']}]})
   }
  }
- valid(Number(await provider.request({method:'eth_chainId'}))===96,'เลือก KUB Mainnet 96 ก่อนเซ็น')
+ valid(Number(await provider.request({method:'eth_chainId'}))===96,t('เลือก KUB Mainnet 96 ก่อนเซ็น','Switch to KUB Mainnet (96) before signing.'))
  return accounts[0].toLowerCase()
 }
 async function connect(){
- msg('กำลังเชื่อมกระเป๋า')
+ msg(t('กำลังเชื่อมต่อกระเป๋า…','Connecting your wallet…'))
  const injection=kubProvider||window.ethereum
  const useRelay=!injection?.request
  let provider=injection
  if(useRelay){
-  valid(relay,'เปิดลิงก์นี้ในเบราว์เซอร์กระเป๋า')
+  valid(relay,t('คัดลอกลิงก์นี้ไปเปิดในแอปกระเป๋า','Open this link in your wallet browser.'))
   const {openWallet}=await import('/kub-relay.js')
   provider=await openWallet(relay,(url,native)=>{
    show('next',false);show('options',false)
    el('pair').href=url;el('native').href=native;show('pair');show('native')
-   msg('อนุญาตเชื่อมในแอป แล้วกลับมาที่หน้านี้ หากลิงก์หมดอายุให้โหลดหน้านี้ใหม่')
+   msg(t('เปิดแอปแล้วกดอนุญาตให้เชื่อมต่อ จากนั้นกลับมาหน้านี้ ถ้าลิงก์หมดอายุ ให้โหลดหน้าเว็บใหม่','Approve the connection in the app, then return here. Reload the page if the link expires.'))
   },changed)
  }
  show('pair',false);show('native',false)
@@ -137,10 +138,10 @@ function waiting(){
  show('cost',false);show('release',true);show('options',false)
  show('pending',!!pending.hash)
  if(pending.hash)el('pending').href=scan(pending.hash)
- msg(pending.hash?'รอยืนยัน 3 ครั้ง ตรวจอัตโนมัติทุก 12 วินาที':'ตรวจประวัติในกระเป๋าก่อนทำต่อ อย่าเพิ่งส่งซ้ำ')
- text('step',pending.stage==='deploy'?'กำลังตรวจสัญญา':family?'กำลังตรวจตรา':'กำลังตรวจคะแนน')
+ msg(pending.hash?t('รอเครือข่ายยืนยันครบ 3 บล็อก เกมจะตรวจให้ทุก 12 วินาที','Waiting for 3 confirmations. Checking every 12 seconds.'):t('ตรวจประวัติในกระเป๋าก่อนทำต่อ อย่าเพิ่งส่งซ้ำ','Check your wallet history before continuing. Don’t send again yet.'))
+ text('step',pending.stage==='deploy'?t('กำลังตรวจสัญญา','Checking contract…'):family?t('กำลังตรวจข้อมูลลูกผสม','Checking hybrid…'):t('กำลังตรวจคะแนน','Checking score…'))
  show('recovery',pending.stage==='register'&&!pending.hash)
- button('ตรวจสถานะ',refresh);waitLater()
+ button(t('ตรวจสถานะ','Check status'),refresh);waitLater()
 }
 function progress(stage){
  const created=stage==='register'||stage==='recorded',recorded=stage==='recorded'
@@ -154,17 +155,17 @@ function finish(r){
  valid(r?.confirmed&&r.address===book&&hash(r.txHash)&&r.kind==='register'&&r.confirmations>=3)
  approved=true;store(null);clearTimeout(timer);progress('recorded')
  for(const name of ['next','release','pending','recovery','cost','options','details'])show(name,false)
- text('step',family?'ประทับตราแล้ว':'บันทึก '+r.score.toLocaleString('en-US')+' คะแนนแล้ว')
- msg('ยืนยันบน KUB Mainnet บล็อก #'+r.blockNumber)
+ text('step',family?t('บันทึกข้อมูลลูกผสมแล้ว','Hybrid saved'):t('บันทึก ','Saved ')+r.score.toLocaleString('en-US')+t(' คะแนนแล้ว',' points'))
+ msg(t('ยืนยันบน KUB Mainnet บล็อก #','Confirmed on KUB Mainnet at block #')+r.blockNumber)
  text('address',book);text('hash',r.txHash);el('scan').href=scan(r.txHash)
  el('finish').href=el('team').href=family?'/?merge=1':'/team.html?'+new URLSearchParams({id,address:book,tx:r.txHash})+'#mainnet'
  show('proof')
 }
 async function refresh(){
- msg('กำลังตรวจข้อมูลบน KUB')
+ msg(t('กำลังตรวจข้อมูลบน KUB','Checking KUB…'))
  view=null
  const m=await read()
- text('ticket',family?'แบบที่ '+m.flight.variant+'   '+m.flight.share+'% + '+(100-m.flight.share)+'%':m.flight.score.toLocaleString('en-US')+' คะแนน  ดูใบส่ง ↗')
+ text('ticket',family?t('แบบที่ ','Type ')+m.flight.variant+'   '+m.flight.share+'% + '+(100-m.flight.share)+'%':m.flight.score.toLocaleString('en-US')+t(' คะแนน  ดูผลการเล่น ↗',' points  View score ↗'))
  if(family)text('finder',m.flight.discoverer)
  progress(m.stage)
  if(m.receipt?.confirmed)return finish(m.receipt)
@@ -172,46 +173,46 @@ async function refresh(){
  show('pending',false);show('release',false);show('options',false);show('recovery',false)
  if(m.stage==='recorded'||m.stage==='confirming'){
   show('cost',false)
-  text('step',m.stage==='recorded'?(family?'มีตราบนเชนแล้ว':'มีคะแนนบนเชนแล้ว'):'พบสัญญาแล้ว')
+  text('step',m.stage==='recorded'?(family?t('บันทึกลูกผสมบน KUB แล้ว','Hybrid already saved on KUB'):t('บันทึกคะแนนบน KUB แล้ว','Score already saved on KUB')):t('พบสัญญาแล้ว','Contract found'))
   if(m.stage==='recorded'&&pending?.stage==='register'&&pending.hash){
    const {receipt}=await api('register',{txHash:pending.hash,address:book})
    if(receipt.confirmed)return finish(receipt)
   }
-  msg('กำลังตรวจการยืนยัน ไม่ต้องส่งซ้ำ')
+  msg(t('กำลังตรวจการยืนยัน ไม่ต้องส่งซ้ำ','Checking confirmations. Don’t send again.'))
   show('recovery',m.stage==='recorded')
-  button('ตรวจสถานะ',refresh);waitLater();return
+  button(t('ตรวจสถานะ','Check status'),refresh);waitLater();return
  }
  if(pending){
   waiting();return
  }
  const deploy=m.stage==='deploy'
- text('step',deploy?(family?'สร้างสมุดสายตระกูล':'สร้างสัญญาให้ทีม'):family?'ประทับตราในสมุด':'บันทึกคะแนนจากเกม')
+ text('step',deploy?(family?t('สร้างสมุดสายตระกูล','Create a family registry'):t('สร้างสัญญาสำหรับบันทึกคะแนน','Create a score contract')):family?t('บันทึกข้อมูลลูกผสม','Save hybrid details'):t('บันทึกคะแนนจากเกม','Save your score'))
  show('cost');text('gas',units(m.fee));show('balance-line',!!from);show('who',!!from)
  show('disconnect',!!wallet&&relayWallet)
  if(!wallet){
   const injected=kubProvider||window.ethereum?.request
-  msg(deploy?'ครั้งแรกยืนยัน 2 รายการ แยกสร้างสัญญาและบันทึกคะแนน':'ทีมมีสัญญาแล้ว เหลือยืนยันคะแนนครั้งเดียว')
-  if(family)msg(deploy?'บันทึกได้ตามสมัครใจ ครั้งแรกเซ็นสร้างสมุดแล้วเซ็นประทับตรา':'บันทึกสายตระกูลและรหัสผู้ค้นพบคนแรกอย่างถาวร')
-  if(injected||relay)button(kubProvider||!injected?'เชื่อม KUB Wallet':'เชื่อมกระเป๋า',connect)
+  msg(deploy?t('ครั้งแรกต้องเซ็น 2 ครั้ง ครั้งแรกสร้างสัญญาให้ทีม ครั้งที่สองบันทึกคะแนน','Two signatures are needed the first time. Create the team contract, then sign again to save the score.'):t('ทีมสร้างสัญญาแล้ว เหลือเซ็นเพื่อบันทึกคะแนน','Your team has a contract. Sign once to save your score.'))
+  if(family)msg(deploy?t('เก็บลูกผสมไว้เล่นได้ฟรี ถ้าจะบันทึกลง KUB ครั้งแรกต้องเซ็น 2 ครั้ง เพื่อสร้างสมุดแล้วบันทึกข้อมูล','Keep your hybrid for free. To record it on KUB, sign to create the registry, then sign again to save your hybrid.'):t('บันทึกรหัสพ่อแม่ ลูก และคนที่ค้นพบคนแรกไว้บน KUB ถาวร','Permanently record the parents, hybrid and first discoverer on KUB.'))
+  if(injected||relay)button(kubProvider||!injected?t('เชื่อม KUB Wallet','Connect KUB Wallet'):t('เชื่อมกระเป๋า','Connect wallet'),connect)
   else show('next',false)
   show('options',!injected&&!relay)
   return
  }
- valid(m.balance!==null,'บัญชีเปลี่ยน กรุณาตรวจใหม่')
+ valid(m.balance!==null,t('บัญชีเปลี่ยน กรุณาตรวจใหม่','Account changed. Check again.'))
  text('account',from);text('balance',units(m.balance))
  const minimum=BigInt(m.price)*BigInt(Math.ceil(m.gas*1.2))
  if(BigInt(m.balance)<minimum){
-  msg('KUB ไม่พอสำหรับขั้นนี้พร้อมเผื่อแก๊ส 20% เปิดลิงก์จากกระเป๋าที่มี KUB จริง',true)
-  button('ตรวจยอดอีกครั้ง',refresh);show('options');return
+  msg(t('ยอด KUB ไม่พอจ่ายค่าแก๊สรวมส่วนเผื่อ 20% ให้ใช้กระเป๋าที่มี KUB บน Mainnet','Not enough KUB for gas plus a 20% buffer. Use a wallet with KUB on Mainnet.'),true)
+  button(t('ตรวจยอดอีกครั้ง','Check balance again'),refresh);show('options');return
  }
  view=m
- msg('จาก '+from.slice(0,6)+'…'+from.slice(-4)+' ไป '+m.tx.to.slice(0,6)+'…'+m.tx.to.slice(-4))
- button(deploy?'เซ็นสร้างสัญญา':family?'เซ็นประทับตรา':'เซ็นบันทึกคะแนน',sign)
+ msg(t('จาก ','From ')+from.slice(0,6)+'…'+from.slice(-4)+t(' ไป ',' to ')+m.tx.to.slice(0,6)+'…'+m.tx.to.slice(-4))
+ button(deploy?t('เซ็นสร้างสัญญา','Sign to create contract'):family?t('เซ็นประทับตรา','Sign to save hybrid'):t('เซ็นบันทึกคะแนน','Sign to save score'),sign)
 }
 async function sign(){
  const before=view,provider=wallet,sender=from,session=revision
  valid(before&&!pending&&provider&&sender)
- const confirmIdentity=async()=>valid(await identity(provider)===sender&&provider===wallet&&session===revision,'กระเป๋าเปลี่ยน กรุณาตรวจใหม่')
+ const confirmIdentity=async()=>valid(await identity(provider)===sender&&provider===wallet&&session===revision,t('กระเป๋าเปลี่ยน กรุณาตรวจใหม่','Wallet changed. Check again.'))
  await confirmIdentity()
  const current=await read()
  if(before.stage!==current.stage||before.fee!==current.fee||before.tx.data!==current.tx?.data||
@@ -224,19 +225,19 @@ async function sign(){
  if(relayWallet||provider===kubProvider){delete tx.gas;delete tx.type;delete tx.chainId}
  store({stage:before.stage,from:sender})
  view=null
- msg(relayWallet?'เปิดแอป KUB Wallet เพื่อทวนและเซ็น แล้วกลับมาที่ Chrome':'ตรวจรายละเอียดและค่าแก๊สในกระเป๋า')
+ msg(relayWallet?t('เปิด KUB Wallet ตรวจค่าแก๊สและเซ็นรายการ จากนั้นกลับมาที่ Chrome','Open KUB Wallet, review the gas fee and sign. Then return to Chrome.'):t('ตรวจรายละเอียดและค่าแก๊สในกระเป๋า','Review the details and gas fee in your wallet.'))
  const result=await provider.request({method:'eth_sendTransaction',params:[tx]})
- valid(hash(result),'ยังไม่พบแฮช ตรวจประวัติกระเป๋าก่อนส่งอีกครั้ง')
+ valid(hash(result),t('ยังไม่พบรหัสธุรกรรม ตรวจประวัติในกระเป๋าก่อนส่งซ้ำ','Transaction hash unavailable. Check your wallet history before trying again.'))
  store({...pending,hash:result})
  waiting()
  await refresh()
 }
 async function copy(button,value){
- try{await navigator.clipboard.writeText(value);text(button,'คัดลอกแล้ว')}
+ try{await navigator.clipboard.writeText(value);text(button,t('คัดลอกแล้ว','Copied'))}
  catch{msg(value)}
 }
 async function init(){
- valid(family?/^fm[a-f0-9]{16}$/.test(id):/^[A-Z2-9]{18}$/.test(id),'รหัสไม่ถูกต้อง')
+ valid(family?/^fm[a-f0-9]{16}$/.test(id):/^[A-Z2-9]{18}$/.test(id),t('รหัสไม่ถูกต้อง','Invalid ID'))
  try{
   const p=JSON.parse(localStorage.getItem(key))
   if(p&&['deploy','register'].includes(p.stage)&&addr(p.from)&&(!p.hash||hash(p.hash)))pending=p
@@ -247,16 +248,16 @@ async function init(){
  el('manual').href='/book.html?id='+id
  el('metamask').href='https://link.metamask.io/dapp/'+share.slice(8)
  if(family){
-  document.title='POSTWING สมุดสายตระกูล'
-  document.querySelector('h1').textContent='สมุดสายตระกูล'
-  text('two','ประทับตรา');text('team','กลับเกม ›');text('finish','กลับสมุดสะสม')
+  document.title=t('POSTWING สมุดสายตระกูล','POSTWING Family registry')
+  document.querySelector('h1').textContent=t('สมุดสายตระกูล','Family registry')
+  text('two',t('บันทึกลูกผสม','Save hybrid'));text('team',t('กลับเกม ›','Back to game ›'));text('finish',t('กลับสมุดสะสม','Back to hybrids'))
   el('team').href=el('ticket').href=document.querySelector('header a').href='/?merge=1'
-  text('ticket','กลับไปผสมเพื่อน')
+  text('ticket',t('กลับไปผสมตัวละคร','Back to merge'))
   show('manual',false);show('copy',false);show('metamask',false)
-  text('how','เปิดผ่านบัญชีที่ผสมในเบราว์เซอร์เดิม')
-  text('purpose','บันทึกรหัสพ่อแม่ ลูก แบบ สัดส่วน และรหัสผู้ค้นพบแบบนี้คนแรกบน KUB ถาวร ทุกคนยังเล่นฟรีได้ แม้ไม่ประทับตรา แต่ละรายการมีค่าแก๊สแม้ทำไม่สำเร็จ')
+  text('how',t('เปิดด้วยบัญชีและเบราว์เซอร์ที่ผสมตัวละครนี้','Open this page in the same browser and account you used to merge.'))
+  text('purpose',t('KUB จะเผยแพร่รหัสพ่อแม่ ลูก แบบที่ได้ สัดส่วน และรหัสคนแรกที่พบแบบนี้อย่างถาวร เล่นได้ฟรีโดยไม่ต้องบันทึกลง KUB ถ้าส่งรายการอาจเสียค่าแก๊สแม้รายการล้มเหลว','Saving to KUB makes the parents’ IDs, hybrid ID, type, traits and first discoverer ID permanently public. Playing is free. Recording costs gas even if a transaction fails.'))
   el('source').href=el('source').href.replace('ExpressBook.sol','FamilyBook.sol')
-  text('lookup-label','แฮชประทับตราจาก KUB Scan')
+  text('lookup-label',t('รหัสธุรกรรมบันทึกลูกผสมจาก KUB Scan','Hybrid transaction hash from KUB Scan'))
   show('discovery')
  }
  el('copy').onclick=()=>copy('copy',share)
@@ -266,9 +267,9 @@ async function init(){
  el('release').onclick=()=>run(async()=>{store(null);await refresh()})
  el('recover').onclick=()=>run(async()=>{
   const txHash=el('lookup').value.trim()
-  valid(hash(txHash),'กรอกแฮชธุรกรรมที่ขึ้นต้นด้วย 0x')
+  valid(hash(txHash),t('กรอกรหัสธุรกรรมที่ขึ้นต้นด้วย 0x','Enter the transaction hash starting with 0x.'))
   const {receipt}=await api('register',{txHash,address:book})
-  valid(receipt.confirmed,'ยังยืนยันรายการจากแฮชนี้ไม่ได้');finish(receipt)
+  valid(receipt.confirmed,t('ยังยืนยันรายการจากรหัสนี้ไม่ได้','Could not verify this transaction yet.'));finish(receipt)
  })
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!approved)run(refresh)})
  await refresh()

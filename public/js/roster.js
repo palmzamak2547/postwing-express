@@ -8,11 +8,26 @@ export const ROSTER=rows.map(([key,th,kind,role,skill,rarity,hue,accent,bio,stor
  hat:exceptions[id]||HATS[(id*7+Math.floor(id/4))%HATS.length],
  variant:id<4?0:(id*7+Math.floor(id/6)+rarity)%12,signature:specialties[id%3]
 }))
+// A signed English biography stores a mood, optional hometown and story
+// as separate fragments. Join them only when displaying the courier.
+export function displayBio(u){
+ const bio=u.bio
+ if(!bio?.en||!u.mood)return bio
+ const parts=bio.en.split(/\s+\u00b7\s+/)
+ if(parts.length<2||!/^(Bold|Gentle|Playful|Calm)\b/.test(parts[0]))return bio
+ const story=parts.pop()
+ let who=parts[0].replace(/^./,c=>c.toLowerCase())
+ if(!who.includes(' '))who+=' courier'
+ if(parts[1]?.startsWith('From '))who+=' '+parts[1].replace(/^From /,'from ')
+ // The outfit is visible on the portrait. Keep the sentence about the courier.
+ who=who.split(', ')[0]
+ return {...bio,en:'This '+who+' '+story.replace(/^./,c=>c.toLowerCase())}
+}
 export const KINDS=[...new Set(ROSTER.map(r=>r.kind))]
 export const CLASSES=Object.keys(ROLES)
 export const rankTitle=[null,text('ทั่วไป','Common'),text('พิเศษ','Rare'),text('ยอดฝีมือ','Epic'),text('ตำนาน','Legendary')]
 export const gearTitles={bag:text('กระเป๋ากันฝน','Storm bag'),bell:text('กระดิ่งเรียกพลัง','Power bell'),boots:text('รองเท้าติดลม','Wind shoes')}
-export const gearHint={bag:text('เพิ่มพลังชีวิต','More health'),bell:text('เพิ่มพลังโจมตี','More attack'),boots:text('วิ่งเร็วขึ้น','More speed')}
+export const gearHint={bag:text('เพิ่มพลังชีวิต','More health'),bell:text('เพิ่มพลังโจมตี','More attack'),boots:text('เพิ่มความเร็ว','More movement speed')}
 let tweaks={}
 export function setBalance(rules={}){
  tweaks={}

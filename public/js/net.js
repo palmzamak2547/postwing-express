@@ -53,7 +53,7 @@ function localAction(p,cmd){
 }
 function saveBag(){
  const saved=save('bag',{id:account,p:base,rev,queue,live:current})
- if(!saved&&!S.diskWarning){S.diskWarning=true;toast(t('เครื่องนี้เก็บข้อมูลออฟไลน์ไม่ได้','Local saves are unavailable on this device.'))}
+ if(!saved&&!S.diskWarning){S.diskWarning=true;toast(t('บันทึกเกมลงเครื่องนี้ไม่ได้','Local saves are unavailable on this device.'))}
 }
 function project(){
  const p=syncDay(duplicate(base),dayNumber())
@@ -89,7 +89,7 @@ async function open(){
   return true
  }catch(e){
    S.busyNetwork=e.message==='rate';S.offline=true;S.connected=false;S.connecting=false;session=false;ping()
-   if(S.busyNetwork&&!S.judge)toast(t('มีคนเชื่อมต่อพร้อมกันมาก เล่นต่อได้แล้วค่อยซิงก์','Busy network. Keep playing and sync later.'),4200)
+   if(S.busyNetwork&&!S.judge)toast(t('มีคนเล่นเยอะตอนนี้ เล่นต่อได้ แล้วค่อยบันทึกอีกครั้ง','Busy network. Keep playing and sync later.'),4200)
    return false
  }
 }
@@ -111,7 +111,7 @@ async function flush(){
     first.done?.(false)
     queue=queue.filter(i=>i!==first)
     project()
-    toast(t('ซิงก์รายการหนึ่งไม่ได้ ตรวจผลล่าสุดในสมุดส่งสาร','One change could not sync. Check your flight log.'))
+    toast(t('บันทึกไม่สำเร็จ 1 รายการ ดูผลล่าสุดที่บัญชีของฉัน','One change could not sync. Check your flight log.'))
    }
  }
  return true

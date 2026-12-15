@@ -58,20 +58,20 @@ function draw(i,pair,me,other,bot,sky,wordmark){
  }
  c.restore()
  text(tr(BOSSES[pair.me].name)+'   ×   '+tr(BOSSES[pair.friend].name),600,647,43,1078)
- text(t('บอสคู่หู','Raid partners')+' '+(bot?t('ซ้อมกับบอต','Bot practice'):t('สถิติของสองคน','Two personal bests'))+' postwing.vercel.app',600,714,28,1060,'#275584')
+ text(t('บุกบอสเป็นคู่','Duo raids')+' '+(bot?t('ซ้อมกับบอต','Bot practice'):t('คะแนนของทั้งคู่','Our best scores'))+' postwing.vercel.app',600,714,28,1060,'#275584')
  return paper.toDataURL('image/png')
 }
 export async function postcard(i,pair,me,other,bot){
- const title=t('โปสการ์ดคู่หู','Partner postcard')
- dialog(title,html`<div id="duo-print" class="stack"><p>${t('กำลังประทับตรา…','Stamping…')}</p></div>`,'wide')
+ const title=t('โปสการ์ดคู่หู','Duo postcard')
+ dialog(title,html`<div id="duo-print" class="stack"><p>${t('กำลังสร้างโปสการ์ด…','Making postcard…')}</p></div>`,'wide')
  const box=$('duo-print')
  const [sky,mark]=await Promise.all([asset('/art/isle'+(pair.me%12)+'.webp'),asset('/art/wordmark.svg'),document.fonts.ready])
  if(!box?.isConnected)return
  const url=draw(i,pair,me,other,bot,sky,mark)
  box.innerHTML=html`<img alt="${title} ${fmt(pair.points)}" class="duo-print">
- <p class="muted">${t('ภาพหัวหน้าทีมปัจจุบัน ไม่ใส่รหัสเพื่อน กดภาพค้างเพื่อบันทึกได้','Current leaders, no friend codes. You can also hold the image to save it.')}</p>
+ <p class="muted">${t('ใช้ภาพหัวหน้าทีมปัจจุบันและซ่อนรหัสเพื่อน แตะภาพค้างไว้เพื่อบันทึก','The postcard shows your current Captains and hides friend codes. Press and hold to save it.')}</p>
  <a class="btn gold full" download="POSTWING-duo-${i+1}.png">${icon('download')}${t('บันทึกรูป','Save image')}</a>
- ${button('close',t('กลับไปล่าบอส','Back to raids'),'trim','replay')}`
+ ${button('close',t('กลับไปบุกบอส','Back to raids'),'trim','replay')}`
  box.querySelector('img').src=url
  box.querySelector('a').href=url
 }

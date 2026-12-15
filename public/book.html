@@ -3,39 +3,39 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e2543"><title>POSTWING ExpressBook KUB Mainnet</title>
 <link rel="icon" href="/art/favicon.png"><link rel="stylesheet" href="/venue.css">
-<script src="/book.js" defer></script></head>
+<script src="/book.js" type="module"></script></head>
 <body>
-<header><a href="/?express=1">‹ POSTWING</a><a href="/team.html">ชุดส่งงาน</a></header>
+<header><a href="/?express=1">‹ POSTWING</a><a href="/team.html" data-en="Team kit">ชุดส่งงาน</a><button type="button" id="wallet-language">EN</button></header>
 <main>
-<section class="banner"><span>KUB MAINNET 96</span><h1>สมุดบันทึกคะแนน</h1><p id="score">กำลังตรวจใบส่ง…</p></section>
-<section id="flight" hidden><a class="primary" id="mobile-wallet" href="/kub.html">ใช้ KUB Wallet บนมือถือ</a><h2>ใบผลที่ลงนามแล้ว</h2>
-<p>ใช้สัญญาเดิมถ้ามี การบันทึกเสียค่าแก๊สจริงและเผยแพร่ข้อมูลถาวร ผู้บันทึกไม่ได้สิทธิ์เป็นเจ้าของคะแนน</p>
-<div class="tile"><label>Digest</label><code id="digest"></code><div class="row"><a id="ticket" href="/?express=1">เปิดใบส่ง ↗</a><a href="https://github.com/palmzamak2547/postwing-express/blob/main/chain/ExpressBook.sol" target="_blank" rel="noopener">ดูสัญญา ↗</a></div></div>
-<h2><i class="num">1</i> สัญญา ExpressBook</h2>
-<p>เปิดในเบราว์เซอร์กระเป๋า เช่น MetaMask เลือก KUB Mainnet (96) ต้องใช้ KUB จริง</p>
-<label for="address">ที่อยู่สัญญาที่มีอยู่</label>
+<section class="banner"><span>KUB MAINNET 96</span><h1 data-en="Scorebook">สมุดบันทึกคะแนน</h1><p id="score" data-en="Checking score…">กำลังตรวจคะแนน…</p></section>
+<section id="flight" hidden><a class="primary" id="mobile-wallet" href="/kub.html" data-en="Open KUB Wallet on mobile">ใช้ KUB Wallet บนมือถือ</a><h2 data-en="Signed score">คะแนนที่เกมรับรองแล้ว</h2>
+<p data-en="Use the existing contract if possible. Saving costs gas and makes the record permanently public. Registering a score does not give you ownership.">ใช้สัญญาเดิมถ้ามี การบันทึกเสียค่าแก๊สจริงและเผยแพร่ข้อมูลถาวร ผู้บันทึกไม่ได้สิทธิ์เป็นเจ้าของคะแนน</p>
+<div class="tile"><label>Digest</label><code id="digest"></code><div class="row"><a id="ticket" href="/?express=1" data-en="View score ↗">ดูผลการเล่น ↗</a><a href="https://github.com/palmzamak2547/postwing-express/blob/main/chain/ExpressBook.sol" target="_blank" rel="noopener" data-en="View contract ↗">ดูสัญญา ↗</a></div></div>
+<h2><i class="num">1</i><span data-en=" ExpressBook contract"> สัญญา ExpressBook</span></h2>
+<p data-en="Open in a wallet browser such as MetaMask. Select KUB Mainnet (96). You need KUB for gas.">เปิดในเบราว์เซอร์กระเป๋า เช่น MetaMask เลือก KUB Mainnet (96) ต้องใช้ KUB จริง</p>
+<label for="address" data-en="Existing contract address">ที่อยู่สัญญาที่มีอยู่</label>
 <input id="address" type="text" placeholder="0x…" autocomplete="off" spellcheck="false">
-<div class="row"><button id="check">ตรวจโค้ดสัญญา</button><a href="https://chainlist.org/chain/96" target="_blank" rel="noopener">ข้อมูลเครือข่าย ↗</a></div>
+<div class="row"><button id="check" data-en="Check contract">ตรวจโค้ดสัญญา</button><a href="https://chainlist.org/chain/96" target="_blank" rel="noopener" data-en="Network details ↗">ข้อมูลเครือข่าย ↗</a></div>
 <p class="status" id="contract-state"></p>
-<details id="new"><summary>ทีมยังไม่มีสัญญา</summary>
-<p>สร้างครั้งเดียวต่อทีม สัญญาจะตรวจใบ EIP-712 แล้วเก็บคะแนนพร้อมสถานะผู้ถือ USDT ไม่มีสิทธิ์แอดมินหรือถอนเงิน ใช้ที่อยู่เดียวกันสำหรับใบต่อไป</p>
-<button id="prepare-deploy" class="minor">ประมาณค่าแก๊สสร้างสัญญา</button></details>
+<details id="new"><summary data-en="Create a new contract">ทีมยังไม่มีสัญญา</summary>
+<p data-en="Create once per team. ExpressBook checks the signed score and saves it with USDT holder status. There are no admin or withdrawal privileges. Reuse this contract for future scores.">สร้างครั้งเดียวต่อทีม สัญญาจะตรวจลายเซ็นของเกม แล้วบันทึกคะแนนและสถานะการถือ USDT ไม่มีสิทธิ์แอดมินหรือถอนเงิน ใช้สัญญานี้ซ้ำได้ในรอบถัดไป</p>
+<button id="prepare-deploy" class="minor" data-en="Estimate deployment gas">ประมาณค่าแก๊สสร้างสัญญา</button></details>
 <div id="deploy-pending"></div>
-<h2><i class="num">2</i> บันทึกผลจากเกม</h2>
-<p>register บันทึกคะแนนและอ่านยอด Bridged USDT เพื่อติดตราผู้ถือ ไม่มีการขออนุมัติหรือโอน USDT</p>
-<button id="prepare-register" disabled>ประมาณค่าแก๊สบันทึกคะแนน</button>
+<h2><i class="num">2</i><span data-en=" Save score"> บันทึกผลจากเกม</span></h2>
+<p data-en="The contract checks your Bridged USDT balance to assign a holder badge. No token approval or transfer.">register บันทึกคะแนนและอ่านยอด Bridged USDT เพื่อติดตราผู้ถือ ไม่มีการขออนุมัติหรือโอน USDT</p>
+<button id="prepare-register" disabled data-en="Estimate gas to save score">ประมาณค่าแก๊สบันทึกคะแนน</button>
 <div id="register-pending"></div>
 <div class="callout" id="preview" hidden>
 <h2 id="headline"></h2><div id="review"></div>
-<p>ผลสำเร็จขึ้นกับเครือข่าย รายการที่ล้มเหลวอาจยังเสียค่าแก๊ส ตรวจยอดจริงและเครือข่ายในกระเป๋าอีกครั้ง ถ้าข้อมูลไม่ตรงให้ยกเลิก</p>
-<div class="row"><button id="confirm">ตรวจอีกครั้งในกระเป๋า</button><button id="cancel" class="minor">ยกเลิก</button></div>
+<p data-en="Failed transactions may still cost gas. Confirm the network and final fee in your wallet. Cancel if anything looks wrong.">ผลสำเร็จขึ้นกับเครือข่าย รายการที่ล้มเหลวอาจยังเสียค่าแก๊ส ตรวจยอดจริงและเครือข่ายในกระเป๋าอีกครั้ง ถ้าข้อมูลไม่ตรงให้ยกเลิก</p>
+<div class="row"><button id="confirm" data-en="Review in wallet">ตรวจอีกครั้งในกระเป๋า</button><button id="cancel" class="minor" data-en="Cancel">ยกเลิก</button></div>
 </div>
 <div id="notice" role="status" aria-live="polite"></div>
-<details><summary>ตรวจรายการจากเครื่องอื่นหรือหลังเปลี่ยนเบราว์เซอร์</summary>
-<label for="hash">แฮชธุรกรรมจาก KUB Scan</label><input type="text" id="hash" autocomplete="off" spellcheck="false" placeholder="0x…">
-<p>กรณีบันทึกคะแนน ให้ใส่ที่อยู่สัญญาไว้ด้านบนด้วย</p>
-<div class="row"><button id="find-deploy" class="minor">ตรวจการสร้าง</button><button id="find-register">ตรวจการบันทึก</button></div></details>
+<details><summary data-en="Check a transaction from another device or browser">ตรวจรายการจากเครื่องอื่นหรือหลังเปลี่ยนเบราว์เซอร์</summary>
+<label for="hash" data-en="Transaction hash from KUB Scan">แฮชธุรกรรมจาก KUB Scan</label><input type="text" id="hash" autocomplete="off" spellcheck="false" placeholder="0x…">
+<p data-en="To verify a score, also enter the contract address above.">กรณีบันทึกคะแนน ให้ใส่ที่อยู่สัญญาไว้ด้านบนด้วย</p>
+<div class="row"><button id="find-deploy" class="minor" data-en="Check deployment">ตรวจการสร้างสัญญา</button><button id="find-register" data-en="Check score">ตรวจการบันทึกคะแนน</button></div></details>
 </section>
-<section id="verified" hidden><span class="flag">ตรวจยืนยันแล้ว</span><h2><i class="num">3</i> ข้อมูลสำหรับ Builder Hub</h2><p>ใช้แฮชบันทึกคะแนนด้านล่าง</p><div id="evidence"></div></section>
-<section class="row"><a href="/?express=1">เล่นอีกเที่ยว</a> <a href="/team.html">กลับชุดส่งงาน</a> <a href="https://kubscan.com/" target="_blank" rel="noopener">KUB Scan ↗</a></section>
+<section id="verified" hidden><span class="flag" data-en="Confirmed">ตรวจยืนยันแล้ว</span><h2><i class="num">3</i><span data-en=" Builder Hub details"> ข้อมูลสำหรับ Builder Hub</span></h2><p data-en="Use the score transaction hash below.">ใช้แฮชบันทึกคะแนนด้านล่าง</p><div id="evidence"></div></section>
+<section class="row"><a href="/?express=1" data-en="Play again">เล่นอีกครั้ง</a> <a href="/team.html" data-en="Back to team kit">กลับชุดส่งงาน</a> <a href="https://kubscan.com/" target="_blank" rel="noopener">KUB Scan ↗</a></section>
 </main></body></html>

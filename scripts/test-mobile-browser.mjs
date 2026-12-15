@@ -57,6 +57,9 @@ try{
   if(process.env.MOBILE_QA_DIR)await page.screenshot({path:process.env.MOBILE_QA_DIR+'/'+label+'.jpg'})
  }
  await page.goto(app.url+'/kub.html?to=0xbad&value=0xffff')
+ await wait('Connect KUB Wallet')
+ assert.equal(await page.locator('html').getAttribute('lang'),'en')
+ await page.locator('#wallet-language').tap()
  await wait('เชื่อม KUB Wallet');await snap('kub-start')
  await tap();await wait('ตรวจยอดอีกครั้ง')
  assert.equal((await page.evaluate(()=>window.confirmed)).length,0)
