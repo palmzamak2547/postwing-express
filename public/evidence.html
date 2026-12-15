@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POSTWING / ตรวจผลการเล่น</title>
+<meta name="description" content="ตรวจคะแนนและแสตมป์บน KUB Mainnet ดาวน์โหลดข้อมูลรอบเล่น และลองเปลี่ยนจังหวะกด Gust">
+<link rel="describedby" type="application/json" href="/project.json">
+<link rel="describedby" type="text/plain" href="https://postwing.vercel.app/llms.txt">
+<link rel="icon" href="/art/favicon.png">
+<link rel="stylesheet" href="/venue.css">
+<style>
+body{background:#0b2244;color:#fff9e5}
+header,main{width:min(92%,760px)}
+header img{display:block;width:135px}
+header a{font-size:16px}
+a{color:#a5ebff;text-underline-offset:.23em}
+section{color:#112747;margin:16px 0}
+section a{color:#124d87}
+h1{font-size:clamp(33px,6vw,46px);color:#ffd25b}
+h2{margin:0}
+.hero{padding:24px 5%;background:linear-gradient(90deg,#071c44fa,#0f336189),url(/art/sky.webp) center/cover;border-radius:18px}
+.hero .flag{color:#a0f1ee}.hero p{max-width:25em;text-shadow:0 2px 4px #092245}
+strong{font:600 clamp(30px,6vw,48px)/1.18 Post,Note;color:#0c3e71}
+.row{gap:16px;display:grid;grid-template-columns:1fr 1fr}
+.row img{width:min(80%,175px);display:block;margin:8px auto 20px;transform:rotate(-4deg);box-shadow:0 6px 12px #10264742}
+.row article+article{border-left:2px dashed #b5c5ce;padding-left:18px}
+p{line-height:1.6}
+nav{display:flex;gap:8px 18px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:42px;font-weight:800}
+code{display:block;padding:12px;font-size:14px;color:#ebfbff;background:#12274a;border-radius:9px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:530px){.row{grid-template-columns:1fr}.row article+article{border-left:0;border-top:2px dashed #b5c5ce;padding:16px 0 0}.row img{width:112px;float:right;margin:0 6px 9px 14px}header img{width:110px}}
+</style></head><body>
+<header><a href="/"><img src="/art/wordmark.svg" alt="POSTWING"></a><a href="/pitch.html">สไลด์</a><a href="/project.json" lang="en">JSON</a></header>
+<main><div class="hero"><span class="flag">COSQUEUE / 44</span>
+<h1>จดหมาย 5 ฉบับ<br>17.73 วินาที</h1>
+<p>รอบฝึกของทีม 15 ธ.ค. 2569<br>เล่นฟรี ไม่ต้องเชื่อมกระเป๋า</p>
+<a class="primary" href="/?express=QXHAEQXDTMB8BCTA9J&amp;lang=en">ท้าเวลา 17.73 วิ</a>
+</div>
+<section><h2>KUB Mainnet</h2>
+<div class="row"><article><strong>2,902 คะแนน</strong>
+<p>เซิร์ฟเวอร์เล่นซ้ำตามที่เรากดทั้ง 6 ครั้ง แล้วเซ็นรับรองผล ExpressBook ตรวจลายเซ็นและบันทึกครั้งเดียวที่บล็อก 37892570</p>
+<nav><a href="https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659">ดูคะแนนใน KUB Scan ↗</a><a href="https://kubscan.com/address/0x8435fe6A346811e63311682833e77eE8A8E81B9A">ExpressBook ↗</a></nav>
+<a href="/evidence/express-2026-12-15.json">ข้อมูลรอบเล่นพร้อมลายเซ็น</a></article>
+<article><a href="/stamp.html?lang=th"><img src="/art/first-stamp.svg" alt="เปิดแสตมป์ NFT ดวงแรก"></a>
+<p>แสตมป์ดวงแรกอยู่ที่บล็อก 37893494 โอนให้เพื่อนได้โดยเก็บตัวละครไว้เล่นต่อ รหัสพ่อแม่และผู้ค้นพบยังอยู่บนแสตมป์</p>
+<nav><a href="https://kubscan.com/tx/0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875">ดู NFT ใน KUB Scan ↗</a><a href="https://kubscan.com/address/0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676">FamilyBook ↗</a></nav>
+</article></div>
+<details><summary>รายการไหนทดสอบบนเครือข่ายจำลอง?</summary>
+<p>บันทึกคะแนนและสร้างแสตมป์บน KUB Mainnet แล้ว การโอนแสตมป์ทดสอบบนเชนจำลอง ผู้ที่เลือกทำรายการจริงต้องจ่ายค่าแก๊สให้เครือข่าย</p>
+<a href="https://kubscan.com/tx/0x65191936b711a6da38fa3310e6fd798d8cdbd0e224cd3504eacae4307323c4f1">ดูรายการสร้าง FamilyBook ↗</a></details></section>
+<section><h2>ลองเปลี่ยนจังหวะกด</h2>
+<p>กด Gust ตอนวินาทีที่ 4 หรือ 7 เกมจะเล่นซ้ำในเครื่อง เวลาที่ได้เป็นผลจำลองทั้งคู่</p>
+<nav><a href="/pitch.html#play">ลองทั้งสองแบบ</a><a href="/?express=1">เล่นด่านวันนี้</a><a href="/?merge=1">ผสมตัวละคร</a></nav>
+<details><summary>Solana กับ USDT มีผลยังไง?</summary>
+<p>ข้อมูลจาก <a href="https://explorer.solana.com/block/481484566">Solana</a> ช่วยกำหนดคลื่นศัตรู <a href="/evidence/express-sol-2026-12-15.json">หลักฐานพยาน</a> เป็นลายเซ็นข้อความนอกเชน ไม่มีการย้ายเหรียญ</p>
+<p><a href="https://kubscan.com/tx/0x1044e26ba38a9dfc00a3b37c5f7a00a91584b56ea13f5281e64a15bf4a66c3e5">การโอน Bridged USDT ในชุมชน</a> เลือกผู้ช่วยฟรี ผู้ถือยืนยันสิทธิ์รับลายซองได้ เกมไม่ได้เรียกเก็บ USDT</p></details>
+<details><summary>ทีมสร้างอะไรในงาน?</summary>
+<p>เราต่อยอดเกมเดิมด้วย Twin Sky Express และระบบบันทึกคะแนนบน KUB ใช้ Codex ช่วยเขียนเกมและทดสอบสัญญา DeepSeek จับคู่คำบรรยายกับตัวละครในคลัง เราทำเสียงด้วย ElevenLabs ไว้ล่วงหน้า</p>
+<p><a href="/business.html">แผนรับจัดแข่ง</a> ใช้ตัวเลขสมมติ ทีมยังไม่มียอดขายจากงานนี้</p></details></section>
+<section><h2>ตรวจซ้ำจากซอร์สโค้ด</h2>
+<p>ใช้ Node.js 24 ที่โฟลเดอร์โปรเจกต์ คำสั่งสุดท้ายอ่าน KUB Mainnet โดยไม่ต้องใช้คีย์</p>
+<code>npm ci --ignore-scripts</code>
+<code>node scripts/verify-evidence.mjs</code>
+<code>node scripts/verify-evidence.mjs --live</code>
+<nav><a href="https://github.com/palmzamak2547/postwing-express">GitHub ↗</a><a href="/project.json">Project JSON</a><a href="/project.schema.json">Schema</a><a href="/llms.txt">llms.txt</a></nav></section>
+<p>ลิงก์ท้าแข่งใช้ได้ 31 วัน ข้อมูลรอบเล่นที่ดาวน์โหลดไว้ตรวจซ้ำในเครื่องได้หลังจากนั้น</p>
+</main></body></html>

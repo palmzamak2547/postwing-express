@@ -9,6 +9,11 @@ export function serve({port=0,api=false}={}){
  try{
    const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
    if(api&&name==='/api/post'){const mod=await import('../api/post.js');return await mod.default(req,res)}
+   if(/^\/evidence\/express-(sol-)?2026-12-15\.json$/.test(name)){
+     const bytes=await readFile(fileURLToPath(new URL('../docs'+name,import.meta.url)))
+     res.writeHead(200,{'Content-Type':'application/json','Content-Length':bytes.length})
+     res.end(bytes);return
+   }
    if(/^\/submission\/(cover|[123])\.jpg$/.test(name)||name==='/express.png'){
      const isQR=name==='/express.png'
      const bytes=await readFile(fileURLToPath(new URL('../pitch/'+(isQR?'POSTWING-Express.png':name.slice(1)),import.meta.url)))

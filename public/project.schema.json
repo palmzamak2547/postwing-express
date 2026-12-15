@@ -1,0 +1,614 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://postwing.vercel.app/project.schema.json",
+  "title": "POSTWING public evidence index v1",
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "url",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "claim",
+        "evidence",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "kub",
+            "gameplay",
+            "ai",
+            "demo",
+            "solana",
+            "usdt"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "mainnet",
+            "playable",
+            "implemented",
+            "mainnet-data-and-offchain-signature",
+            "read-only"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "minItems": 1
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "contract",
+        "address",
+        "txHash",
+        "block",
+        "explorer"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "deployment",
+            "mint",
+            "score"
+          ]
+        },
+        "contract": {
+          "enum": [
+            "ExpressBook",
+            "FamilyBook"
+          ]
+        },
+        "address": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{40}$"
+        },
+        "txHash": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "block": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "explorer": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "name",
+    "team",
+    "event",
+    "eventDate",
+    "teamNumber",
+    "summary",
+    "scope",
+    "links",
+    "game",
+    "criteria",
+    "chain",
+    "run",
+    "witness",
+    "usdt",
+    "experiment",
+    "business",
+    "verification",
+    "limits"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "team": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eventDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "teamNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "play",
+        "thai",
+        "pitch",
+        "demo",
+        "trailer",
+        "guide",
+        "source",
+        "rules"
+      ],
+      "properties": {
+        "play": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "thai": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "pitch": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "demo": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "trailer": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "guide": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "rules": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        }
+      }
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "languages",
+        "walletRequiredToPlay",
+        "couriers",
+        "stages",
+        "islands",
+        "difficulties",
+        "enemyTypes",
+        "bosses",
+        "modes"
+      ],
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "walletRequiredToPlay": {
+          "const": false
+        },
+        "couriers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "islands": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "difficulties": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "enemyTypes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bosses": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "network",
+        "chainId",
+        "transactions",
+        "stamp"
+      ],
+      "properties": {
+        "network": {
+          "const": "KUB Mainnet"
+        },
+        "chainId": {
+          "const": 96
+        },
+        "transactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/receipt"
+          },
+          "minItems": 3
+        },
+        "stamp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "standard",
+            "tokenId",
+            "variant",
+            "parentSharesPercent",
+            "image",
+            "sha256"
+          ],
+          "properties": {
+            "standard": {
+              "const": "ERC-721"
+            },
+            "tokenId": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{64}$"
+            },
+            "variant": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "parentSharesPercent": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "mode",
+        "assisted",
+        "points",
+        "ticks",
+        "ticksPerSecond",
+        "gameSeconds",
+        "letters",
+        "kubBlock",
+        "solanaSlot",
+        "shareLifetimeDays",
+        "fixture",
+        "signedDigest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z2-9]{18}$"
+        },
+        "mode": {
+          "const": "guided"
+        },
+        "assisted": {
+          "type": "boolean"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ticks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ticksPerSecond": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gameSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "letters": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kubBlock": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "solanaSlot": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shareLifetimeDays": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fixture": {
+          "$ref": "#/$defs/file"
+        },
+        "signedDigest": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        }
+      }
+    },
+    "witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "solanaTransaction",
+        "fixture"
+      ],
+      "properties": {
+        "kind": {
+          "const": "offchain-ed25519"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z2-9]{18}$"
+        },
+        "solanaTransaction": {
+          "type": "null"
+        },
+        "fixture": {
+          "$ref": "#/$defs/file"
+        }
+      }
+    },
+    "usdt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token",
+        "communityTransfer",
+        "gamePayment"
+      ],
+      "properties": {
+        "token": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{40}$"
+        },
+        "communityTransfer": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "gamePayment": {
+          "type": "null"
+        }
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "changes",
+        "gustSeconds",
+        "finishTicks",
+        "submitted"
+      ],
+      "properties": {
+        "status": {
+          "const": "local-simulation"
+        },
+        "changes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gustSeconds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "finishTicks": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "submitted": {
+          "const": false
+        }
+      }
+    },
+    "business": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "customer",
+        "offer",
+        "calculator",
+        "source"
+      ],
+      "properties": {
+        "status": {
+          "const": "proposal"
+        },
+        "customer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculator": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime",
+        "install",
+        "offline",
+        "live",
+        "tests",
+        "notes"
+      ],
+      "properties": {
+        "runtime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "install": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "live": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  }
+}

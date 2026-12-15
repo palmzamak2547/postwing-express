@@ -10,6 +10,11 @@ const opts={bundle:true,write:false,charset:'utf8',minify:true,format:'esm',lega
 const bundle=await build({...opts,entryPoints:['public/js/main.js','public/js/rethink.js'],target:'es2021',outdir:'public/js',splitting:true,metafile:true,chunkNames:'part-[hash]'})
 for(const f of bundle.outputFiles)client[relative('public',f.path).replaceAll('\\','/')]=f.text
 for(const f of readdirSync('public',{recursive:true}).map(k=>k.replaceAll('\\','/')).filter(k=>/\.(html|svg|css|webmanifest|json|txt)$/.test(k)))client[f]=readFileSync('public/'+f,'utf8')
+// Only the two published event files. Never mirror a directory of saved runs.
+for(const file of ['express-2026-12-15.json','express-sol-2026-12-15.json']){
+ const path='evidence/'+file
+ client[path]=readFileSync('docs/'+path,'utf8')
+}
 // Worker URLs are resolved by the browser, independently of dynamic imports.
 for(const [file,source] of Object.entries(client)){
  if(!file.endsWith('.js'))continue

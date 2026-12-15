@@ -1,0 +1,252 @@
+{
+  "$schema": "https://postwing.vercel.app/project.schema.json",
+  "schemaVersion": 1,
+  "name": "POSTWING Twin Sky Express",
+  "team": "CosQueue",
+  "event": "AI Arcade on KUB Chain",
+  "eventDate": "2026-12-15",
+  "teamNumber": 44,
+  "summary": "Deliver five letters across a contested bridge. Scan a friend's postcard to race the same stage, then discover new couriers together.",
+  "scope": "Built on an existing lane game. Twin Sky Express, its signed replay system and the mainnet records below were added during the event.",
+  "links": {
+    "play": "https://postwing.vercel.app/?express=1&lang=en",
+    "thai": "https://postwing.vercel.app/?express=1&lang=th",
+    "pitch": "https://postwing.vercel.app/pitch.html",
+    "demo": "https://postwing.vercel.app/express.mp4",
+    "trailer": "https://postwing.vercel.app/watch.html",
+    "guide": "https://postwing.vercel.app/evidence.html",
+    "source": "https://github.com/palmzamak2547/postwing-express",
+    "rules": "https://builder-hub-three.vercel.app/llms-full.txt"
+  },
+  "game": {
+    "languages": [
+      "en",
+      "th"
+    ],
+    "walletRequiredToPlay": false,
+    "couriers": 72,
+    "stages": 180,
+    "islands": 12,
+    "difficulties": 3,
+    "enemyTypes": 60,
+    "bosses": 18,
+    "modes": [
+      "Twin Sky Express",
+      "Campaign",
+      "Tower",
+      "Duo boss",
+      "Asynchronous PvP"
+    ]
+  },
+  "criteria": [
+    {
+      "id": "kub",
+      "title": "KUB on-chain design and utility",
+      "status": "mainnet",
+      "claim": "The server replays inputs and signs the result. ExpressBook checks and registers it once. A transferable FamilyBook stamp preserves parent IDs and discovery credit. The courier remains playable.",
+      "evidence": [
+        "https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659",
+        "https://kubscan.com/tx/0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875",
+        "https://postwing.vercel.app/stamp.html"
+      ],
+      "source": [
+        "chain/ExpressBook.sol",
+        "chain/FamilyBook.sol",
+        "server/express.js",
+        "tests/first-stamp.mjs",
+        "tests/mobile-book.mjs"
+      ]
+    },
+    {
+      "id": "gameplay",
+      "title": "Gameplay and fun",
+      "status": "playable",
+      "claim": "One assist per run. Timing a gust changes delivery time. Merge two couriers to reveal one of five variants. The server assigns the result.",
+      "evidence": [
+        "https://postwing.vercel.app/?express=1",
+        "https://postwing.vercel.app/?merge=1",
+        "https://postwing.vercel.app/?merge=1&discoveries=1"
+      ],
+      "source": [
+        "public/js/battle.js",
+        "server/merge.js",
+        "scripts/test-merge-browser.mjs"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI-assisted build and technical execution",
+      "status": "implemented",
+      "claim": "Codex helped implement and test the game. DeepSeek maps player descriptions to the existing roster with a local fallback. ElevenLabs voices are pre-generated.",
+      "evidence": [
+        "https://postwing.vercel.app/pitch.html#ai",
+        "https://github.com/palmzamak2547/postwing-express/blob/main/docs/evidence/voice-review.md"
+      ],
+      "source": [
+        "server/ai.js",
+        "public/js/forge.js",
+        "scripts/test-browser.mjs"
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "User experience and live demo",
+      "status": "playable",
+      "claim": "Start as a guest. Select Outbound and Play with tips. Share the QR after delivery. The recipient can choose Play this stage and Free play.",
+      "evidence": [
+        "https://postwing.vercel.app/pitch.html#play",
+        "https://postwing.vercel.app/express.mp4",
+        "https://postwing.vercel.app/?express=QXHAEQXDTMB8BCTA9J"
+      ],
+      "source": [
+        "public/js/express.js",
+        "public/pitch-race.js",
+        "scripts/test-venue-browser.mjs"
+      ]
+    },
+    {
+      "id": "solana",
+      "title": "Solana integration",
+      "status": "mainnet-data-and-offchain-signature",
+      "claim": "A finalized Solana blockhash helps select enemy waves. The witness signs a replay message with Ed25519. No Solana transaction or asset bridge.",
+      "evidence": [
+        "https://explorer.solana.com/block/481484566",
+        "https://postwing.vercel.app/evidence/express-sol-2026-12-15.json",
+        "https://postwing.vercel.app/?express=CNHDUF369REUMEV6YM"
+      ],
+      "source": [
+        "server/sol-post.js",
+        "public/js/express-core.js",
+        "scripts/check-express.mjs"
+      ]
+    },
+    {
+      "id": "usdt",
+      "title": "USDT in-game utility",
+      "status": "read-only",
+      "claim": "A public Bridged USDT transfer on KUB selects a free assist. Verified holders can get a cosmetic seal. The referenced transfer is community activity, not a game payment.",
+      "evidence": [
+        "https://kubscan.com/tx/0x1044e26ba38a9dfc00a3b37c5f7a00a91584b56ea13f5281e64a15bf4a66c3e5",
+        "https://github.com/palmzamak2547/postwing-express/blob/main/docs/USDT.md"
+      ],
+      "source": [
+        "server/kub-usdt.js",
+        "public/js/express-core.js",
+        "chain/ExpressBook.sol"
+      ]
+    }
+  ],
+  "chain": {
+    "network": "KUB Mainnet",
+    "chainId": 96,
+    "transactions": [
+      {
+        "kind": "score",
+        "contract": "ExpressBook",
+        "address": "0x8435fe6A346811e63311682833e77eE8A8E81B9A",
+        "txHash": "0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659",
+        "block": 37892570,
+        "explorer": "https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659"
+      },
+      {
+        "kind": "deployment",
+        "contract": "FamilyBook",
+        "address": "0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676",
+        "txHash": "0x65191936b711a6da38fa3310e6fd798d8cdbd0e224cd3504eacae4307323c4f1",
+        "block": 37893487,
+        "explorer": "https://kubscan.com/tx/0x65191936b711a6da38fa3310e6fd798d8cdbd0e224cd3504eacae4307323c4f1"
+      },
+      {
+        "kind": "mint",
+        "contract": "FamilyBook",
+        "address": "0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676",
+        "txHash": "0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875",
+        "block": 37893494,
+        "explorer": "https://kubscan.com/tx/0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875"
+      }
+    ],
+    "stamp": {
+      "standard": "ERC-721",
+      "tokenId": "0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243",
+      "variant": 1,
+      "parentSharesPercent": [
+        48,
+        52
+      ],
+      "image": "https://postwing.vercel.app/art/first-stamp.svg",
+      "sha256": "feec0ff3a42fe49c621c8cb89c2307016b7bdebc9025437804929ce9bc0db4b9"
+    }
+  },
+  "run": {
+    "id": "QXHAEQXDTMB8BCTA9J",
+    "mode": "guided",
+    "assisted": true,
+    "points": 2902,
+    "ticks": 532,
+    "ticksPerSecond": 30,
+    "gameSeconds": 17.73,
+    "letters": 5,
+    "kubBlock": 37876272,
+    "solanaSlot": 481484566,
+    "shareLifetimeDays": 31,
+    "fixture": {
+      "path": "docs/evidence/express-2026-12-15.json",
+      "url": "https://postwing.vercel.app/evidence/express-2026-12-15.json",
+      "sha256": "189d2aaf68946d6fb04834cef9601cb44cfc7f0beab7c9db7c3913807e4611a3"
+    },
+    "signedDigest": "0x0b8cbc4fc8f470552334e57c9394de15249423326f95a478c6d69091bb7b08ae"
+  },
+  "witness": {
+    "kind": "offchain-ed25519",
+    "id": "CNHDUF369REUMEV6YM",
+    "solanaTransaction": null,
+    "fixture": {
+      "path": "docs/evidence/express-sol-2026-12-15.json",
+      "url": "https://postwing.vercel.app/evidence/express-sol-2026-12-15.json",
+      "sha256": "11667b8ad787c159f9ba314afde9b0ba5f5e7c19abd028fe9991c2188a62d991"
+    }
+  },
+  "usdt": {
+    "token": "0x21CdC3706B8C7B1836Df0E533Dd884069521350B",
+    "communityTransfer": "0x1044e26ba38a9dfc00a3b37c5f7a00a91584b56ea13f5281e64a15bf4a66c3e5",
+    "gamePayment": null
+  },
+  "experiment": {
+    "status": "local-simulation",
+    "changes": "Only the time of the Gust action changes.",
+    "gustSeconds": [
+      4,
+      7
+    ],
+    "finishTicks": [
+      578,
+      500
+    ],
+    "submitted": false
+  },
+  "business": {
+    "status": "proposal",
+    "customer": "Event organizers",
+    "offer": "A custom level, souvenir stamp and aggregate report for a fixed event fee. Guests play for free.",
+    "calculator": "https://postwing.vercel.app/business.html",
+    "source": "docs/BUSINESS.md"
+  },
+  "verification": {
+    "runtime": "Node.js 24",
+    "install": "npm ci --ignore-scripts",
+    "offline": "node scripts/verify-evidence.mjs",
+    "live": "node scripts/verify-evidence.mjs --live",
+    "tests": [
+      "npm run check",
+      "npm run test:browser",
+      "npm run bundle"
+    ],
+    "notes": "Offline checks cover signed files and deterministic simulation. Live mode also reads KUB RPC. Neither mode signs transactions."
+  },
+  "limits": [
+    "Fees are paid to the network. No stamp sale or marketplace.",
+    "The first stamp was minted on mainnet. Transfer was tested on a local chain.",
+    "Rankings include verified on-chain results only, not all guest plays.",
+    "Bonus eligibility and final judging are up to the organizer."
+  ]
+}

@@ -1,0 +1,35 @@
+# POSTWING Twin Sky Express
+
+> A free browser lane game by CosQueue. Deliver five letters, time a rescue, and share the route with a friend. The event mode was built on a pre-existing campaign. English and Thai. No wallet required to play.
+
+The 17.73 second guided run is the one registered on KUB. The two timing experiments are local simulations. The proposed event fee is an example. No customer sales are claimed.
+
+## Evidence
+
+- [Machine-readable project index](https://postwing.vercel.app/project.json)
+- [JSON Schema, version 1](https://postwing.vercel.app/project.schema.json)
+- [Review page with no JavaScript required](https://postwing.vercel.app/evidence.html)
+- [Signed flight, 2,902 points](https://postwing.vercel.app/evidence/express-2026-12-15.json)
+- [Solana witness for the same flight, off-chain Ed25519](https://postwing.vercel.app/evidence/express-sol-2026-12-15.json)
+- [ExpressBook score registration, KUB block 37892570](https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659)
+- [FamilyBook deployment, KUB block 37893487](https://kubscan.com/tx/0x65191936b711a6da38fa3310e6fd798d8cdbd0e224cd3504eacae4307323c4f1)
+- [First ERC-721 stamp mint, KUB block 37893494](https://kubscan.com/tx/0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875)
+- [Stamp image and provenance](https://postwing.vercel.app/stamp.html)
+- [Community transfer that selected a free assist, no USDT payment by the game](https://kubscan.com/tx/0x1044e26ba38a9dfc00a3b37c5f7a00a91584b56ea13f5281e64a15bf4a66c3e5)
+
+## Play and present
+
+- [Guest play](https://postwing.vercel.app/?express=1&lang=en)
+- [Thai version](https://postwing.vercel.app/?express=1&lang=th)
+- [Play the team's challenge within 31 days of 15 December 2026](https://postwing.vercel.app/?express=QXHAEQXDTMB8BCTA9J&lang=en)
+- [Merge couriers](https://postwing.vercel.app/?merge=1)
+- [Pitch and interactive timing comparison](https://postwing.vercel.app/pitch.html)
+- [Recorded gameplay](https://postwing.vercel.app/express.mp4)
+- [Event business proposal with illustrative costs](https://postwing.vercel.app/business.html)
+
+## Reproduce
+
+- [Source, setup and tests](https://github.com/palmzamak2547/postwing-express)
+- [Offline and read-only live verification](https://github.com/palmzamak2547/postwing-express/blob/main/scripts/verify-evidence.mjs)
+- [Technical notes and limitations](https://github.com/palmzamak2547/postwing-express/blob/main/docs/evidence/venue.md)
+- [Design decisions and business references](https://github.com/palmzamak2547/postwing-express/blob/main/docs/BUSINESS.md)
