@@ -15,9 +15,10 @@
 <div class="inside">
 <ol><li id="one" data-en="Create contract">สร้างสัญญา</li><li id="two" data-en="Save score">บันทึกคะแนน</li></ol>
 <div id="stamp-card" hidden>
- <img alt="" id="stamp-image">
+ <button id="stamp-zoom" type="button" aria-expanded="false"><img alt="" id="stamp-image" width="480" height="480"></button>
  <div id="stamp-facts">
   <b id="stamp-type"></b><span id="stamp-shares"></span>
+  <button id="stamp-card-save" data-en="Get postcard">ทำโปสการ์ด</button>
   <button class="minor" id="stamp-link" data-en="Copy NFT link">คัดลอกลิงก์ NFT</button>
  </div>
 </div>
@@ -64,9 +65,14 @@
 <small data-en="Builder Hub and KUB Wallet use separate wallets. Test tokens (tKUB) cannot pay Mainnet gas.">กระเป๋าใน Builder Hub แยกจากแอป KUB Wallet เหรียญ tKUB ที่ได้จากงานใช้จ่ายค่าแก๊สบน Mainnet ไม่ได้</small>
 </div>
 <div id="proof" hidden>
+<div class="receipt-tools">
+ <button id="proof-card" hidden data-en="Get postcard">ทำโปสการ์ด</button>
+ <a id="scan" target="_blank" rel="noopener" data-en="KUB Scan ↗">KUB Scan ↗</a>
+</div>
+<details id="raw"><summary data-en="Contract and transaction">สัญญาและธุรกรรม</summary>
 <label data-en="Contract address">ที่อยู่สัญญา (Contract address)</label><code id="address"></code><button class="minor" id="copy-address" data-en="Copy address">คัดลอกที่อยู่</button>
 <label data-en="Game transaction hash">รหัสธุรกรรมจากเกม (Tx hash)</label><code id="hash"></code><button class="minor" id="copy-hash" data-en="Copy hash">คัดลอกรหัส</button>
-<p><a id="scan" target="_blank" rel="noopener" data-en="Open KUB Scan ↗">เปิด KUB Scan ↗</a></p>
+</details>
 <a class="primary" id="finish" data-en="Go to team kit">ไปชุดส่งงาน</a>
 </div>
 <details id="details"><summary data-en="Review addresses and fees">ตรวจปลายทางและค่าธรรมเนียม</summary>
@@ -82,4 +88,9 @@
 </div>
 </section>
 <footer><a id="manual" href="/book.html" data-en="Use another contract or check a past transaction">ใช้สัญญาอื่นหรือตรวจรายการเดิม</a></footer>
-</main></body></html>
+</main>
+<dialog id="postcard" aria-labelledby="postcard-title">
+ <div class="receipt-tools"><b id="postcard-title" data-en="Your postcard">โปสการ์ดของคุณ</b><button id="dismiss" class="minor" data-en="Close">ปิด</button></div>
+ <img id="print" alt="POSTWING">
+ <div class="receipt-tools"><a class="primary" id="download" data-en="Save image">เก็บรูป</a><button class="minor" id="send-card" hidden data-en="Share">แชร์</button></div>
+</dialog></body></html>

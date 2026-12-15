@@ -14,6 +14,8 @@
 
 [FamilyBook](https://kubscan.com/address/0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676) ขึ้น KUB Mainnet แล้ว [สร้างสัญญา](https://kubscan.com/tx/0x65191936b711a6da38fa3310e6fd798d8cdbd0e224cd3504eacae4307323c4f1) บล็อก 37893487 และ [สร้างแสตมป์ดวงแรก](https://kubscan.com/tx/0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875) บล็อก 37893494 แบบที่ 1 สัดส่วน 48% กับ 52% [เปิดดูโดยไม่เชื่อมกระเป๋า](https://postwing.vercel.app/stamp.html)
 
+[เปิดแสตมป์ดวงแรก](https://postwing.vercel.app/stamp.html) โดยไม่เชื่อมกระเป๋า หรือเปิด[หน้าแสตมป์ที่ตรวจเจ้าของ](https://postwing.vercel.app/kub.html?stamp=0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243) แล้วแตะ **Get postcard** เพื่อบันทึกรูปลงมือถือ [คะแนนรอบเวที](https://postwing.vercel.app/kub.html) ทำโปสการ์ดได้ด้วย QR ในรูปใช้รหัสแสตมป์หรือรหัสเที่ยวบินเท่านั้น ไม่มีที่อยู่ผู้รับหรือรหัสเข้าเกม
+
 [แข่งรอบสด](https://postwing.vercel.app/?express=1)  [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html)  [เทรลเลอร์](pitch/POSTWING-First-Flight.mp4)  [เดโม 1 รอบ](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html)  [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
 
 เปิดขาไปแล้วแตะปุ่มที่สว่างทั้งหกครั้ง ส่งห้าฉบับให้ทันก่อนสะพานแตก จากนั้นเล่นอิสระหรือส่งใบผลให้เพื่อนแข่งสนามเดิม อ่าน [กติกาและจุดแก้](docs/EXPRESS.md) กับ [คู่มือตรวจผล](docs/VERIFY-EXPRESS.md) และ [สัญญา ExpressBook](docs/EXPRESS-BOOK.md)

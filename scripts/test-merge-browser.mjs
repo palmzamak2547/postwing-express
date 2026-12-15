@@ -1,6 +1,7 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {startPractice} from './dev.mjs'
+import {stampPreview} from '../public/js/stamp-preview.js'
 const app=await startPractice()
 // The family plan can estimate gas even without a signer. Keep the API real
 // but exercise its offline path without touching public RPCs in this test.
@@ -18,7 +19,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
  const tap=async cmd=>page.locator('[data-do="'+cmd+'"]').first().tap()
- const fits=async tab=>assert.equal(await tab.evaluate(()=>[...document.querySelectorAll('.dialog-body,.discovery-row,.merge-wrap,.merge-links')].every(el=>el.scrollWidth<=el.clientWidth)),true)
+ const fits=async tab=>assert.equal(await tab.evaluate(()=>[...document.querySelectorAll('.dialog-body,.discovery-row,.merge-wrap,.merge-links,.first-collectible,.merge-art summary')].every(el=>el.scrollWidth<=el.clientWidth)),true)
  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('pw.bag')))
  const shot=async file=>{
   if(!process.env.MOBILE_QA_DIR)return
@@ -39,10 +40,11 @@ try{
  await tap('merge-help')
  assert.match(await page.locator('#popup').innerText(),/You keep both parents/)
  assert.match(await page.locator('#popup').innerText(),/NFT & transfers/)
+ assert.equal(await page.locator('.first-collectible').getAttribute('href'),'/stamp.html')
  await tap('close')
  await tap('merge-discoveries')
  await page.locator('.discovery-empty').waitFor()
- assert.match(await page.locator('#popup').innerText(),/Leave the first stamp/)
+ assert.match(await page.locator('#popup').innerText(),/Make the first discovery/)
  await fits(page)
  await shot('merge-book-empty')
  await page.locator('.discovery-empty .btn').tap()
@@ -122,6 +124,12 @@ try{
  assert.match(await page.locator('.discovery-row').innerText(),/You/)
  await page.locator('.discovery-row').tap()
  assert.match(await page.locator('.merge-receipt b').innerText(),/%/)
+ assert.equal(await page.locator('.first-collectible').count(),0)
+ assert.equal(await page.locator('.merge-art img').getAttribute('src'),stampPreview(child))
+ await page.locator('.merge-art summary').tap()
+ assert.ok(await page.locator('.merge-art[open] img').evaluate(async img=>{await img.decode();return img.width>180}))
+ await fits(page)
+ await shot('merge-preview')
  await tap('close')
  await page.locator('.merge-stamp.found').tap()
  await tap('merge-open:'+id)
@@ -154,6 +162,8 @@ try{
  await guest.locator('[data-do="language:th"]').tap()
  await guest.locator('[data-do=merge-help]').tap()
  assert.match(await guest.locator('#popup').innerText(),/หัวหน้าที่ยืมยังอยู่กับเพื่อน/)
+ await fits(guest)
+ if(process.env.MOBILE_QA_DIR)await guest.screenshot({path:process.env.MOBILE_QA_DIR+'/merge-help-th.jpg',animations:'disabled'})
  await guest.locator('#popup [data-do=close]').tap()
  await guest.locator('[data-do=merge-discoveries]').tap()
  await guest.locator('.discovery-list').waitFor()
@@ -188,11 +198,15 @@ try{
  assert.equal(await guest.locator('[data-do="merge-open:'+visitor.p.team[0]+'"].discovery-row').count(),1)
  assert.equal(await guest.locator('.merge-stamp.found').count(),1)
  assert.equal(await guest.locator('.discovery-list .face').count(),1)
+ assert.equal(await guest.locator('.first-collectible img').getAttribute('src'),'/art/first-stamp.svg')
  await fits(guest)
  if(process.env.MOBILE_QA_DIR){
   await guest.waitForTimeout(500)
   await guest.screenshot({path:process.env.MOBILE_QA_DIR+'/merge-book-th.jpg'})
  }
+ await guest.locator('button.discovery-row').tap()
+ await guest.locator('.merge-art summary').tap()
+ await fits(guest)
  await guest.close()
  await page.goto(app.url+'/?merge=1&discoveries=1&lang=en')
  await page.locator('.discovery-list').waitFor()
@@ -200,6 +214,23 @@ try{
  assert.equal(await page.locator('.discovery-list .face').count(),1)
  await fits(page)
  await shot('merge-book-en')
+ // Only the full public token ID can associate a hybrid with the exhibit.
+ // Change a local response for rendering only. Never submit the fixture.
+ const token='0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243'
+ for(const value of [token.slice(0,-1)+'4',token]){
+  const fixture=async route=>{
+   if(route.request().postDataJSON()?.op!=='open')return route.continue()
+   const packet=await (await route.fetch()).json()
+   Object.assign(packet.p.merges[id],{child:value,variant:1,share:48,first:true})
+   await route.fulfill({json:packet})
+  }
+  await page.route('**/api/post',fixture)
+  await page.goto(app.url+'/?merge=1&registry=1')
+  await page.locator('#popup .merge-seal').waitFor()
+  assert.equal(await page.locator('#popup .first-collectible[href="/stamp.html"]').count(),Number(value===token))
+  assert.equal(await page.locator('.merge-art').count(),Number(value!==token))
+  await page.unroute('**/api/post',fixture)
+ }
  await page.goto(app.url+'/?merge=1&registry=1')
  await page.locator('#popup .merge-seal').waitFor({timeout:6500})
  assert.equal(await page.locator('#popup .merge-seal').getAttribute('href'),'/kub.html?family='+id)

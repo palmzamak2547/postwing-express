@@ -1,8 +1,9 @@
 // Public, read-only KUB adapter. The wallet makes the actual transfer.
 // No player session, private profile, approval or operator permission is used here.
-import {decodeFunctionResult,encodeFunctionData,getAddress,isAddress,keccak256,padHex,toEventSelector,toHex,zeroAddress} from 'viem'
-import {familyPlan} from './family-contract.js'
+import {encodeFunctionData,getAddress,isAddress,keccak256,padHex,toEventSelector,toHex,zeroAddress} from 'viem'
+import {decodeFamilyEntry,familyPlan} from './family-contract.js'
 import {familyArtifact} from './family-artifact.js'
+import {stampPreview} from './stamp-preview.js'
 import {read} from './mobile-plan.js'
 import {reserve} from './store.js'
 
@@ -17,35 +18,40 @@ const addr=v=>{
 }
 const quantity=x=>{ok(typeof x==='string'&&/^0x[0-9a-f]+$/i.test(x),'offline');return BigInt(x)}
 const encode=(functionName,args)=>encodeFunctionData({abi,functionName,args})
-const decode=(functionName,data)=>decodeFunctionResult({abi,functionName,data})
 const call=(name,args,block)=>['eth_call',[{to:address,data:encode(name,args)},block]]
 const topics=(id,from,to)=>[transfer,padHex(from).toLowerCase(),padHex(to).toLowerCase(),id]
-function image(data){
- const uri=decode('tokenURI',data)
- ok(uri.startsWith('data:application/json;base64,')&&uri.length<=65536,'proof')
- const {image}=JSON.parse(Buffer.from(uri.split(',')[1],'base64').toString())
- ok(/^data:image\/svg\+xml;base64,[a-z0-9+/]+=*$/i.test(image),'proof')
- return image
+function entryOf(id,data){
+ try{return decodeFamilyEntry(id,data)}catch{throw Error('proof')}
+}
+
+// Share only unfinished reads from the same transport. Every later view
+// gets a fresh head. A result for one block can never serve another block.
+const pending=new WeakMap()
+function viewing(rpc,key,...requests){
+ if(!pending.has(rpc))pending.set(rpc,new Map())
+ const calls=pending.get(rpc)
+ if(!calls.has(key))calls.set(key,Promise.resolve(rpc(...requests)).finally(()=>calls.delete(key)))
+ return calls.get(key)
 }
 async function view(id,rpc){
- const [head]=await rpc(['eth_blockNumber'])
- if(quantity(head)<3n)return null
- const block=toHex(quantity(head)-2n)
- const [code]=await rpc(['eth_getCode',[address,block]])
+ const [head]=await viewing(rpc,'head',['eth_blockNumber'])
+ const height=quantity(head)
+ if(height<3n)return null
+ const block=toHex(height-2n)
+ const [code,data]=await viewing(rpc,id+block,['eth_getCode',[address,block]],call('entries',[id],block))
  if(code==='0x')return null
  ok(keccak256(code)===runtimeHash,'proof')
- const [data]=await rpc(call('entries',[id],block))
- const [entry,owner]=decode('entries',data)
- if(owner===zeroAddress)return null
- const [uri]=await rpc(call('tokenURI',[BigInt(id)],block))
- return {id,address,owner,block:Number(block),...entry,image:image(uri)}
+ const entry=entryOf(id,data)
+ if(!entry)return null
+ // This exact runtime generates its SVG solely from the immutable entry.
+ // tests/family-book.mjs checks byte parity with tokenURI for all five types.
+ return {id,address,...entry,block:Number(block),image:stampPreview({...entry,child:id})}
 }
 async function quote(id,from,to,rpc){
  const [code,head,price,balance,record]=await rpc(['eth_getCode',[address,'latest']],['eth_blockNumber'],
   ['eth_gasPrice'],['eth_getBalance',[from,'latest']],call('entries',[id],'latest'))
  ok(keccak256(code)===runtimeHash,'proof')
- const [,owner]=decode('entries',record)
- ok(owner===from,'account')
+ ok(entryOf(id,record)?.owner===from,'account')
  const tx={to:address,value:'0x0',data:encode('safeTransferFrom',[from,to,BigInt(id)])}
  const probe={...tx,from}
  const [output,estimate]=await rpc(['eth_call',[probe,'latest']],['eth_estimateGas',[probe]])

@@ -1,5 +1,7 @@
 // No wallet extensions, external RPC calls or money. The browser requests are
 // intercepted before the local API; the smart-contract path runs in Anvil tests.
+import jsQR from 'jsqr'
+import sharp from 'sharp'
 import {stampPreview} from '../server/stamp-preview.js'
 import {chromium} from 'playwright'
 import {readFileSync} from 'node:fs'
@@ -25,6 +27,18 @@ try{
  const $=q=>page.locator('#'+q),tap=()=>$('next').tap(),wait=t=>$('next').getByText(t).or(page.getByRole('button',{name:t,exact:true})).first().waitFor()
  const calls=[],hash='0x'+'b'.repeat(64),wallet='0x'+'1'.repeat(40)
  let stage='deploy',balance='0',invalid=false
+ const postcard=async (button,url)=>{
+  const n=await page.evaluate(()=>window.confirmed.length)
+  await $(button).tap();await $('postcard').waitFor()
+  const grab=page.waitForEvent('download')
+  await $('download').tap()
+  const dl=await grab
+  const {data,info}=await sharp(await dl.path()).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  assert.deepEqual([info.width,info.height],[1200,1500])
+  assert.equal(jsQR(new Uint8ClampedArray(data),info.width,info.height)?.data,url)
+  assert.equal(await page.evaluate(()=>window.confirmed.length),n)
+  await $('dismiss').tap();await $('postcard').waitFor({state:'hidden'})
+ }
  const fixture=()=>{
   const deploy=stage==='deploy',gas=deploy?619214:96000
   return {stage,address:plan.address,factory:plan.factory,balance,price:'30000000000',gas,fee:String(BigInt(gas)*30000000000n),
@@ -91,6 +105,7 @@ try{
  assert.equal(await $('hash').textContent(),hash)
  assert.ok((await $('finish').getAttribute('href')).includes('tx='+hash))
  await snap('kub-end')
+ await postcard('proof-card','https://postwing.vercel.app/?express='+record.id)
  await page.reload();await $('proof').waitFor()
  assert.equal(await $('next').isVisible(),false)
  const kid='fm'+'d'.repeat(16)
@@ -138,6 +153,8 @@ try{
  assert.equal(await $('finish').getAttribute('href'),'/?merge=1')
  assert.equal(await $('address').textContent(),familyPlan.address)
  await snap('family-sealed')
+ const cardLink='https://postwing.vercel.app/kub.html?s='+digest.slice(2)
+ await postcard('proof-card',cardLink)
  const link=await $('view-stamp').getAttribute('href')
  assert.equal(link,'/kub.html?stamp='+digest)
  stage='register'
@@ -165,6 +182,12 @@ try{
   return r.fulfill({json:{mobile:{...fixture(),id:digest,address:familyPlan.address,from:wallet,to:friend,head:109,stage:'transfer',
    tx:{value:'0x0',to:familyPlan.address,data:encodeTransfer(changed?'0x'+'c'.repeat(40):friend)}}}})
  })
+ await page.goto(app.url+new URL(cardLink).pathname+new URL(cardLink).search+'&lang=en')
+ await wait('Connect wallet')
+ await $('stamp-zoom').tap()
+ assert.equal(await $('stamp-zoom').getAttribute('aria-expanded'),'true')
+ await $('stamp-zoom').tap()
+ await postcard('stamp-card-save',cardLink)
  await page.goto(app.url+link+'&to='+friend+'&lang=en')
  await wait('Connect wallet');await tap();await wait('Review transfer')
  assert.equal(await $('recipient').inputValue(),'')

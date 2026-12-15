@@ -231,8 +231,12 @@
 .ex-rank-card details p{margin:.65em 0}
 .ex-rank-card summary{cursor:pointer;color:#125583;padding:6px 0}
 .ex-division h2{justify-content:start;font:500 clamp(18px,4vw,22px)/1.3 var(--display);gap:8px;margin:3px 0 8px}
-.ex-division h2 span,.ex-division h2 small{font:800 14px/1.4 var(--text);color:#125451}
-.ex-division h2 span{padding:3px 9px;background:#c8f4e9;border-radius:8px}
+#ex-rank-list{display:contents}
+.ex-division h2 .ex-assist-tag,.ex-division h2 small{font:800 14px/1.4 var(--text);color:#125451}
+.ex-assist-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:#c8f4e9;border-radius:16px}
+.ex-assist-tag .face{width:34px;height:34px;margin:-7px 0 -7px -10px;background-color:#71dfc5;box-shadow:none;border:2px solid #125451;border-radius:50%;overflow:hidden}
+.ex-rank-stale{background:#ffe5ae;color:#613507;border-radius:10px;padding:7px}
+.ex-rank-meta .btn[aria-busy]{color:#46566e;opacity:1}
 .ex-division ol{list-style:none;padding:0;margin:0;border-radius:16px;border:2px solid #d2b27f;background:var(--paper);overflow:hidden}
 .ex-division li{display:grid;align-items:center;grid-template-columns:auto 1fr 1fr auto;gap:12px;padding:12px;font-variant-numeric:tabular-nums}
 .ex-division li+li{border-top:1px dashed #cfa66b}

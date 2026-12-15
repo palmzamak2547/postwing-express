@@ -24,10 +24,16 @@ test('the public exhibit uses the exact first token image and has no wallet flow
 test('KUB 96 creation and first mint match the compiled contract, lineage and public exhibit',
  {skip:process.env.POSTWING_MAINNET_READ!=='1'},async()=>{
  const {address,data,runtimeHash}=familyPlan
- const [before,code,deploy,receipt]=await read(
-  ['eth_getCode',[address,toHex(37893486)]],['eth_getCode',[address,toHex(37893487)]],
+ // Public KUB RPCs prune state. Pin the creation block via its header and
+ // canonical transaction, and compare the contract's current runtime hash.
+ const [header,code,deploy,receipt]=await read(
+  ['eth_getBlockByNumber',[toHex(37893487),false]],['eth_getCode',[address,'latest']],
   ['eth_getTransactionByHash',[creation]],['eth_getTransactionReceipt',[creation]])
- assert.equal(before,'0x')
+ assert.equal(header.hash,receipt.blockHash)
+ assert.equal(header.transactions[Number(receipt.transactionIndex)],creation)
+ assert.equal(deploy.hash,creation)
+ assert.equal(deploy.blockHash,header.hash)
+ assert.equal(receipt.transactionHash,creation)
  assert.equal(keccak256(code),runtimeHash)
  assert.equal(receipt.status,'0x1')
  assert.equal(Number(receipt.blockNumber),37893487)

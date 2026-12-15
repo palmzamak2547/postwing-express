@@ -6,11 +6,12 @@ const show=(id,yes=true)=>{el(id).hidden=!yes}
 const text=(id,value)=>{el(id).textContent=value}
 const factory='0x4e59b44847b379578588920cA78FbF26c0B4956C'
 const params=new URLSearchParams(location.search)
-const stamp=params.has('stamp')
+// The postcard QR omits 0x so the complete ID fits in a 5-L symbol.
+const stamp=params.has('stamp')||params.has('s')
 const family=params.has('family')&&!stamp
 const book=family||stamp?'0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676':'0x8435fe6A346811e63311682833e77eE8A8E81B9A'
 const sample='QXHAEQXDTMB8BCTA9J'
-const id=stamp?params.get('stamp'):family?params.get('family'):params.get('id')||sample
+const id=stamp?(params.get('stamp')??'0x'+params.get('s')):family?params.get('family'):params.get('id')||sample
 const relay=document.body.dataset.relay
 const addr=x=>typeof x==='string'&&/^0x[a-f0-9]{40}$/i.test(x)
 const hash=x=>typeof x==='string'&&/^0x[a-f0-9]{64}$/i.test(x)
@@ -22,7 +23,19 @@ const units=n=>{const x=BigInt(n);return Number(x)/1e18<.000001&&x>0n?'<0.000001
 const scan=h=>'https://kubscan.com/tx/'+h
 let wallet,from,view,pending,busy=false,timer,approved,relayWallet=false,kubProvider,revision=0
 const remembered='pw.kub.returning'
-let polls=0,triedRestore=false,stampView
+let polls=0,triedRestore=false,stampView,hybrid
+function cardAction(name,fields){
+ const node=el(name)
+ node.onclick=async()=>{
+  if(node.disabled||el('postcard').open)return
+  const title=node.textContent
+  node.disabled=true;node.textContent=t('กำลังวาด…','Drawing…')
+  try{const {postcard}=await import('./receipt-card.js');await postcard(fields);node.textContent=title}
+  catch{node.textContent=t('ลองอีกครั้ง','Try again')}
+  finally{node.disabled=false}
+ }
+ show(name)
+}
 const injected=()=>kubProvider||window.ethereum
 const android=/Android/i.test(navigator.userAgent)
 function remember(enabled){
@@ -161,6 +174,7 @@ async function restore(){
  finally{expired=true;clearTimeout(limit);if(provider&&wallet!==provider)provider.detach?.()}
 }
 async function connect(){
+ if(stamp&&!wallet&&!injected()?.request&&relay&&!triedRestore&&await restore())return refresh()
  msg(t('กำลังเชื่อมต่อกระเป๋า…','Connecting your wallet…'))
  const injection=injected()
  const useRelay=!injection?.request
@@ -213,9 +227,12 @@ function finish(r){
  valid(r?.confirmed&&r.address===book&&hash(r.txHash)&&r.kind===(stamp?'transfer':'register')&&r.confirmations>=3)
  if(stamp)valid(pending&&r.id===id&&r.from.toLowerCase()===pending.from&&r.to===pending.to)
  if(family){
-  valid(hash(r.child))
+  valid(hash(r.child)&&(!hybrid||hybrid.digest===r.child))
+  if(hybrid?.image)cardAction('proof-card',{id:r.child,image:hybrid.image})
   el('view-stamp').href=stampLink(r.child);show('view-stamp')
  }
+ if(!family&&!stamp)cardAction('proof-card',{id,score:r.score,block:r.blockNumber})
+ document.querySelector('.pass').classList.add('done')
  approved=true;store(null);clearTimeout(timer);progress('recorded')
  for(const name of ['next','release','pending','recovery','cost','options','details'])show(name,false)
  text('step',stamp?t('โอน NFT แล้ว','NFT sent'):family?t('สร้าง NFT แล้ว','NFT minted'):t('บันทึก ','Saved ')+r.score.toLocaleString('en-US')+t(' คะแนนแล้ว',' points'))
@@ -232,12 +249,13 @@ async function refresh(){
  msg(t('กำลังตรวจข้อมูลบน KUB','Checking KUB…'))
  view=null
  if(stamp){
-  if(!pending&&!wallet&&!injected()?.request&&relay&&!triedRestore)await restore()
+  // Public NFT views need no session or wallet SDK. Restore on an explicit tap.
   return stampView.refresh({pending,wallet,from,relayWallet,hasWallet:!!(injected()?.request||relay)})
  }
  const m=await read()
  text('ticket',family?t('แบบที่ ','Type ')+m.flight.variant+'   '+m.flight.share+'% + '+(100-m.flight.share)+'%':m.flight.score.toLocaleString('en-US')+t(' คะแนน  ดูผลการเล่น ↗',' points  View score ↗'))
  if(family){
+  hybrid=m.flight
   text('finder',m.flight.discoverer)
   if(/^data:image\/svg\+xml;base64,[a-z0-9+/]+=*$/i.test(m.flight.image)){
    el('preview-img').src=m.flight.image
@@ -375,6 +393,7 @@ async function init(){
   text('one',t('สร้างคอลเลกชัน','Collection'));text('two',t('สร้าง NFT','Mint NFT'));text('team',t('กลับเกม ›','Back to game ›'));text('finish',t('กลับสมุดสะสม','Back to hybrids'))
   el('team').href=el('ticket').href=document.querySelector('header a').href='/?merge=1'
   text('ticket',t('กลับไปผสมตัวละคร','Back to merge'))
+  text('two',t('สร้างแสตมป์','Mint stamp'))
   show('manual',false);show('copy',stamp);show('metamask',stamp)
   text('how',t('เปิดด้วยบัญชีและเบราว์เซอร์ที่ผสมตัวละครนี้','Open this page in the same browser and account you used to merge.'))
   text('purpose',t('KUB จะเผยแพร่รหัสพ่อแม่ ลูก แบบที่ได้ สัดส่วน และรหัสคนแรกที่พบแบบนี้อย่างถาวร เล่นได้ฟรีโดยไม่ต้องบันทึกลง KUB ถ้าส่งรายการอาจเสียค่าแก๊สแม้รายการล้มเหลว','Saving to KUB makes the parents’ IDs, hybrid ID, type, traits and first discoverer ID permanently public. Playing is free. Recording costs gas even if a transaction fails.'))
@@ -388,7 +407,7 @@ async function init(){
   show('ticket',false)
   text('how',t('เปิดลิงก์นี้ในเบราว์เซอร์ของกระเป๋าเพื่อโอน NFT','To send this NFT, open this link in your wallet browser.'))
   const {stampController}=await import('./stamp-view.js')
-  stampView=stampController({id,book,share,api,el,msg,show,text,valid,addr,hash,units,copy,run,button,refresh,connect,finish,waiting,sign,setView:m=>{view=m}})
+  stampView=stampController({id,book,share,cardAction,api,el,msg,show,text,valid,addr,hash,units,copy,run,button,refresh,connect,finish,waiting,sign,setView:m=>{view=m}})
  }
  el('copy').onclick=()=>copy('copy',share)
  el('copy-address').onclick=()=>copy('copy-address',book)
@@ -401,7 +420,7 @@ async function init(){
   const {receipt}=await api('register',{txHash,address:book})
   valid(receipt.confirmed,t('ยังยืนยันรายการจากรหัสนี้ไม่ได้','Could not verify this transaction yet.'));finish(receipt)
  })
- if(id!==sample&&relay&&!injected()?.request)void import('/kub-relay.js').catch(()=>{})
+ // Load the wallet adapter only for explicit connections and known returning sessions.
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clearTimeout(timer);return}
   polls=0

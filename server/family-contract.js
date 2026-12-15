@@ -52,21 +52,37 @@ export async function familyRegister(fields){
   return {data:call('register',[...names.map(k=>message[k]),signature]),digest:hashTypedData(typed)}
 }
 
-export async function familyEntry(fields){
-  const f=fieldsOf(fields)
+// Same lineage bounds as the issuer. A missing stamp is encoded as eight
+// zero words. Reject inconsistent owner/recipient states before rendering.
+export function decodeFamilyEntry(child,data){
+  ok(typeof data==='string'&&/^0x[0-9a-f]{512}$/i.test(data))
+  const [record,owner]=decode('entries',data)
+  if(owner===zeroAddress){
+    ok(/^0x0+$/.test(data))
+    return null
+  }
+  fieldsOf({...record,child},true)
+  return {...record,owner}
+}
+
+function entryQueries(f){
   const query=(fn,args)=>['eth_call',[{to:address,data:call(fn,args)},'latest']]
-  const [code,entry,founder]=await read(['eth_getCode',[address,'latest']],
-    query('entries',[f.child]),query('first',[f.recipe,f.variant]))
+  return [['eth_getCode',[address,'latest']],query('entries',[f.child]),query('first',[f.recipe,f.variant])]
+}
+
+function verifiedEntry(f,[code,entry,founder]){
   ok(keccak256(code)===book.runtimeHash)
   const first=decode('first',founder)
   ok(first===ZERO||first===f.discoverer)
-  const [record,owner]=decode('entries',entry)
-  const {recipient,discoverer}=record
-  const recorded=discoverer!==ZERO
-  ok((owner!==zeroAddress)===recorded&&(recipient!==zeroAddress)===recorded)
-  if(recorded)ok(lineage.every(k=>k==='child'||record[k]===f[k])&&first===discoverer&&
-    (!f.recipient||recipient===f.recipient))
-  return {recorded,first:first===ZERO?null:first,owner:recorded?owner:null,recipient:recorded?recipient:null}
+  const record=decodeFamilyEntry(f.child,entry)
+  if(record)ok(lineage.every(k=>k==='child'||record[k]===f[k])&&first===record.discoverer&&
+    (!f.recipient||record.recipient===f.recipient))
+  return {recorded:!!record,first:first===ZERO?null:first,owner:record?.owner??null,recipient:record?.recipient??null}
+}
+
+export async function familyEntry(fields){
+  const f=fieldsOf(fields)
+  return verifiedEntry(f,await read(...entryQueries(f)))
 }
 
 function quantity(hex){
@@ -114,8 +130,8 @@ export async function verifyFamilyTx(input){
     ok(event.eventName==='Registered'&&lineage.every(k=>event.args[k]===f[k])&&
       event.args.firstDiscoverer===f.discoverer&&(!f.recipient||recipient===f.recipient)&&
       mint.topics[2]===padHex(recipient.toLowerCase()))
-    const [[block],entry]=await Promise.all([
-      read(['eth_getBlockByNumber',[tx.blockNumber,false]]),familyEntry({...f,recipient})])
+    const [block,...values]=await read(['eth_getBlockByNumber',[tx.blockNumber,false]],...entryQueries(f))
+    const entry=verifiedEntry({...f,recipient},values)
     ok(block?.hash===tx.blockHash&&block.number===tx.blockNumber&&block.transactions[index]===txHash&&entry.recorded)
     return result('confirmed',{blockNumber,confirmations,first:entry.first,child:f.child,recipient,owner:entry.owner})
   }catch(e){return result(e.message==='mobile'?'offline':'invalid')}

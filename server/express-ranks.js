@@ -15,6 +15,8 @@ const venue='2026-12-15'
 const {address}=plan
 const registered=toEventSelector(book.abi.find(x=>x.name==='Registered'))
 const selector=toFunctionSelector(book.abi.find(x=>x.name==='register')).slice(2)
+const venueRun=keccak256(toHex(eventScore.id))
+const pinned=({log,args})=>log.transactionHash===eventScore.txHash&&args.digest===eventScore.digest&&args.runHash===venueRun
 const requireMatch=ok=>{if(!ok)throw Error('proof')}
 const quantity=x=>{
  requireMatch(typeof x==='string'&&/^0x(0|[1-9a-f][0-9a-f]*)$/.test(x)&&Number.isSafeInteger(+x))
@@ -61,7 +63,9 @@ function candidate(tx,hash,runHash){
 }
 
 async function verifiedRow({log,args},tx,anchor,retrieve,replayMatches){
- const txHash=log.transactionHash,id=candidate(tx,txHash,args.runHash)
+ // The public venue ID needs no discovery call. verifyMobileTx still reads
+ // the transaction, receipt, contract and canonical header for every flight.
+ const txHash=log.transactionHash,id=pinned({log,args})?eventScore.id:candidate(tx,txHash,args.runHash)
  if(!id)return null
  let ticket,root
  try{
@@ -83,7 +87,10 @@ async function verifiedRow({log,args},tx,anchor,retrieve,replayMatches){
   receipt.digest===args.digest&&receipt.score===args.score&&receipt.from===args.submitter&&receipt.holder===args.holder)
  if(id===eventScore.id)requireMatch(txHash===eventScore.txHash&&receipt.blockNumber===eventScore.blockNumber&&
   args.digest===eventScore.digest&&args.score===eventScore.score)
- return {id,root,txHash,leg:replay.leg,course:replay.course,guided:replay.guided,
+ // Express v1 assigns couriers 4..11 by the last transfer byte. Only show
+ // the portrait when the verified replay actually used this helper.
+ const helper=replay.assisted?4+parseInt(record.usdt.transfer.tx.slice(-2),16)%8:null
+ return {id,root,txHash,helper,leg:replay.leg,course:replay.course,guided:replay.guided,
   assisted:replay.assisted,score:args.score,ticks:replay.result.ticks}
 }
 
@@ -118,13 +125,13 @@ function entries(logs,from,to,anchor,after){
 }
 
 async function update(day,archive,retrieve,replayMatches,deadline){
- const key='ranks.v1.'+day+(archive?'.archive':'')
+ const key='ranks.v2.'+day+(archive?'.archive':'')
  const previous=await cacheGet(key)
  if(previous?.complete&&Date.now()-previous.checked<30000)return previous
- const anchor=await mainAnchor(day)
+ const [anchor,[height,code,checkpoint]]=await Promise.all([
+  mainAnchor(day),read(['eth_blockNumber'],['eth_getCode',[address,'latest']],...previous?[block(previous.through)]:[])
+ ])
  requireMatch(anchor?.day===day&&address===eventScore.address)
- const [height,code,checkpoint]=await read(['eth_blockNumber'],['eth_getCode',[address,'latest']],
-  ...previous?[block(previous.through)]:[])
  const confirmed=quantity(height)-2
  requireMatch(confirmed>=eventScore.blockNumber&&keccak256(code)===book.runtimeHash)
  // If the last indexed block is no longer canonical, rebuild from the route.
@@ -137,16 +144,20 @@ async function update(day,archive,retrieve,replayMatches,deadline){
  const ranges=[]
  for(let n=from;n<=to;n+=perPage)ranges.push([n,Math.min(to,n+perPage-1)])
  deadline.throwIfAborted()
- const replies=await read(...ranges.map(([a,b])=>['eth_getLogs',[{address,topics:[registered],fromBlock:toHex(a),toBlock:toHex(b)}]]))
+ const [end,...replies]=await read(block(to),...ranges.map(([a,b])=>['eth_getLogs',[{address,topics:[registered],fromBlock:toHex(a),toBlock:toHex(b)}]]))
  const pending=replies.flatMap((logs,i)=>entries(logs,...ranges[i],anchor,i===0?saved?.after??-1:-1))
   .sort((a,b)=>a.n-b.n||a.idx-b.idx)
  const batch=pending.slice(0,perRequest),next=pending[perRequest]
  const through=next?next.n-1:to
  const last=batch.at(-1),after=next&&last.n===next.n?last.idx:-1
  deadline.throwIfAborted()
- const [header,...txs]=await read(block(through),...batch.map(({log})=>['eth_getTransactionByHash',[log.transactionHash]]))
+ const unknown=batch.filter(item=>!pinned(item))
+ const queries=unknown.map(({log})=>['eth_getTransactionByHash',[log.transactionHash]])
+ if(through!==to)queries.push(block(through))
+ const txs=queries.length?await read(...queries):[]
+ const header=through===to?end:txs.pop()
  requireMatch(quantity(header.number)===through&&HASH.test(header.hash))
- const checked=await Promise.all(batch.map((item,i)=>verifiedRow(item,txs[i],anchor,retrieve,replayMatches)))
+ const checked=await Promise.all(batch.map(item=>verifiedRow(item,txs[unknown.indexOf(item)],anchor,retrieve,replayMatches)))
  const rows=rankFlights([...(saved?.rows||[]),...checked.filter(Boolean)])
  const eventSeen=saved?.eventSeen||checked.some(row=>row?.id===eventScore.id)
  if(day===venue&&through>=eventScore.blockNumber)requireMatch(eventSeen)

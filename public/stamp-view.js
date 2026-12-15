@@ -7,6 +7,8 @@ export function stampController(ui){
   refresh,connect,finish,waiting,sign,setView}=ui
  const word=x=>x.toLowerCase().slice(2).padStart(64,'0')
  el('stamp-link').onclick=()=>copy('stamp-link',share)
+ const zoom=el('stamp-zoom')
+ zoom.onclick=()=>zoom.setAttribute('aria-expanded',zoom.getAttribute('aria-expanded')!=='true')
  el('stamp-scan').href='https://kubscan.com/address/'+book
  el('change-recipient').onclick=()=>run(refresh)
  async function quote(from,to){
@@ -33,7 +35,8 @@ export function stampController(ui){
   valid(data?.id===id&&data.address===book&&addr(data.owner)&&addr(data.recipient)&&
    hash(data.left)&&hash(data.right)&&hash(data.discoverer)&&
    /^data:image\/svg\+xml;base64,[a-z0-9+/]+=*$/i.test(data.image))
-  el('stamp-image').src=data.image
+  if(el('stamp-image').getAttribute('src')!==data.image)el('stamp-image').src=data.image
+  ui.cardAction('stamp-card-save',{id,image:data.image})
   el('stamp-image').alt='POSTWING #'+id.slice(2,10).toUpperCase()
   text('stamp-type',t('แบบที่ ','Type ')+data.variant)
   text('stamp-shares',data.share+'% + '+(100-data.share)+'%')
@@ -59,7 +62,7 @@ export function stampController(ui){
   card(stamp)
   text('step',t('ส่ง NFT ให้เพื่อน','Send NFT to a friend'))
   if(!wallet){
-   msg(t('เจ้าของ NFT เท่านั้นที่โอนได้','Connect the wallet that owns this NFT.'))
+   msg(t('หากต้องการโอน ให้เชื่อมกระเป๋าที่ถือแสตมป์','To send this stamp, connect its owner’s wallet.'))
    if(hasWallet)button(t('เชื่อมกระเป๋า','Connect wallet'),connect)
    else show('options')
    return

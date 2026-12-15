@@ -28,12 +28,43 @@ h2{margin:0 0 12px;line-height:1.4}
 #preview[aria-expanded="true"]{float:none;width:100%;max-width:330px;margin:0 auto 16px;cursor:zoom-out}
 #cost,#message,#view-stamp{clear:both}
 #nft-note{font-size:14px;color:#365370;line-height:1.55}
-#stamp-card{display:grid;grid-template-columns:minmax(110px,46%) 1fr;gap:14px;align-items:center}
-#stamp-card img{display:block;width:100%;filter:drop-shadow(0 4px 3px #16324a24)}
+#stamp-card{display:grid;grid-template-columns:minmax(110px,51%) 1fr;gap:13px;align-items:center;margin:6px 0 18px}
+#stamp-zoom{padding:0;min-height:0;background:none;border:0;box-shadow:none;cursor:zoom-in;margin:0}
+#stamp-card img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 3px #16324a30);transform:rotate(-4deg)}
+#stamp-zoom[aria-expanded=true]{grid-column:1/-1;cursor:zoom-out}
+#stamp-zoom[aria-expanded=true] img{transform:none}
+#stamp-zoom[aria-expanded=true]+div{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center}
+#stamp-card-save,#stamp-link{font-size:14px;padding:7px 3px;margin:3px 0}
+#stamp-facts{min-width:0}
+#stamp-facts button{overflow-wrap:normal}
+#stamp-data{margin-top:0;border-bottom:1px dashed #9dacc4;padding:11px 0}
+#stamp-data[open] summary{margin-bottom:14px}
+#proof .receipt-tools{margin:10px 0}
+.receipt-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#proof #scan{min-height:44px;display:grid;align-items:center}
+#proof #raw{margin:3px 0}
+#proof #raw summary{font-weight:750;cursor:pointer}
+#proof #finish{margin:0}
+#postcard{border:3px solid #132a46;border-radius:20px;padding:7px 14px 14px;width:min(94vw,450px);max-height:96svh;background:#fffdf1;color:#142c4b;box-shadow:0 6px #132a46}
+#postcard::backdrop{background:#031831c9}
+#postcard img{display:block;width:100%;max-height:63svh;object-fit:contain;margin:8px auto 12px}
+#postcard .primary,#send-card{flex:1;width:auto;min-width:98px}
+#postcard #dismiss{padding:7px 12px;font-size:15px}
+#message:empty{display:none}
+.pass.done ol,.pass.done #nft-note{display:none}
+.pass.done #step{font-size:clamp(22px,6vw,28px)}
+.pass.done #message{color:#046555;background:#dff6e8;font-size:14px}
+.pass.done .inside{padding-top:18px}
+#proof-card{font-size:15px}
+@media(prefers-reduced-motion:no-preference){
+ #stamp-card:not([hidden]) img,.pass.done #preview,.pass.done #step{animation:land .28s ease-out}
+ @keyframes land{from{opacity:.3;translate:0 -6px}}
+}
 #stamp-facts{display:grid;gap:4px}
 #stamp-facts b{font:600 23px/1.2 Post,Note,sans-serif}
 #stamp-facts span{font-weight:750;color:#315b7b}
-#stamp-link{font-size:14px;padding:8px}
+#stamp-card-save:disabled{opacity:.7}
+#stamp-link{color:#143a57}
 #stamp-data summary{cursor:pointer;font-weight:800}
 #stamp-data code,#destination{font-size:14px;word-break:break-all;text-wrap:balance}
 #recipient-review{padding:4px 14px 1px;background:#fff0ce;border:2px solid #cc9139;border-radius:13px;margin:12px 0}

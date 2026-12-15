@@ -38,7 +38,7 @@ async function fixture(t){
  const state={time:Date.parse('2026-12-15T23:59:45+07:00'),head:blockNumber+5,ranges:[],calls:0,
   rows:[await evidence(original,blockNumber,txHash),await evidence(witness,blockNumber+1,headerHash(3))]}
  t.mock.method(Date,'now',()=>state.time)
- await cacheSet('ranks.v1.'+kub.day,null,60)
+ await cacheSet('ranks.v2.'+kub.day,null,60)
  await cacheSet('relay.v1.'+witness.record.id,witness,3600)
  t.mock.method(globalThis,'fetch',async(url,{body})=>{
   assert.match(url,/^https:\/\/rpc\.(bit)?kubchain\.io$/)
@@ -88,7 +88,7 @@ test('public daily ranks verify registrations, collapse an endorsed replay and e
  assert.equal(r.status,'ready')
  assert.equal(r.through,s.head-2)
  assert.equal(r.missing,0)
- assert.deepEqual(r.rows,[{id:eventScore.id,txHash,leg:0,guided:true,assisted:true,score:2902,
+ assert.deepEqual(r.rows,[{id:eventScore.id,txHash,helper:9,leg:0,guided:true,assisted:true,score:2902,
   course:original.record.replay.course,ticks:532,rank:1}])
  assert.equal(s.ranges.length,4)
  assert.ok(s.ranges.every(([a,b],i)=>b-a<5000&&a===(i?s.ranges[i-1][1]+1:kub.number)))
@@ -99,6 +99,8 @@ test('public daily ranks verify registrations, collapse an endorsed replay and e
  s.time+=31000
  s.head+=8
  const next=await request(kub.day)
+ // No registrations since the previous head. The header travels with getLogs.
+ assert.equal(s.calls-before,2)
  assert.equal(next.today,'2026-12-16')
  assert.deepEqual(next.rows,r.rows)
  assert.deepEqual(s.ranges.at(-1),[r.through+1,s.head-2])

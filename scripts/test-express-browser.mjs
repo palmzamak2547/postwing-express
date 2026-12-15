@@ -137,15 +137,17 @@ try{
  // Keep browser QA offline from KUB. The API tests verify the signed row,
  // paging, root resolution and receipt. Exercise the route and real taps here.
  stalled=false
- let available=false
+ let available=false,holdRank,rankRequests=0,partial=false
  const venue=ticket.record.kub.day
  const {leg,course,guided,assisted,result}=ticket.record.replay
- const row={leg,course,guided,assisted,ticks:result.ticks,rank:1,
+ const row={leg,course,guided,assisted,helper:9,ticks:result.ticks,rank:1,
   id:ticket.record.id,score:result.score,txHash:eventScore.txHash}
- await page.route('**/api/post',route=>{
+ await page.route('**/api/post',async route=>{
   const {op,day=venue}=route.request().postDataJSON()
   if(op!=='express-ranks')return route.fallback()
-  const ranks={day,venue,today:'2026-12-16',status:available?'ready':'unavailable',
+  rankRequests++
+  if(holdRank)await holdRank
+  const ranks={day,venue,today:'2026-12-16',status:available?partial?'partial':'ready':'unavailable',
    through:eventScore.blockNumber,rows:day===venue?[row]:[]}
   return route.fulfill({json:{ranks}})
  })
@@ -162,6 +164,30 @@ try{
  assert.match(await page.locator('.ex-division').innerText(),/2,902/)
  assert.equal(await page.locator('.ex-division .ex-jump').getAttribute('href'),'https://kubscan.com/tx/'+eventScore.txHash)
  assert.ok(await page.locator('.ex-rank-card').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+ assert.equal(await page.locator('.ex-assist-tag .face').count(),1)
+ const before=rankRequests
+ let resume
+ holdRank=new Promise(resolve=>{resume=resolve})
+ available=false
+ await tap('ex-ranks-refresh')
+ await page.locator('.ex-rank-meta button[aria-busy=true]').waitFor()
+ assert.match(await page.locator('.ex-division').innerText(),/2,902/)
+ await tap('language:th')
+ assert.match(await page.locator('.ex-division').innerText(),/2,902/)
+ resume()
+ await page.getByText('อัปเดตไม่ได้ แสดงอันดับที่ตรวจไว้ก่อนหน้า').waitFor()
+ assert.equal(rankRequests,before+1)
+ assert.match(await page.locator('.ex-division').innerText(),/2,902/)
+ assert.ok(await page.locator('.ex-rank-card').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+ available=true
+ partial=true
+ await tap('language:en')
+ await tap('ex-ranks-refresh')
+ await page.getByText('Check more',{exact:true}).waitFor()
+ partial=false
+ await tap('ex-ranks-refresh')
+ await page.getByText('Refresh',{exact:true}).waitFor()
+ assert.equal(await page.locator('.ex-rank-stale').count(),0)
  await tap('ex-ranks-leg:1')
  await page.getByText('No ranked flights yet').waitFor()
  await tap('ex-ranks-leg:0')

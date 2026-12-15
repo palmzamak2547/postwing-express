@@ -43,6 +43,12 @@
 
 [ดูสถานะและเจ้าของปัจจุบัน](https://postwing.vercel.app/kub.html?stamp=0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243) หน้านี้มีขั้นตอนส่งต่อสำหรับเจ้าของเท่านั้น เก็บลิงก์สั้น [หน้าแสตมป์](https://postwing.vercel.app/stamp.html) ไว้ใช้ตอนเดโมเพื่อเปิดดูได้โดยไม่ต้องเรียก RPC หรือเข้าแอปกระเป๋า
 
+## เก็บรูปไว้ส่งให้เพื่อน
+
+[เปิดแสตมป์ดวงแรก](https://postwing.vercel.app/stamp.html) โดยไม่เชื่อมกระเป๋า หรือเปิด[หน้าแสตมป์ที่ตรวจเจ้าของ](https://postwing.vercel.app/kub.html?stamp=0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243) แล้วแตะ **Get postcard** เพื่อบันทึกรูปลงมือถือ [คะแนนรอบเวที](https://postwing.vercel.app/kub.html) ทำโปสการ์ดได้ด้วย QR ในรูปใช้รหัสแสตมป์หรือรหัสเที่ยวบินเท่านั้น ไม่มีที่อยู่ผู้รับหรือรหัสเข้าเกม
+
+หน้าแสตมป์จะแสดงภาพเมื่อเซิร์ฟเวอร์ตรวจโค้ดและอ่านเจ้าของที่บล็อกยืนยันแล้ว หากมีปัญหาให้รอแล้วตรวจอีกครั้ง ขั้นการส่งต่อจะตรวจเจ้าของกับค่าธรรมเนียมใหม่ก่อนเซ็น รูปโปสการ์ดเป็นของที่ระลึก การบันทึกรูปหรือให้ผู้อื่นสแกนไม่เปลี่ยนผู้ถือ
+
 ## จุดต่อยอด
 
 | งาน | ไฟล์ |
@@ -51,7 +57,7 @@
 | ตัวตนและการผสม | [merge.js ฝั่งเซิร์ฟเวอร์](../server/merge.js) กับ [คำสั่ง](../api/post.js) |
 | ตรวจผู้ค้นพบและออกใบเซ็น | [family-api.js](../server/family-api.js) กับ [family-contract.js](../server/family-contract.js) |
 | ขั้นตอนผู้เล่นและการตรวจธุรกรรม | [kub.js](../public/kub.js) [mobile-plan.js](../server/mobile-plan.js) [express-book.js](../server/express-book.js) |
-| ภาพและการโอน | [ภาพก่อนเซ็น](../server/stamp-preview.js) [ตรวจผู้ถือและการโอน](../server/stamp-api.js) [หน้าส่งแสตมป์](../public/stamp-view.js) |
+| ภาพและการโอน | [ภาพก่อนเซ็น](../public/js/stamp-preview.js) [โปสการ์ด](../public/receipt-card.js) [QR](../public/qr.js) [ตรวจผู้ถือและการโอน](../server/stamp-api.js) [หน้าส่งแสตมป์](../public/stamp-view.js) |
 | สมุดส่วนรวมและอันดับ | [การค้นพบ](../server/discovery.js) [จัดอันดับ](../server/express-ranks.js) |
 | การเปิดแอปกระเป๋า | [kub-relay.js](../scripts/kub-relay.js) กับ [release.mjs](../scripts/release.mjs) |
 

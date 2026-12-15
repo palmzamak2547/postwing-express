@@ -74,7 +74,21 @@ on('ex-ranks',()=>{
 on('ex-ranks-back',()=>go(...(S.args[0].back||['express'])))
 on('ex-ranks-leg',n=>go('ex-ranks',{...S.args[0],leg:+n}))
 on('ex-ranks-play',()=>go('express',null,S.args[0].leg))
-on('ex-ranks-refresh',()=>go('ex-ranks',{...S.args[0],ranks:null}))
+const rankRequests=new Map()
+function fetchRanks(day){
+ if(!rankRequests.has(day)){
+  const fetch=request({op:'express-ranks',day},10500).then(p=>p.ranks).catch(()=>null).finally(()=>rankRequests.delete(day))
+  rankRequests.set(day,fetch)
+ }
+ return rankRequests.get(day)
+}
+on('ex-ranks-refresh',()=>{
+ const state=S.args[0]
+ if(!state.ranks?.rows)return go('ex-ranks',{...state,ranks:null})
+ state.refreshing=true
+ state.stale=false
+ updateRanks(state)
+})
 
 const rankDate=day=>new Intl.DateTimeFormat(t('th-TH','en-GB'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(new Date(day))
 function rankDates({today,venue,day}){
@@ -88,10 +102,10 @@ function rankDates({today,venue,day}){
  </select>`
 }
 function rankGroup(rows,showCourse){
- const {guided,assisted,course}=rows[0]
+ const {guided,assisted,course,helper}=rows[0]
  return html`<section class="ex-division">
  <h2>${guided?t('มีคำแนะนำ','With tips'):t('เล่นอิสระ','Free play')}
- <span>${assisted?t('ใช้ตัวช่วย','Assist'):t('ไม่ใช้ตัวช่วย','No assist')}</span>
+ <span class="ex-assist-tag">${assisted&&Number.isInteger(helper)?avatar(helper,'dispatch',false):''}${assisted?t('ใช้ตัวช่วย','Assist'):t('ไม่ใช้ตัวช่วย','No assist')}</span>
  ${showCourse?html`<small>${t('ด่าน','Course')} ${esc(course.slice(2,8))}</small>`:''}</h2>
  <ol>${rows.map(({id,score,ticks,rank,txHash})=>html`<li>
  <b class="ex-place">#${rank}</b>
@@ -102,7 +116,7 @@ function rankGroup(rows,showCourse){
  ${button('go:express:'+id,t('ท้าแข่ง','Race'),'gold','play')}
  </li>`).join('')}</ol></section>`
 }
-function rankList(ranks,leg){
+function rankList({ranks,leg,refreshing,stale}){
  if(!ranks||ranks.status==='unavailable')return html`<div class="ex-empty" role="status">
  <h2>${t('ยังตรวจอันดับบน KUB ไม่ได้','KUB ranks unavailable')}</h2>
  <p>${t('ลองใหม่อีกครั้ง หรือเล่นด่านวันนี้ได้เลย','Retry in a moment or play today’s stage.')}</p>
@@ -120,8 +134,25 @@ function rankList(ranks,leg){
  ${ranks.day===ranks.today?html`<p>${t('เล่นให้ชนะแล้วบันทึกคะแนนบน KUB เพื่อขึ้นอันดับ มีค่าแก๊ส','Win a flight and save it on KUB to enter. Gas applies.')}</p>`:''}</div>`:''}
  ${partial?html`<p class="ex-fine" role="status">${t('ยังตรวจคะแนนไม่ครบ อันดับอาจเปลี่ยนได้','More blocks to check. Ranks may change.')}</p>`:''}
  ${ranks.missing?html`<p class="ex-fine">${t('ไม่นับเที่ยวที่ตรวจรีเพลย์ไม่ได้ ','Unverified replays excluded ')}(${ranks.missing})</p>`:''}
+ ${stale?html`<p class="ex-fine ex-rank-stale" role="status">${t('อัปเดตไม่ได้ แสดงอันดับที่ตรวจไว้ก่อนหน้า','Update failed. Showing the last verified ranks.')}</p>`:''}
  <div class="ex-rank-meta"><span>${t('ตรวจถึงบล็อก ','Checked through block ')}${ranks.through}</span>
- ${button('ex-ranks-refresh',partial?t('ตรวจต่อ','Check more'):t('รีเฟรช','Refresh'),'','replay')}</div>`
+ ${button('ex-ranks-refresh',refreshing?t('กำลังตรวจ…','Checking…'):stale?t('ลองอีกครั้ง','Retry'):partial?t('ตรวจต่อ','Check more'):t('รีเฟรช','Refresh'),'','replay',refreshing?'disabled aria-busy="true"':'')}</div>`
+}
+function updateRanks(state){
+ const list=$('ex-rank-list')
+ list.innerHTML=rankList(state)
+ if(!state.refreshing)return
+ fetchRanks(state.day).then(result=>{
+  if(!list.isConnected)return
+  state.refreshing=false
+  state.stale=!result?.rows||result.day!==state.day||result.status==='unavailable'
+  if(!state.stale){
+   const rollover=state.ranks.today!==result.today
+   state.ranks=result
+   if(rollover)return go('ex-ranks',state)
+  }
+  list.innerHTML=rankList(state)
+ })
 }
 view('ex-ranks',state=>{
  const {leg,ranks}=state
@@ -129,7 +160,7 @@ view('ex-ranks',state=>{
   frame(html`<div class="ex-loading" role="status">${avatar(0,'dispatch')}<h2>${t('กำลังตรวจอันดับบน KUB…','Checking KUB scores…')}</h2>
   ${button('ex-ranks-play',t('เล่นด่านวันนี้','Play today’s stage'),'gold','play')}</div>`,'ex-ranks-back')
   const el=document.querySelector('.ex-loading')
-  request({op:'express-ranks',day:state.day},10500).then(packet=>packet.ranks).catch(()=>null).then(result=>{
+  fetchRanks(state.day).then(result=>{
    if(!el.isConnected)return
    go('ex-ranks',{...state,day:result?.day??state.day,ranks:result||{status:'unavailable'}})
   })
@@ -146,14 +177,15 @@ view('ex-ranks',state=>{
  ${ranks.day?html`<div class="ex-rank-date">${rankDates(ranks)}<span>${t('เวลาไทย','Bangkok time')}</span></div>`:''}
  <div class="ex-legs">${[t('ขาไป','Outbound'),t('ขากลับ','Return')].map((name,i)=>html`<button data-do="ex-ranks-leg:${i}" aria-pressed="${leg===i}">${name}</button>`).join('')}</div>
  ${ranks.archive?html`<p class="ex-fine">${t('ย้อนหลังเฉพาะเที่ยววันงานที่เก็บใบคะแนนไว้','Archive of the event flight with a preserved ticket.')}</p>`:''}
- ${rankList(ranks,leg)}
+ <div id="ex-rank-list"></div>
  ${button('ex-ranks-play',t('เล่นด่านวันนี้','Play today’s stage'),'gold','play')}
  <details><summary>${t('วิธีจัดอันดับ','How ranking works')}</summary>
  <p>${t('จัด 10 อันดับแรกตามคะแนนของแต่ละด่าน แยกขา การเล่นตามคำแนะนำ และการใช้ตัวช่วย คะแนนเท่ากันดูเวลาในเกมที่สั้นกว่า','Top 10 per course by score, then fastest game time. Each leg, tips mode and Assist choice ranks separately.')}</p>
  <p>${t('ใช้วันที่ของด่านตามเวลาไทย นับเที่ยวเดียวแม้มีหลายตรา ผู้บันทึกอาจไม่ใช่คนเล่น ไม่มีรางวัล','We use the route date in Bangkok. Each flight counts once, including all seals. Anyone can submit a score. No prizes.')}</p>
  <p>${t('รอ 3 การยืนยันบน KUB อัปเดตทุก 30 วินาทีเมื่อเปิดดู','Scores need 3 confirmations on KUB. Refresh after 30 seconds for new flights.')}</p></details>
  </div></article>`,'ex-ranks-back')
- $('ex-rank-day')?.addEventListener('change',e=>go('ex-ranks',{...state,day:e.target.value,ranks:null}))
+ updateRanks(state)
+ $('ex-rank-day')?.addEventListener('change',e=>go('ex-ranks',{...state,day:e.target.value,ranks:null,refreshing:false,stale:false}))
 })
 on('ex-refresh',()=>{validUntil=0;go('express')})
 const pair=(n,what,id,source,helper)=>html`<button class="ex-stop ex-s${n}" data-do="ex-info:${n}"><i>${helper?avatar(helper,'dispatch',false):n===1?icon('kub'):n===2?'<svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M6 5H29L25 10H2ZM2 13H25L29 18H6ZM6 21H29L25 26H2Z"/></svg>':icon('helper')}</i>

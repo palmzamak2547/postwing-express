@@ -4,6 +4,7 @@ import {faceOf,header,unitLabel} from './shell.js'
 import {defaultPair,isMergeId,MERGE_LIMIT} from './merge.js'
 import {connected,initNetwork,sync,transact,sessionRequest,inQueue} from './net.js'
 import {dayNumber} from './events.js'
+import {stampPreview} from './stamp-preview.js'
 
 function pair(){
  const ids=defaultPair(S.p,idOf(S.args[0]),idOf(S.args[1]))
@@ -19,6 +20,23 @@ const parentsText=r=>r.parents.map((key,i)=>(key===r.guest?.id?tr(r.guest.name):
 
 const validHash=value=>typeof value==='string'&&/^0x[a-f0-9]{64}$/i.test(value)
 const hasFamily=r=>[r.left,r.right,r.child].every(validHash)
+// Only this full, public token ID has an embedded, verified mint exhibit.
+// A matching type, discovery credit or visible prefix proves no mint.
+const firstToken='0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243'
+const firstCollectible=()=>html`<a href="/stamp.html" target="_blank" rel="noopener" class="first-collectible">
+ <img src="/art/first-stamp.svg" width="80" height="80" alt="">
+ <span><small>KUB MAINNET</small><b>${t('แสตมป์ NFT ดวงแรก','The first NFT stamp')}</b>
+ <span>${t('ดูภาพบนเชน','View on-chain art')} ↗</span></span></a>`
+function familyArt(r){
+ if(S.judge||!r.recipe||!hasFamily(r))return ''
+ if(r.child===firstToken)return firstCollectible()
+ if(!stampTypes.includes(r.variant)||!Number.isInteger(r.share)||r.share<30||r.share>70)return ''
+ return html`<details class="merge-art">
+  <summary><img src="${stampPreview(r)}" width="80" height="80" alt="${typeName(r.variant)}">
+   <span><b>${t('ตัวอย่างแสตมป์ NFT','NFT stamp preview')}</b><small>${t('สร้างบน KUB มีค่าแก๊ส','Minting on KUB costs gas.')}</small></span>
+   ${icon('next')}</summary>
+ </details>`
+}
 const familyButton=id=>button('family-ids:'+id,t('ดูรหัสพ่อแม่และลูก','Family IDs'),'trim family-key','ticket')
 const hashLine=(hash,number='')=>html`<code id="courier-hash${number}" class="selectable courier-hash">${esc(hash)}</code>`
 on('courier-id',async key=>{
@@ -217,22 +235,21 @@ async function openBook(){
    if(!ready&&connected())go('merge',...S.args)
    if(!rows){
      dialog(title,html`<div class="discovery-empty">
-      ${letter()}<h3>${t('ประเดิมหน้าแรกกันเลย','Leave the first stamp')}</h3>
-      <p>${t('ลองผสมตัวละครสองตัว สมุดนี้จะลงรหัสคนแรกที่พบลูกผสมแต่ละแบบของคู่นั้น','Merge two couriers to start the book. Each stamp shows the code of the first player to find that type for a pair.')}</p>
+      ${firstCollectible()}<h3>${t('ประเดิมหน้าแรกกันเลย','Make the first discovery')}</h3>
+      <p>${t('ลองผสมตัวละครสองตัว สมุดนี้จะลงรหัสคนแรกที่พบลูกผสมแต่ละแบบของคู่นั้น','Merge two couriers to start the book. First finds appear here for free.')}</p>
       ${button('close',t('ไปเลือกคู่','Choose a pair'),'gold','sparkle')}
      </div>`)
      return
    }
-   dialog(title,html`<div class="discovery-guide">
+   dialog(title,html`${firstCollectible()}<div class="discovery-guide">
     <h3>${discoveries.length===100?t('100 รายการล่าสุด','Latest 100 finds'):t('การค้นพบล่าสุด','Latest finds')}</h3>
-    <p>${t('แต่ละคู่สายพันธุ์มีรหัสกำกับ มงกุฎบอกว่าใครพบแบบนั้นคนแรก แตะรูปลูกผสมของคุณเพื่อดูพ่อแม่','The crown marks the first player to find each type for a species pair. Tap your hybrids to see their parents.')}</p>
-     <a href="/stamp.html" class="first-collectible"><img src="/art/first-stamp.svg" alt="">${t('ดูแสตมป์ NFT ดวงแรก','See the first NFT stamp')} ${icon('next')}</a>
+    <p>${t('มงกุฎบอกว่าใครพบแบบนั้นของแต่ละคู่ก่อน แตะรูปลูกผสมของคุณเพื่อดูแสตมป์','The crown marks the first find for each pair and type. Tap your hybrid to see the stamp.')}</p>
    </div><ol class="discovery-list">${rows}</ol>`)
  }catch(e){
    if(!loading.isConnected)return
    const note=e.message==='rate'?t('พักสักครู่แล้วลองใหม่อีกครั้ง','Give the book a moment, then try again.'):
     t('เปิดสมุดส่วนรวมไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วเปิดอีกครั้ง','Couldn’t open the community book. Check your connection and try again.')
-   dialog(title,html`<p role="status">${note}</p>${button('merge-discoveries',t('ลองอีกครั้ง','Try again'),'gold','replay')}`)
+   dialog(title,html`${firstCollectible()}<p role="status">${note}</p>${button('merge-discoveries',t('ลองอีกครั้ง','Try again'),'gold','replay')}`)
  }
 }
 on('merge-discoveries',openBook)
@@ -248,8 +265,9 @@ function openDiscovery(id){
  const u=fromBook(S.p,id)
  dialog(t('ลูกผสม','Your hybrid'),html`
    <div class="merge-result">${faceOf(u)}<h2>${esc(tr(u.name))}</h2>${unitLabel(u)}</div>
-   ${lineage(S.p,id)}${familyActions(id)}
+   ${lineage(S.p,id)}${familyArt(S.p.merges[id])}${familyActions(id)}
    ${button('go:person:'+id,t('ดูตัวละคร','View courier'),'gold','team')}`)
+ popup.querySelector('.dialog-body').scrollTop=0
 }
 on('merge-open',openDiscovery)
 
@@ -369,10 +387,10 @@ on('merge-help',()=>{
  dialog(borrowing?t('วิธียืมมาผสม','Borrow to merge'):t('วิธีผสม','How it works'),html`
   <p>${borrowing?t('เลือกตัวละครของคุณ 1 ตัวมาผสมกับหัวหน้าทีมของเพื่อน คุณเก็บตัวเดิมและได้ลูกผสม ส่วนหัวหน้าที่ยืมยังอยู่กับเพื่อน','Pick one of your couriers to merge with your friend’s captain. You keep your courier and the hybrid. Your friend keeps their captain.'):
    t('เลือกตัวละคร 2 ตัวเพื่อลุ้นลูกผสม 1 ใน 5 แบบ คุณยังเก็บตัวเดิมทั้งคู่พร้อมเลเวลและอุปกรณ์','Pick two couriers to get one of five hybrid types. You keep both parents, their levels and their gear.')}</p>
-  <p>${t('ลูกผสมเป็นหัวหน้าทีมทันทีและผสมต่อได้ แต่ละตัวมีรหัสเฉพาะ แม้หน้าตาเหมือนกันก็อาจได้ลูกคนละแบบ','Your hybrid becomes captain and can merge again. Each courier has a unique ID, so even lookalikes can give you different hybrids.')}</p>
-  <p>${t('ผสมฟรีวันละ 5 คู่ เริ่มนับใหม่ตอนเที่ยงคืนตามเวลาไทย กลับมาดูผลเดิมได้โดยไม่เสียสิทธิ์','Merge up to five pairs a day for free. Your limit resets at midnight in Bangkok. Viewing an old result doesn’t use a turn.')}</p>
-  <p>${t('สมุดส่วนรวมแสดงผู้ค้นพบคนแรกด้วยรหัสย่อ ผสมคู่และแบบเดียวกันได้แล้วจึงจะเห็นพ่อแม่ของคุณ','The community book credits first finds with player codes. You can see parents only for combinations you’ve made.')}</p>
-  <p>${t('เลือก “NFT และการโอน” เพื่อสร้าง NFT สายตระกูลบน KUB ได้ตามต้องการ มีค่าแก๊ส เมื่อโอน NFT ตัวละครยังอยู่ในเกมของคุณ','Choose “NFT &amp; transfers” to mint a lineage NFT on KUB. This is optional and costs gas. Transferring the NFT leaves your courier in your collection.')}</p>`)
+  <p>${t('ลูกผสมเป็นหัวหน้าทีมทันทีและผสมต่อได้ ผสมฟรีวันละ 5 คู่ เริ่มนับใหม่ตอนเที่ยงคืนตามเวลาไทย ดูผลเดิมได้ฟรี','Your hybrid becomes captain and can merge again. Five free pairs a day, reset at midnight in Bangkok. Viewing results is free.')}</p>
+  <p>${t('สมุดส่วนรวมแสดงผู้ค้นพบคนแรกด้วยรหัสย่อ เล่นและดูแสตมป์ได้โดยไม่ต้องเชื่อมกระเป๋า','The community book credits first finds with player codes. Play and view stamps without a wallet.')}</p>
+  ${firstCollectible()}
+  <p>${t('แตะลูกผสมของคุณแล้วเลือก “NFT และการโอน” หากต้องการสร้างแสตมป์บน KUB มีค่าแก๊ส โอนแล้วตัวละครยังอยู่กับคุณ','Open your hybrid and choose “NFT &amp; transfers” to mint a stamp on KUB. Minting costs gas. You keep your courier after a transfer.')}</p>`)
 })
 on('merge-parent',slot=>{
  if(S.args[2]&&slot==='1')return
