@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12315f">
+<title data-en="POSTWING / The first stamp">POSTWING / แสตมป์ดวงแรก</title>
+<link rel="icon" href="/art/favicon.png">
+<link rel="stylesheet" href="/venue.css">
+<script type="module" src="/wallet-locale.js"></script>
+<style>
+body{min-height:100svh;background:linear-gradient(#0b275ce0,#0b326444 48%,#081d43c9),url(/art/port.webp) center/cover fixed}
+header,main{width:min(93%,960px)}
+header{padding:14px 2px}
+header img{display:block;width:139px}
+main{display:grid;align-content:center;min-height:calc(100svh - 80px);padding-bottom:8vh}
+section{isolation:isolate;position:relative;margin:0;display:grid;grid-template-columns:45% 1fr;align-items:center;gap:5%;padding:clamp(28px,5vw,70px);box-shadow:0 7px 0 #102748,0 25px 65px #06163077}
+section::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;border-radius:18px 18px 0 0;background:repeating-linear-gradient(-60deg,#fa735e 0 22px,#fffdf1 22px 38px,#2f83c1 38px 60px,#fffdf1 60px 76px);z-index:-1}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;transform:rotate(-5deg);filter:drop-shadow(0 8px 6px #0e244037)}
+h1{font-size:clamp(30px,4.6vw,49px);line-height:1.1;margin:10px 0 14px}
+p{font-size:clamp(16px,1.7vw,19px)}
+small{font-size:14px;display:block;margin-bottom:18px;color:#48617a}
+nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+nav a{min-height:44px;display:grid;place-items:center}
+details{padding:12px 0 0;margin-bottom:0}
+details a{display:inline-block;padding:9px 0}
+@media(max-width:710px){
+ header{padding:10px 0}
+ section{grid-template-columns:1fr;gap:20px;text-align:center;padding:28px 15px 15px}
+ figure img{width:min(59vw,32svh,275px);margin:auto}
+ nav{justify-content:center;font-size:14px;gap:12px}
+ p{font-size:15px;margin:6px auto 8px;max-width:35ch}
+ h1{margin:3px 0 6px}
+ small{font-size:13px;margin-bottom:8px}
+ main{padding:0 0 26px;min-height:calc(100svh - 66px)}
+ details{margin-top:10px}
+ code{text-align:left;font-size:13px}
+}
+</style>
+</head><body>
+<header><a href="/"><img src="/art/wordmark.svg" alt="POSTWING"></a><button type="button" id="wallet-language">EN</button></header>
+<main><section>
+<figure><img src="/art/first-stamp.svg" width="480" height="480" alt="POSTWING #3be53353"></figure>
+<div>
+<span class="flag">FAMILYBOOK / KUB MAINNET</span>
+<h1 data-en="The first stamp">แสตมป์ดวงแรก</h1>
+<p data-en="This stamp records both parents’ IDs and the first player to discover this hybrid.">แสตมป์นี้เก็บรหัสพ่อแม่และรหัสคนแรกที่ค้นพบลูกผสมแบบนี้</p>
+<p data-en="Give the stamp to a friend and keep the courier on your team.">ส่งแสตมป์ให้เพื่อนได้ ตัวละครยังอยู่ทีมเดิม</p>
+<small data-en="Minted in block #37893494 on 15 Dec 2026">สร้างเมื่อ 15 ธ.ค. 2569 ในบล็อก #37893494</small>
+<nav><a class="primary" href="/?merge=1" data-en="Merge couriers">ผสมตัวละคร</a>
+<a id="receipt" href="https://kubscan.com/tx/0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875" target="_blank" rel="noopener">KUB Scan ↗</a></nav>
+<details><summary data-en="NFT details">ข้อมูล NFT</summary>
+<label>FamilyBook / ERC-721</label><code>0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676</code>
+<label data-en="Hybrid ID">รหัสลูกผสม</label><code>0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243</code>
+<a target="_blank" rel="noopener" href="https://kubscan.com/address/0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676" data-en="View contract ↗">ดูสัญญา ↗</a> &nbsp;
+<a target="_blank" rel="noopener" href="https://github.com/palmzamak2547/postwing-express/blob/main/chain/FamilyBook.sol" data-en="Source code ↗">ดูซอร์สโค้ด ↗</a>
+</details></div></section></main>
+</body></html>

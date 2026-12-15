@@ -226,6 +226,7 @@ async function openBook(){
    dialog(title,html`<div class="discovery-guide">
     <h3>${discoveries.length===100?t('100 รายการล่าสุด','Latest 100 finds'):t('การค้นพบล่าสุด','Latest finds')}</h3>
     <p>${t('แต่ละคู่สายพันธุ์มีรหัสกำกับ มงกุฎบอกว่าใครพบแบบนั้นคนแรก แตะรูปลูกผสมของคุณเพื่อดูพ่อแม่','The crown marks the first player to find each type for a species pair. Tap your hybrids to see their parents.')}</p>
+     <a href="/stamp.html" class="first-collectible"><img src="/art/first-stamp.svg" alt="">${t('ดูแสตมป์ NFT ดวงแรก','See the first NFT stamp')} ${icon('next')}</a>
    </div><ol class="discovery-list">${rows}</ol>`)
  }catch(e){
    if(!loading.isConnected)return
@@ -332,6 +333,7 @@ view('merge',()=>{
    full?t('เก็บตัวที่สร้างและผสมครบ 40 ตัวแล้ว','Collection full (40/40)'):
    !left?t('ผสมครบแล้ว ลองใหม่หลังเที่ยงคืน','You can merge again at midnight in Bangkok.'):
    invitation?t('คุณได้ลูกผสม เพื่อนยังเก็บตัวเดิมไว้','You keep the hybrid. Your friend keeps their courier.'):
+   showRegistry&&!all.some(([,r])=>r.recipe)?t('ผสมแล้วกด “NFT และการโอน”','Merge first, then tap NFT & transfers.'):
    t('ตัวเดิมยังอยู่ทั้งคู่','You keep both parents')
  present('workshop merge-page',html`<div class="special-art">${workshopArt()}<div class="magic-dust"></div></div>
   ${header(invitation?t('ยืมมาผสม','Borrow to merge'):t('ผสมตัวละคร','Merge couriers'),invitation?'go:merge':'go:forge',button('language:'+t('en','th'),t('EN','ไทย'),'trim frost')+button('merge-help',t('วิธีผสม','Help'),'trim frost','info'))}
@@ -353,7 +355,6 @@ view('merge',()=>{
   const choices=all.filter(([,r])=>r.recipe)
   if(choices.length===1)openDiscovery(choices[0][0])
   else if(choices.length)dialog(t('เลือกลูกผสม','Pick a hybrid'),choices.map(([id])=>html`<button class="merge-found" data-do="merge-open:${id}">${faceOf(fromBook(p,id))}<span>${esc(name(id))}</span>${icon('next')}</button>`).join(''))
-  else toast(t('ผสมตัวละครก่อน แล้วกด “NFT และการโอน”','Merge two couriers first, then choose NFT & transfers.'))
  }
  // A quick tap on the title can beat the guest session response.
  if(!S.judge&&S.connecting&&!connected()){

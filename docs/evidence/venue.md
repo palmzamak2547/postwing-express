@@ -2,6 +2,14 @@
 
 [ลองเล่น](https://postwing.vercel.app/?express=1)  [เทรลเลอร์](https://postwing.vercel.app/watch.html)  [รอบสดแนวตั้ง](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [สมุดคะแนน](https://postwing.vercel.app/book.html)
 
+## ยืนยันการสร้างแสตมป์ v44
+
+[FamilyBook](https://kubscan.com/address/0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676) ขึ้น KUB Mainnet แล้ว [สร้างสัญญา](https://kubscan.com/tx/0x65191936b711a6da38fa3310e6fd798d8cdbd0e224cd3504eacae4307323c4f1) บล็อก 37893487 และ [สร้างแสตมป์ดวงแรก](https://kubscan.com/tx/0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875) บล็อก 37893494 แบบที่ 1 สัดส่วน 48% กับ 52% [เปิดดูโดยไม่เชื่อมกระเป๋า](https://postwing.vercel.app/stamp.html)
+
+ค่าแก๊สเครือข่ายจากใบเสร็จชั้นนอก 0.07778172 KUB สำหรับสร้าง FamilyBook และ 0.00786108 KUB สำหรับสร้างแสตมป์ รวม 0.0856428 KUB ไม่รวมค่าบริการอื่นของกระเป๋า ยังไม่ได้ตรวจยอดที่หักจากผู้ใช้จริง ตรวจรหัสสัญญาเทียบกับที่คอมไพล์ ที่อยู่ CREATE2 ตรงกับที่คำนวณ พบทั้ง Transfer จากที่อยู่ศูนย์และ Registered ตรงกับลูกคนเดียวกัน ตรวจพ่อแม่ ผู้ค้นพบ และภาพจาก tokenURI กับไฟล์ [SVG](../../public/art/first-stamp.svg) ตรงกันทุกไบต์ รูปหน้าโชว์เป็นภาพตอนสร้าง [หน้าจัดการ](https://postwing.vercel.app/kub.html?stamp=0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243) อ่านเจ้าของล่าสุด การโอนให้เพื่อนทดสอบใน Anvil เท่านั้น
+
+[ทดสอบอ่านอย่างเดียว](../../tests/first-stamp.mjs) เปิด PowerShell ที่รากโครงการ กำหนด `$env:POSTWING_MAINNET_READ="1"` แล้วรัน `node --test tests/first-stamp.mjs` ต้องเข้าถึง RPC ที่อ่านข้อมูลย้อนหลังได้ การทดสอบนี้ไม่ส่งธุรกรรม
+
 ## สมุดส่วนรวม อันดับ และแสตมป์ v43
 
 - [อันดับรายวัน](https://postwing.vercel.app/?express=1&ranks=1) ใช้ผลใน ExpressBook ที่ตรงกับใบเซ็นเดิมและการเล่นซ้ำ ตรวจรอบจริง 2,902 คะแนน 17.73 วินาทีได้ถึงบล็อก 37893339 แยกกลุ่มตามวิธีเล่น ตัดรายการพยานซ้ำ [โค้ดตรวจ](../../server/express-ranks.js) [ทดสอบ](../../tests/ranks.test.mjs)

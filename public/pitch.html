@@ -24,8 +24,22 @@ video{height:77svh;width:auto;max-width:100%;justify-self:center;background:#061
 nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .stamp{padding:4vw;background:#12294ad4;outline:2px dashed #acdfec;border-radius:16px}
 .stamp strong{display:block;color:#ffd25b;font:600 clamp(54px,6vw,120px)/1.2 Post,Note,sans-serif}
+.first{border-top:1px dashed #acdfec90;margin-top:22px;padding-top:18px;display:flex;align-items:center;gap:20px;text-decoration:none}
+.first img{width:clamp(74px,9vw,145px);border:0;box-shadow:0 6px 8px #08193077;border-radius:0;transform:rotate(-5deg)}
+.first small{display:block;font-size:.9em;font-weight:600;color:#e5f4ff;margin-top:6px}
 .stamp a{font-size:clamp(16px,1.45vw,26px)}
 @media(max-width:800px) and (orientation:portrait){section{grid-template-columns:1fr;align-content:center;gap:25px;padding:34px 6vw}video{height:49svh}#next img{max-width:65vw}h1,h2{margin:12px 0}}
+@media(max-width:520px) and (orientation:portrait){
+ #kub{padding:20px 5vw;gap:15px}
+ #kub h2{font-size:29px;line-height:1.06;margin:7px 0}
+ #kub p{font-size:15px;margin:5px 0 10px}
+ #kub nav{gap:11px}
+ #kub nav a{font-size:14px}
+ #kub .primary{display:grid;place-items:center;padding:6px 9px}
+ #kub .first{margin-top:12px;padding-top:10px;gap:12px}
+ #kub .stamp strong{font-size:45px}
+ #kub span{font-size:12px}
+}
 @media print{@page{size:16in 9in;margin:0}*{print-color-adjust:exact}section{height:9in;min-height:0;break-after:page}section:last-child{break-after:auto}}
 </style></head><body><main>
 <section id="hook"><div>
@@ -35,9 +49,9 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 <section id="play"><div><span>02 / 06 &nbsp; LIVE DEMO</span><h2>รออีกนิด<br>หรือกางโล่เลย?</h2><p>กด Guard ตอนแถบเป็นสีเขียวเพื่อสะท้อนการโจมตี พอส่งครบแล้ว แชร์ QR ให้เพื่อนลองทำลายสถิติ</p><nav><a class="primary" target="_blank" rel="noopener" href="/?express=1">Play with tips ↗</a><a href="#kub">ตรวจผล ↓</a></nav></div>
 <video playsinline controls preload="metadata" src="/express.mp4" aria-label="รอบตัวอย่างแนวตั้ง ส่งครบห้าฉบับ"></video></section>
 <section id="kub"><div><span>03 / 06 &nbsp; KUB MAINNET</span><h2>ด่านเดียวกัน<br>ตรวจคะแนนได้</h2>
-<p>เกมเลือกด่านจากข้อมูล KUB แล้วเล่นซ้ำเพื่อตรวจคะแนน สัญญา ExpressBook ตรวจลายเซ็นและป้องกันการบันทึกคะแนนรอบเดิมซ้ำ</p>
+<p>KUB กำหนดด่าน เกมเล่นซ้ำเพื่อตรวจคะแนน แล้ว ExpressBook ตรวจลายเซ็นและกันคะแนนซ้ำ</p>
 <nav><a class="primary" href="https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659" target="_blank" rel="noopener">ดูธุรกรรมใน KUB Scan ↗</a><a href="#ai">สร้างตัวละคร ↓</a></nav></div>
-<div class="stamp"><span>15 DEC 2026 &nbsp; GUIDED FLIGHT</span><strong>2,902</strong><p>ส่งครบ 5 ฉบับใน 17.73 วินาที</p><p>บันทึกบน KUB Mainnet แล้วที่บล็อก #37892570</p><nav><a href="/?express=1&amp;ranks=1" target="_blank" rel="noopener">ดูอันดับวันนี้ ↗</a><a href="/?express=QXHAEQXDTMB8BCTA9J">ดูผลการเล่น</a></nav></div></section>
+<div class="stamp"><span>15 DEC 2026 &nbsp; GUIDED FLIGHT</span><strong>2,902</strong><p>ส่งครบ 5 ฉบับใน 17.73 วินาที</p><p>บันทึกบน KUB Mainnet แล้วที่บล็อก #37892570</p><nav><a href="/?express=1&amp;ranks=1" target="_blank" rel="noopener">ดูอันดับวันนี้ ↗</a><a href="/?express=QXHAEQXDTMB8BCTA9J">ดูผลการเล่น</a></nav><a class="first" href="/stamp.html?lang=th" target="_blank" rel="noopener"><img src="/art/first-stamp.svg" alt=""><div><b>แสตมป์ NFT ดวงแรก ↗</b><small>ส่งให้เพื่อนได้ ตัวละครยังอยู่ทีมเดิม</small></div></a></div></section>
 <section id="ai"><div><span>04 / 06 &nbsp; BUILT WITH AI</span><h2>พิมพ์หนึ่งประโยค<br>ได้ตัวละครใหม่</h2>
 <p>DeepSeek จับคู่คำกับรูปร่างและบทบาทในคลัง ตัวละครพูดด้วยเสียงที่เราทำไว้กับ ElevenLabs</p>
 <p>Codex ช่วยทำระบบผสมและทดสอบสัญญา เลือก 2 ตัวเพื่อลุ้นลูกผสม 1 ใน 5 แบบ เกมจำว่าใครเจอก่อน</p><nav><a href="/?merge=1" target="_blank" rel="noopener" class="primary">Merge couriers ↗</a><a href="/?merge=1&amp;discoveries=1" target="_blank" rel="noopener">สมุดส่วนรวม ↗</a><a href="#bonus">ดูเบื้องหลัง ↓</a></nav></div>

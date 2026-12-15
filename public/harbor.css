@@ -618,6 +618,9 @@ html:not([data-calm]) .merge-letter{animation:letter-drift 3s ease-in-out infini
 .discovery-empty .btn{width:100%;margin-top:5px}
 .discovery-guide h3{margin-bottom:5px}
 .discovery-guide p,.discovery-empty p{color:#405379}
+.first-collectible{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;color:#12588d;font-weight:800;text-underline-offset:3px}
+.first-collectible img{width:37px;transform:rotate(-7deg)}
+.first-collectible svg{max-width:18px}
 .discovery-list{margin:0;padding:0;list-style:none}
 .discovery-row{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;text-align:left;border-top:1.5px dashed #c8aa71;padding:10px 0}
 .discovery-row .face{flex:none;width:44px;height:44px}
