@@ -6,21 +6,23 @@ const show=(id,yes=true)=>{el(id).hidden=!yes}
 const text=(id,value)=>{el(id).textContent=value}
 const factory='0x4e59b44847b379578588920cA78FbF26c0B4956C'
 const params=new URLSearchParams(location.search)
-const family=params.has('family')
-const book=family?'0x6827d4b93E12C5187fa9966761019649935ee33C':'0x8435fe6A346811e63311682833e77eE8A8E81B9A'
+const stamp=params.has('stamp')
+const family=params.has('family')&&!stamp
+const book=family||stamp?'0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676':'0x8435fe6A346811e63311682833e77eE8A8E81B9A'
 const sample='QXHAEQXDTMB8BCTA9J'
-const id=family?params.get('family'):params.get('id')||sample
+const id=stamp?params.get('stamp'):family?params.get('family'):params.get('id')||sample
 const relay=document.body.dataset.relay
 const addr=x=>typeof x==='string'&&/^0x[a-f0-9]{40}$/i.test(x)
 const hash=x=>typeof x==='string'&&/^0x[a-f0-9]{64}$/i.test(x)
-const key='pw.kub.96.'+(family?'family.':'')+id
-const share='https://postwing.vercel.app/kub.html'+(id===sample?'':'?id='+encodeURIComponent(id))
+const key='pw.kub.96.'+(stamp?'stamp.':family?'family2.':'')+id
+const stampLink=token=>'/kub.html?stamp='+token
+const share='https://postwing.vercel.app'+(stamp?stampLink(id):'/kub.html'+(id===sample?'':'?id='+encodeURIComponent(id)))
 const valid=(x,msg=t('ข้อมูลไม่ตรงกับเกม ระบบหยุดไว้ก่อนส่งรายการ','Game data does not match. Nothing was sent.'))=>{if(!x)throw new WalletNotice(msg)}
 const units=n=>{const x=BigInt(n);return Number(x)/1e18<.000001&&x>0n?'<0.000001 KUB':Number(x)/1e18+' KUB'}
 const scan=h=>'https://kubscan.com/tx/'+h
 let wallet,from,view,pending,busy=false,timer,approved,relayWallet=false,kubProvider,revision=0
 const remembered='pw.kub.returning'
-let polls=0,triedRestore=false
+let polls=0,triedRestore=false,stampView
 const injected=()=>kubProvider||window.ethereum
 const android=/Android/i.test(navigator.userAgent)
 function remember(enabled){
@@ -54,6 +56,7 @@ function button(label,fn){
  show('next')
 }
 function changed(){
+ if(stamp)el('recipient').value=''
  remember(false)
  revision++;from=null;wallet=null;view=null;relayWallet=false
  show('who',false);show('disconnect',false);show('balance-line',false)
@@ -66,6 +69,7 @@ function failure(e){
  view=null;show('pair',false);show('native',false)
  el('pair').removeAttribute('href');el('native').removeAttribute('href')
  if(pending)waiting()
+ else if(stamp){show('recipient-review',false);show('change-recipient',false);show('cost',false);button(t('ตรวจอีกครั้ง','Try again'),refresh)}
  else{button(t('ตรวจอีกครั้ง','Try again'),refresh);show('options',!wallet)}
  msg(message,true)
 }
@@ -78,9 +82,13 @@ async function run(fn){
 }
 async function api(action,rest={}){
  const r=await fetch('/api/post',{method:'POST',cache:'no-store',signal:AbortSignal.timeout(24000),
-  headers:{'Content-Type':'application/json','X-Postwing':'1'},body:JSON.stringify({op:family?'family':'express-book',id,action,...rest})})
- valid(r.ok,r.status===429?t('พักสักครู่แล้วตรวจอีกครั้ง','Wait a moment and try again.'):t('ตรวจคะแนนไม่ได้ ลองเปิดลิงก์ผลการเล่นเดิม','Could not verify your score. Open the original result link.'))
+  headers:{'Content-Type':'application/json','X-Postwing':'1'},body:JSON.stringify({op:stamp?'stamp':family?'family':'express-book',id,action,...rest})})
+ valid(r.ok,r.status===429?t('พักสักครู่แล้วตรวจอีกครั้ง','Wait a moment and try again.'):stamp||family?t('ตรวจแสตมป์ไม่ได้ ลองอีกครั้ง','Could not check this stamp. Try again.'):t('ตรวจคะแนนไม่ได้ ลองเปิดลิงก์ผลการเล่นเดิม','Could not verify your score. Open the original result link.'))
  const packet=await r.json()
+ if(stamp&&packet.error)throw new WalletNotice(packet.error==='account'?t('เจ้าของเปลี่ยนแล้ว ตรวจอีกครั้ง','Ownership changed. Check again.'):
+  packet.error==='input'?t('ตรวจที่อยู่ผู้รับ ต้องเป็นกระเป๋าอื่นบน KUB Mainnet','Check the address. Use another KUB Mainnet wallet.'):
+  action==='quote'?t('ยังโอนไปที่อยู่นี้ไม่ได้ ตรวจเครือข่ายและกระเป๋าผู้รับ','Transfer unavailable. Check the network and recipient wallet.'):
+  t('ยังตรวจ NFT ไม่ได้ ลองอีกครั้ง','Could not verify this NFT. Try again.'))
  if(family&&packet.error)throw new WalletNotice(packet.error==='guest'||packet.error==='unit'?t('เปิดลิงก์นี้ด้วยบัญชีและเบราว์เซอร์ที่ใช้ผสมตัวละคร','Use the same account and browser you used to merge.'):t('ยังตรวจข้อมูลลูกผสมไม่ได้ ลองอีกครั้ง','Could not verify this hybrid. Try again.'))
  return packet
 }
@@ -88,25 +96,27 @@ function validateFamily(f,data){
  valid([f.left,f.right,f.recipe,f.discoverer].every(hash)&&Number.isInteger(f.variant)&&f.variant>=1&&f.variant<=5&&Number.isInteger(f.share)&&f.share>=30&&f.share<=70)
  if(!data)return
  const word=n=>n.toString(16).padStart(64,'0')
- const expected='0xc4d5dfad'+[f.left,f.right,f.digest,f.recipe].map(v=>v.slice(2)).join('')+word(f.variant)+word(f.share)+f.discoverer.slice(2)+word(256)+word(65)
- valid(data.length===778&&data.startsWith(expected)&&data.endsWith('0'.repeat(62)))
+ valid(addr(from))
+ const expected='0x1621d829'+[f.left,f.right,f.digest,f.recipe].map(v=>v.slice(2)).join('')+word(f.variant)+word(f.share)+f.discoverer.slice(2)+from.slice(2).padStart(64,'0')+word(288)+word(65)
+ valid(data.length===842&&data.startsWith(expected)&&data.endsWith('0'.repeat(62)))
 }
 async function read(){
+ if(stamp)return pending?stampView.check(pending):stampView.quote(from,view.to)
  const {mobile:m}=await api('mobile',from?{from}:{})
  valid(m&&m.stage!=='unavailable',t('ยังประเมินค่าแก๊สไม่ได้ ลองตรวจอีกครั้ง','Could not estimate gas. Try again.'))
  valid(m.address===book&&m.factory===factory&&m.flight.id===id&&hash(m.flight.digest))
  if(family)validateFamily(m.flight,m.stage==='register'?m.tx?.data:null)
  else valid(m.flight.score>0)
- valid(['deploy','confirming','register','recorded'].includes(m.stage))
+ valid(['deploy','confirming','register','recorded'].includes(m.stage)||(family&&m.stage==='connect'&&!from&&!m.tx))
  if(m.stage==='register'||m.stage==='deploy'){
   const {tx}=m,deploy=m.stage==='deploy'
   valid(tx.to===(deploy?factory:book)&&tx.value==='0x0'&&/^0x[a-f0-9]+$/.test(tx.data))
-  valid(BigInt(m.price)>0n&&m.gas>=21000&&m.gas<1000000&&BigInt(m.fee)===BigInt(m.price)*BigInt(m.gas))
+  valid(BigInt(m.price)>0n&&m.gas>=21000&&m.gas<(family&&deploy?3500000:1000000)&&BigInt(m.fee)===BigInt(m.price)*BigInt(m.gas))
   if(!deploy&&!family)valid(tx.data.startsWith('0x56bd75d0'))
   if(deploy||id===sample){
    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(tx.data))
    const checksum=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
-   const creation=family?'9950e407a1c7ae49c46a671fda906b7528218bf7493f2294684bd0ed05108680':'2f6e77e6c68bfa60ed5927ff8327e9457a01859ce912d18e47ea613866ae6399'
+   const creation=family?'36a3054c6c2bc0a0f0b7bdb75cd0cc02539126cf49ad4de5dfc73862534801aa':'2f6e77e6c68bfa60ed5927ff8327e9457a01859ce912d18e47ea613866ae6399'
    valid(checksum===(deploy?creation:'96578c8f21c6c10354fa0d26383e9472a300a72859223c2fb8e053d9a1c6eac4'))
   }
  }
@@ -182,16 +192,17 @@ function waitLater(){
  timer=setTimeout(()=>{if(!document.hidden&&!approved)run(refresh)},delay)
 }
 function waiting(){
+ if(stamp){show('change-recipient',false);show('recipient-review',false);show('recipient-edit',false)}
  show('cost',false);show('release',true);show('options',false)
  show('pending',!!pending.hash)
  if(pending.hash)el('pending').href=scan(pending.hash)
  msg(pending.hash?t('รอให้ครบ 3 บล็อก เกมจะตรวจให้อัตโนมัติ','Waiting for 3 confirmations. We’ll check automatically.'):t('ตรวจประวัติในกระเป๋าก่อนทำต่อ อย่าเพิ่งส่งซ้ำ','Check your wallet history before continuing. Don’t send again yet.'))
- text('step',pending.stage==='deploy'?t('กำลังตรวจสัญญา','Checking contract…'):family?t('กำลังตรวจข้อมูลลูกผสม','Checking hybrid…'):t('กำลังตรวจคะแนน','Checking score…'))
+ text('step',stamp?t('กำลังตรวจการโอน','Checking transfer…'):pending.stage==='deploy'?t('กำลังตรวจสัญญา','Checking contract…'):family?t('กำลังตรวจข้อมูลลูกผสม','Checking hybrid…'):t('กำลังตรวจคะแนน','Checking score…'))
  show('recovery',pending.stage==='register'&&!pending.hash)
  button(t('ตรวจสถานะ','Check status'),refresh);waitLater()
 }
 function progress(stage){
- const created=stage==='register'||stage==='recorded',recorded=stage==='recorded'
+ const created=stage==='connect'||stage==='register'||stage==='recorded',recorded=stage==='recorded'
  for(const [name,done,active] of [['one',created,!created],['two',recorded,created&&!recorded]]){
   el(name).classList.toggle('done',done)
   if(active)el(name).setAttribute('aria-current','step');else el(name).removeAttribute('aria-current')
@@ -199,28 +210,51 @@ function progress(stage){
  show('predicted',!created);show('factory-block',!created)
 }
 function finish(r){
- valid(r?.confirmed&&r.address===book&&hash(r.txHash)&&r.kind==='register'&&r.confirmations>=3)
+ valid(r?.confirmed&&r.address===book&&hash(r.txHash)&&r.kind===(stamp?'transfer':'register')&&r.confirmations>=3)
+ if(stamp)valid(pending&&r.id===id&&r.from.toLowerCase()===pending.from&&r.to===pending.to)
+ if(family){
+  valid(hash(r.child))
+  el('view-stamp').href=stampLink(r.child);show('view-stamp')
+ }
  approved=true;store(null);clearTimeout(timer);progress('recorded')
  for(const name of ['next','release','pending','recovery','cost','options','details'])show(name,false)
- text('step',family?t('บันทึกข้อมูลลูกผสมแล้ว','Hybrid saved'):t('บันทึก ','Saved ')+r.score.toLocaleString('en-US')+t(' คะแนนแล้ว',' points'))
+ text('step',stamp?t('โอน NFT แล้ว','NFT sent'):family?t('สร้าง NFT แล้ว','NFT minted'):t('บันทึก ','Saved ')+r.score.toLocaleString('en-US')+t(' คะแนนแล้ว',' points'))
  msg(t('ยืนยันบน KUB Mainnet บล็อก #','Confirmed on KUB Mainnet at block #')+r.blockNumber)
+ if(stamp){
+  for(const k of ['stamp-card','stamp-data','change-recipient','recipient-review','recipient-edit','nft-note'])show(k,false)
+  text('finish',t('ดูเจ้าของล่าสุด','Check latest owner'))
+ }
  text('address',book);text('hash',r.txHash);el('scan').href=scan(r.txHash)
- el('finish').href=el('team').href=family?'/?merge=1':'/team.html?'+new URLSearchParams({id,address:book,tx:r.txHash})+'#mainnet'
+ el('finish').href=el('team').href=stamp?stampLink(id)+'&lang='+document.documentElement.lang:family?'/?merge=1':'/team.html?'+new URLSearchParams({id,address:book,tx:r.txHash})+'#mainnet'
  show('proof')
 }
 async function refresh(){
  msg(t('กำลังตรวจข้อมูลบน KUB','Checking KUB…'))
  view=null
+ if(stamp){
+  if(!pending&&!wallet&&!injected()?.request&&relay&&!triedRestore)await restore()
+  return stampView.refresh({pending,wallet,from,relayWallet,hasWallet:!!(injected()?.request||relay)})
+ }
  const m=await read()
  text('ticket',family?t('แบบที่ ','Type ')+m.flight.variant+'   '+m.flight.share+'% + '+(100-m.flight.share)+'%':m.flight.score.toLocaleString('en-US')+t(' คะแนน  ดูผลการเล่น ↗',' points  View score ↗'))
- if(family)text('finder',m.flight.discoverer)
+ if(family){
+  text('finder',m.flight.discoverer)
+  if(/^data:image\/svg\+xml;base64,[a-z0-9+/]+=*$/i.test(m.flight.image)){
+   el('preview-img').src=m.flight.image
+   el('preview-img').alt=t('ขยายหรือย่อแสตมป์ ','Zoom stamp ')+m.flight.digest.slice(0,10)
+   el('preview').onclick=()=>el('preview').setAttribute('aria-expanded',el('preview').getAttribute('aria-expanded')!=='true')
+   show('preview')
+  }
+  el('view-stamp').href=stampLink(m.flight.digest)
+  show('view-stamp',m.stage==='recorded')
+ }
  progress(m.stage)
  if(m.receipt?.confirmed)return finish(m.receipt)
- if(m.stage==='register'&&pending?.stage==='deploy')store(null)
+ if(['register','connect'].includes(m.stage)&&pending?.stage==='deploy')store(null)
  show('pending',false);show('release',false);show('options',false);show('recovery',false)
  if(m.stage==='recorded'||m.stage==='confirming'){
   show('cost',false)
-  text('step',m.stage==='recorded'?(family?t('บันทึกลูกผสมบน KUB แล้ว','Hybrid already saved on KUB'):t('บันทึกคะแนนบน KUB แล้ว','Score already saved on KUB')):t('พบสัญญาแล้ว','Contract found'))
+  text('step',m.stage==='recorded'?(family?t('พบ NFT บน KUB แล้ว','NFT found on KUB'):t('บันทึกคะแนนบน KUB แล้ว','Score already saved on KUB')):t('พบสัญญาแล้ว','Contract found'))
   if(m.stage==='recorded'&&pending?.stage==='register'&&pending.hash){
    const {receipt}=await api('register',{txHash:pending.hash,address:book})
    if(receipt.confirmed)return finish(receipt)
@@ -234,13 +268,13 @@ async function refresh(){
  }
  if(!wallet&&!injected()?.request&&relay&&!triedRestore&&await restore())return refresh()
  const deploy=m.stage==='deploy'
- text('step',deploy?(family?t('สร้างสมุดสายตระกูล','Create a family registry'):t('สร้างสัญญาสำหรับบันทึกคะแนน','Create a score contract')):family?t('บันทึกข้อมูลลูกผสม','Save hybrid details'):t('บันทึกคะแนนจากเกม','Save your score'))
- show('cost');text('gas',units(m.fee));show('balance-line',!!from);show('who',!!from)
+ text('step',deploy?(family?t('สร้างคอลเลกชัน NFT','Create NFT collection'):t('สร้างสัญญาสำหรับบันทึกคะแนน','Create a score contract')):family?t('สร้าง NFT ของลูกผสม','Mint your stamp'):t('บันทึกคะแนนจากเกม','Save your score'))
+ show('cost',!!m.fee);if(m.fee)text('gas',units(m.fee));show('balance-line',!!from);show('who',!!from)
  show('disconnect',!!wallet&&relayWallet)
  if(!wallet){
   const hasWallet=injected()?.request
   msg(deploy?t('ครั้งแรกต้องเซ็น 2 ครั้ง ครั้งแรกสร้างสัญญาให้ทีม ครั้งที่สองบันทึกคะแนน','Two signatures are needed the first time. Create the team contract, then sign again to save the score.'):t('ทีมสร้างสัญญาแล้ว เหลือเซ็นเพื่อบันทึกคะแนน','Your team has a contract. Sign once to save your score.'))
-  if(family)msg(deploy?t('เก็บลูกผสมไว้เล่นได้ฟรี ถ้าจะบันทึกลง KUB ครั้งแรกต้องเซ็น 2 ครั้ง เพื่อสร้างสมุดแล้วบันทึกข้อมูล','Keep your hybrid for free. To record it on KUB, sign to create the registry, then sign again to save your hybrid.'):t('บันทึกรหัสพ่อแม่ ลูก และคนที่ค้นพบคนแรกไว้บน KUB ถาวร','Permanently record the parents, hybrid and first discoverer on KUB.'))
+  if(family)msg(deploy?t('ครั้งแรกของทีม เซ็นสร้างคอลเลกชันก่อน แล้วเซ็นอีกครั้งเพื่อรับ NFT มีค่าแก๊สทั้งสองครั้ง','Create the collection once for the team. Then mint your stamp. Each step costs gas.'):t('เลือกกระเป๋าที่จะรับแสตมป์ มีค่าแก๊สเมื่อสร้าง NFT','Connect the wallet that will receive your stamp. Minting costs gas.'))
   if(hasWallet||relay)button(kubProvider||!hasWallet?t('เชื่อม KUB Wallet','Connect KUB Wallet'):t('เชื่อมกระเป๋า','Connect wallet'),connect)
   else show('next',false)
   show('options',!hasWallet&&!relay)
@@ -254,8 +288,8 @@ async function refresh(){
   button(t('ตรวจยอดอีกครั้ง','Check balance again'),refresh);show('options');return
  }
  view=m
- msg(t('จาก ','From ')+from.slice(0,6)+'…'+from.slice(-4)+t(' ไป ',' to ')+m.tx.to.slice(0,6)+'…'+m.tx.to.slice(-4))
- button(deploy?t('เซ็นสร้างสัญญา','Sign to create contract'):family?t('เซ็นประทับตรา','Sign to save hybrid'):t('เซ็นบันทึกคะแนน','Sign to save score'),sign)
+ msg(family&&!deploy?t('กระเป๋าที่จะรับ NFT ','Mint to ')+from:t('จาก ','From ')+from.slice(0,6)+'…'+from.slice(-4)+t(' ไป ',' to ')+m.tx.to.slice(0,6)+'…'+m.tx.to.slice(-4))
+ button(deploy?t('เซ็นสร้างสัญญา','Sign to create contract'):family?t('สร้าง NFT ในกระเป๋าฉัน','Mint NFT to my wallet'):t('เซ็นบันทึกคะแนน','Sign to save score'),sign)
 }
 // A mobile OS may suspend Chrome before the wallet returns its reply. On resume
 // race the pending reply with a verified, read-only chain result. Never replay a send.
@@ -296,8 +330,9 @@ async function sign(){
   gas:'0x'+Math.ceil(current.gas*1.2).toString(16),type:'0x0',chainId:'0x60'}
  // Do not ask a smart wallet to use the EOA gas limit for its outer relay.
  if(relayWallet||provider===kubProvider){delete tx.gas;delete tx.type;delete tx.chainId}
- store({stage:before.stage,from:sender})
+ store({stage:before.stage,from:sender,...stamp?{to:current.to,after:current.head}:{}})
  view=null
+ if(stamp)show('change-recipient',false)
  msg(relayWallet?t('เปิด KUB Wallet ตรวจค่าแก๊สและเซ็นรายการ จากนั้นกลับมาที่ Chrome','Open KUB Wallet, review the gas fee and sign. Then return to Chrome.'):t('ตรวจรายละเอียดและค่าแก๊สในกระเป๋า','Review the details and gas fee in your wallet.'))
  const request={method:'eth_sendTransaction',params:[tx]}
  let reply
@@ -324,28 +359,36 @@ async function copy(button,value){
  catch{msg(value)}
 }
 async function init(){
- valid(family?/^fm[a-f0-9]{16}$/.test(id):/^[A-Z2-9]{18}$/.test(id),t('รหัสไม่ถูกต้อง','Invalid ID'))
+ valid(stamp?hash(id)&&!family:family?/^fm[a-f0-9]{16}$/.test(id):/^[A-Z2-9]{18}$/.test(id),t('รหัสไม่ถูกต้อง','Invalid ID'))
  try{
   const p=JSON.parse(localStorage.getItem(key))
-  if(p&&['deploy','register'].includes(p.stage)&&addr(p.from)&&(!p.hash||hash(p.hash)))pending=p
+  if(p&&addr(p.from)&&(!p.hash||hash(p.hash))&&(stamp?p.stage==='transfer'&&addr(p.to)&&Number.isSafeInteger(p.after)&&p.after>0:['deploy','register'].includes(p.stage)))pending=p
  }catch{}
  text('factory',factory);text('pred',book)
  el('team').href='/team.html?id='+id+'#mainnet'
  el('ticket').href='/?express='+id
  el('manual').href='/book.html?id='+id
  el('metamask').href='https://link.metamask.io/dapp/'+share.slice(8)
- if(family){
-  document.title=t('POSTWING สมุดสายตระกูล','POSTWING Family registry')
-  document.querySelector('h1').textContent=t('สมุดสายตระกูล','Family registry')
-  text('two',t('บันทึกลูกผสม','Save hybrid'));text('team',t('กลับเกม ›','Back to game ›'));text('finish',t('กลับสมุดสะสม','Back to hybrids'))
+ if(family||stamp){
+  document.title=t('POSTWING แสตมป์ NFT','POSTWING NFT stamp')
+  document.querySelector('h1').textContent=t('แสตมป์ NFT','NFT stamp')
+  text('one',t('สร้างคอลเลกชัน','Collection'));text('two',t('สร้าง NFT','Mint NFT'));text('team',t('กลับเกม ›','Back to game ›'));text('finish',t('กลับสมุดสะสม','Back to hybrids'))
   el('team').href=el('ticket').href=document.querySelector('header a').href='/?merge=1'
   text('ticket',t('กลับไปผสมตัวละคร','Back to merge'))
-  show('manual',false);show('copy',false);show('metamask',false)
+  show('manual',false);show('copy',stamp);show('metamask',stamp)
   text('how',t('เปิดด้วยบัญชีและเบราว์เซอร์ที่ผสมตัวละครนี้','Open this page in the same browser and account you used to merge.'))
   text('purpose',t('KUB จะเผยแพร่รหัสพ่อแม่ ลูก แบบที่ได้ สัดส่วน และรหัสคนแรกที่พบแบบนี้อย่างถาวร เล่นได้ฟรีโดยไม่ต้องบันทึกลง KUB ถ้าส่งรายการอาจเสียค่าแก๊สแม้รายการล้มเหลว','Saving to KUB makes the parents’ IDs, hybrid ID, type, traits and first discoverer ID permanently public. Playing is free. Recording costs gas even if a transaction fails.'))
   el('source').href=el('source').href.replace('ExpressBook.sol','FamilyBook.sol')
   text('lookup-label',t('รหัสธุรกรรมบันทึกลูกผสมจาก KUB Scan','Hybrid transaction hash from KUB Scan'))
-  show('discovery')
+  show('discovery');show('nft-note')
+ }
+ if(stamp){
+  document.querySelector('ol').hidden=true
+  show('details',false)
+  show('ticket',false)
+  text('how',t('เปิดลิงก์นี้ในเบราว์เซอร์ของกระเป๋าเพื่อโอน NFT','To send this NFT, open this link in your wallet browser.'))
+  const {stampController}=await import('./stamp-view.js')
+  stampView=stampController({id,book,share,api,el,msg,show,text,valid,addr,hash,units,copy,run,button,refresh,connect,finish,waiting,sign,setView:m=>{view=m}})
  }
  el('copy').onclick=()=>copy('copy',share)
  el('copy-address').onclick=()=>copy('copy-address',book)
@@ -362,7 +405,7 @@ async function init(){
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clearTimeout(timer);return}
   polls=0
-  if(!busy&&!approved)run(refresh)
+  if(!busy&&!approved&&(!stamp||pending||!view))run(refresh)
  })
  await refresh()
 }

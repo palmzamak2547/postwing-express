@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 import {startPractice} from './dev.mjs'
 import {rehearsal} from '../public/js/express-archive.js'
+import {eventScore} from '../public/event-score.js'
 const app=await startPractice()
 const {flightPass}=await import('../server/express.js')
 let browser
@@ -132,6 +133,53 @@ try{
  await tap('ex-wallet')
  await page.locator('[data-do="ex-confirm"]').waitFor()
  assert.equal(await page.locator('[data-do="ex-estimate"]').count(),0)
+ await tap('close')
+ // Keep browser QA offline from KUB. The API tests verify the signed row,
+ // paging, root resolution and receipt. Exercise the route and real taps here.
+ stalled=false
+ let available=false
+ const venue=ticket.record.kub.day
+ const {leg,course,guided,assisted,result}=ticket.record.replay
+ const row={leg,course,guided,assisted,ticks:result.ticks,rank:1,
+  id:ticket.record.id,score:result.score,txHash:eventScore.txHash}
+ await page.route('**/api/post',route=>{
+  const {op,day=venue}=route.request().postDataJSON()
+  if(op!=='express-ranks')return route.fallback()
+  const ranks={day,venue,today:'2026-12-16',status:available?'ready':'unavailable',
+   through:eventScore.blockNumber,rows:day===venue?[row]:[]}
+  return route.fulfill({json:{ranks}})
+ })
+ await tap('ex-ranks')
+ await page.getByText('KUB ranks unavailable').waitFor()
+ assert.equal(await page.locator('.ex-division').count(),0)
+ available=true
+ await tap('ex-ranks-refresh')
+ await page.locator('.ex-division').waitFor()
+ await tap('ex-ranks-back')
+ assert.equal(await page.locator('.ex-land h1').innerText(),'Time to beat')
+ await page.goto(app.url+'/?express=1&ranks=1&lang=en')
+ await page.locator('.ex-division').waitFor()
+ assert.match(await page.locator('.ex-division').innerText(),/2,902/)
+ assert.equal(await page.locator('.ex-division .ex-jump').getAttribute('href'),'https://kubscan.com/tx/'+eventScore.txHash)
+ assert.ok(await page.locator('.ex-rank-card').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+ await tap('ex-ranks-leg:1')
+ await page.getByText('No ranked flights yet').waitFor()
+ await tap('ex-ranks-leg:0')
+ await page.locator('#ex-rank-day').selectOption('2026-12-16')
+ await page.getByText('No ranked flights yet').waitFor()
+ await page.locator('#ex-rank-day').selectOption(venue)
+ await page.locator('.ex-division').waitFor()
+ await tap('language:th')
+ assert.match(await page.locator('.ex-division').innerText(),/มีคำแนะนำ/)
+ assert.doesNotMatch(await page.locator('.ex-rank-card').innerText(),/[\u00b7\u2022\u2219\u22c5]/)
+ await tap('go:express:'+ticket.record.id)
+ await page.locator('[data-do=ex-race]').waitFor()
+ await tap('ex-race')
+ assert.match(await page.locator('.ex-goal span').innerText(),/17\.73/)
+ await tap('ex-ranks')
+ await page.locator('.ex-division').waitFor()
+ await tap('ex-ranks-back')
+ assert.match(await page.locator('.ex-goal span').innerText(),/17\.73/)
  assert.deepEqual(errors,[])
- console.log('PASS · offline 320px, 3 sources, Thai → English, guided return, unsigned, replay, free assist, exit, guest retry, stamp review and RPC outage')
+ console.log('PASS offline 320px, 3 sources, Thai → English, guided return, unsigned, replay, free assist, exit, guest retry, stamp review, daily ranks, race and RPC outage')
 }finally{await browser?.close();await app.close()}

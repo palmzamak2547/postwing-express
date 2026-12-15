@@ -1,30 +1,39 @@
 // Only pass fields derived from the server's authenticated merge and first-discovery records.
 // No wallet or transaction submission. The attestation is scoped to this specific CREATE2 book.
 import {concatHex, decodeEventLog, decodeFunctionResult, encodeFunctionData, getAddress,
-  getContractAddress, hashTypedData, keccak256, toEventSelector, toHex} from 'viem'
+  getContractAddress, hashTypedData, isAddress, keccak256, padHex, toEventSelector, toHex, zeroAddress} from 'viem'
 import {privateKeyToAccount} from 'viem/accounts'
 import {HASH,SIGNER,ZERO} from '../chain/protocol.js'
 import {familyArtifact as book} from './family-artifact.js'
 import {plan,read} from './mobile-plan.js'
 
 const {factory,factoryCode}=plan
-const salt=keccak256(toHex('POSTWING/FamilyBook/v1/KUB/96/CosQueue/44'))
+const salt=keccak256(toHex('POSTWING/FamilyBook/v2/KUB/96/CosQueue/44'))
 const address=getContractAddress({opcode:'CREATE2',from:factory,salt,bytecodeHash:book.initHash})
 export const familyPlan=Object.freeze({factory,factoryCode,address,
   data:concatHex([salt,book.data]),runtimeHash:book.runtimeHash})
 export const familyTopic=toEventSelector(book.abi.find(x=>x.name==='Registered'))
-const domain={name:'POSTWING FamilyBook',version:'1',chainId:96,verifyingContract:address,
+const transferTopic=toEventSelector(book.abi.find(x=>x.name==='Transfer'))
+const domain={name:'POSTWING FamilyBook',version:'2',chainId:96,verifyingContract:address,
   salt:'0x8a0f3e54f57e9307b63470c37fbc34d41b45a7c63e3095a8d4511faff7158071'}
-const names=['left','right','child','recipe','variant','share','discoverer']
-const types={Family:names.map(name=>({name,type:['variant','share'].includes(name)?'uint8':'bytes32'}))}
+const lineage=['left','right','child','recipe','variant','share','discoverer']
+const names=[...lineage,'recipient']
+const types={Family:names.map(name=>({name,type:name==='recipient'?'address':
+  ['variant','share'].includes(name)?'uint8':'bytes32'}))}
 const hash=x=>typeof x==='string'&&HASH.test(x)&&x!==ZERO
 const ok=x=>{if(!x)throw Error('family-proof')}
 const call=(functionName,args)=>encodeFunctionData({abi:book.abi,functionName,args})
 const decode=(functionName,data)=>decodeFunctionResult({abi:book.abi,functionName,data})
 
-function fieldsOf(input){
-  ok(input&&typeof input==='object'&&!Array.isArray(input)&&Object.keys(input).length===names.length)
-  const f=Object.fromEntries(names.map(key=>[key,input[key]]))
+function fieldsOf(input,signing=false){
+  ok(input&&typeof input==='object'&&!Array.isArray(input))
+  const keys=signing||Object.hasOwn(input,'recipient')?names:lineage
+  ok(Object.keys(input).length===keys.length&&keys.every(key=>Object.hasOwn(input,key)))
+  const f=Object.fromEntries(keys.map(key=>[key,input[key]]))
+  if(keys===names){
+    ok(typeof f.recipient==='string'&&isAddress(f.recipient)&&f.recipient!==zeroAddress)
+    f.recipient=getAddress(f.recipient)
+  }
   ok([f.left,f.right,f.child,f.recipe,f.discoverer].every(hash)&&new Set([f.left,f.right,f.child]).size===3)
   ok(Number.isInteger(f.variant)&&f.variant>=1&&f.variant<=5&&
     Number.isInteger(f.share)&&f.share>=30&&f.share<=70)
@@ -32,7 +41,7 @@ function fieldsOf(input){
 }
 
 export async function familyRegister(fields){
-  const message=fieldsOf(fields),typed={domain,types,primaryType:'Family',message}
+  const message=fieldsOf(fields,true),typed={domain,types,primaryType:'Family',message}
   const key=process.env.POSTWING_PROOF_KEY
   ok(/^0x[0-9a-fA-F]{64}$/.test(key))
   const account=privateKeyToAccount(key)
@@ -51,11 +60,13 @@ export async function familyEntry(fields){
   ok(keccak256(code)===book.runtimeHash)
   const first=decode('first',founder)
   ok(first===ZERO||first===f.discoverer)
-  const [left,right,recipe,variant,share,discoverer]=decode('entries',entry)
+  const [record,owner]=decode('entries',entry)
+  const {recipient,discoverer}=record
   const recorded=discoverer!==ZERO
-  if(recorded)ok(left===f.left&&right===f.right&&recipe===f.recipe&&variant===f.variant&&
-    share===f.share&&discoverer===f.discoverer&&first===discoverer)
-  return {recorded,first:first===ZERO?null:first}
+  ok((owner!==zeroAddress)===recorded&&(recipient!==zeroAddress)===recorded)
+  if(recorded)ok(lineage.every(k=>k==='child'||record[k]===f[k])&&first===discoverer&&
+    (!f.recipient||recipient===f.recipient))
+  return {recorded,first:first===ZERO?null:first,owner:recorded?owner:null,recipient:recorded?recipient:null}
 }
 
 function quantity(hex){
@@ -87,18 +98,25 @@ export async function verifyFamilyTx(input){
     const confirmations=quantity(head)-blockNumber+1
     ok(blockNumber>0&&confirmations>=1)
     if(confirmations<3)return result('pending',{blockNumber,confirmations})
-    const logs=receipt.logs.filter(l=>l.topics?.[0]===familyTopic&&l.topics[1]===f.child&&
-      getAddress(l.address)===address)
+    // A relay can batch unrelated calls. Match this child's single mint and
+    // immediately following registration without assuming tx.from is the owner.
+    const logs=receipt.logs.filter(l=>l.topics?.[0]===familyTopic&&l.topics[1]===f.child&&getAddress(l.address)===address)
+    const mints=receipt.logs.filter(l=>l.topics?.[0]===transferTopic&&l.topics[1]===ZERO&&
+      l.topics[3]===f.child&&getAddress(l.address)===address)
     const log=logs[0]
-    ok(logs.length===1&&!log.removed&&log.blockNumber===tx.blockNumber&&log.blockHash===tx.blockHash&&
-      log.transactionHash===txHash&&log.transactionIndex===tx.transactionIndex&&
-      log.topics.length===4&&log.data.length===2+5*64)
+    const mint=mints[0]
+    ok(logs.length===1&&mints.length===1&&[log,mint].every(l=>!l.removed&&l.blockNumber===tx.blockNumber&&
+      l.blockHash===tx.blockHash&&l.transactionHash===txHash&&l.transactionIndex===tx.transactionIndex&&
+      l.topics.length===4)&&quantity(log.logIndex)===quantity(mint.logIndex)+1&&
+      receipt.logs[receipt.logs.indexOf(log)-1]===mint&&mint.data==='0x'&&log.data.length===2+6*64)
     const event=decodeEventLog({abi:book.abi,topics:log.topics,data:log.data,strict:true})
-    ok(event.eventName==='Registered'&&names.every(k=>event.args[k]===f[k])&&
-      event.args.firstDiscoverer===f.discoverer)
+    const {recipient}=event.args
+    ok(event.eventName==='Registered'&&lineage.every(k=>event.args[k]===f[k])&&
+      event.args.firstDiscoverer===f.discoverer&&(!f.recipient||recipient===f.recipient)&&
+      mint.topics[2]===padHex(recipient.toLowerCase()))
     const [[block],entry]=await Promise.all([
-      read(['eth_getBlockByNumber',[tx.blockNumber,false]]),familyEntry(f)])
+      read(['eth_getBlockByNumber',[tx.blockNumber,false]]),familyEntry({...f,recipient})])
     ok(block?.hash===tx.blockHash&&block.number===tx.blockNumber&&block.transactions[index]===txHash&&entry.recorded)
-    return result('confirmed',{blockNumber,confirmations,first:entry.first,child:f.child})
+    return result('confirmed',{blockNumber,confirmations,first:entry.first,child:f.child,recipient,owner:entry.owner})
   }catch(e){return result(e.message==='mobile'?'offline':'invalid')}
 }

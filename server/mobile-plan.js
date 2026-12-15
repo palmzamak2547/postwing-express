@@ -49,7 +49,7 @@ export async function mobilePlan({record,seal},from){
 
 // Both books pin the same KUB factory and genesis. Only server modules choose
 // the target, runtime and calldata. A browser can supply its own balance address.
-export async function prepareMobile(target,runtimeHash,flight,registration,from,lookup){
+export async function prepareMobile(target,runtimeHash,flight,registration,from,lookup,deployCap=1000000){
  const {address}=target
  const sender=from?getAddress(from):null
  ok(sender!==zeroAddress)
@@ -66,14 +66,17 @@ export async function prepareMobile(target,runtimeHash,flight,registration,from,
   ok(codeBefore===code)
   if(entry)return {...info,stage:'recorded',...entry}
  }
+ // Only create a recipient-bound mint signature after a wallet has been chosen.
+ if(live&&typeof registration==='function'&&!sender)return {...info,stage:'connect'}
  const stage=live?'register':'deploy'
- const tx={to:live?address:factory,data:live?registration:target.data,value:'0x0'}
+ const data=!live?target.data:typeof registration==='function'?await registration(sender):registration
+ const tx={to:live?address:factory,data,value:'0x0'}
  const probe={...tx,from:sender||'0x20234853898b0d33489d2F1b9a8B40985D4E897c'}
  // No private key, funding or broadcast. Simulate only the fixed method.
  const [output,estimate]=await read(['eth_call',[probe,'latest']],['eth_estimateGas',[probe]])
  ok(live?output==='0x':output===address.toLowerCase())
  const gas=amount(estimate)
- ok(gas>=21000n&&gas<(live?400000n:1000000n))
+ ok(gas>=21000n&&gas<(live?400000n:BigInt(deployCap)))
  return {...info,stage,tx,gas:Number(gas),fee:(gas*price).toString()}
 }
 

@@ -2,6 +2,12 @@
 
 [ลองเล่น](https://postwing.vercel.app/?express=1)  [เทรลเลอร์](https://postwing.vercel.app/watch.html)  [รอบสดแนวตั้ง](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [สมุดคะแนน](https://postwing.vercel.app/book.html)
 
+## สมุดส่วนรวม อันดับ และแสตมป์ v43
+
+- [อันดับรายวัน](https://postwing.vercel.app/?express=1&ranks=1) ใช้ผลใน ExpressBook ที่ตรงกับใบเซ็นเดิมและการเล่นซ้ำ ตรวจรอบจริง 2,902 คะแนน 17.73 วินาทีได้ถึงบล็อก 37893339 แยกกลุ่มตามวิธีเล่น ตัดรายการพยานซ้ำ [โค้ดตรวจ](../../server/express-ranks.js) [ทดสอบ](../../tests/ranks.test.mjs)
+- [สมุดส่วนรวม](https://postwing.vercel.app/?merge=1&discoveries=1) ใช้ฐานข้อมูลเกม แสดงรหัสย่อของคู่และผู้ค้นพบ [ทดสอบ](../../tests/discovery.test.mjs) การยืมให้สิทธิ์ผสม ผู้ยืมเก็บลูก เจ้าของยังเก็บหัวหน้า
+- [FamilyBook v2](../../chain/FamilyBook.sol) แสตมป์ ERC-721 บันทึกรหัสพ่อแม่ ลูก ผู้ค้นพบ แบบและสัดส่วนไว้กับภาพในสัญญา ใบเซ็นผูกผู้รับคนแรก สิทธิ์เล่นไม่เปลี่ยนเมื่อโอน [ทดสอบใน Anvil](../../tests/family-book.mjs) เทียบภาพก่อนเซ็นกับ tokenURI ครบ 5 แบบและโอนระหว่างกระเป๋าจำลอง ที่บล็อก 37893392 ยังไม่มีสัญญานี้บน Mainnet การจำลองสร้างใช้ 2,427,368 gas ไม่มีการส่งธุรกรรม [ขั้นตอนและค่าแก๊ส](../MOBILE.md)
+
 ## คะแนนจริงและการเชื่อมกระเป๋า v42
 
 [ดูผลการเล่น](https://postwing.vercel.app/?express=QXHAEQXDTMB8BCTA9J) และ [ชุดส่งงาน](https://postwing.vercel.app/team.html#mainnet) ใช้หลักฐานเดียวกัน ทีมบันทึก[2,902 คะแนน](https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659) ใน [ExpressBook](https://kubscan.com/address/0x8435fe6A346811e63311682833e77eE8A8E81B9A) บน KUB Mainnet บล็อก 37892570 แล้ว [ตัวตรวจ](../../server/express-book.js) เทียบเครือข่าย 96 โค้ดสัญญา ข้อมูลที่เรียก เหตุการณ์ Registered และข้อมูลในสัญญากับ [ใบเซ็นรอบงาน](express-2026-12-15.json) ในกรณีนี้กระเป๋าเรียกผ่านสัญญาตัวกลาง จึงต้องดูเหตุการณ์ของ ExpressBook ด้วย ช่องผู้รับของธุรกรรมชั้นนอกอย่างเดียวบอกไม่ได้ว่าบันทึกคะแนนที่ไหน ยอดโอนชั้นนอก 0 KUB ค่าธรรมเนียมเครือข่ายของรายการบันทึก 0.00510678 KUB ไม่รวมการสร้างสัญญา ไม่ได้ตรวจยอดที่แอปหักจริง

@@ -2,6 +2,13 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {startPractice} from './dev.mjs'
 const app=await startPractice()
+// The family plan can estimate gas even without a signer. Keep the API real
+// but exercise its offline path without touching public RPCs in this test.
+const realFetch=globalThis.fetch
+globalThis.fetch=async(url,...args)=>{
+ if(new URL(url).origin!==app.url)throw Error('offline')
+ return realFetch(url,...args)
+}
 let browser
 try{
  browser=await chromium.launch({channel:process.env.PW_BROWSER||'chrome',args:['--mute-audio']})
@@ -11,6 +18,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
  const tap=async cmd=>page.locator('[data-do="'+cmd+'"]').first().tap()
+ const fits=async tab=>assert.equal(await tab.evaluate(()=>[...document.querySelectorAll('.dialog-body,.discovery-row,.merge-wrap,.merge-links')].every(el=>el.scrollWidth<=el.clientWidth)),true)
  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('pw.bag')))
  const shot=async file=>{
   if(!process.env.MOBILE_QA_DIR)return
@@ -28,6 +36,41 @@ try{
  assert.match(await page.locator('.merge-controls').innerText(),/You keep both parents/)
  assert.match(await page.locator('.merge-controls').innerText(),/5 left today/)
  await shot('merge-start')
+ await tap('merge-help')
+ assert.match(await page.locator('#popup').innerText(),/You keep both parents/)
+ assert.match(await page.locator('#popup').innerText(),/NFT & transfers/)
+ await tap('close')
+ await tap('merge-discoveries')
+ await page.locator('.discovery-empty').waitFor()
+ assert.match(await page.locator('#popup').innerText(),/Leave the first stamp/)
+ await fits(page)
+ await shot('merge-book-empty')
+ await page.locator('.discovery-empty .btn').tap()
+ const limited=route=>route.request().postDataJSON()?.op==='discoveries'?
+  route.fulfill({json:{error:'rate'}}):route.continue()
+ await page.route('**/api/post',limited)
+ await tap('merge-discoveries')
+ await page.locator('#popup [data-do=merge-discoveries]').waitFor()
+ await page.unroute('**/api/post',limited)
+ await page.locator('#popup [data-do=merge-discoveries]').tap()
+ await page.locator('.discovery-empty').waitFor()
+ await tap('close')
+ // The book can finish loading after the player has already opened Help.
+ const {promise,resolve}=Promise.withResolvers()
+ const delayed=async route=>{
+  if(route.request().postDataJSON()?.op==='discoveries')await promise
+  await route.continue()
+ }
+ await page.route('**/api/post',delayed)
+ await tap('merge-discoveries')
+ await page.locator('#discovery-loading').waitFor()
+ await tap('close')
+ await tap('merge-help')
+ resolve()
+ await page.locator('.merge-community:enabled').waitFor()
+ await page.unroute('**/api/post',delayed)
+ assert.equal(await page.locator('#dialog-name').innerText(),'How it works')
+ await tap('close')
  await tap('language:th')
  assert.equal(await page.locator('[data-do=merge-confirm]').innerText(),'ผสมตัวละคร')
  await tap('merge-parent:0')
@@ -50,6 +93,9 @@ try{
  const shares=await page.locator('.merge-receipt b').innerText()
  assert.ok(shares.includes(child.share+'%')&&shares.includes((100-child.share)+'%'))
  assert.equal(await page.locator('.merge-seal').getAttribute('href'),'/kub.html?family='+id)
+ assert.equal(await page.locator('.merge-seal').innerText(),'NFT และการโอน')
+ assert.match(await page.locator('.merge-nft-note').innerText(),/ยังอยู่ในสมุดของคุณ/)
+ await fits(page)
  assert.deepEqual(p.merges[id].parents,[1,2])
  assert.ok(p.units[1]&&p.units[2])
  await shot('merge-child')
@@ -70,6 +116,13 @@ try{
  await page.goto(app.url+'/?merge=1&lang=en')
  await duo.first().waitFor()
  assert.ok((await saved()).p.merges[id])
+ await tap('merge-discoveries')
+ await page.locator('.discovery-list').waitFor()
+ assert.equal(await page.locator('.discovery-row').count(),1)
+ assert.match(await page.locator('.discovery-row').innerText(),/You/)
+ await page.locator('.discovery-row').tap()
+ assert.match(await page.locator('.merge-receipt b').innerText(),/%/)
+ await tap('close')
  await page.locator('.merge-stamp.found').tap()
  await tap('merge-open:'+id)
  await page.locator('.merge-receipt').waitFor()
@@ -93,6 +146,25 @@ try{
  await guest.locator('.merge-guest').waitFor()
  assert.equal(new URL(guest.url()).hash,'')
  assert.equal(await guest.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+ await guest.locator('[data-do=merge-help]').tap()
+ const help=await guest.locator('#popup').innerText()
+ assert.match(help,/Your friend keeps their captain/)
+ assert.doesNotMatch(help,/keep both parents/i)
+ await guest.locator('#popup [data-do=close]').tap()
+ await guest.locator('[data-do="language:th"]').tap()
+ await guest.locator('[data-do=merge-help]').tap()
+ assert.match(await guest.locator('#popup').innerText(),/หัวหน้าที่ยืมยังอยู่กับเพื่อน/)
+ await guest.locator('#popup [data-do=close]').tap()
+ await guest.locator('[data-do=merge-discoveries]').tap()
+ await guest.locator('.discovery-list').waitFor()
+ assert.equal(await guest.locator('#dialog-name').innerText(),'สมุดส่วนรวม')
+ assert.equal(await guest.locator('.discovery-list button,.discovery-list .face,.merge-stamp.found').count(),0)
+ assert.equal(await guest.locator('.discovery-label code').count(),2)
+ const list=await guest.locator('.discovery-list').innerHTML()
+ for(const secret of [id,p.merges[id].recipe,p.merges[id].discoverer,(await saved()).id])assert.ok(!list.includes(secret))
+ await fits(guest)
+ await guest.locator('#popup [data-do=close]').tap()
+ await guest.locator('[data-do="language:en"]').tap()
  if(process.env.MOBILE_QA_DIR){
   await guest.waitForTimeout(800)
   await guest.screenshot({path:process.env.MOBILE_QA_DIR+'/merge-invite.jpg'})
@@ -106,17 +178,36 @@ try{
  assert.equal(visitor.p.units[id],undefined)
  assert.equal(borrowed.guest.owner,(await saved()).id)
  assert.equal((await saved()).p.mergeDay.count,1)
+ await fits(guest)
  if(process.env.MOBILE_QA_DIR){
   await guest.waitForTimeout(900)
   await guest.screenshot({path:process.env.MOBILE_QA_DIR+'/merge-friend.jpg'})
  }
+ await guest.goto(app.url+'/?merge=1&discoveries=1&lang=th')
+ await guest.locator('.discovery-list').waitFor()
+ assert.equal(await guest.locator('[data-do="merge-open:'+visitor.p.team[0]+'"].discovery-row').count(),1)
+ assert.equal(await guest.locator('.merge-stamp.found').count(),1)
+ assert.equal(await guest.locator('.discovery-list .face').count(),1)
+ await fits(guest)
+ if(process.env.MOBILE_QA_DIR){
+  await guest.waitForTimeout(500)
+  await guest.screenshot({path:process.env.MOBILE_QA_DIR+'/merge-book-th.jpg'})
+ }
  await guest.close()
+ await page.goto(app.url+'/?merge=1&discoveries=1&lang=en')
+ await page.locator('.discovery-list').waitFor()
+ assert.equal(await page.locator('#dialog-name').innerText(),'Community book')
+ assert.equal(await page.locator('.discovery-list .face').count(),1)
+ await fits(page)
+ await shot('merge-book-en')
  await page.goto(app.url+'/?merge=1&registry=1')
  await page.locator('#popup .merge-seal').waitFor({timeout:6500})
  assert.equal(await page.locator('#popup .merge-seal').getAttribute('href'),'/kub.html?family='+id)
+ assert.equal(await page.locator('.merge-seal').innerText(),'NFT & transfers')
  await page.locator('.merge-seal').tap()
  await page.waitForURL('**/kub.html?family=*')
- assert.equal(await page.locator('h1').innerText(),'Family registry')
+ assert.equal(await page.locator('h1').innerText(),'NFT stamp')
+ assert.match(await page.locator('#nft-note').innerText(),/Only the stamp changes hands.*courier stays on its team and the first discoverer keeps credit/i)
  const packets=await page.evaluate(async id=>{
   const post=body=>fetch('/api/post',{method:'POST',headers:{'Content-Type':'application/json','X-Postwing':'1'},
     body:JSON.stringify({op:'family',action:'mobile',id,...body})}).then(r=>r.json())
@@ -127,5 +218,5 @@ try{
  assert.match(await page.locator('#message').innerText(),/gas/i)
  assert.equal(await page.locator('#pair').isVisible(),false)
  assert.deepEqual(errors,[])
- console.log('PASS blind reveal, parent selection, lane, album, 320px guest invite, borrowed lineage, separate wallet')
-}finally{await browser?.close();await app.close()}
+ console.log('PASS blind reveal, lane, private album, community book, retry, 320px guest invite, borrowed lineage and NFT link')
+}finally{globalThis.fetch=realFetch;await browser?.close();await app.close()}

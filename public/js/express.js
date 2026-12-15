@@ -6,6 +6,7 @@ import {relayConfig,passId} from './express-core.js'
 import {rehearsal} from './express-archive.js'
 import {drawQR} from './invite.js'
 import {eventScore} from '../event-score.js'
+import {dayNumber,dayString} from './events.js'
 import {walletDialog} from './express-wallet.js'
 
 const short=value=>value.slice(0,8)+'…'+value.slice(-6)
@@ -44,8 +45,10 @@ function header(back='go:home'){
  <button class="chip" data-do="language:${t('en','th')}">${t('EN','ไทย')}</button>${round('settings',t('ตั้งค่า','Settings'),'gear')}</div></header>`
 }
 const frame=(body,back)=>present('express scroll',html`${header(back)}<div class="ex-wrap">${body}</div>`)
+const rankButton=()=>button('ex-ranks',t('อันดับรายวัน','Daily ranks'),'ex-ranking','trophy')
 const loading=label=>frame(html`<div class="ex-loading" role="status">${avatar(0,'dispatch')}<h2>${label}</h2>${button('ex-archive',t('ซ้อมแบบออฟไลน์','Practice offline'),'frost','play')}</div>`)
 view('express',(id=null,leg=0)=>{
+ if(id==='1'&&new URLSearchParams(location.search).get('ranks')==='1')return go('ex-ranks',{leg:0})
  const proof=passId(id)
  loading(proof?t('กำลังตรวจผลการเล่น…','Checking the score…'):t('กำลังโหลดด่านวันนี้…','Loading today’s stage…'))
  const el=document.querySelector('.ex-loading')
@@ -63,6 +66,95 @@ view('express',(id=null,leg=0)=>{
  .catch(()=>{if(el.isConnected)go('ex-board',rehearsal,0,true)})
 })
 on('ex-archive',()=>go('ex-board',rehearsal,0,true))
+on('ex-ranks',()=>{
+ const leg=isResult()?S.args[0].leg:S.args[1]
+ const day=isResult()&&!S.args[0].practice?S.args[0].board.kub.day:undefined
+ go('ex-ranks',{leg,day,back:[S.view,...S.args]})
+})
+on('ex-ranks-back',()=>go(...(S.args[0].back||['express'])))
+on('ex-ranks-leg',n=>go('ex-ranks',{...S.args[0],leg:+n}))
+on('ex-ranks-play',()=>go('express',null,S.args[0].leg))
+on('ex-ranks-refresh',()=>go('ex-ranks',{...S.args[0],ranks:null}))
+
+const rankDate=day=>new Intl.DateTimeFormat(t('th-TH','en-GB'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(new Date(day))
+function rankDates({today,venue,day}){
+ const options=[]
+ const current=dayNumber(Date.parse(today))
+ for(let n=current;n>=current-30&&dayString(n)>=venue;n--)options.push(dayString(n))
+ if(!options.includes(venue))options.push(venue)
+ if(options.length===1)return html`<b>${rankDate(day)}</b>`
+ return html`<select id="ex-rank-day" aria-label="${t('วันที่ของด่าน','Route date')}">
+ ${options.map(d=>html`<option value="${d}" ${day===d?'selected':''}>${rankDate(d)}${d===today?t(' (วันนี้)',' (Today)'):d===venue?t(' (วันงาน)',' (Event day)'):''}</option>`).join('')}
+ </select>`
+}
+function rankGroup(rows,showCourse){
+ const {guided,assisted,course}=rows[0]
+ return html`<section class="ex-division">
+ <h2>${guided?t('มีคำแนะนำ','With tips'):t('เล่นอิสระ','Free play')}
+ <span>${assisted?t('ใช้ตัวช่วย','Assist'):t('ไม่ใช้ตัวช่วย','No assist')}</span>
+ ${showCourse?html`<small>${t('ด่าน','Course')} ${esc(course.slice(2,8))}</small>`:''}</h2>
+ <ol>${rows.map(({id,score,ticks,rank,txHash})=>html`<li>
+ <b class="ex-place">#${rank}</b>
+ <div class="ex-run"><strong>${score.toLocaleString('en-US')} <small>${t('คะแนน','pts')}</small></strong>
+ <span>${raceTime(ticks)}</span></div>
+ <div class="ex-run-id">${t('เที่ยว ','Flight ')}${esc(id.slice(0,6))}
+ ${jump('https://kubscan.com/tx/'+txHash,'KUB Scan')}</div>
+ ${button('go:express:'+id,t('ท้าแข่ง','Race'),'gold','play')}
+ </li>`).join('')}</ol></section>`
+}
+function rankList(ranks,leg){
+ if(!ranks||ranks.status==='unavailable')return html`<div class="ex-empty" role="status">
+ <h2>${t('ยังตรวจอันดับบน KUB ไม่ได้','KUB ranks unavailable')}</h2>
+ <p>${t('ลองใหม่อีกครั้ง หรือเล่นด่านวันนี้ได้เลย','Retry in a moment or play today’s stage.')}</p>
+ ${button('ex-ranks-refresh',t('ลองอีกครั้ง','Retry'),'frost','replay')}</div>`
+ const rows=ranks.rows.filter(r=>r.leg===leg)
+ const groups=[]
+ for(const row of rows){
+  if(row.rank===1)groups.push([])
+  groups[groups.length-1].push(row)
+ }
+ const multiple=new Set(rows.map(r=>r.course)).size>1
+ const partial=ranks.status==='partial'
+ return html`${groups.map(group=>rankGroup(group,multiple)).join('')}
+ ${!rows.length&&!partial?html`<div class="ex-empty"><h2>${t('ยังไม่มีคะแนนในขานี้','No ranked flights yet')}</h2>
+ ${ranks.day===ranks.today?html`<p>${t('เล่นให้ชนะแล้วบันทึกคะแนนบน KUB เพื่อขึ้นอันดับ มีค่าแก๊ส','Win a flight and save it on KUB to enter. Gas applies.')}</p>`:''}</div>`:''}
+ ${partial?html`<p class="ex-fine" role="status">${t('ยังตรวจคะแนนไม่ครบ อันดับอาจเปลี่ยนได้','More blocks to check. Ranks may change.')}</p>`:''}
+ ${ranks.missing?html`<p class="ex-fine">${t('ไม่นับเที่ยวที่ตรวจรีเพลย์ไม่ได้ ','Unverified replays excluded ')}(${ranks.missing})</p>`:''}
+ <div class="ex-rank-meta"><span>${t('ตรวจถึงบล็อก ','Checked through block ')}${ranks.through}</span>
+ ${button('ex-ranks-refresh',partial?t('ตรวจต่อ','Check more'):t('รีเฟรช','Refresh'),'','replay')}</div>`
+}
+view('ex-ranks',state=>{
+ const {leg,ranks}=state
+ if(!ranks){
+  frame(html`<div class="ex-loading" role="status">${avatar(0,'dispatch')}<h2>${t('กำลังตรวจอันดับบน KUB…','Checking KUB scores…')}</h2>
+  ${button('ex-ranks-play',t('เล่นด่านวันนี้','Play today’s stage'),'gold','play')}</div>`,'ex-ranks-back')
+  const el=document.querySelector('.ex-loading')
+  request({op:'express-ranks',day:state.day},10500).then(packet=>packet.ranks).catch(()=>null).then(result=>{
+   if(!el.isConnected)return
+   go('ex-ranks',{...state,day:result?.day??state.day,ranks:result||{status:'unavailable'}})
+  })
+  return
+ }
+ frame(html`<article class="ex-card ex-rank-card">
+ <div class="ex-postcard">
+ <img class="ex-sky" alt="" src="/art/postcard.webp">
+ <div class="ex-land"><div>${icon('kub')} KUB MAINNET</div>
+ <h1>${t('อันดับรายวัน','Daily ranks')}</h1></div>
+ <div class="ex-stamp">${icon('trophy')}</div>
+ </div>
+ <div class="ex-pad">
+ ${ranks.day?html`<div class="ex-rank-date">${rankDates(ranks)}<span>${t('เวลาไทย','Bangkok time')}</span></div>`:''}
+ <div class="ex-legs">${[t('ขาไป','Outbound'),t('ขากลับ','Return')].map((name,i)=>html`<button data-do="ex-ranks-leg:${i}" aria-pressed="${leg===i}">${name}</button>`).join('')}</div>
+ ${ranks.archive?html`<p class="ex-fine">${t('ย้อนหลังเฉพาะเที่ยววันงานที่เก็บใบคะแนนไว้','Archive of the event flight with a preserved ticket.')}</p>`:''}
+ ${rankList(ranks,leg)}
+ ${button('ex-ranks-play',t('เล่นด่านวันนี้','Play today’s stage'),'gold','play')}
+ <details><summary>${t('วิธีจัดอันดับ','How ranking works')}</summary>
+ <p>${t('จัด 10 อันดับแรกตามคะแนนของแต่ละด่าน แยกขา การเล่นตามคำแนะนำ และการใช้ตัวช่วย คะแนนเท่ากันดูเวลาในเกมที่สั้นกว่า','Top 10 per course by score, then fastest game time. Each leg, tips mode and Assist choice ranks separately.')}</p>
+ <p>${t('ใช้วันที่ของด่านตามเวลาไทย นับเที่ยวเดียวแม้มีหลายตรา ผู้บันทึกอาจไม่ใช่คนเล่น ไม่มีรางวัล','We use the route date in Bangkok. Each flight counts once, including all seals. Anyone can submit a score. No prizes.')}</p>
+ <p>${t('รอ 3 การยืนยันบน KUB อัปเดตทุก 30 วินาทีเมื่อเปิดดู','Scores need 3 confirmations on KUB. Refresh after 30 seconds for new flights.')}</p></details>
+ </div></article>`,'ex-ranks-back')
+ $('ex-rank-day')?.addEventListener('change',e=>go('ex-ranks',{...state,day:e.target.value,ranks:null}))
+})
 on('ex-refresh',()=>{validUntil=0;go('express')})
 const pair=(n,what,id,source,helper)=>html`<button class="ex-stop ex-s${n}" data-do="ex-info:${n}"><i>${helper?avatar(helper,'dispatch',false):n===1?icon('kub'):n===2?'<svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M6 5H29L25 10H2ZM2 13H25L29 18H6ZM6 21H29L25 26H2Z"/></svg>':icon('helper')}</i>
  <strong>${what}</strong><small>${esc(id)}</small>${source==='archive'?'<em>'+t('ข้อมูลเก่า','Archive')+'</em>':''}</button>`
@@ -105,7 +197,7 @@ view('ex-board',(board,leg,practice,rival=null)=>{
  <div class="ex-fine">${practice?t('รอบซ้อมจะไม่บันทึกคะแนน','Practice scores won’t be saved.'):t('เล่นฟรี ไม่ต้องเชื่อมกระเป๋า','Play for free. No wallet needed.')}</div>
  ${practice?button('ex-refresh',t('เชื่อมต่อใหม่','Reconnect'),'','replay'):''}
  <div class="ex-links ex-quiet">${button('ex-info:0',t('วิธีเล่น','How to play'),'','sparkle')}
- ${button('ex-history',t('ประวัติการเล่น','History'),'','stamp')}</div>
+ ${rankButton()}${button('ex-history',t('ประวัติ','History'),'','stamp')}</div>
  </div></article>
  <div class="ex-rail">${button('go:forge',t('สร้างตัวละคร','Create'),'navy','forge')}${button('go:merge',t('ผสมตัวละคร','Merge'),'navy','sparkle')}${button('go:home',t('หน้าหลัก','Home'),'navy','home')}</div>`)
  sound.music('home')
@@ -192,6 +284,7 @@ view('ex-result',run=>{
  <div id="ex-status" aria-live="polite"></div>
  ${!shared&&win?controls:''}
  ${!win||!tip?'':html`<p class="ex-fine ex-tip">${icon('sparkle')} ${esc(tr(tip))}</p>`}
+ <div class="ex-links ex-quiet">${rankButton()}</div>
  </div></article>
  <div class="ex-rail">${button('go:express',t('ด่านวันนี้','Today’s route'),'navy','compass')}${button('go:merge',t('ผสมตัวละคร','Merge'),'navy','sparkle')}${button('go:home',t('หน้าหลัก','Home'),'navy','home')}</div>`,'go:express')
  renderStatus(run)

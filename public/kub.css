@@ -20,9 +20,26 @@ h2{margin:0 0 12px;line-height:1.4}
 .line strong{font-variant-numeric:tabular-nums}
 .line,small,p,details{font-size:14px}
 .line+p,small{color:#41546e}
-#message:not(:empty){border-radius:12px;color:#0f5072;background:#e3f4fc;padding:10px 12px;margin:10px 0;font-size:15px}
+#message:not(:empty){overflow-wrap:anywhere;border-radius:12px;color:#0f5072;background:#e3f4fc;padding:10px 12px;margin:10px 0;font-size:15px}
 #message.error:not(:empty){color:#8c230c;background:#ffe5d1}
 #next,.primary{width:100%;min-height:52px;display:grid;place-items:center;font-size:18px}
+#preview{width:31%;max-width:112px;float:right;padding:0;margin:0 0 8px 12px;min-height:0;background:none;border:none;box-shadow:none;cursor:zoom-in}
+#preview img{display:block;width:100%;filter:drop-shadow(0 3px 3px #16274826)}
+#preview[aria-expanded="true"]{float:none;width:100%;max-width:330px;margin:0 auto 16px;cursor:zoom-out}
+#cost,#message,#view-stamp{clear:both}
+#nft-note{font-size:14px;color:#365370;line-height:1.55}
+#stamp-card{display:grid;grid-template-columns:minmax(110px,46%) 1fr;gap:14px;align-items:center}
+#stamp-card img{display:block;width:100%;filter:drop-shadow(0 4px 3px #16324a24)}
+#stamp-facts{display:grid;gap:4px}
+#stamp-facts b{font:600 23px/1.2 Post,Note,sans-serif}
+#stamp-facts span{font-weight:750;color:#315b7b}
+#stamp-link{font-size:14px;padding:8px}
+#stamp-data summary{cursor:pointer;font-weight:800}
+#stamp-data code,#destination{font-size:14px;word-break:break-all;text-wrap:balance}
+#recipient-review{padding:4px 14px 1px;background:#fff0ce;border:2px solid #cc9139;border-radius:13px;margin:12px 0}
+#recipient-review p{font-size:14px;font-weight:750;color:#7d3707}
+#recipient-edit input{margin:6px 0 8px}
+#change-recipient{display:block}
 #pending{display:block;margin:12px 0}
 #recheck,#native{display:grid;place-items:center;min-height:44px;margin-top:6px}
 #options .row{margin-bottom:12px;font-size:15px}

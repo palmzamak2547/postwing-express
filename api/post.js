@@ -3,6 +3,8 @@ import {creatorTrail,createPlayer,loadPlayer,commitPlayer,cards,defenders,leader
 import {isPID,isPlayer,assert,world,status,cardFor,lookup,mint,campaign,pairing,ranked,pushReceipt} from '../server/matches.js'
 import {forge} from '../server/ai.js'
 import {expressRequest} from '../server/express.js'
+import {discoveryRequest} from '../server/discovery.js'
+import {stampRequest} from '../server/stamp-api.js'
 import {familyRequest} from '../server/family-api.js'
 import {trial} from '../server/trial.js'
 import {simulateReceipt} from '../server/receipt-lab.js'
@@ -117,6 +119,7 @@ async function handle(req,res){
  const net=mac('ip',ip).slice(0,32)
  const id=session(req)
  if(body.op==='express'||body.op.startsWith('express-'))return expressRequest(body,id,net,stringId)
+ if(body.op==='stamp')return stampRequest(body,net)
  if(body.op==='status')return {status:await status()}
  if(body.op==='proof')return lookup(body.pid)
  if(body.op==='trail'){
@@ -144,6 +147,7 @@ async function handle(req,res){
    assert(await reserve('invite.'+id,40,60),'rate')
    return mergeRequest(body,id,mac,loadPlayer)
  }
+ if(body.op==='discoveries')return discoveryRequest(body,id,net)
  if(body.op==='family')return familyRequest(body,id)
  if(body.op==='design')return forge(body.description,id,net)
  if(body.op==='arena'){

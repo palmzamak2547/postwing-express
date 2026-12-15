@@ -1,7 +1,7 @@
 import {S,t,tr,html,esc,idOf,go,view,on,present,button,icon,dialog,toast,popup,query,$} from './ui.js'
 import {fromBook} from './roster.js'
 import {faceOf,header,unitLabel} from './shell.js'
-import {defaultPair,MERGE_LIMIT} from './merge.js'
+import {defaultPair,isMergeId,MERGE_LIMIT} from './merge.js'
 import {connected,initNetwork,sync,transact,sessionRequest,inQueue} from './net.js'
 import {dayNumber} from './events.js'
 
@@ -102,8 +102,9 @@ export function lineage(p,id){
 }
 export function familyActions(id){
  const r=S.p.merges[id]
- const seal=r.recipe&&!S.judge?html`<a class="btn trim frost merge-seal" href="/kub.html?family=${encodeURIComponent(id)}">${icon('kub')}${t('บันทึกลง KUB','Save on KUB')}</a>`:''
- return html`<div class="merge-links">${seal}${button('merge-share:'+id,t('แชร์','Share'),'trim','share')}</div>`
+ const seal=r.recipe&&!S.judge?html`<a class="btn trim frost merge-seal" href="/kub.html?family=${encodeURIComponent(id)}">${icon('kub')}${t('NFT และการโอน','NFT &amp; transfers')}</a>`:''
+ return html`<div class="merge-links">${seal}${button('merge-share:'+id,t('แชร์','Share'),'trim','share')}</div>
+  ${seal?html`<small class="merge-nft-note">${t('เมื่อโอน NFT ตัวละครยังอยู่ในสมุดของคุณ','You keep your courier after a transfer.')}</small>`:''}`
 }
 on('merge-share',id=>{
  if(!S.p.merges?.[id])return
@@ -170,18 +171,70 @@ const letter=()=>html`<svg viewBox="0 0 218 116" class="merge-letter" aria-hidde
  <circle cx="109" cy="65" r="23" fill="#ca382e"/><circle cx="109" cy="62" r="21" fill="#ff6251"/>
  <path d="M101 56C101 43 126 47 115 59Q109 63 109 66M109 74v.5" stroke="#fff8cc" stroke-width="6"/></g>
 </svg>`
+const bookTitle=()=>t('สมุดส่วนรวม','Community book')
 function stamps(all){
  const groups=stampTypes.map(n=>all.filter(([,r])=>r.variant===n))
  return html`<div class="merge-album">
-  <div class="merge-caption"><b>${t('ลูกผสมที่ค้นพบ','Hybrid types found')}</b><b>${groups.filter(g=>g.length).length}/5</b></div>
+  <div class="merge-caption"><b>${t('ลูกผสมของฉัน','My hybrid types')}</b><b>${groups.filter(g=>g.length).length}/5</b></div>
   <div class="merge-stamps">${groups.map((group,i)=>{
    const n=i+1,found=group.length>0
    const label=typeName(n)+(found?t(' ดูลูกผสม',' View results'):t(' ยังไม่พบ',' Undiscovered'))
    return html`<button class="merge-stamp ${found?'found':''}" data-do="merge-stamp:${n}" aria-label="${label}" aria-haspopup="dialog">
     ${found?faceOf(fromBook(S.p,group.at(-1)[0])):html`<span aria-hidden="true">?</span>`}
     <b>${n}</b></button>`
-  }).join('')}</div></div>`
+  }).join('')}</div>
+  ${S.judge?'':html`<button type="button" class="merge-community" data-do="merge-discoveries" aria-haspopup="dialog">${icon('globe')}${bookTitle()}${icon('next')}</button>`}
+ </div>`
 }
+
+function discoveryRow({pair,variant,player,match}){
+ if(!stampTypes.includes(variant)||![pair,player].every(x=>typeof x==='string'&&/^[A-F0-9]{10}$/.test(x)))throw Error('proof')
+ const p=S.p,r=isMergeId(match)&&p.merges?.[match]
+ const owned=r&&r.variant===variant&&p.forged[match]&&p.units[match]
+ const label=html`<span class="discovery-type" data-type="${variant}">${t('แบบ','Type')}<b>${variant}</b></span>
+  <span class="discovery-label">
+    <b>${t('คู่','Pair')} <code>${pair}</code></b>
+    <small>${icon('crown')}<span class="sr">${t('ค้นพบคนแรกโดย','First found by')}</span>
+     ${owned&&r.first===true?t('คุณ','You'):''} <code>${player}</code></small>
+  </span>`
+ if(!owned)return html`<li><div class="discovery-row">${label}${icon('post')}</div></li>`
+ return html`<li><button type="button" class="discovery-row" data-do="merge-open:${esc(match)}">
+  ${label}<span class="sr">${t('ดูลูกผสมของฉัน','View my hybrid')}</span>${faceOf(fromBook(p,match))}${icon('next')}
+ </button></li>`
+}
+async function openBook(){
+ if(S.judge)return
+ const title=bookTitle(),ready=connected()
+ dialog(title,html`<p id="discovery-loading" role="status">${t('กำลังเปิดสมุด…','Opening the book…')}</p>`)
+ const loading=$('discovery-loading')
+ try{
+   if(S.connecting)await initNetwork()
+   if(!loading.isConnected)return
+   const {discoveries}=await sessionRequest({op:'discoveries'})
+   if(!loading.isConnected)return
+   if(!Array.isArray(discoveries)||discoveries.length>100)throw Error('proof')
+   const rows=discoveries.map(discoveryRow).join('')
+   if(!ready&&connected())go('merge',...S.args)
+   if(!rows){
+     dialog(title,html`<div class="discovery-empty">
+      ${letter()}<h3>${t('ประเดิมหน้าแรกกันเลย','Leave the first stamp')}</h3>
+      <p>${t('ลองผสมตัวละครสองตัว สมุดนี้จะลงรหัสคนแรกที่พบลูกผสมแต่ละแบบของคู่นั้น','Merge two couriers to start the book. Each stamp shows the code of the first player to find that type for a pair.')}</p>
+      ${button('close',t('ไปเลือกคู่','Choose a pair'),'gold','sparkle')}
+     </div>`)
+     return
+   }
+   dialog(title,html`<div class="discovery-guide">
+    <h3>${discoveries.length===100?t('100 รายการล่าสุด','Latest 100 finds'):t('การค้นพบล่าสุด','Latest finds')}</h3>
+    <p>${t('แต่ละคู่สายพันธุ์มีรหัสกำกับ มงกุฎบอกว่าใครพบแบบนั้นคนแรก แตะรูปลูกผสมของคุณเพื่อดูพ่อแม่','The crown marks the first player to find each type for a species pair. Tap your hybrids to see their parents.')}</p>
+   </div><ol class="discovery-list">${rows}</ol>`)
+ }catch(e){
+   if(!loading.isConnected)return
+   const note=e.message==='rate'?t('พักสักครู่แล้วลองใหม่อีกครั้ง','Give the book a moment, then try again.'):
+    t('เปิดสมุดส่วนรวมไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วเปิดอีกครั้ง','Couldn’t open the community book. Check your connection and try again.')
+   dialog(title,html`<p role="status">${note}</p>${button('merge-discoveries',t('ลองอีกครั้ง','Try again'),'gold','replay')}`)
+ }
+}
+on('merge-discoveries',openBook)
 on('merge-stamp',key=>{
  const group=records(S.p).filter(([,r])=>r.variant===+key)
  const list=group.map(([id,r])=>html`<button class="merge-found" data-do="merge-open:${id}">
@@ -237,9 +290,11 @@ function workshopArt(){
  return html`<picture><source media="(max-aspect-ratio: 4/5) and (max-width: 640px)" srcset="/art/workshop.webp"><img src="/art/forge.webp" fetchpriority="high" alt=""></picture>`
 }
 let showRegistry=query.get('registry')==='1'
+let showBook=query.get('discoveries')==='1'&&query.get('merge')==='1'&&!showRegistry
 view('merge',()=>{
  const fragment=new URLSearchParams(location.hash.slice(1))
  if(query.get('merge')==='1'&&fragment.has('invite')){
+   showBook=showRegistry=false
    const token=fragment.get('invite')
    const url=new URL(location.href)
    url.hash=''
@@ -290,12 +345,15 @@ view('merge',()=>{
     ${!S.judge&&!connected()?html`<p class="muted small">${t('เล่นได้โดยไม่ต้องสมัครบัญชีหรือเชื่อมกระเป๋า','Guests welcome. No wallet needed.')}</p>`:''}
    </div>
   </div></div>`)
- if(showRegistry&&!invitation&&!S.judge&&!S.connecting){
+ if(showBook&&!invitation&&!S.judge){
+  showBook=false
+  void openBook()
+ }else if(showRegistry&&!invitation&&!S.judge&&!S.connecting){
   showRegistry=false
   const choices=all.filter(([,r])=>r.recipe)
   if(choices.length===1)openDiscovery(choices[0][0])
   else if(choices.length)dialog(t('เลือกลูกผสม','Pick a hybrid'),choices.map(([id])=>html`<button class="merge-found" data-do="merge-open:${id}">${faceOf(fromBook(p,id))}<span>${esc(name(id))}</span>${icon('next')}</button>`).join(''))
-  else toast(t('ผสมตัวละครก่อน แล้วกด “บันทึกลง KUB”','Merge two couriers first, then choose Save on KUB.'))
+  else toast(t('ผสมตัวละครก่อน แล้วกด “NFT และการโอน”','Merge two couriers first, then choose NFT & transfers.'))
  }
  // A quick tap on the title can beat the guest session response.
  if(!S.judge&&S.connecting&&!connected()){
@@ -305,10 +363,16 @@ view('merge',()=>{
   }).catch(()=>{})
  }
 })
-on('merge-help',()=>dialog(t('วิธีผสม','How it works'),html`
- <p>${t('เลือกตัวละคร 2 ตัวเพื่อลุ้นลูกผสม 1 ใน 5 แบบ แม้หน้าตาเหมือนกัน แต่ละตัวมีรหัสต่างกัน จึงอาจได้ลูกคนละแบบ','Pick two couriers to get one of five hybrid types. Each courier has a unique ID, so even lookalikes can give you different hybrids.')}</p>
- <p>${t('ผสมฟรีวันละ 5 คู่ เริ่มนับใหม่ตอนเที่ยงคืนตามเวลาไทย เลือกคู่เดิมเพื่อดูผลได้โดยไม่เสียสิทธิ์','Merge up to five pairs a day for free. Your limit resets at midnight in Bangkok. Viewing an old result doesn’t use a turn.')}</p>
- <p>${t('ลูกผสมจะเป็นหัวหน้าทีมทันทีและนำไปผสมต่อได้ ตัวเดิมทั้งคู่ยังอยู่ เลเวลและอุปกรณ์ยังครบ','Your hybrid becomes captain and can merge again. You keep both parents, their levels and their gear.')}</p>`))
+on('merge-help',()=>{
+ const borrowing=!!S.args[2]?.hero
+ dialog(borrowing?t('วิธียืมมาผสม','Borrow to merge'):t('วิธีผสม','How it works'),html`
+  <p>${borrowing?t('เลือกตัวละครของคุณ 1 ตัวมาผสมกับหัวหน้าทีมของเพื่อน คุณเก็บตัวเดิมและได้ลูกผสม ส่วนหัวหน้าที่ยืมยังอยู่กับเพื่อน','Pick one of your couriers to merge with your friend’s captain. You keep your courier and the hybrid. Your friend keeps their captain.'):
+   t('เลือกตัวละคร 2 ตัวเพื่อลุ้นลูกผสม 1 ใน 5 แบบ คุณยังเก็บตัวเดิมทั้งคู่พร้อมเลเวลและอุปกรณ์','Pick two couriers to get one of five hybrid types. You keep both parents, their levels and their gear.')}</p>
+  <p>${t('ลูกผสมเป็นหัวหน้าทีมทันทีและผสมต่อได้ แต่ละตัวมีรหัสเฉพาะ แม้หน้าตาเหมือนกันก็อาจได้ลูกคนละแบบ','Your hybrid becomes captain and can merge again. Each courier has a unique ID, so even lookalikes can give you different hybrids.')}</p>
+  <p>${t('ผสมฟรีวันละ 5 คู่ เริ่มนับใหม่ตอนเที่ยงคืนตามเวลาไทย กลับมาดูผลเดิมได้โดยไม่เสียสิทธิ์','Merge up to five pairs a day for free. Your limit resets at midnight in Bangkok. Viewing an old result doesn’t use a turn.')}</p>
+  <p>${t('สมุดส่วนรวมแสดงผู้ค้นพบคนแรกด้วยรหัสย่อ ผสมคู่และแบบเดียวกันได้แล้วจึงจะเห็นพ่อแม่ของคุณ','The community book credits first finds with player codes. You can see parents only for combinations you’ve made.')}</p>
+  <p>${t('เลือก “NFT และการโอน” เพื่อสร้าง NFT สายตระกูลบน KUB ได้ตามต้องการ มีค่าแก๊ส เมื่อโอน NFT ตัวละครยังอยู่ในเกมของคุณ','Choose “NFT &amp; transfers” to mint a lineage NFT on KUB. This is optional and costs gas. Transferring the NFT leaves your courier in your collection.')}</p>`)
+})
 on('merge-parent',slot=>{
  if(S.args[2]&&slot==='1')return
  const ids=pair()

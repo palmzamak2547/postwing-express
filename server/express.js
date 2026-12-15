@@ -2,6 +2,8 @@
 // grants currency, accepts a client board, or submits a transaction.
 import {createHmac,timingSafeEqual} from 'node:crypto'
 import {bookRequest} from './book-api.js'
+import {dailyRanks} from './express-ranks.js'
+import eventTicket from '../docs/evidence/express-2026-12-15.json' with {type:'json'}
 import {verifyMessage} from 'viem'
 import {canonical,commit} from '../chain/protocol.js'
 import {dayNumber,dayString} from '../public/js/events.js'
@@ -77,7 +79,8 @@ async function issue(record){
 }
 async function retrieve(id){
  ensure(passId(id),'input')
- const ticket=await cacheGet(cacheKey(id))
+ // The public event flight remains playable after its ordinary share link expires.
+ const ticket=id===eventTicket.record.id?eventTicket:await cacheGet(cacheKey(id))
  ensure(ticket&&ticket.record?.id===id&&await verifyMainSeal(ticket.record,ticket.seal))
  return ticket
 }
@@ -116,6 +119,10 @@ async function endorse(ticket,body){
 export async function expressRequest(body,player,net,makeId){
  const {op}=body
  if(op==='express-book')return bookRequest(body,net,retrieve)
+ if(op==='express-ranks'){
+  ensure(await reserve('exranks.'+net,120,60),'rate')
+  return {ranks:await dailyRanks(body.day,retrieve,replayMatches)}
+ }
  if(op==='express'){
   const board=await expressBoard()
   return {board:{...board,pass:flightPass(board)}}

@@ -98,7 +98,7 @@ async function validate(){
 await Promise.all(Array.from({length:8},validate))
 const files=readdirSync('public',{recursive:true}).map(k=>k.replaceAll('\\','/')).filter(k=>/\.(js|css|html|svg|webmanifest|woff2|png|mp3|webp|json)$/.test(k)&&k!=='sw.js'&&k!=='express.png'&&k!=='watch.html'&&k!=='watch.js').sort()
 // Never cache pairing code or the signing page in the offline game.
-const cached=files.filter(f=>!/^kub(?:-relay)?\.(js|html|css)$/.test(f))
+const cached=files.filter(f=>!/^(?:kub(?:-relay)?|stamp-view)\.(js|html|css)$/.test(f))
 const exists=key=>files.includes(key)
 for(const item of ['js/main.js','index.html','art/wordmark.svg','app.webmanifest','art/sky.webp','art/port.webp','art/summon.webp','art/forge.webp','art/dispatch.webp',...Array.from({length:12},(_,i)=>'art/isle'+i+'.webp'),...Array.from({length:8},(_,i)=>'art/crew'+i+'.webp')])if(!exists(item))throw Error('Missing '+item)
 const html=readFileSync('public/index.html','utf8')

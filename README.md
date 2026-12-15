@@ -8,9 +8,9 @@
 
 ## Twin Sky Express  AI Arcade 2026
 
-บันทึก[2,902 คะแนน](https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659) ใน [ExpressBook](https://kubscan.com/address/0x8435fe6A346811e63311682833e77eE8A8E81B9A) บน KUB Mainnet บล็อก 37892570 แล้ว [ดูรอบที่เล่น](https://postwing.vercel.app/?express=QXHAEQXDTMB8BCTA9J&lang=en) หรือคัดลอกหลักฐานจาก [ชุดส่งงาน](https://postwing.vercel.app/team.html#mainnet) ได้โดยไม่ต้องต่อกระเป๋า การบันทึกลูกผสมใช้สัญญา FamilyBook แยกต่างหาก
+บันทึก[2,902 คะแนน](https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659) ใน [ExpressBook](https://kubscan.com/address/0x8435fe6A346811e63311682833e77eE8A8E81B9A) บน KUB Mainnet บล็อก 37892570 แล้ว [ดูรอบที่เล่น](https://postwing.vercel.app/?express=QXHAEQXDTMB8BCTA9J&lang=en) หรือคัดลอกหลักฐานจาก [ชุดส่งงาน](https://postwing.vercel.app/team.html#mainnet) ได้โดยไม่ต้องต่อกระเป๋า เปิด [อันดับรายวัน](https://postwing.vercel.app/?express=1&ranks=1) เลือกเที่ยวที่อยากท้า เทียบเวลาเฉพาะผู้เล่นที่แข่งตามกติกาเดียวกัน
 
-[เปิดซองปริศนา](https://postwing.vercel.app/?merge=1) เลือกเพื่อนสองตัว ลุ้นหนึ่งในห้าตรา แล้วพาลูกลงสนามหรือชวนอีกคนมาผสมผ่านลิงก์ 24 ชั่วโมง เล่นฟรีก่อน เลือกบันทึกสายตระกูลภายหลังได้ ดู [ระบบผสมและ KUB Wallet บนมือถือ](docs/MOBILE.md)
+[เปิดซองปริศนา](https://postwing.vercel.app/?merge=1) เลือกเพื่อนสองตัว ลุ้นหนึ่งในห้าตรา แล้วพาลูกลงสนามหรือชวนอีกคนมาผสมผ่านลิงก์ 24 ชั่วโมง เปิด [สมุดส่วนรวม](https://postwing.vercel.app/?merge=1&discoveries=1) ดูว่าใครค้นพบก่อน เล่นฟรีได้ตลอด ส่วน FamilyBook v2 เป็นตัวเลือกสำหรับสร้างแสตมป์ NFT ส่งให้เพื่อนโดยยังเก็บตัวละครไว้ในทีม ใช้ค่าแก๊สแยกจากคะแนน ตรวจสถานะการเปิดใช้งานในคู่มือ ดู [ระบบผสมและ KUB Wallet บนมือถือ](docs/MOBILE.md)
 
 [แข่งรอบสด](https://postwing.vercel.app/?express=1)  [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html)  [เทรลเลอร์](pitch/POSTWING-First-Flight.mp4)  [เดโม 1 รอบ](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html)  [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
 

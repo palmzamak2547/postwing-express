@@ -63,6 +63,9 @@ export async function creatorTrail(token) {
   if(typeof token!=='string'||!/^0x[0-9a-f]{64}$/.test(token))input()
   return call('trail',{p_token:token})
 }
+export async function recentDiscoveries() {
+  return call('discoveries', {})
+}
 export async function proof(id) {
   return call('proof', { p_id: str(id) })
 }

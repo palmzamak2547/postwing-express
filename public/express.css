@@ -209,3 +209,59 @@
  .ex-goal h2{font-size:20px}
  .ex-rail{margin-block:2px}
 }
+/* Daily flight board */
+.ex-quiet .ex-ranking{color:#125583}
+.ex-ranking .icon,.ex-rank-card .ex-stamp .icon{color:#835218;fill:#ffcd44}
+.ex-rank-card{width:min(100%,640px);margin:auto;grid-template-columns:minmax(0,1fr)}
+.ex-rank-card .ex-postcard{min-height:clamp(114px,19vh,170px)}
+.ex-rank-card .ex-sky{object-position:center 45%}
+.ex-rank-card .ex-postcard:after{background:linear-gradient(90deg,#0c2852db,transparent),linear-gradient(0deg,#0c2852a6,transparent)}
+.ex-rank-card .ex-land{padding:clamp(14px,4vw,24px)}
+.ex-rank-card .ex-land div{display:flex;align-items:center;gap:7px;font-size:clamp(13px,3vw,17px)}
+.ex-rank-card .ex-land h1{font-size:clamp(28px,6vw,46px)}
+.ex-rank-card .ex-stamp{top:25%;right:7%;padding:6px}
+.ex-rank-card .ex-stamp .icon{width:clamp(38px,10vw,60px);height:auto}
+.ex-rank-card .ex-pad{border-left:none;border-top:2px dashed #d09c5a;padding:clamp(12px,3vw,22px);gap:13px}
+.ex-rank-date,.ex-rank-meta,.ex-division h2{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.ex-rank-date,.ex-rank-meta,.ex-rank-card details{color:#435476;font:700 14px/1.45 var(--text)}
+.ex-rank-date select{padding:6px 3px;min-height:40px;max-width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px solid #b7925e;border-radius:10px}
+.ex-rank-meta{border-top:2px dashed #d5ad75;padding-top:5px}
+.ex-rank-meta .btn{min-height:38px;background:none;box-shadow:none;border:0;padding:2px;color:#125583;text-shadow:none;font:inherit}
+.ex-rank-meta .btn:before,.ex-rank-meta .btn:after{display:none}
+.ex-rank-card details p{margin:.65em 0}
+.ex-rank-card summary{cursor:pointer;color:#125583;padding:6px 0}
+.ex-division h2{justify-content:start;font:500 clamp(18px,4vw,22px)/1.3 var(--display);gap:8px;margin:3px 0 8px}
+.ex-division h2 span,.ex-division h2 small{font:800 14px/1.4 var(--text);color:#125451}
+.ex-division h2 span{padding:3px 9px;background:#c8f4e9;border-radius:8px}
+.ex-division ol{list-style:none;padding:0;margin:0;border-radius:16px;border:2px solid #d2b27f;background:var(--paper);overflow:hidden}
+.ex-division li{display:grid;align-items:center;grid-template-columns:auto 1fr 1fr auto;gap:12px;padding:12px;font-variant-numeric:tabular-nums}
+.ex-division li+li{border-top:1px dashed #cfa66b}
+.ex-division li:first-child{background:linear-gradient(110deg,#ffe5a2,#fff3cc)}
+.ex-division li:first-child .ex-place{background:#ffcc44;color:#603419;border-color:#9a5b09}
+.ex-division .btn{min-height:43px;padding:6px 12px;font-size:16px}
+.ex-place{display:grid;place-items:center;width:40px;aspect-ratio:1;border:2px solid #45627a;border-radius:50%;font:500 17px var(--display);background:#d5eef4}
+.ex-run,.ex-run-id{display:grid;color:#405576;font:750 15px/1.35 var(--text)}
+.ex-run strong{font:500 clamp(21px,5vw,29px)/1.3 var(--display);color:var(--ink)}
+.ex-run small{font:700 14px var(--text)}
+.ex-run-id .ex-jump{width:max-content}
+.ex-empty{display:grid;justify-items:center;gap:8px;padding:20px 6px;text-align:center}
+.ex-empty h2{font-size:clamp(19px,5vw,24px)}
+.ex-empty p{font-size:15px;color:#405576}
+@media(max-width:500px){
+ .ex-division li{grid-template-columns:auto 1fr auto;gap:3px 9px;padding:10px 9px 4px}
+ .ex-division .btn{grid-area:1/3;font-size:15px;padding:6px 10px}
+ .ex-run-id{grid-column:1/-1;display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:14px}
+ .ex-run-id .ex-jump{padding:10px 3px}
+ .ex-place{width:35px;font-size:15px}
+ .ex-quiet .btn{font-size:14px;gap:4px}
+ .ex-rank-meta{font-size:13px}
+}
+@media(max-width:386px){
+ .ex-quiet .btn:not(.ex-ranking) .icon{display:none}
+ .ex-rank-date,.ex-rank-meta{font-size:12px}
+ .ex-rank-card .ex-land h1{font-size:26px}
+ .ex-rank-card .ex-stamp .icon{width:32px}
+ .ex-rank-meta .btn{gap:4px}
+ .ex-division h2 small{font-size:12px}
+ .ex-division .btn{padding:4px 8px;gap:4px}
+}

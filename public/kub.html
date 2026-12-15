@@ -14,7 +14,35 @@
 <div class="view"><span>KUB MAINNET 96</span><h1 data-en="Scorebook">สมุดคะแนน</h1><a id="ticket" href="/?express=1" data-en="View score">ดูผลการเล่น</a></div>
 <div class="inside">
 <ol><li id="one" data-en="Create contract">สร้างสัญญา</li><li id="two" data-en="Save score">บันทึกคะแนน</li></ol>
+<div id="stamp-card" hidden>
+ <img alt="" id="stamp-image">
+ <div id="stamp-facts">
+  <b id="stamp-type"></b><span id="stamp-shares"></span>
+  <button class="minor" id="stamp-link" data-en="Copy NFT link">คัดลอกลิงก์ NFT</button>
+ </div>
+</div>
+<details id="stamp-data" hidden>
+ <summary data-en="Ownership and family">เจ้าของและสายตระกูล</summary>
+ <label data-en="Current owner">เจ้าของปัจจุบัน</label><code id="stamp-owner"></code>
+ <label data-en="Minted to">กระเป๋าที่ได้รับตอนสร้าง</label><code id="stamp-origin"></code>
+ <label data-en="Token ID">รหัส NFT</label><code id="stamp-id"></code>
+ <label data-en="Parent 1">รหัสพ่อแม่ตัวแรก</label><code id="stamp-left"></code>
+ <label data-en="Parent 2">รหัสพ่อแม่ตัวที่สอง</label><code id="stamp-right"></code>
+ <label data-en="First discoverer">ผู้ค้นพบคนแรก</label><code id="stamp-first"></code>
+ <a id="stamp-scan" target="_blank" rel="noopener" data-en="Collection on KUB Scan ↗">ดูคอลเลกชันใน KUB Scan ↗</a>
+</details>
+<button id="preview" hidden type="button" aria-expanded="false"><img id="preview-img" alt=""></button>
 <h2 id="step" data-en="Checking network…">กำลังตรวจเครือข่าย</h2>
+<p id="nft-note" hidden data-en="Only the stamp changes hands. The courier stays on its team and the first discoverer keeps credit.">โอนได้เฉพาะแสตมป์ ตัวละครยังอยู่ทีมเดิม รหัสผู้ค้นพบคนแรกยังอยู่บนแสตมป์</p>
+<div id="recipient-edit" hidden>
+ <label for="recipient" data-en="Friend’s KUB Mainnet address">ที่อยู่กระเป๋าเพื่อนบน KUB Mainnet</label>
+ <input id="recipient" inputmode="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="0x…" maxlength="120">
+</div>
+<div id="recipient-review" hidden>
+ <label data-en="Send this NFT to">ส่ง NFT ให้กระเป๋านี้</label>
+ <code id="destination"></code>
+ <p data-en="Check the full address. You can’t undo a transfer.">ตรวจที่อยู่ให้ครบ โอนแล้วเรียกคืนไม่ได้</p>
+</div>
 <div id="cost" hidden>
 <div class="line"><span data-en="Estimated gas fee">ค่าแก๊สโดยประมาณ</span><strong id="gas"></strong></div>
 <div class="line" id="balance-line" hidden><span data-en="Wallet balance">ยอดคงเหลือ</span><strong id="balance"></strong></div>
@@ -23,6 +51,8 @@
 <div id="message" role="status" aria-live="polite"></div>
 <a id="pending" hidden target="_blank" rel="noopener" data-en="View on KUB Scan ↗">ดูรายการใน KUB Scan ↗</a>
 <button id="next" hidden></button>
+<button id="change-recipient" class="text" hidden data-en="Edit address">แก้ที่อยู่ผู้รับ</button>
+<a id="view-stamp" class="primary" hidden data-en="View or send NFT">ดูหรือโอน NFT</a>
 <a id="pair" class="primary" hidden data-en="Open KUB Wallet">เปิดแอป KUB Wallet</a>
 <a id="resume" class="primary" hidden data-en="Open KUB Wallet">เปิด KUB Wallet</a>
 <a id="recheck" hidden data-en="Already signed? Check status">เซ็นแล้วใช่ไหม ตรวจสถานะ</a>

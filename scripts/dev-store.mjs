@@ -50,6 +50,10 @@ export async function leaderboard(season,limit=20){
   return list.filter(c=>!c.test&&c.season===season&&c.rating!=null)
     .sort((a,b)=>b.rating-a.rating||a.id.localeCompare(b.id)).slice(0,limit)
 }
+export async function recentDiscoveries(){
+  return copy(Object.values(db.proofs).filter(r=>r.kind==='family').slice(-100).reverse()
+    .map(({id,data})=>({id,data:{discoverer:data.discoverer}})))
+}
 export async function proof(id){return copy(db.proofs[id]??null)}
 export async function creatorTrail(){return {source:null,total:0,arena:0,loan:0,recent:[]}}
 export async function reserve(key,limit,secs){

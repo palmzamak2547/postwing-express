@@ -1,5 +1,6 @@
 // The wallet pays gas. Discovery belongs to the player who first made the
 // variant, even if a different player registers their own offspring first.
+import {stampPreview} from './stamp-preview.js'
 import {toHex} from 'viem'
 import {loadPlayer,reserve,cacheGet,cacheSet,proof} from './store.js'
 import {familyPlan,familyEntry,familyRegister,familyTopic,verifyFamilyTx} from './family-contract.js'
@@ -38,12 +39,12 @@ export async function familyRequest(body,player){
  }
  if(action==='register')return {receipt:await check(txHash)}
  try{
-  const call=await familyRegister(fields)
-  const flight={id,digest:child,variant,share,discoverer,left,right,recipe}
-  const mobile=await prepareMobile(familyPlan,familyPlan.runtimeHash,flight,call.data,from,async()=>{
+  const mint=async recipient=>(await familyRegister({...fields,recipient})).data
+  const flight={id,digest:child,image:stampPreview(fields),variant,share,discoverer,left,right,recipe}
+  const mobile=await prepareMobile(familyPlan,familyPlan.runtimeHash,flight,mint,from,async()=>{
    const entry=await familyEntry(fields)
-   return entry.recorded?{first:entry.first}:null
-  })
+   return entry.recorded?entry:null
+  },3500000)
   if(mobile.stage==='recorded'){
    const tx=await findTx(fields,mobile.head).catch(()=>null)
    if(hash(tx))mobile.receipt=await check(tx).catch(()=>null)

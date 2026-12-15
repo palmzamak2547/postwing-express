@@ -16,7 +16,15 @@ export function compileFamily(){
       outputSelection:{'*':{'*':['abi','evm.bytecode.object','evm.deployedBytecode.object']}},
     },
   }
-  const result=JSON.parse(solc.compile(JSON.stringify(input)))
+  // Keep verification JSON self-contained. Resolve only pinned npm Solidity
+  // sources and normalize line endings for byte-identical Windows/Linux builds.
+  const result=JSON.parse(solc.compile(JSON.stringify(input),{import:path=>{
+    if(!/^@openzeppelin\/contracts\/(?:[\w-]+\/)*[\w-]+\.sol$/.test(path))
+      return {error:'Unexpected import: '+path}
+    const content=readFileSync(new URL('../node_modules/'+path,import.meta.url),'utf8').replaceAll('\r\n','\n')
+    input.sources[path]={content}
+    return {contents:content}
+  }}))
   if(result.errors?.length)throw Error(result.errors.map(x=>x.formattedMessage).join('\n'))
   const {abi,evm}=result.contracts[source].FamilyBook
   const data='0x'+evm.bytecode.object,runtime='0x'+evm.deployedBytecode.object
