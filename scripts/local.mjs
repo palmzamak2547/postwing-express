@@ -20,8 +20,8 @@ export function serve({port=0,api=false}={}){
      res.writeHead(200,{'Content-Type':isQR?'image/png':'image/jpeg','Content-Length':bytes.length})
      res.end(bytes);return
    }
-   if(name==='/trailer.mp4'||name==='/express.mp4'||name==='/flight.mp4'){
-     const file=fileURLToPath(new URL(name==='/flight.mp4'?'../pitch/POSTWING-First-Flight-720.mp4':name==='/express.mp4'?'../pitch/POSTWING-Express.mp4':'../pitch/POSTWING.mp4',import.meta.url))
+   if(name==='/deck-demo.mp4'||name==='/trailer.mp4'||name==='/express.mp4'||name==='/flight.mp4'){
+     const file=fileURLToPath(new URL(name==='/deck-demo.mp4'?'../pitch/deck-demo.mp4':name==='/flight.mp4'?'../pitch/POSTWING-First-Flight-720.mp4':name==='/express.mp4'?'../pitch/POSTWING-Express.mp4':'../pitch/POSTWING.mp4',import.meta.url))
      const {size}=await stat(file),range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'')
      const start=range?Number(range[1]):0,end=range&&range[2]?Math.min(size-1,Number(range[2])):size-1
      if(start>end){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return}

@@ -32,3 +32,12 @@ vote.addEventListener('click',async e=>{
   status.textContent='ลองใหม่อีกครั้ง หรือเปิดเกมด้านล่าง'
  }finally{vote.ariaBusy='false'}
 })
+
+const film=document.querySelector('#play video.demo')
+if(film && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting)film.play().catch(()=>{})
+  else film.pause()
+ },{threshold:0.25})
+ observer.observe(film)
+}

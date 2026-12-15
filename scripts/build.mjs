@@ -9,7 +9,7 @@ const validateOnly=process.argv[2]==='--check-client'
 if(remote||validateOnly){
   const files=JSON.parse(gunzipSync(readFileSync(validateOnly?0:'client.gz')).toString('utf8'))
   for(const [key,value] of Object.entries(files)){
-   const card=/^art\/(workshop|postcard|crew1-small)\.webp$/.test(key)
+   const card=/^art\/(workshop|postcard|crew1-small|deck-battle|deck-market)\.webp$/.test(key)
    if(!card&&key!=='project.schema.json'&&!/^[a-zA-Z0-9_/-]+\.(html|css|js|svg|webmanifest|json|txt)$/.test(key))throw Error('file '+key)
    if(validateOnly)continue
    const path='public/'+key
@@ -25,6 +25,7 @@ if(remote)map['trailer.mp4']='media/269fbab63dc60b78c81bd1c9e0d339d03d1d3d32a9e3
 // Fixed public showcase files live in pitch/. Fail closed on any changed bytes.
 // Copy to the hosted bundle only. Downloads stay out of the offline game cache.
 const showcase=[
+ ['deck-demo.mp4','deck-demo.mp4','822a040234e40d99f1f105afbb56c4c6ebd525502dd5bf0ccedc1ed36c433f85'],
  [
   "flight.mp4",
   "POSTWING-First-Flight-720.mp4",
@@ -102,7 +103,7 @@ async function validate(){
 await Promise.all(Array.from({length:8},validate))
 const files=readdirSync('public',{recursive:true}).map(k=>k.replaceAll('\\','/')).filter(k=>/\.(js|css|html|svg|webmanifest|woff2|png|mp3|webp|json)$/.test(k)&&k!=='sw.js'&&k!=='express.png'&&k!=='watch.html'&&k!=='watch.js').sort()
 // Never cache pairing code or the signing page in the offline game.
-const cached=files.filter(f=>!f.startsWith('evidence/')&&!/^(project(\.schema)?|verification)\.json$/.test(f)&&!/^(?:kub(?:-relay)?|stamp-view)\.(js|html|css)$/.test(f))
+const cached=files.filter(f=>!f.startsWith('art/deck-')&&!f.startsWith('evidence/')&&!/^(project(\.schema)?|verification)\.json$/.test(f)&&!/^(?:kub(?:-relay)?|stamp-view)\.(js|html|css)$/.test(f))
 const exists=key=>files.includes(key)
 for(const item of ['js/main.js','index.html','art/wordmark.svg','app.webmanifest','art/sky.webp','art/port.webp','art/summon.webp','art/forge.webp','art/dispatch.webp',...Array.from({length:12},(_,i)=>'art/isle'+i+'.webp'),...Array.from({length:8},(_,i)=>'art/crew'+i+'.webp')])if(!exists(item))throw Error('Missing '+item)
 const html=readFileSync('public/index.html','utf8')

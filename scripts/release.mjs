@@ -25,7 +25,7 @@ for(const [file,source] of Object.entries(client)){
  }
 }
 for(const page of ['watch','book','team','kub','arrival','wallet-locale','event-score','stamp-view','receipt-card','qr','business'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
-for(const thumb of ['workshop','postcard','crew1-small']){
+for(const thumb of ['workshop','postcard','crew1-small','deck-battle','deck-market']){
  const file='art/'+thumb+'.webp'
  client[file]=readFileSync('public/'+file).toString('base64')
 }

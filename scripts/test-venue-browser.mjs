@@ -68,16 +68,11 @@ try{
  await page.locator('.finish .replay').tap()
  await page.waitForFunction(()=>document.querySelector('.finish').hidden)
  await page.goto(app.url+'/pitch.html')
- // Exercise the off-screen slides too. Artwork below the fold loads on approach.
- for(const slide of ['ai','bonus']){
-  const picture=page.locator('#'+slide+' > img')
-  await picture.scrollIntoViewIfNeeded()
-  await picture.evaluate(img=>img.decode())
- }
- await page.locator('#hook').scrollIntoViewIfNeeded()
+ await page.locator('#market > img').evaluate(img=>img.decode())
  await layout()
- assert.equal(await page.locator('section').count(),6)
- assert.equal(await page.locator('#kub .first').getAttribute('href'),'/stamp.html?lang=th')
+ assert.equal(await page.locator('section').count(),5)
+ assert.equal(await page.locator('#play video').getAttribute('src'),'/deck-demo.mp4')
+ assert.equal(await page.locator('#market .first').getAttribute('href'),'/stamp.html?lang=th')
  await page.locator('video').evaluate(v=>{v.muted=true;return v.play()})
  await page.waitForFunction(()=>document.querySelector('video').currentTime>0.08)
  // The test clock applies only to the stage preview. No score or wallet calls.
