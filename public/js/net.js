@@ -10,7 +10,7 @@ let queue=Array.isArray(saved?.queue)?saved.queue:[]
 let current=saved?.live||{},session=false,busy=Promise.resolve(),booted=false
 const duplicate=x=>JSON.parse(JSON.stringify(x))
 const entropy=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('')
-const locked=new Set(['friend','recover','mint','pair','ranked','concede','pull','defense','withdraw','merge'])
+const locked=new Set(['friend','recover','mint','pair','ranked','concede','pull','defense','withdraw','merge','list','unlist','wallet'])
 const assistant=id=>id?S.links?.find(c=>c.id===id)?.hero:null
 const ping=()=>handlers.get('afterSync')?.()
 export function nowCalendar(){return calendar(dayNumber(),S.anchor,current)}

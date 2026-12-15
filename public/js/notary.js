@@ -172,7 +172,7 @@ function catalog(data) {
     : receipt ? (receipt.tx
       ? t('ส่งรายการแล้ว เปิดใบรับรองเพื่อดูสถานะ','A transaction was sent. Open the receipt to check its status.')
       : t('ออกใบรับรองแล้ว แต่ยังไม่ยืนยันการสร้าง NFT','Receipt signed. No NFT mint confirmed.'))
-    : ready ? t('สร้าง NFT ทดสอบในกระเป๋าของคุณได้ เกมจ่ายค่าแก๊สทดสอบให้','Mint a test NFT to your address. The game covers test gas.')
+    : ready ? t('สร้าง NFT ทดสอบในกระเป๋าของคุณได้ เกมจ่ายค่าธรรมเนียมทดสอบให้','Mint a test NFT to your address. The game covers test gas.')
     : t('ขอใบรับรองได้แล้ว ยังสร้าง NFT ไม่ได้','Claim a signed receipt now. NFT minting is unavailable.')
   return html`<div class="nt-folder-in">
     <div class="nt-hero">
@@ -409,7 +409,7 @@ function review(s,address) {
     </div></div>
     ${mono(address)}
     <p>${t('ที่อยู่นี้จะแสดงบนใบรับรองสาธารณะและเปลี่ยนไม่ได้ ตรวจให้แน่ใจว่าเป็นของคุณ','This address will be public on the receipt and can’t be changed. Check that it’s yours.')}</p>
-    <p class="muted">${s.live ? t('เกมจะสร้าง NFT บนเครือข่ายทดสอบและจ่ายค่าแก๊สทดสอบให้','The game will request a test NFT and cover test gas.')
+    <p class="muted">${s.live ? t('เกมจะสร้าง NFT บนเครือข่ายทดสอบและจ่ายค่าธรรมเนียมทดสอบให้','The game will request a test NFT and cover test gas.')
       : t('เกมจะออกใบรับรองสำหรับกระเป๋านี้ให้ก่อน คุณยังไม่ได้รับ NFT','This receipt authorizes a future mint to this address. You won’t receive an NFT yet.')}</p>
     ${button('nt-submit',s.live?t('ยืนยันสร้าง NFT','Request test mint'):t('ยืนยันรับใบรับรอง','Confirm receipt'),'gold','stamp')}
     ${s.retry ? button('close',t('ยกเลิก','Cancel')) : reviewBack()}`)

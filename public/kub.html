@@ -45,7 +45,7 @@
  <p data-en="Check the full address. You can’t undo a transfer.">ตรวจที่อยู่ให้ครบ โอนแล้วเรียกคืนไม่ได้</p>
 </div>
 <div id="cost" hidden>
-<div class="line"><span data-en="Estimated gas fee">ค่าแก๊สโดยประมาณ</span><strong id="gas"></strong></div>
+<div class="line"><span data-en="Estimated gas fee">ค่าธรรมเนียมโดยประมาณ</span><strong id="gas"></strong></div>
 <div class="line" id="balance-line" hidden><span data-en="Wallet balance">ยอดคงเหลือ</span><strong id="balance"></strong></div>
 <p data-en="Transfer 0 KUB. No USDT approval.">ยอดโอน 0 KUB ไม่มีการขอสิทธิ์ใช้ USDT<br><span data-en="Check the final fee in your wallet before signing.">ตรวจค่าธรรมเนียมในกระเป๋าก่อนเซ็น</span></p>
 </div>
@@ -62,7 +62,8 @@
 <div id="options" hidden>
 <p id="how" data-en="Open this link in the browser of a wallet with KUB, or send it to a teammate.">คัดลอกลิงก์ไปเปิดในแอปกระเป๋าที่มี KUB หรือส่งให้เพื่อนในทีม</p>
 <div class="row"><button id="copy" class="minor" data-en="Copy link">คัดลอกลิงก์</button><a id="metamask" data-en="Open MetaMask ↗">เปิด MetaMask ↗</a></div>
-<small data-en="Builder Hub and KUB Wallet use separate wallets. Test tokens (tKUB) cannot pay Mainnet gas.">กระเป๋าใน Builder Hub แยกจากแอป KUB Wallet เหรียญ tKUB ที่ได้จากงานใช้จ่ายค่าแก๊สบน Mainnet ไม่ได้</small>
+<div class="row"><a id="profile-wallet" href="/?profile=1" data-en="My profile and wallet ›">โปรไฟล์และกระเป๋าของฉัน ›</a></div>
+<small data-en="Builder Hub and KUB Wallet use separate wallets. Test tokens (tKUB) cannot pay Mainnet gas.">กระเป๋าใน Builder Hub แยกจากแอป KUB Wallet เหรียญ tKUB ที่ได้จากงานใช้จ่ายค่าธรรมเนียมบน Mainnet ไม่ได้</small>
 </div>
 <div id="proof" hidden>
 <div class="receipt-tools">
@@ -80,7 +81,7 @@
 <div id="factory-block"><label data-en="CREATE2 factory">ตัวสร้างสัญญา CREATE2</label><code id="factory"></code></div>
 <div id="who" hidden><label data-en="Connected wallet">กระเป๋าที่เชื่อม</label><code id="account"></code></div>
 <div id="discovery" hidden><label data-en="First discoverer ID">รหัสผู้ค้นพบคนแรก</label><code id="finder"></code></div>
-<p id="purpose" data-en="Create ExpressBook once per team. Then save the score and USDT holder status. Records are permanently public. Each step costs gas, even a failed transaction may incur fees, and your app may charge extra.">ทีมสร้างสัญญา ExpressBook แค่ครั้งเดียว จากนั้นใช้บันทึกคะแนนและสถานะการถือ USDT ข้อมูลจะเป็นสาธารณะถาวร แต่ละขั้นมีค่าแก๊ส แอปอาจคิดเพิ่ม และอาจเสียค่าธรรมเนียมแม้รายการล้มเหลว</p>
+<p id="purpose" data-en="Create ExpressBook once per team. Then save the score and USDT holder status. Records are permanently public. Each step costs gas, even a failed transaction may incur fees, and your app may charge extra.">ทีมสร้างสัญญา ExpressBook แค่ครั้งเดียว จากนั้นใช้บันทึกคะแนนและสถานะการถือ USDT ข้อมูลจะเป็นสาธารณะถาวร แต่ละขั้นมีค่าธรรมเนียม แอปอาจคิดเพิ่ม และอาจเสียค่าธรรมเนียมแม้รายการล้มเหลว</p>
 <a id="source" href="https://github.com/palmzamak2547/postwing-express/blob/main/chain/ExpressBook.sol" target="_blank" rel="noopener" data-en="View contract code ↗">ตรวจซอร์สสัญญา ↗</a>
 </details>
 <div id="recovery" hidden><label id="lookup-label" for="lookup" data-en="Score transaction hash from KUB Scan">รหัสธุรกรรมบันทึกคะแนนจาก KUB Scan</label><input id="lookup" type="text" autocomplete="off" placeholder="0x…"><button id="recover" class="minor" data-en="Check transaction">ตรวจรายการ</button></div>

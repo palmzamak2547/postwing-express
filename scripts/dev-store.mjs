@@ -54,6 +54,12 @@ export async function recentDiscoveries(){
   return copy(Object.values(db.proofs).filter(r=>r.kind==='family').slice(-100).reverse()
     .map(({id,data})=>({id,data:{discoverer:data.discoverer}})))
 }
+export async function recentMarket(){
+  // Import after startPractice has installed the local store hook.
+  const {savedOffers}=await import('../server/market.js')
+  return Object.values(db.players).flatMap(({id,state})=>savedOffers(id,state))
+    .sort((a,b)=>b.at-a.at||a.seller.localeCompare(b.seller)||a.id.localeCompare(b.id)).slice(0,120)
+}
 export async function proof(id){return copy(db.proofs[id]??null)}
 export async function creatorTrail(){return {source:null,total:0,arena:0,loan:0,recent:[]}}
 export async function reserve(key,limit,secs){

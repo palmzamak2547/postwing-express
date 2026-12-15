@@ -1,4 +1,5 @@
 import {S,$,root,html,esc,t,tr,on,view,go,refresh,present,execute,icon,sound,button,round,dialog,line,toast,avatar,close,coins,badge,stars,fmt,idOf,afterPaint} from './ui.js'
+import {isSealed,checkSeals,sealState} from './seals.js'
 import {bar,header,nav,page,unitCanvas,motion,unitLabel,talentLabel,faceOf,confirm,lv} from './shell.js'
 import {displayBio,lineup,ROSTER,fromBook,rankTitle,gearTitles,gearHint,teamPower,CLASSES} from './roster.js'
 import {ROLES,bonuses,BONDS,LEADERS} from './battle.js'
@@ -13,7 +14,7 @@ const slot=(u,i,selected=false)=>html`<button class="unit-slot rank-${u.rarity} 
  ${i===0?icon('crown','captain'):''}<span class="slot-info"><small>Lv.${u.level}</small>${icon('bolt')}${u.cost}</span>
  </button>`
 const all=p=>[...Object.keys(p.forged).reverse(),...ROSTER.map(u=>u.id)]
-const teamBack=()=>S.matchReturn?'go:brief:'+S.matchReturn.join(':'):'go:home'
+const teamBack=()=>S.selling&&S.filter==='nft'?'go:market':S.matchReturn?'go:brief:'+S.matchReturn.join(':'):'go:home'
 export function studioLine(team,edit='go:team'){
  const leader=team[0],texts=bonuses(team)
  return html`<div class="party-preview">
@@ -23,17 +24,27 @@ export function studioLine(team,edit='go:team'){
 }
 function filters(){
  const sel=S.filter||'all'
- const opts=['all','new',...CLASSES]
- return html`<div class="selector-row">${opts.map(k=>html`<button title="${k==='all'?t('ทั้งหมด','All'):k==='new'?t('ตัวละครที่สร้างหรือผสมเอง','Couriers you created or merged'):tr(ROLES[k].name)}" aria-label="${k==='all'?t('ทั้งหมด','All'):k==='new'?t('ตัวละครที่สร้างหรือผสมเอง','Couriers you created or merged'):tr(ROLES[k].name)}" aria-pressed="${sel===k}" data-do="by-role:${k}">${k==='all'?t('ทุกสาย','All'):icon(k==='new'?'forge':k)}${k!=='all'?html`<span>${k==='new'?t('สร้างเอง','Created'):tr(ROLES[k].name)}</span>`:''}</button>`).join('')}</div>`
+ const opts=['all','new','nft',...CLASSES]
+ return html`<div class="selector-row">${opts.map(k=>html`<button title="${k==='all'?t('ทั้งหมด','All'):k==='new'?t('ตัวละครที่สร้างหรือผสมเอง','Couriers you created or merged'):k==='nft'?t('ลูกผสมที่สร้าง NFT ได้','Hybrids you can mint as NFTs'):tr(ROLES[k].name)}" aria-label="${k==='all'?t('ทั้งหมด','All'):k==='new'?t('ตัวละครที่สร้างหรือผสมเอง','Couriers you created or merged'):k==='nft'?t('ลูกผสมที่สร้าง NFT ได้','Hybrids you can mint as NFTs'):tr(ROLES[k].name)}" aria-pressed="${sel===k}" data-do="by-role:${k}">${k==='all'?t('ทุกสาย','All'):icon(k==='new'?'forge':k==='nft'?'kub':k)}${k!=='all'?html`<span>${k==='new'?t('สร้างเอง','Created'):k==='nft'?'NFT':tr(ROLES[k].name)}</span>`:''}</button>`).join('')}</div>`
 }
 function grid(tab){
  const p=S.p,filter=S.filter||'all',book=tab==='book'
- const rows=all(p).map(id=>fromBook(p,id)).filter(u=>(book||!!p.units[u.id])&&(filter==='all'||filter==='new'&&typeof u.id==='string'||filter===u.role))
+ const rows=all(p).map(id=>fromBook(p,id)).filter(u=>{
+   if(!book&&!p.units[u.id])return false
+   if(filter!=='nft')return filter==='all'||filter==='new'&&typeof u.id==='string'||filter===u.role
+   const family=p.merges?.[u.id]
+   return !!family?.recipe&&(!S.selling||!p.market?.[u.id]&&isSealed(family.child))
+ })
+ if(!rows.length&&filter==='nft'&&S.selling){
+   if(sealNotice())return ''
+   return html`<div class="sheet stack mid"><p>${t('ยังไม่มีแสตมป์พร้อมลงขาย','No stamps available to list.')}</p>${button('open-nft',t('ดูแสตมป์ของฉัน','My stamps'),'gold','kub')} ${button('retry-seals',t('ตรวจอีกครั้ง','Check again'),'frost','replay')}</div>`
+ }
+ if(!rows.length&&filter==='nft')return html`<div class="sheet stack mid"><p>${t('ผสมตัวละครสองตัวเพื่อสร้างแสตมป์ดวงแรก','Merge two couriers to unlock your first stamp.')}</p>${button('go:merge',t('ผสมตัวละคร','Merge couriers'),'gold','sparkle')}</div>`
  if(!rows.length)return html`<div class="sheet stack mid"><p>${filter==='new'?t('ยังไม่มีตัวละครที่สร้างหรือผสมเอง','You haven’t created or merged any couriers yet.'):t('ยังไม่มีตัวละครสายนี้','You have no couriers in this role yet.')}</p>${button(filter==='new'?'go:forge':'go:team:book',filter==='new'?t('สร้างตัวละคร','Create a courier'):t('เปิดสมุดสะสม','Open Collection'),'gold',filter==='new'?'forge':'team')}</div>`
  return html`<div class="crew-grid">${rows.map(u=>{
   const own=p.units[u.id],n=p.team.indexOf(u.id)
-  return html`<button class="card-unit rank-${u.rarity} ${own?'owned':'missing'} ${!book&&n===S.swap?'focus':''}" data-do="${!book&&Number.isInteger(S.swap)?'put':'go:person'}:${u.id}" title="${tr(u.name)} ${tr(ROLES[u.role].name)}">
-  <div>${faceOf(u)}<span class="role-badge">${icon(u.role)}</span>${n>=0?html`<i>${n+1}</i>`:''}</div>
+  return html`<button class="card-unit rank-${u.rarity} ${own?'owned':'missing'} ${!book&&n===S.swap?'focus':''}" data-do="${!book&&Number.isInteger(S.swap)?'put':filter==='nft'?(S.selling?'market-pick':'merge-open'):'go:person'}:${u.id}" title="${tr(u.name)} ${tr(ROLES[u.role].name)}">
+  <div>${faceOf(u)}<span class="role-badge">${icon(u.role)}</span>${sealMark(p.merges?.[u.id]?.child)}${n>=0?html`<i>${n+1}</i>`:''}</div>
   <b>${esc(tr(u.name))}</b>
   ${book?stars(u.rarity,u.rarity):''}
   <span>${own?'Lv.'+u.level+html`<em>${icon('bolt')}${u.cost}</em>`:coins({stamp:HIRE[u.rarity-1]})}</span>
@@ -52,25 +63,92 @@ function teamDeck(){
  <div class="row">${selected?html`<b class="small">${t('เลือกตัวละครแทน','Pick a replacement for')} ${tr(team[S.swap].name)}</b>${button('select-slot:'+S.swap,t('ยกเลิก','Cancel'),'trim','','')}`:html`<span class="small muted">${t('แตะช่องเพื่อสลับตัว ช่องแรกเป็นหัวหน้า','Tap to swap. Slot 1 is for your Captain.')}</span>${button('synergies',t('โบนัสทีม','Bonuses'),'trim','sparkle')}`}</div>
  </section>`
 }
-on('open-book',()=>{S.filter='all';S.swap=null;go('team','book')})
+const bookHint=()=>S.filter==='nft'&&S.selling?t('เลือกตราแดงเพื่อตั้งราคา','Pick a red seal to set a price.'):S.filter==='nft'?t('แสตมป์ลูกผสม','Hybrid stamps'):t('แตะตัวละครเพื่ออัปเลเวลหรือปลดล็อก','Tap a courier to unlock it or level it up.')
+const sealArt='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#b3141a" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.01 5.76"/><circle cx="16" cy="16" r="11.5" fill="#d92a23"/><circle cx="16" cy="16" r="8.2" fill="none" stroke="#ff8f7d" stroke-width="1.1" opacity=".8"/><path d="M11.2 13.2h9.6v6.6h-9.6zM11.2 13.2l4.8 3.7 4.8-3.7" fill="none" stroke="#ffe9d6" stroke-width="1.3" stroke-linejoin="round"/></svg>'
+const emptyArt='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#7d86a3" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.01 5.76"/><circle cx="16" cy="16" r="11.5" fill="#e6e9f3"/><circle cx="16" cy="16" r="8.2" fill="none" stroke="#9aa3bd" stroke-width="1.1" stroke-dasharray="2 2"/><path d="M11.2 13.2h9.6v6.6h-9.6zM11.2 13.2l4.8 3.7 4.8-3.7" fill="none" stroke="#7d86a3" stroke-width="1.3" stroke-linejoin="round"/></svg>'
+// Red confirms minting, never current ownership.
+export const sealMark=(child,verified=false)=>{
+ if(typeof child!=='string'||S.judge&&!verified)return ''
+ const state=verified?'minted':sealState(child)
+ const on=state==='minted',missing=state==='missing',error=state==='error'
+ const label=on?t('สร้างแสตมป์ NFT แล้ว','NFT stamp minted'):missing?t('ยังไม่ได้สร้างแสตมป์ NFT','Stamp not minted'):error?t('ตรวจ NFT ไม่สำเร็จ','NFT check failed'):t('กำลังตรวจ NFT','Checking NFT')
+ const style=on?'':missing?'empty':error?'empty unavailable':'empty pending'
+ return html`<span data-seal="${esc(child)}" class="nft-seal ${style}" title="${label}">${on?sealArt:missing?emptyArt:icon(error?'offline':'time')}<span class="sr">${label}</span></span>`
+}
+function sealIds(){
+ if(S.judge)return []
+ if(S.view==='person')return [S.p.merges?.[S.focusId]?.child].filter(Boolean)
+ return Object.entries(S.p.merges||{}).filter(([id,r])=>r.recipe&&(!S.selling||!S.p.market?.[id])).map(([,r])=>r.child)
+}
+function sealNotice(){
+ const states=sealIds().map(sealState)
+ if(states.some(s=>s==='unknown'||s==='checking'))return t('กำลังตรวจแสตมป์บน KUB…','Checking stamps on KUB…')
+ if(states.includes('error'))return html`${t('ตรวจแสตมป์ไม่ครบ','Some stamps couldn’t be checked.')} ${button('retry-seals',t('ลองอีกครั้ง','Retry'),'trim frost','replay')}`
+ return ''
+}
+const sealStatus='<div class="sheet seal-notice" role="status" id="seal-status"></div>'
+function findSeals(){
+ const box=$('seal-status')
+ if(!box||S.judge)return
+ const ids=sealIds()
+ if(!ids.length)return
+ const loading=checkSeals(ids,id=>{
+   // A later screen shares pending lookups but owns its own DOM.
+   if(!box.isConnected)return
+   if(S.view==='team'&&S.selling){
+     const el=$('crew-grid')
+     if(isSealed(id)||!el.querySelector('.card-unit')){
+       el.innerHTML=grid(S.crewTab)
+       afterPaint(el)
+     }
+   }else{
+     for(const el of root.querySelectorAll('[data-seal]'))if(el.dataset.seal===id)el.outerHTML=sealMark(id)
+   }
+   box.innerHTML=sealNotice()
+ })
+ // A retry must replace the previous error or empty state immediately.
+ if(S.view==='team'&&S.selling){
+   const el=$('crew-grid')
+   if(!el.querySelector('.card-unit'))el.innerHTML=grid(S.crewTab)
+ }else{
+   for(const el of root.querySelectorAll('[data-seal]')){
+     if(sealState(el.dataset.seal)==='checking')el.outerHTML=sealMark(el.dataset.seal)
+   }
+ }
+ box.innerHTML=sealNotice()
+ return loading
+}
+on('retry-seals',findSeals)
+window.addEventListener('pageshow',e=>{if(e.persisted)findSeals()})
+on('open-book',()=>{S.filter='all';S.swap=null;S.selling=false;go('team','book')})
+// The NFT entry lists only merged couriers, the ones a family stamp can be minted for.
+on('open-nft',()=>{S.filter='nft';S.swap=null;S.selling=false;go('team','book')})
+// The market's sell button reuses the same list, with a tap picking the hybrid to offer.
+on('open-sell',()=>{S.filter='nft';S.swap=null;S.selling=true;go('team','book')})
 view('team',(tab='lineup')=>{
  const p=S.p
  S.crewTab=tab
+ if(tab!=='book'||S.filter!=='nft')S.selling=false
  if(tab==='book')S.swap=null
  const n=Object.keys(p.units).filter(x=>Number.isInteger(+x)).length
  page(t('ตัวละคร','Couriers'),html`<div class="content stack crew-content">
  <div class="pill-toggle"><button data-do="go:team:lineup" class="${tab!=='book'?'on':''}">${t('จัดทีม','Team')}</button><button data-do="go:team:book" class="${tab==='book'?'on':''}">${t('สมุดสะสม','Collection')} ${n}/72</button></div>
  <div class="team-layout ${tab==='book'?'is-book':''}">
- ${tab==='book'?html`<div class="row"><p class="note grow">${Object.keys(p.forged).length?html`<b>${t('สร้างเอง ','Created ')}${Object.keys(p.forged).length} </b>`:''}${t('แตะตัวละครเพื่ออัปเลเวลหรือปลดล็อก','Tap a courier to unlock it or level it up.')}</p>${button('go:forge',t('สร้างเอง','Create a courier'),'gold trim','forge')}</div>`:teamDeck()}
- <div class="stack unit-list">${filters()}<div id="crew-grid">${grid(tab)}</div>
+ ${tab==='book'?html`<div class="row"><p class="note grow">${Object.keys(p.forged).length?html`<b>${t('สร้างเอง ','Created ')}${Object.keys(p.forged).length} </b>`:''}<span id="book-hint">${bookHint()}</span></p>${button('go:forge',t('สร้างเอง','Create a courier'),'gold trim','forge')}</div>`:teamDeck()}
+ <div class="stack unit-list">${filters()}${sealStatus}<div id="crew-grid">${grid(tab)}</div>
  ${tab==='lineup'?button('open-book',t('ปลดล็อกตัวละครในสมุดสะสม','Unlock couriers in Collection'),'frost','team'):''}</div>
  </div></div>`,{cls:'team-page',back:teamBack(),theme:2,active:'team'})
+ if(!S.judge)void findSeals()
 })
 on('by-role',key=>{
  S.filter=key
+ const leavingSale=S.selling&&key!=='nft'
+ if(leavingSale){S.selling=false;refresh();return}
  const anchor=root.querySelector('.selector-row')
  anchor.outerHTML=filters()
  $('crew-grid').innerHTML=grid(S.crewTab)
+ if($('book-hint'))$('book-hint').textContent=bookHint()
+ if(key==='nft')void findSeals()
  afterPaint($('crew-grid'))
 })
 function editDeck(){
@@ -134,14 +212,14 @@ function details(u){
  const id=u.id,p=S.p,bill=cost(u,'evolve'),inTeam=p.team.includes(id)
  return html`<div class="person-layout">
  <div class="identity">
- <div class="view-art bind-${p.seals?.[id]?.cover||0}">${unitCanvas(u,'profile-actor','idle')}</div>
+ <div class="view-art bind-${p.seals?.[id]?.cover||0}">${unitCanvas(u,'profile-actor','idle')}${p.merges?.[id]?.recipe?html`<div class="person-seal">${sealMark(p.merges[id].child)}${inTeam?html`<i title="${t('ตำแหน่งในทีม','Team slot')}">${p.team.indexOf(id)+1}</i>`:''}</div>`:''}</div>
  <div class="sheet stack">
  <div class="row">${rarity(u)}${unitLabel(u)}</div>
  <p class="biography">${esc(tr(displayBio(u)))}</p>
  <button data-do="bark:${id}" class="speak">${icon('sound')}${esc(sound.line(cueFor(u)))}</button>
  ${have?html`<div class="courier-papers">${button('passport:'+id,t('สมุดเดินทาง','Flight book'),'trim frost','post')}
   ${button('courier-id:'+id,t('รหัสประจำตัว','Courier ID'),'trim','ticket')} </div>`:''}
- ${p.merges?.[id]?html`${lineage(p,id)}${familyActions(id)}
+ ${p.merges?.[id]?html`${sealStatus}${lineage(p,id)}${familyActions(id)}
   ${button('go:merge:'+p.merges[id].parents.join(':'),t('ดูพ่อแม่','View parents'),'trim full','sparkle')}`:''}
  <div class="row">${have?button('place:'+id,inTeam?t('เปลี่ยนตำแหน่ง','Swap slots'):t('เพิ่มเข้าทีม','Add to team'),'gold grow','team'):button('adopt:'+id,t('ปลดล็อก','Unlock')+' '+coins({stamp:HIRE[u.rarity-1]}),'gold grow','plus')}
  ${have&&(u.evolved||p.forged[id])?button('go:notary:'+id,t('KUB','KUB records'),'frost','kub'):''}</div>
@@ -183,6 +261,8 @@ view('person',(key,origin)=>{
  S.focusId=id
  page(tr(u.name),html`<div class="content">${details(u)}</div>`,{active:'team',cls:'person-page',theme:typeof id==='number'?id%12:7,back:origin?.route?'resume-brief':'go:team:'+(S.crewTab||'lineup')})
  motion()
+ const child=S.p.merges?.[id]?.child
+ if(child&&!S.judge)void findSeals()
 })
 function fixScroll(){
  const y=$('page-body')?.scrollTop||0
@@ -236,4 +316,3 @@ on('move-here',async (key,index)=>{
  ids[+index]=id;await transact({type:'team',ids})
  S.swap=null;S.filter='all';sound.fx('post');go('team')
 })
-

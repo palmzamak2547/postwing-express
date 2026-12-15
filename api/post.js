@@ -4,6 +4,7 @@ import {isPID,isPlayer,assert,world,status,cardFor,lookup,mint,campaign,pairing,
 import {forge} from '../server/ai.js'
 import {expressRequest} from '../server/express.js'
 import {discoveryRequest} from '../server/discovery.js'
+import {listCourier,saveWallet,marketRequest} from '../server/market.js'
 import {stampRequest} from '../server/stamp-api.js'
 import {familyRequest} from '../server/family-api.js'
 import {trial} from '../server/trial.js'
@@ -77,6 +78,8 @@ async function mutate(row,body){
    }
    case 'forge':outcome.info=forgeParent(p,cmd);break
    case 'merge':outcome=await mergeCourier(p,id,cmd,mac,proof,loadPlayer);break
+   case 'list':case 'unlist':outcome=await listCourier(p,cmd);break
+   case 'wallet':outcome=saveWallet(p,cmd);break
    case 'friend':{
     assert(isPlayer(cmd.id)&&cmd.id!==id,'friend')
     assert(p.friends.length<40||p.friends.includes(cmd.id),'limit')
@@ -148,6 +151,7 @@ async function handle(req,res){
    return mergeRequest(body,id,mac,loadPlayer)
  }
  if(body.op==='discoveries')return discoveryRequest(body,id,net)
+ if(body.op==='market')return marketRequest(body,id,net)
  if(body.op==='family')return familyRequest(body,id)
  if(body.op==='design')return forge(body.description,id,net)
  if(body.op==='arena'){
@@ -163,7 +167,7 @@ async function handle(req,res){
  assert(row,'guest');assert(permitted,'rate')
  return mutate(row,body)
 }
-const safe=new Set(['guest','proof','contact','unsafe','offline','expired','unit','funds','limit','locked','conflict','rate','account','friend','used','input'])
+const safe=new Set(['guest','proof','contact','unsafe','offline','expired','unit','funds','limit','locked','conflict','rate','account','friend','used','stamp','input'])
 export default async function post(req,res){
  res.setHeader('Content-Type','application/json; charset=utf-8')
  res.setHeader('Cache-Control','no-store, private')

@@ -14,17 +14,23 @@
 .demo-label,.judge-sign{color:var(--ink);background:#ffe074;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:50px;font:600 .85rem var(--display);display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 9px}
 .tab-dock{position:relative;z-index:2;box-shadow:0 -3px 0 var(--ink),inset 0 2px #ffffff95;background:linear-gradient(#fffae7,#ffedc3);height:var(--basebar);flex:none;padding:0 var(--left) var(--bottom) var(--right)}
 .tab-dock>div{justify-content:space-between;max-width:1000px;height:100%;margin:auto}
-.tab-dock button{flex:auto;width:20%;height:100%;justify-content:center;gap:2px;font-size:clamp(13px,3.6vmin,19px);line-height:1.12;flex-direction:column;position:relative;padding:2px 0 4px;isolation:isolate}
+.tab-dock button{flex:1 1 0;min-width:0;height:100%;justify-content:center;gap:2px;font-size:clamp(12px,3.6vmin,19px);line-height:1.2;flex-direction:column;position:relative;padding:2px 0 4px;isolation:isolate;white-space:nowrap}
+@media(max-width:370px){.tab-dock button{letter-spacing:-.25px}.tab-dock .dock-couriers{flex-grow:1.18}.tab-dock .dock-map{flex-grow:.87}}
 .tab-dock span{width:100%;height:58%;justify-content:center;position:relative}
 .tab-dock button:before{content:"";position:absolute;inset:12% 0 14% auto;width:2px;background:#ad77423d;border-radius:2px}
 .tab-dock button:last-child:before{display:none}
 .tab-dock .icon{width:auto;height:92%;max-width:58%;transition:scale .2s ease;filter:drop-shadow(0 2px #562c2125)}
 .tab-dock button.here:after{content:"";position:absolute;z-index:-1;inset:-5px 1px 4px;border-radius:16px 16px 12px 12px;background:linear-gradient(#ffde6a,#ffbe27);border:2.5px solid var(--ink);box-shadow:inset 0 3px #fff8,inset 0 -4px #f1911e,0 2px var(--ink)}
-.tab-dock button.here span{translate:0 -4%;scale:1.1}
+.tab-dock button.here .icon{translate:0 -4%;scale:1.1}
 .dock-map .icon{fill:#73d4b1}
 .dock-home .icon{fill:#ff7553}
 .dock-modes .icon{fill:#96daff}
-.dock-summon .icon{fill:#ffb3c1}
+.dock-couriers .icon{fill:#ffb3c1}
+.dock-market .icon{fill:#95e0eb}
+.seal-notice{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.9rem}
+.seal-notice:empty{display:none}
+.nft-seal.pending,.nft-seal.unavailable{display:grid;place-items:center;background:#fff7db;border:2px solid var(--ink);border-radius:50%;color:var(--ink);font-weight:700}
+.nft-seal.pending svg,.nft-seal.unavailable svg{width:65%;height:65%}
 .dock-team .icon{fill:#abd7ff}
 .purse{font-size:clamp(14px,3.67vmin,22px);gap:.65em;flex:none;max-width:100%;color:var(--paper)}
 .wallet-money,.dock-note{position:relative;gap:.3em;background:#11274ce8;border-radius:99px;padding:.35em .72em .35em .3em;box-shadow:inset 0 1px #fff4,0 2px 2px #06112957;line-height:1}
@@ -95,7 +101,7 @@
 .harbor-short>span{position:relative;display:grid;place-items:center;width:clamp(53px,9.78vmin,83px);aspect-ratio:1;border-radius:26%;background:linear-gradient(140deg,#ffffff45,transparent 55%),var(--tile,#fd6061);box-shadow:0 3px 0 var(--ink),inset 0 3px #fff9,inset 0 -5px #91193640,0 5px 12px #00153222;border:3px solid var(--ink);padding-bottom:2px}
 .harbor-short .icon{width:67%;height:67%;color:#fff9df;filter:drop-shadow(0 2px 0 #0e244d5e)}
 .harbor-short>span:before{content:'';position:absolute;width:23%;height:7%;top:8%;left:13%;border-radius:30px;background:#fff8;rotate:-10deg}
-.harbor-short.pink{--tile:#f14c7d}.harbor-short.mint{--tile:#009fbb}.harbor-short.purple{--tile:#7444c8}.harbor-short.blue{--tile:#1467d9}.harbor-short.red{--tile:#f7472d}.harbor-short.sea-green{--tile:#02866c}
+.harbor-short.pink{--tile:#f14c7d}.harbor-short.mint{--tile:#009fbb}.harbor-short.purple{--tile:#7444c8}.harbor-short.blue{--tile:#1467d9}.harbor-short.red{--tile:#f7472d}.harbor-short.sea-green{--tile:#02866c}.harbor-short.gold{--tile:#e08a12}.left-pier.four{gap:clamp(4px,1dvh,15px)}.left-pier.four .harbor-short{gap:3px}.left-pier.four .harbor-short>span{width:clamp(44px,8.4vmin,70px)}
 .harbor-short.pink .icon,.harbor-short.red .icon{color:#ffe789}
 .notice{position:absolute;right:-10px;top:-9px;background:#ffde46;color:var(--ink);display:grid;place-items:center;min-width:25px;height:25px;padding:0 3px;border-radius:20px;font:600 14px/1 var(--display);border:2px solid var(--ink);text-shadow:none;box-shadow:0 2px var(--ink)}
 .port-crew{position:absolute;left:50%;translate:-50% 0;bottom:clamp(75px,13.2dvh,150px);display:flex;justify-content:center;align-items:flex-end;width:min(106%,1080px);height:auto}

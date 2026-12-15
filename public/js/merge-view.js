@@ -33,7 +33,7 @@ function familyArt(r){
  if(!stampTypes.includes(r.variant)||!Number.isInteger(r.share)||r.share<30||r.share>70)return ''
  return html`<details class="merge-art">
   <summary><img src="${stampPreview(r)}" width="80" height="80" alt="${typeName(r.variant)}">
-   <span><b>${t('ตัวอย่างแสตมป์ NFT','NFT stamp preview')}</b><small>${t('สร้างบน KUB มีค่าแก๊ส','Minting on KUB costs gas.')}</small></span>
+   <span><b>${t('ตัวอย่างแสตมป์ NFT','NFT stamp preview')}</b><small>${t('สร้างบน KUB มีค่าธรรมเนียม','Minting on KUB costs gas.')}</small></span>
    ${icon('next')}</summary>
  </details>`
 }
@@ -354,7 +354,7 @@ view('merge',()=>{
    showRegistry&&!all.some(([,r])=>r.recipe)?t('ผสมแล้วกด “NFT และการโอน”','Merge first, then tap NFT & transfers.'):
    t('ตัวเดิมยังอยู่ทั้งคู่','You keep both parents')
  present('workshop merge-page',html`<div class="special-art">${workshopArt()}<div class="magic-dust"></div></div>
-  ${header(invitation?t('ยืมมาผสม','Borrow to merge'):t('ผสมตัวละคร','Merge couriers'),invitation?'go:merge':'go:forge',button('language:'+t('en','th'),t('EN','ไทย'),'trim frost')+button('merge-help',t('วิธีผสม','Help'),'trim frost','info'))}
+  ${header(invitation?t('ยืมมาผสม','Borrow to merge'):t('ผสมตัวละคร','Merge couriers'),invitation?'go:merge':'go:home',button('language:'+t('en','th'),t('EN','ไทย'),'trim frost')+button('merge-help',t('วิธีผสม','Help'),'trim frost','info'))}
   <div class="merge-wrap scroll"><div class="panel merge-card">
    <div class="merge-mystery">${letter()}${stamps(all)}</div>
    <div class="merge-controls">
@@ -390,7 +390,7 @@ on('merge-help',()=>{
   <p>${t('ลูกผสมเป็นหัวหน้าทีมทันทีและผสมต่อได้ ผสมฟรีวันละ 5 คู่ เริ่มนับใหม่ตอนเที่ยงคืนตามเวลาไทย ดูผลเดิมได้ฟรี','Your hybrid becomes captain and can merge again. Five free pairs a day, reset at midnight in Bangkok. Viewing results is free.')}</p>
   <p>${t('สมุดส่วนรวมแสดงผู้ค้นพบคนแรกด้วยรหัสย่อ เล่นและดูแสตมป์ได้โดยไม่ต้องเชื่อมกระเป๋า','The community book credits first finds with player codes. Play and view stamps without a wallet.')}</p>
   ${firstCollectible()}
-  <p>${t('แตะลูกผสมของคุณแล้วเลือก “NFT และการโอน” หากต้องการสร้างแสตมป์บน KUB มีค่าแก๊ส โอนแล้วตัวละครยังอยู่กับคุณ','Open your hybrid and choose “NFT &amp; transfers” to mint a stamp on KUB. Minting costs gas. You keep your courier after a transfer.')}</p>`)
+  <p>${t('แตะลูกผสมของคุณแล้วเลือก “NFT และการโอน” หากต้องการสร้างแสตมป์บน KUB มีค่าธรรมเนียม โอนแล้วตัวละครยังอยู่กับคุณ','Open your hybrid and choose “NFT &amp; transfers” to mint a stamp on KUB. Minting costs gas. You keep your courier after a transfer.')}</p>`)
 })
 on('merge-parent',slot=>{
  if(S.args[2]&&slot==='1')return

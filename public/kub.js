@@ -116,7 +116,7 @@ function validateFamily(f,data){
 async function read(){
  if(stamp)return pending?stampView.check(pending):stampView.quote(from,view.to)
  const {mobile:m}=await api('mobile',from?{from}:{})
- valid(m&&m.stage!=='unavailable',t('ยังประเมินค่าแก๊สไม่ได้ ลองตรวจอีกครั้ง','Could not estimate gas. Try again.'))
+ valid(m&&m.stage!=='unavailable',t('ยังประเมินค่าธรรมเนียมไม่ได้ ลองตรวจอีกครั้ง','Could not estimate gas. Try again.'))
  valid(m.address===book&&m.factory===factory&&m.flight.id===id&&hash(m.flight.digest))
  if(family)validateFamily(m.flight,m.stage==='register'?m.tx?.data:null)
  else valid(m.flight.score>0)
@@ -292,7 +292,7 @@ async function refresh(){
  if(!wallet){
   const hasWallet=injected()?.request
   msg(deploy?t('ครั้งแรกต้องเซ็น 2 ครั้ง ครั้งแรกสร้างสัญญาให้ทีม ครั้งที่สองบันทึกคะแนน','Two signatures are needed the first time. Create the team contract, then sign again to save the score.'):t('ทีมสร้างสัญญาแล้ว เหลือเซ็นเพื่อบันทึกคะแนน','Your team has a contract. Sign once to save your score.'))
-  if(family)msg(deploy?t('ครั้งแรกของทีม เซ็นสร้างคอลเลกชันก่อน แล้วเซ็นอีกครั้งเพื่อรับ NFT มีค่าแก๊สทั้งสองครั้ง','Create the collection once for the team. Then mint your stamp. Each step costs gas.'):t('เลือกกระเป๋าที่จะรับแสตมป์ มีค่าแก๊สเมื่อสร้าง NFT','Connect the wallet that will receive your stamp. Minting costs gas.'))
+  if(family)msg(deploy?t('ครั้งแรกของทีม เซ็นสร้างคอลเลกชันก่อน แล้วเซ็นอีกครั้งเพื่อรับ NFT มีค่าธรรมเนียมทั้งสองครั้ง','Create the collection once for the team. Then mint your stamp. Each step costs gas.'):t('เลือกกระเป๋าที่จะรับแสตมป์ มีค่าธรรมเนียมเมื่อสร้าง NFT','Connect the wallet that will receive your stamp. Minting costs gas.'))
   if(hasWallet||relay)button(kubProvider||!hasWallet?t('เชื่อม KUB Wallet','Connect KUB Wallet'):t('เชื่อมกระเป๋า','Connect wallet'),connect)
   else show('next',false)
   show('options',!hasWallet&&!relay)
@@ -302,7 +302,7 @@ async function refresh(){
  text('account',from);text('balance',units(m.balance))
  const minimum=BigInt(m.price)*BigInt(Math.ceil(m.gas*1.2))
  if(BigInt(m.balance)<minimum){
-  msg(t('ยอด KUB ไม่พอจ่ายค่าแก๊สรวมส่วนเผื่อ 20% ให้ใช้กระเป๋าที่มี KUB บน Mainnet','Not enough KUB for gas plus a 20% buffer. Use a wallet with KUB on Mainnet.'),true)
+  msg(t('ยอด KUB ไม่พอจ่ายค่าธรรมเนียมรวมส่วนเผื่อ 20% ให้ใช้กระเป๋าที่มี KUB บน Mainnet','Not enough KUB for gas plus a 20% buffer. Use a wallet with KUB on Mainnet.'),true)
   button(t('ตรวจยอดอีกครั้ง','Check balance again'),refresh);show('options');return
  }
  view=m
@@ -351,7 +351,7 @@ async function sign(){
  store({stage:before.stage,from:sender,...stamp?{to:current.to,after:current.head}:{}})
  view=null
  if(stamp)show('change-recipient',false)
- msg(relayWallet?t('เปิด KUB Wallet ตรวจค่าแก๊สและเซ็นรายการ จากนั้นกลับมาที่ Chrome','Open KUB Wallet, review the gas fee and sign. Then return to Chrome.'):t('ตรวจรายละเอียดและค่าแก๊สในกระเป๋า','Review the details and gas fee in your wallet.'))
+ msg(relayWallet?t('เปิด KUB Wallet ตรวจค่าธรรมเนียมและเซ็นรายการ จากนั้นกลับมาที่ Chrome','Open KUB Wallet, review the gas fee and sign. Then return to Chrome.'):t('ตรวจรายละเอียดและค่าธรรมเนียมในกระเป๋า','Review the details and gas fee in your wallet.'))
  const request={method:'eth_sendTransaction',params:[tx]}
  let reply
  const sent=()=>{
@@ -396,7 +396,7 @@ async function init(){
   text('two',t('สร้างแสตมป์','Mint stamp'))
   show('manual',false);show('copy',stamp);show('metamask',stamp)
   text('how',t('เปิดด้วยบัญชีและเบราว์เซอร์ที่ผสมตัวละครนี้','Open this page in the same browser and account you used to merge.'))
-  text('purpose',t('KUB จะเผยแพร่รหัสพ่อแม่ ลูก แบบที่ได้ สัดส่วน และรหัสคนแรกที่พบแบบนี้อย่างถาวร เล่นได้ฟรีโดยไม่ต้องบันทึกลง KUB ถ้าส่งรายการอาจเสียค่าแก๊สแม้รายการล้มเหลว','Saving to KUB makes the parents’ IDs, hybrid ID, type, traits and first discoverer ID permanently public. Playing is free. Recording costs gas even if a transaction fails.'))
+  text('purpose',t('KUB จะเผยแพร่รหัสพ่อแม่ ลูก แบบที่ได้ สัดส่วน และรหัสคนแรกที่พบแบบนี้อย่างถาวร เล่นได้ฟรีโดยไม่ต้องบันทึกลง KUB ถ้าส่งรายการอาจเสียค่าธรรมเนียมแม้รายการล้มเหลว','Saving to KUB makes the parents’ IDs, hybrid ID, type, traits and first discoverer ID permanently public. Playing is free. Recording costs gas even if a transaction fails.'))
   el('source').href=el('source').href.replace('ExpressBook.sol','FamilyBook.sol')
   text('lookup-label',t('รหัสธุรกรรมบันทึกลูกผสมจาก KUB Scan','Hybrid transaction hash from KUB Scan'))
   show('discovery');show('nft-note')

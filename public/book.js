@@ -160,7 +160,7 @@ async function prepare(kind){
  const tx={from,...(deploy?{}:{to:addr}),data:bytecode,value:'0x0',chainId:'0x60',type:'0x0'}
  const rpc=(method,params)=>provider.request({method,params})
  const price=BigInt(await rpc('eth_gasPrice',[]))
- requireIt(price>0n,t('ยังตรวจค่าแก๊สไม่ได้','Gas price unavailable.'))
+ requireIt(price>0n,t('ยังตรวจค่าธรรมเนียมไม่ได้','Gas price unavailable.'))
  tx.gasPrice=toHex(price)
  const [estimate,balance]=await Promise.all([rpc('eth_estimateGas',[tx]),rpc('eth_getBalance',[from,'latest'])])
  const gas=BigInt(estimate),limit=(gas*12n+9n)/10n
@@ -171,8 +171,8 @@ async function prepare(kind){
  field(box,t('KUB Mainnet 96  จาก','KUB Mainnet 96  From'),from)
  field(box,deploy?t('สร้างสัญญา รหัสไบต์โค้ด','Contract creation code hash'):t('ถึงสัญญา','To contract'),deploy?data.deploy.initHash:addr)
  field(box,t('มูลค่าโอน','Transfer amount'),'0 KUB 0 USDT')
- field(box,t('ค่าแก๊สโดยประมาณ','Estimated gas fee'),kub(gas*price))
- field(box,t('วงเงินค่าแก๊สที่ขอ (เผื่อ 20%)','Gas limit in KUB (20% buffer)'),kub(limit*price))
+ field(box,t('ค่าธรรมเนียมโดยประมาณ','Estimated gas fee'),kub(gas*price))
+ field(box,t('วงเงินค่าธรรมเนียมที่ขอ (เผื่อ 20%)','Gas limit in KUB (20% buffer)'),kub(limit*price))
  field(box,t('ยอดในกระเป๋า','Wallet balance'),kub(BigInt(balance)))
  el('confirm').disabled=BigInt(balance)<limit*price
  if(el('confirm').disabled)field(box,t('ยอด KUB ไม่พอสำหรับวงเงินที่ขอ','Not enough KUB to cover gas'),t('ยังไม่ส่งรายการ','Nothing sent'))
@@ -181,7 +181,7 @@ async function prepare(kind){
 }
 async function send(){
  const entry=intent
- requireIt(entry&&Date.now()<entry.expires,t('ข้อมูลค่าแก๊สหมดอายุ กรุณาประเมินใหม่','Gas estimate expired. Get a new estimate.'))
+ requireIt(entry&&Date.now()<entry.expires,t('ข้อมูลค่าธรรมเนียมหมดอายุ กรุณาประเมินใหม่','Gas estimate expired. Get a new estimate.'))
  const {kind,provider,tx,addr}=entry
  const account=await identity(provider,false)
  requireIt(account.toLowerCase()===tx.from.toLowerCase()&&addressInput()===addr&&provider===window.ethereum,t('กระเป๋าหรือที่อยู่เปลี่ยน กรุณาตรวจใหม่','Wallet or address changed. Check again.'))

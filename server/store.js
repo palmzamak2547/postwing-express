@@ -66,6 +66,9 @@ export async function creatorTrail(token) {
 export async function recentDiscoveries() {
   return call('discoveries', {})
 }
+export async function recentMarket() {
+  return call('market', {})
+}
 export async function proof(id) {
   return call('proof', { p_id: str(id) })
 }

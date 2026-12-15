@@ -71,7 +71,7 @@ on('invite-retry',async()=>{
  if(!el)return
  if(!await sync())throw Error('offline')
  if(!el.isConnected||demo())return
- if(S.view==='friends'||S.view==='profile')refresh()
+ if(S.view==='friends'||S.view==='profile'||S.view==='stats')refresh()
  openInvite()
 })
 on('invite-history',()=>{

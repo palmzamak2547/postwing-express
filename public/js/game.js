@@ -3,6 +3,7 @@ import {initNetwork,switchJudge} from './net.js'
 import './shell.js'
 import './harbor.js'
 import './teams.js'
+import './market-view.js'
 import './duo.js'
 import './notary.js'
 import './express.js'
@@ -42,11 +43,10 @@ export async function enter(dest){
  if(dest==='express'){go('express',new URLSearchParams(location.search).get('express'));return}
  if(dest==='lab'){go('lab');return}
  if(dest==='proof'){go('proof',query.get('proof'));return}
- if(dest==='friends'||dest==='daily'||dest==='forge'||dest==='merge'){go(dest);return}
+ if(dest==='friends'||dest==='daily'||dest==='forge'||dest==='merge'||dest==='profile'||dest==='market'){go(dest);return}
  if(dest==='start'&&!S.p.totals.tries){
   const id=S.p.team[0]
   launch('campaign',0,0,typeof id==='string'?'forge':'learn');return
  }
  go('home')
 }
-

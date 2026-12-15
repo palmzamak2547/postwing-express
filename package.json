@@ -13,7 +13,7 @@
     "dev": "node scripts/dev.mjs",
     "dev:services": "node --env-file=.env.local scripts/local.mjs",
     "test:chain": "node scripts/test-chain.mjs",
-    "test:browser": "node scripts/test-browser.mjs && node scripts/test-express-browser.mjs && node scripts/test-venue-browser.mjs && node scripts/test-mobile-browser.mjs && node scripts/test-merge-browser.mjs",
+    "test:browser": "node scripts/test-browser.mjs && node scripts/test-express-browser.mjs && node scripts/test-venue-browser.mjs && node scripts/test-mobile-browser.mjs && node scripts/test-merge-browser.mjs && node scripts/test-market-browser.mjs",
     "check": "npm test && npm run build && npm run test:chain",
     "bundle": "node scripts/release.mjs"
   },

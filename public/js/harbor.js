@@ -35,10 +35,11 @@ view('home',()=>{
  <div class="port-note">${S.judge?demoButton():html`<button class="dock-note" id="link-state" data-do="go:profile">${syncText()}</button>`}</div>
  ${bar()}${round('settings',t('ตั้งค่า','Settings'),'gear')}
  </header>
- <div class="left-pier">
+ <div class="left-pier four">
  ${chip('go:missions',t('ภารกิจ','Missions'),'gift','pink',ping)}
  ${chip('go:friends',t('เพื่อน','Friends'),'helper','mint')}
  ${chip(S.judge?'go:notary':'go:express','KUB','kub','sea-green')}
+ ${chip('go:summon',t('เปิดซอง','Summon'),'summon','gold')}
  </div>
  <div class="right-pier">
  ${chip('go:forge',t('สร้างตัวละคร','Create'),'forge','red')}
@@ -51,6 +52,12 @@ view('home',()=>{
  </div>${nav('home')}`)
  motion();sound.music('home');updateBadges()
 })
+// One home entry for everything a player does with couriers they own.
+on('couriers-menu',()=>dialog(t('จัดการตัวละคร','Manage couriers'),html`<div class="stack">
+ ${button('go:merge',t('ผสมตัวละคร','Merge couriers'),'gold full','sparkle')}
+ ${button('open-nft',t('แสตมป์ตัวละคร NFT','Courier NFT stamps'),'frost full','kub')}
+ ${button('open-book',t('สมุดสะสม','Collection'),'frost full','team')}
+ </div>`))
 on('normal',()=>{switchJudge(false);go('home')})
 on('normal-forge',()=>{switchJudge(false);go('forge')})
 on('judge',()=>{switchJudge(true);go('home')})
@@ -157,7 +164,7 @@ view('forge',()=>{
  const prefill=S.draft||''
  const left=Math.max(0,FORGE_LIMIT-(S.p.forgeDay?.day===dayNumber()?S.p.forgeDay.count:0))
  present('workshop forge-page',html`<div class="special-art"><img src="/art/forge.webp" alt=""><div class="magic-dust"></div>${inkFrame()}</div>
- ${header(t('สร้างตัวละคร','Create a courier'),'go:home',button('go:merge',t('ผสมตัวละคร','Merge'),'gold trim','sparkle'))}
+ ${header(t('สร้างตัวละคร','Create a courier'),'go:home')}
  <div class="work-card-wrap scroll"><div class="panel work-card stack">
  <div class="row press-choices">${printName()}<button type="button" class="cast-book" data-do="ink-job" id="ink-job" aria-haspopup="dialog">${jobChip('')}</button>${printChoice()}</div>
  <label for="dream">${t('อยากได้ตัวอะไร ทำอะไรได้บ้าง','What should your courier look like and do?')}</label>
@@ -373,4 +380,3 @@ on('keep-confirm',async()=>{
  }finally{data.restoring=false}
 })
 on('bark',id=>{const u=fromBook(S.p,idOf(id));sound.voice(cueFor(u),{force:true});if(u.instrument)sound.motif(u.instrument,.073);if(S.view!=='reveal')toast(sound.line(cueFor(u)))})
-

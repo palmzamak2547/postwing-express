@@ -90,7 +90,7 @@ export function stampController(ui){
    text('gas',units(m.fee));text('balance',units(m.balance))
    show('cost');show('balance-line')
    if(BigInt(m.balance)<BigInt(m.price)*BigInt(Math.ceil(m.gas*1.2))){
-    msg(t('ยอด KUB ไม่พอสำหรับค่าแก๊ส','Not enough KUB for gas.'),true)
+    msg(t('ยอด KUB ไม่พอสำหรับค่าธรรมเนียม','Not enough KUB for gas.'),true)
     return button(t('ตรวจอีกครั้ง','Check again'),refresh)
    }
    msg('');setView(m)

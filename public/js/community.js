@@ -1,5 +1,6 @@
 import {S,$,root,html,esc,t,tr,on,view,go,execute,sound,button,round,dialog,toast,close,badge,stars,fmt,afterPaint,local,save,handlers,oops,query} from './ui.js'
 import {page,faceOf,unitLabel,confirm,syncText} from './shell.js'
+import {walletSheet} from './market-view.js'
 import {request,transact,connected,sync,signIn,nowCalendar,loadFriends,initNetwork} from './net.js'
 import {publicCard} from './progress.js'
 import {fromBook,lineup,resolveUnit,teamPower,ROSTER} from './roster.js'
@@ -284,18 +285,36 @@ on('duel',async id=>{
  await transact({type:'pair',id})
  execute('resume-match')
 })
+// The profile keeps what a player sets up: friend code, wallet and settings.
+// Progress, saves and match history sit one tap away on the statistics page.
+const profileAccount=()=>guestTag()+walletSheet(S.p)
+// The first open can finish after the page appears. Replace just the saved
+// account details, keeping any wallet address being typed in the popup.
+on('sync-profile',()=>{
+ const account=$('profile-account')
+ if(!account)return
+ account.innerHTML=profileAccount()
+ afterPaint(account)
+})
 view('profile',()=>{
  S.matchReturn=null
- const p=S.p
  page(t('บัญชีของฉัน','My account'),html`<div class="content stack">
- ${guestTag()}
+ <div id="profile-account" class="stack">${profileAccount()}</div>
+ <div class="row">${button('go:stats',t('ดูสถิติ','Stats'),'gold grow','trophy')}${button('settings',t('ตั้งค่า','Settings'),'grow','gear')}</div>
+ ${button('go:title',t('กลับหน้าแรก','Title screen'),'','home')}
+ </div>`,{theme:6,active:'home'})
+})
+view('stats',()=>{
+ S.matchReturn=null
+ const p=S.p
+ page(t('สถิติ','Statistics'),html`<div class="content stack">
  <div class="sheet stack">
  <div class="row"><h3 id="link-state">${syncText()}</h3>${button('sync',t('ซิงก์','Sync'),'frost trim','replay')}</div>
  <p class="small muted" id="queue-note" ${S.busyNetwork?'':'hidden'}>${t('มีคนใช้เครือข่ายนี้มาก ลองเปลี่ยนเครือข่ายหรือกดซิงก์อีกครั้งภายหลัง ระหว่างนี้ยังเล่นด่านเนื้อเรื่องได้','This network is busy. You can keep playing Story. Switch networks or tap Sync later.')}</p>
  <div class="flight-stats">${badge('trophy',t('ชนะ ','Won ')+p.totals.wins)}${badge('post',fmt(p.totals.sent))}${badge('star',fmt(p.totalStars))}${badge('shield',p.totals.perfect)}</div>
  <div class="row">${button('go:friends',t('เพื่อน','Friends'),'grow','helper')}${button('go:album:0',t('โปสการ์ด','Postcards'),'grow','post')}</div>
  ${button('passport:'+p.team[0],t('สมุดเดินทางของ','Travel journal for ')+esc(tr(fromBook(p,p.team[0]).name)),'frost full','post')}
- <div class="row">${button('go:notary',t('ประวัติ KUB','KUB records'),'grow sea','kub')}${button('settings',t('ตั้งค่า','Settings'),'grow','gear')}</div>
+ ${button('go:notary',t('ประวัติ KUB','KUB records'),'sea full','kub')}
  </div>
  <div class="sheet stack"><h3>${t('บันทึกเกมไว้เล่นต่อ','Play on another device')}</h3>
  ${S.judge?html`<p>${t('โหมดทดลองเริ่มใหม่ทุกครั้งที่เปิด ทีมในบัญชีของคุณจะยังอยู่เหมือนเดิม','The demo starts fresh every time. Your own team stays safe.')}</p>${button('normal',t('กลับไปที่บัญชีของฉัน','Return to my account'),'gold','home')}`:html`<p class="small muted">${t('สร้างรหัสลับไว้เข้าสู่ระบบบนเครื่องอื่น รหัสเพื่อนใช้แทนไม่ได้','Create a private sign-in code to keep playing on another device. Your friend code won’t work for this.')}</p>
@@ -306,8 +325,7 @@ view('profile',()=>{
  <div class="sheet stack"><div class="row"><h3>${t('ประวัติการเล่น','Recent matches')}</h3>${(S.judge?S.demoSaved:local('lastReplay',null))?button('watch:last',t('ดูรีเพลย์','Replay'),'trim','play'):''}</div>
  ${!p.history.length?button('go:map',t('เลือกด่าน','Choose stage'),'gold','send'):p.history.slice(0,12).map(h=>html`<div class="row history"><b>${tr(modes[h.mode])} ${h.mode==='campaign'?Math.floor(h.id/15)+1+'–'+(h.id%15+1)+' '+tr(TIERS[h.tier??0]):h.mode==='arena'?'':tr(TIERS[h.tier??0])}</b> ${h.won?stars(h.stars):badge('close',t('แพ้','Lost'))} <small>${(h.time/30).toFixed(1)}s ${fmt(h.score)}</small></div>`).join('')}</div>
  ${S.judge?'':button('judge',t('โหมดกรรมการ','Try demo'),'violet','ticket')}
- ${button('go:title',t('กลับหน้าแรก','Title screen'),'','home')}
- </div>`,{theme:6,active:'home'})
+ </div>`,{theme:6,active:'home',back:'go:profile'})
  cacheMessage('cache-count')
 })
 on('backup',()=>confirm(t('สร้างรหัสลับสำหรับเข้าสู่ระบบ','Create a sign-in code'),t('รหัสเดิมจะใช้ไม่ได้อีก เก็บรหัสใหม่ไว้เป็นความลับ ใครมีรหัสนี้จะเปิดบัญชีของคุณได้','Your old code will stop working. Keep the new one private. Anyone with it can access your account.'),'recovery'))
@@ -351,4 +369,3 @@ navigator.serviceWorker?.addEventListener('message',e=>{
    if($('file-count'))$('file-count').textContent=packLabel()
  }
 })
-

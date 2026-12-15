@@ -44,17 +44,20 @@
       "id": "kub",
       "title": "KUB on-chain design and utility",
       "status": "mainnet",
-      "claim": "The server replays inputs and signs the result. ExpressBook checks and registers it once. A transferable FamilyBook stamp preserves parent IDs and discovery credit. The courier remains playable.",
+      "claim": "The server replays inputs and signs the result. ExpressBook checks and registers it once. A transferable FamilyBook stamp preserves parent IDs and discovery credit. The courier remains playable. Before showing offer details, the server checks that the original recipient still holds the stamp.",
       "evidence": [
         "https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659",
         "https://kubscan.com/tx/0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875",
-        "https://postwing.vercel.app/stamp.html"
+        "https://postwing.vercel.app/stamp.html",
+        "https://postwing.vercel.app/?market=1"
       ],
       "source": [
         "chain/ExpressBook.sol",
         "chain/FamilyBook.sol",
         "server/express.js",
         "tests/first-stamp.mjs",
+        "server/market.js",
+        "scripts/test-market-browser.mjs",
         "tests/mobile-book.mjs"
       ]
     },
@@ -245,7 +248,7 @@
     "notes": "Offline checks cover signed files and deterministic simulation. Live mode also reads KUB RPC. Neither mode signs transactions."
   },
   "limits": [
-    "Fees are paid to the network. No stamp sale or marketplace.",
+    "The market displays asking prices in KUB. No checkout, escrow or automatic transfers. Network fees go to the chain.",
     "The first stamp was minted on mainnet. Transfer was tested on a local chain.",
     "Rankings include verified on-chain results only, not all guest plays.",
     "Bonus eligibility and final judging are up to the organizer."

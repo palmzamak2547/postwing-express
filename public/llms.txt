@@ -23,6 +23,7 @@ The 17.73 second guided run is the one registered on KUB. The two timing experim
 - [Guest play](https://postwing.vercel.app/?express=1&lang=en)
 - [Thai version](https://postwing.vercel.app/?express=1&lang=th)
 - [Play the team's challenge within 31 days of 15 December 2026](https://postwing.vercel.app/?express=QXHAEQXDTMB8BCTA9J&lang=en)
+- [Stamp offers in KUB, with a holder check on detail view and no checkout](https://postwing.vercel.app/?market=1)
 - [Merge couriers](https://postwing.vercel.app/?merge=1)
 - [Pitch and interactive timing comparison](https://postwing.vercel.app/pitch.html)
 - [Recorded gameplay](https://postwing.vercel.app/express.mp4)

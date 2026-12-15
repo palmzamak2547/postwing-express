@@ -65,7 +65,7 @@ export const avatar=(unit,cls='',alt=true)=>{const u=typeof unit==='number'?{id:
  const small=cls==='dispatch'||S.view==='merge'
  const slot=small?launchIds.indexOf(id):-1,grid=slot>=0?slot:id
  const sheet=slot>=0?'dispatch':small&&id>=9&&id<18?'crew1-small':'crew'+Math.floor(id/9)
- if(typeof id==='number')return html`<span ${alt&&u.name?'role="img" aria-label="'+esc(tr(u.name))+'"':'aria-hidden="true"'} class="face ${cls} ${u.evolved?'evolved':''}" style="--atlas:url(/art/${sheet}.webp);--cx:${(grid%3)*50}%;--cy:${(Math.floor(grid/3)%3)*50}%">${u.evolved?icon('crown','seal'):''}</span>`
+ if(typeof id==='number'&&cls==='dispatch'&&slot>=0)return html`<span ${alt&&u.name?'role="img" aria-label="'+esc(tr(u.name))+'"':'aria-hidden="true"'} class="face ${cls} ${u.evolved?'evolved':''}" style="--atlas:url(/art/${sheet}.webp);--cx:${(grid%3)*50}%;--cy:${(Math.floor(grid/3)%3)*50}%">${u.evolved?icon('crown','seal'):''}</span>`
  return html`<span class="face custom ${cls} ${u.evolved?'evolved':''}"><canvas width="200" height="200" data-face="${esc(id)}" aria-label="${esc(tr(u.name))}"></canvas>${u.evolved?icon('crown','seal'):''}</span>`
 }
 export const handlers=new Map(),views=new Map()

@@ -9,7 +9,7 @@
 <main>
 <section class="banner"><span>KUB MAINNET 96</span><h1 data-en="Scorebook">สมุดบันทึกคะแนน</h1><p id="score" data-en="Checking score…">กำลังตรวจคะแนน…</p></section>
 <section id="flight" hidden><a class="primary" id="mobile-wallet" href="/kub.html" data-en="Open KUB Wallet on mobile">ใช้ KUB Wallet บนมือถือ</a><h2 data-en="Signed score">คะแนนที่เกมรับรองแล้ว</h2>
-<p data-en="Use the existing contract if possible. Saving costs gas and makes the record permanently public. Registering a score does not give you ownership.">ใช้สัญญาเดิมถ้ามี การบันทึกเสียค่าแก๊สจริงและเผยแพร่ข้อมูลถาวร ผู้บันทึกไม่ได้สิทธิ์เป็นเจ้าของคะแนน</p>
+<p data-en="Use the existing contract if possible. Saving costs gas and makes the record permanently public. Registering a score does not give you ownership.">ใช้สัญญาเดิมถ้ามี การบันทึกเสียค่าธรรมเนียมจริงและเผยแพร่ข้อมูลถาวร ผู้บันทึกไม่ได้สิทธิ์เป็นเจ้าของคะแนน</p>
 <div class="tile"><label>Digest</label><code id="digest"></code><div class="row"><a id="ticket" href="/?express=1" data-en="View score ↗">ดูผลการเล่น ↗</a><a href="https://github.com/palmzamak2547/postwing-express/blob/main/chain/ExpressBook.sol" target="_blank" rel="noopener" data-en="View contract ↗">ดูสัญญา ↗</a></div></div>
 <h2><i class="num">1</i><span data-en=" ExpressBook contract"> สัญญา ExpressBook</span></h2>
 <p data-en="Open in a wallet browser such as MetaMask. Select KUB Mainnet (96). You need KUB for gas.">เปิดในเบราว์เซอร์กระเป๋า เช่น MetaMask เลือก KUB Mainnet (96) ต้องใช้ KUB จริง</p>
@@ -19,15 +19,15 @@
 <p class="status" id="contract-state"></p>
 <details id="new"><summary data-en="Create a new contract">ทีมยังไม่มีสัญญา</summary>
 <p data-en="Create once per team. ExpressBook checks the signed score and saves it with USDT holder status. There are no admin or withdrawal privileges. Reuse this contract for future scores.">สร้างครั้งเดียวต่อทีม สัญญาจะตรวจลายเซ็นของเกม แล้วบันทึกคะแนนและสถานะการถือ USDT ไม่มีสิทธิ์แอดมินหรือถอนเงิน ใช้สัญญานี้ซ้ำได้ในรอบถัดไป</p>
-<button id="prepare-deploy" class="minor" data-en="Estimate deployment gas">ประมาณค่าแก๊สสร้างสัญญา</button></details>
+<button id="prepare-deploy" class="minor" data-en="Estimate deployment gas">ประมาณค่าธรรมเนียมสร้างสัญญา</button></details>
 <div id="deploy-pending"></div>
 <h2><i class="num">2</i><span data-en=" Save score"> บันทึกผลจากเกม</span></h2>
 <p data-en="The contract checks your Bridged USDT balance to assign a holder badge. No token approval or transfer.">register บันทึกคะแนนและอ่านยอด Bridged USDT เพื่อติดตราผู้ถือ ไม่มีการขออนุมัติหรือโอน USDT</p>
-<button id="prepare-register" disabled data-en="Estimate gas to save score">ประมาณค่าแก๊สบันทึกคะแนน</button>
+<button id="prepare-register" disabled data-en="Estimate gas to save score">ประมาณค่าธรรมเนียมบันทึกคะแนน</button>
 <div id="register-pending"></div>
 <div class="callout" id="preview" hidden>
 <h2 id="headline"></h2><div id="review"></div>
-<p data-en="Failed transactions may still cost gas. Confirm the network and final fee in your wallet. Cancel if anything looks wrong.">ผลสำเร็จขึ้นกับเครือข่าย รายการที่ล้มเหลวอาจยังเสียค่าแก๊ส ตรวจยอดจริงและเครือข่ายในกระเป๋าอีกครั้ง ถ้าข้อมูลไม่ตรงให้ยกเลิก</p>
+<p data-en="Failed transactions may still cost gas. Confirm the network and final fee in your wallet. Cancel if anything looks wrong.">ผลสำเร็จขึ้นกับเครือข่าย รายการที่ล้มเหลวอาจยังเสียค่าธรรมเนียม ตรวจยอดจริงและเครือข่ายในกระเป๋าอีกครั้ง ถ้าข้อมูลไม่ตรงให้ยกเลิก</p>
 <div class="row"><button id="confirm" data-en="Review in wallet">ตรวจอีกครั้งในกระเป๋า</button><button id="cancel" class="minor" data-en="Cancel">ยกเลิก</button></div>
 </div>
 <div id="notice" role="status" aria-live="polite"></div>

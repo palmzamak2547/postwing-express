@@ -131,7 +131,7 @@ function rankList({ranks,leg,refreshing,stale}){
  const partial=ranks.status==='partial'
  return html`${groups.map(group=>rankGroup(group,multiple)).join('')}
  ${!rows.length&&!partial?html`<div class="ex-empty"><h2>${t('ยังไม่มีคะแนนในขานี้','No ranked flights yet')}</h2>
- ${ranks.day===ranks.today?html`<p>${t('เล่นให้ชนะแล้วบันทึกคะแนนบน KUB เพื่อขึ้นอันดับ มีค่าแก๊ส','Win a flight and save it on KUB to enter. Gas applies.')}</p>`:''}</div>`:''}
+ ${ranks.day===ranks.today?html`<p>${t('เล่นให้ชนะแล้วบันทึกคะแนนบน KUB เพื่อขึ้นอันดับ มีค่าธรรมเนียม','Win a flight and save it on KUB to enter. Gas applies.')}</p>`:''}</div>`:''}
  ${partial?html`<p class="ex-fine" role="status">${t('ยังตรวจคะแนนไม่ครบ อันดับอาจเปลี่ยนได้','More blocks to check. Ranks may change.')}</p>`:''}
  ${ranks.missing?html`<p class="ex-fine">${t('ไม่นับเที่ยวที่ตรวจรีเพลย์ไม่ได้ ','Unverified replays excluded ')}(${ranks.missing})</p>`:''}
  ${stale?html`<p class="ex-fine ex-rank-stale" role="status">${t('อัปเดตไม่ได้ แสดงอันดับที่ตรวจไว้ก่อนหน้า','Update failed. Showing the last verified ranks.')}</p>`:''}

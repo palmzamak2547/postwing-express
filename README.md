@@ -40,6 +40,12 @@ node scripts/verify-evidence.mjs --live
 
 [วิธีตรวจรุ่นวันงาน](docs/evidence/venue.md)
 
+## ตลาดแสตมป์
+
+[ดูประกาศ](https://postwing.vercel.app/?market=1)  [โปรไฟล์](https://postwing.vercel.app/?profile=1)  [วิธีลงและถอนประกาศ](docs/MOBILE.md)
+
+เปิดดูราคา KUB ได้โดยไม่ต้องเชื่อมกระเป๋า ระบบตรวจผู้รับเดิมและผู้ถือปัจจุบันกับ FamilyBook เมื่อลงประกาศหรือเปิดรายละเอียด ไม่มีการรับชำระเงินหรือโอนอัตโนมัติ ผู้ดูแลระบบใช้ [คำสั่งอ่านประกาศ](db/market.sql) หลังตั้งค่า schema แล้ว ทดสอบด้วย `node --test tests/market.test.mjs` และ `node scripts/test-market-browser.mjs` ในเครื่องโดยไม่ใช้เงิน
+
 ## เริ่มพัฒนากับทีม
 
 **[คู่มือเพื่อนและเอเจนต์](CONTRIBUTING.md)  [คำสั่งสำหรับเอเจนต์](AGENTS.md)  [สร้างงาน](https://github.com/palmzamak2547/postwing-express/issues/new)  [ผลทดสอบ](https://github.com/palmzamak2547/postwing-express/actions)**

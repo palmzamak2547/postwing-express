@@ -27,6 +27,8 @@ try{
  }
  await page.goto(app.url)
  await tap('takeoff:forge')
+ await tap('go:home')
+ await tap('couriers-menu')
  await tap('go:merge')
  const duo=page.locator('.merge-pair button')
  await duo.first().waitFor()

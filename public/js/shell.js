@@ -18,9 +18,9 @@ export function header(title,back='go:home',right=bar()){
  return html`<header class="port-top"><div class="flex grow">${button(back,html`<span class="sr">${t('กลับ','Back')}</span>`,'back','next','data-back')}<h1>${title}</h1>${S.judge?html`<button class="demo-label" data-do="normal">${icon('ticket')} DEMO</button>`:''}</div>${right}</header>`
 }
 const navItems=[
- ['map','map','แผนที่','Map'],['team','team','จัดทีม','Team'],['home','home','หน้าหลัก','Home'],['summon','summon','เปิดซอง','Summon'],['modes','compass','โหมดอื่น','Modes']
+ ['map','map','แผนที่','Map'],['team','team','จัดทีม','Team'],['home','home','หน้าหลัก','Home'],['couriers','stamp','ตัวละคร','Couriers','couriers-menu'],['market','globe','ตลาดโลก','Market'],['modes','compass','โหมดอื่น','Modes']
 ]
-export const nav=(active=S.view)=>html`<nav class="tab-dock" aria-label="${t('เมนูหลัก','Main')}"><div>${navItems.map(([id,g,a,b])=>html`<button data-do="go:${id}" class="dock-${id} ${active===id?'here':''}" ${active===id?'aria-current="page"':''}><span>${icon(g)}</span>${t(a,b)}</button>`).join('')}</div></nav>`
+export const nav=(active=S.view)=>html`<nav class="tab-dock" aria-label="${t('เมนูหลัก','Main')}"><div>${navItems.map(([id,g,a,b,cmd])=>html`<button data-do="${cmd||'go:'+id}" class="dock-${id} ${active===id?'here':''}" ${active===id?'aria-current="page"':''}><span>${icon(g)}</span>${t(a,b)}</button>`).join('')}</div></nav>`
 export function page(title,body,opts={}){
  const {cls='',active=S.view,back='go:home',right,theme=0,menu=true,scroll=true}=opts
  present('page '+cls,html`<img class="page-scene" src="/art/isle${theme}.webp" alt="">${header(title,back,right)}
@@ -54,7 +54,7 @@ function paintActor(el,time=0){
 }
 function decorate(scope){
  for(const el of scope.querySelectorAll('canvas[data-face]')){
-  const u=seenUnit(el.dataset.face)
+  const key=el.dataset.face,u=seenUnit(/^\d+$/.test(key)?+key:key)
   if(!u)continue
   const c=el.getContext('2d')
   const gradient=c.createLinearGradient(0,0,el.width,el.height)
@@ -96,6 +96,7 @@ export function motion(extras=null,onDispose=null){
 }
 export const syncText=()=>S.judge?t('โหมดทดลอง','Demo'):S.busyNetwork&&navigator.onLine?t('รอบันทึก','Save pending'):S.offline||!navigator.onLine?t('ออฟไลน์','Offline'):S.connecting?t('กำลังเชื่อมต่อ','Connecting'):inQueue()?t('รอบันทึก ','Pending ')+inQueue():t('บันทึกแล้ว','Saved')
 export function updateBadges(){
+ if(S.view==='profile'&&$('profile-account'))execute('sync-profile')
  if(S.p)for(const el of document.querySelectorAll('[data-funds]'))el.textContent=fmt(S.p[el.dataset.funds])
  if($('link-state'))$('link-state').innerHTML=icon(S.offline?'offline':S.judge?'ticket':'wifi')+syncText()
  if($('save-label'))$('save-label').textContent=S.id||'—'
