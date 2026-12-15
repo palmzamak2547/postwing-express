@@ -130,7 +130,7 @@ on('claim',async id=>{
 })
 const designNotice=()=>S.prefs.localInk?
  t('เก็บคำบรรยายไว้ในเครื่อง คนอื่นเห็นจังหวัดที่เลือกได้','Your description stays on this device. The province is public.'):
- t('DeepSeek อาจเห็นข้อความนี้ อย่าใส่ข้อมูลส่วนตัว คนอื่นเห็นจังหวัดได้','DeepSeek may see your text. Omit personal details. Your courier’s province is public.')
+ t('เกมอาจส่งคำบรรยายให้ OpenAI อย่าใส่ข้อมูลส่วนตัว คนอื่นเห็นจังหวัดได้','We may send your description to OpenAI. Leave out personal details. Your courier’s province is public.')
 const modelChoice=()=>html`<button class="option" data-do="ink-switch" role="switch" aria-checked="${!!S.prefs.localInk}"${S.making?' disabled':''}>${t('เก็บคำบรรยายไว้ในเครื่องนี้เท่านั้น','Keep my description on this device')}<span class="toggle ${S.prefs.localInk?'on':''}"></span></button>`
 const ownJob=()=>Object.hasOwn(ROLES,$('dream')?.dataset.job)?$('dream').dataset.job:''
 const jobTitle=code=>code?tr(ROLES[code].name):t('เลือกสาย','Pick a role')
@@ -314,9 +314,9 @@ function inkSummary(data){
 }
 export function inkDecisions(data){
  const {unit:u,draft:d,engine}=data
- const recognized=engine==='record'?t('ลองเทียบว่าเมื่อเจอคำว่า “พันแผล” เกมกับ DeepSeek เลือกสกิลต่างกันยังไง ตัวอย่างนี้มาจากเกมวันที่ 15 ธ.ค. 2569','In a live run on 15 Dec 2026, DeepSeek interpreted a Thai request for an owl who bandages friends.'):
-  engine==='model'?t('DeepSeek เลือกจากคำบรรยายของคุณ แล้วเกมตรวจอีกครั้ง','DeepSeek interpreted this sentence. The game checked its choices.'):
-  engine==='cache'?t('เกมใช้แบบที่ DeepSeek เคยเลือกให้คำบรรยายนี้ แล้วตรวจอีกครั้ง','The game rechecked a saved DeepSeek design for this sentence.'):
+ const recognized=engine==='record'?t('ตัวอย่างจากเกมรุ่นก่อน ดูว่า DeepSeek เลือกสกิลอะไรให้กับนกฮูกที่คอยพันแผลให้เพื่อน','In this earlier recording, DeepSeek picked a skill for an owl who bandages friends.'):
+  engine==='model'?t('OpenAI ช่วยเลือกตามคำบรรยาย เกมตรวจแล้วว่าใช้สกิลนี้ได้','OpenAI matched your description to a courier. The game checked the skill.'):
+  engine==='cache'?t('ใช้แบบที่ OpenAI เคยเลือกไว้สำหรับคำบรรยายนี้','We used a saved OpenAI design for this description.'):
   t('เกมเลือกสกิลจากคำที่รู้จักในเครื่อง ใช้ชุดสกิลเดียวกับ AI','The game matched your words with skills on this device.')
  const values=inkValues()
  const learned=engine!=='local'

@@ -78,7 +78,7 @@ const rows=[]
 for(const [file,bytes] of Object.entries(entries)){
  const b=Buffer.from(bytes)
  const sha=createHash('sha1').update(b).digest('hex')
- for(const [key,v] of Object.entries(process.env))if(/^PW_|^DEEPSEEK_API_KEY|^POSTWING_/.test(key)&&v?.length>14&&(b.includes(v)||JSON.stringify(client).includes(v)))throw Error('private data in '+file)
+ for(const [key,v] of Object.entries(process.env))if(/^PW_|^OPENAI_API_KEY|^DEEPSEEK_API_KEY|^POSTWING_/.test(key)&&v?.length>14&&(b.includes(v)||JSON.stringify(client).includes(v)))throw Error('private data in '+file)
  rows.push({file,size:b.length,sha,data:b.toString('base64')})
 }
 mkdirSync('.postwing',{recursive:true})

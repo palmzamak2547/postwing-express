@@ -4,10 +4,12 @@ import {startPractice} from '../scripts/dev.mjs'
 
 test('two local sessions can forge, borrow, save a defense and settle a practice duel without touching cloud services',async t=>{
   process.env.POSTWING_KUB_KEY='must-not-be-used'
+  process.env.OPENAI_API_KEY='must-not-be-used'
   process.env.DEEPSEEK_API_KEY='must-not-be-used'
   const app=await startPractice()
   t.after(()=>app.close())
   assert.equal(process.env.POSTWING_KUB_KEY,undefined)
+  assert.equal(process.env.OPENAI_API_KEY,undefined)
   assert.equal(process.env.DEEPSEEK_API_KEY,undefined)
   const guest=()=>{
     let cookie=''
@@ -26,7 +28,7 @@ test('two local sessions can forge, borrow, save a defense and settle a practice
   assert.ok(one.id&&two.id&&one.id!==two.id)
   assert.equal((await a({op:'open'})).id,one.id)
   assert.equal((await a({op:'status'})).status.canSign,false)
-  const make=await a({op:'design',description:'แมวสีส้มชอบกินข้าวเหนียวมะม่วง คอยรักษาเพื่อนที่บาดเจ็บ'})
+  const make=await a({op:'design',provider:'openai',description:'แมวสีส้มชอบกินข้าวเหนียวมะม่วง คอยรักษาเพื่อนที่บาดเจ็บ'})
   assert.equal(make.engine,'local')
   assert.equal(make.kit.color,'orange')
   const cmd=(rev,n,data)=>({op:'do',rev,key:n.toString(16).padStart(32,'0'),cmd:data})

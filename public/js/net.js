@@ -226,7 +226,7 @@ export async function design(description){
  if(navigator.onLine&&!S.prefs.localInk){
   await busy
   if(connected()){
-   try{data=await request({op:'design',description:str},8500)}
+   try{data=await request({op:'design',provider:'openai',description:str},8500)}
    catch(e){if(e.message==='unsafe')throw e}
   }
  }
@@ -242,4 +242,3 @@ document.addEventListener('visibilitychange',()=>{
   else if(queue.length||S.offline)run(flush)
  }
 })
-

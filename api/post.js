@@ -153,7 +153,7 @@ async function handle(req,res){
  if(body.op==='discoveries')return discoveryRequest(body,id,net)
  if(body.op==='market')return marketRequest(body,id,net)
  if(body.op==='family')return familyRequest(body,id)
- if(body.op==='design')return forge(body.description,id,net)
+ if(body.op==='design')return forge(body.description,id,net,body.provider)
  if(body.op==='arena'){
    const [players,board]=await Promise.all([defenders(id,24),leaderboard(seasonFor(dayNumber()),30)])
    return {players:players.filter(c=>!c.test),board}
@@ -187,4 +187,3 @@ export default async function post(req,res){
    send({error})
  }
 }
-

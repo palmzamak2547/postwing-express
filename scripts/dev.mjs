@@ -7,7 +7,7 @@ import {init} from './dev-store.mjs'
 export async function startPractice({port=0,persist=false}={}){
   if(process.env.VERCEL)throw Error('Local development only')
   for(const key of Object.keys(process.env)){
-    if(/^(PW_|POSTWING_|DEEPSEEK_API_KEY|ELEVENLABS_API_KEY)/i.test(key))delete process.env[key]
+    if(/^(PW_|POSTWING_|OPENAI_API_KEY|DEEPSEEK_API_KEY|ELEVENLABS_API_KEY)/i.test(key))delete process.env[key]
   }
   if(!Number.isInteger(port)||port<0||port>65535)throw Error('Invalid port')
   init(persist&&port?fileURLToPath(new URL('../.postwing/dev-'+port+'.json',import.meta.url)):null)

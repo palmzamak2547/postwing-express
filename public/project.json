@@ -81,7 +81,7 @@
       "id": "ai",
       "title": "AI-assisted build and technical execution",
       "status": "implemented",
-      "claim": "Codex helped implement and test the game. DeepSeek maps player descriptions to the existing roster with a local fallback. ElevenLabs voices are pre-generated.",
+      "claim": "Codex helped implement and test the game. OpenAI maps descriptions to approved courier parts. The game validates skills and sets stats. Players can keep descriptions on their device. ElevenLabs voices are pre-generated.",
       "evidence": [
         "https://postwing.vercel.app/pitch.html#ai",
         "https://github.com/palmzamak2547/postwing-express/blob/main/docs/evidence/voice-review.md"
