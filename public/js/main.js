@@ -60,7 +60,8 @@ view('title',()=>{
  execute('updateTitle')
  sound.music('home')
 })
-go('title')
+const direct=query.get('express')==='1'||query.get('merge')==='1'
+if(!direct)go('title')
 document.addEventListener('keydown',event=>{
  if(S.view==='title'&&!event.defaultPrevented&&!$('popup').open&&!event.target.closest('button')&&['Enter',' '].includes(event.key)){event.preventDefault();$('takeoff')?.click()}
 })
@@ -78,9 +79,13 @@ function warm(){
    if(!takingOff&&query.get('merge')==='1'&&S.view==='title')await mod.enter('merge')
    if(query.get('lab')==='1'&&S.view==='title')await mod.enter('lab')
    if(query.get('proof')&&S.view==='title')await mod.enter('proof')
- }).catch(e=>console.warn('Warm-up:',e.message?.slice(0,120)))
+ }).catch(e=>{
+  if(direct&&S.view==='title')go('title')
+  console.warn('Warm-up:',e.message?.slice(0,120))
+ })
 }
-requestAnimationFrame(()=>requestAnimationFrame(warm))
+if(direct)warm()
+else requestAnimationFrame(()=>requestAnimationFrame(warm))
 on('apply-update',()=>{
  if(S.view==='flight'||S.view==='result')return
  manualUpdate=true

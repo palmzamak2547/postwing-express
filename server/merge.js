@@ -50,6 +50,30 @@ export function forgeParent(p,{kit,id}){
  return info
 }
 
+// A courier's public ID matches its lineage record. The identity of a
+// hybrid is the original child hash, including when borrowed by a friend.
+const fingerprint=(p,owner,id,mac)=>p.merges?.[id]?.child||p._identities?.[id]||
+ '0x'+mac('parent.v1',JSON.stringify([owner,id,p._genes?.[id]||null]))
+
+// Pin issued IDs in the existing profile transaction. Recover any parent
+// already referenced by a v38 family before filling in older collections.
+export function pinIdentities(p,owner,mac){
+ if(!p._identities){
+  p._identities={}
+  for(const m of Object.values(p.merges||{})){
+   m.parents.forEach((id,i)=>{
+    const ref=i?m.right:m.left
+    if(ownsUnit(p,id)&&bytes32.test(ref))p._identities[id]=ref
+   })
+  }
+ }
+ for(const key of Object.keys(p.units)){
+  if(p._identities[key])continue
+  const id=/^\d+$/.test(key)?Number(key):key
+  p._identities[key]=fingerprint(p,owner,id,mac)
+ }
+}
+
 // A signed link permits a cross-player pairing only while this hybrid
 // remains captain. Its owner's private leader revision prevents a revoked
 // link from becoming valid again if the same captain later returns.
@@ -64,10 +88,17 @@ async function verifyInvite(invite,receiver,mac,loadPlayer){
  const p=(await loadPlayer(owner))?.state
  if(!captain(p,id)||!timingSafeEqual(Buffer.from(signature),Buffer.from(sign(mac,p,payload))))throw Error('expired')
  if(owner===receiver)throw Error('friend')
- return {hero:fromBook(p,id),owner,fingerprint:p.merges[id].child}
+ return {hero:fromBook(p,id),owner,fingerprint:fingerprint(p,owner,id,mac)}
 }
 export async function mergeRequest(body,player,mac,loadPlayer){
  if(Object.keys(body).length!==2)throw Error('input')
+ if(body.op==='courier-id'){
+   if(!Object.hasOwn(body,'id'))throw Error('input')
+   const p=(await loadPlayer(player))?.state
+   if(!p||p.demo)throw Error('guest')
+   if(!ownsUnit(p,body.id))throw Error('unit')
+   return {id:body.id,hash:fingerprint(p,player,body.id,mac)}
+ }
  if(body.op==='merge-invite'){
    const p=(await loadPlayer(player))?.state
    if(!captain(p,body.id))throw Error('unit')
@@ -95,9 +126,7 @@ export async function mergeCourier(p,owner,cmd,mac,proof,loadPlayer){
 
  const [a,b]=parents.map(id=>id===guest?.hero.id?guest.hero:p.forged[id]||ROSTER[id])
  const recipe=hash(['postwing/recipe/v1',...[a.kind,b.kind].sort()])
- // Reuse a recorded child's fingerprint if it grows up to be a parent.
- const [left,right]=parents.map(id=>id===guest?.hero.id?guest.fingerprint:p.merges?.[id]?.child||
-   '0x'+mac('parent.v1',JSON.stringify([owner,id,p._genes?.[id]||null])))
+ const [left,right]=parents.map(id=>id===guest?.hero.id?guest.fingerprint:fingerprint(p,owner,id,mac))
  // Previously revealed parent hashes must not predict a new combination.
  const seed=mac('mix.v1',JSON.stringify([recipe,left,right]))
  const variant=1+parseInt(seed.slice(0,8),16)%5

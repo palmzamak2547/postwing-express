@@ -19,9 +19,14 @@ let pending=null,loaded=null,validUntil=0
 async function getBoard(){
  if(!navigator.onLine)throw Error('offline')
  if(loaded&&validUntil>Date.now()&&loaded.kub.day===new Date(Date.now()+25200000).toISOString().slice(0,10))return loaded
- if(!pending)pending=request({op:'express'},14000).then(({board})=>{
-   loaded=board;validUntil=Date.now()+90000;return board
- }).finally(()=>{pending=null})
+ if(!pending){
+  const first=window.postwingBoard
+  delete window.postwingBoard
+  pending=(first||request({op:'express'},14000)).then(packet=>{
+   if(!packet?.board?.pass)throw Error('offline')
+   loaded=packet.board;validUntil=Date.now()+90000;return loaded
+  }).finally(()=>{pending=null})
+ }
  return pending
 }
 function header(back='go:home'){
@@ -60,7 +65,7 @@ function flightCard(board,config,leg,practice,summary){
  const s=config.stage,helper=config.helper,win=summary?.res.outcome==='win'
  const b=board.kub
  return html`<div class="ex-postcard">
- <img class="ex-sky" alt="" src="/art/isle${s.island}.webp">
+ <img class="ex-sky" alt="" fetchpriority="high" src="/art/${s.island===0?'postcard':'isle'+s.island}.webp">
  <div class="ex-ribbon">${icon('send')} ${practice?t('รอบซ้อม','Practice'):new Intl.DateTimeFormat(t('th-TH','en-GB'),{timeZone:'UTC',day:'numeric',month:'short'}).format(new Date(b.day+'T00:00:00Z'))}</div>
  <div class="ex-stamp">${avatar(helper||0,'dispatch')}<span>${leg?'02':'01'}</span></div>
  <div class="ex-land"><div>${leg?'SOLANA → KUB':'KUB → SOLANA'}</div>

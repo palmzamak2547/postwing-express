@@ -625,6 +625,23 @@ html:not([data-calm]) .merge-letter{animation:letter-drift 3s ease-in-out infini
 .merge-first{display:inline-flex;align-items:center;gap:4px;color:#805113;background:#ffe187;border:1px solid #d49b30;padding:2px 7px;border-radius:9px}
 .merge-first .icon{color:#8c4c08}
 #merge-url{width:100%;font-size:1rem}
+.courier-papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.courier-papers .btn{font-size:.85rem;padding-inline:4px;gap:4px;min-height:42px}
+.courier-pass{display:flex;gap:16px;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:16px;padding:17px 10px;background:linear-gradient(120deg,#193961,#22527b);color:var(--paper)}
+.courier-pass>div:last-child{display:grid;gap:5px;justify-items:start;min-width:0}
+.courier-pass h2{font-size:1.26rem;overflow-wrap:anywhere}
+.courier-pass code{color:#ffdf8b;font-size:.86rem;letter-spacing:.04em}
+.courier-stamp{padding:5px;border:2px dashed #fff5ca;border-radius:13px;rotate:-4deg}
+.courier-stamp .face{width:clamp(64px,19vmin,86px);height:auto;aspect-ratio:1;display:block}
+.courier-hash{display:block;white-space:normal;word-break:break-all;line-height:1.5;font-size:.88rem;padding:9px 11px;background:#fffef5;color:#1e3f66;border:1px dashed #c59c53;border-radius:9px}
+.family-hashes{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.family-hashes .row{margin-bottom:5px;gap:6px}
+.family-hashes .row>b{flex:1;overflow-wrap:anywhere;font-size:.92rem}
+.family-hashes .row>span{font-size:.82rem;color:#425475}
+.family-hashes .row>.btn{font-size:.83rem;padding-inline:8px;gap:4px}
+.family-hashes>div:last-child .courier-hash{background:#e6fbf5;color:#10574e;border-color:#208570}
+.merge-receipt .family-key{min-height:32px;padding:4px 8px 6px;font-size:.82rem;gap:4px;border-radius:10px}
+@media(max-width:365px){.courier-papers .icon{display:none}.courier-pass{gap:11px}.family-hashes .courier-hash{font-size:.8rem}}
 .merge-found{width:100%;text-align:left;border-bottom:1px solid #cdb885;padding:4px 0}
 .merge-found>span:not(.face){display:grid;flex:1}
 .merge-result{justify-content:center;flex-wrap:wrap}

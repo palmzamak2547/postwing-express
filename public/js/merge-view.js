@@ -2,7 +2,7 @@ import {S,t,tr,html,esc,idOf,go,view,on,present,button,icon,dialog,toast,popup,q
 import {fromBook} from './roster.js'
 import {faceOf,header,unitLabel} from './shell.js'
 import {defaultPair,MERGE_LIMIT} from './merge.js'
-import {connected,initNetwork,sync,transact,sessionRequest} from './net.js'
+import {connected,initNetwork,sync,transact,sessionRequest,inQueue} from './net.js'
 import {dayNumber} from './events.js'
 
 function pair(){
@@ -17,6 +17,79 @@ const stampTypes=[1,2,3,4,5]
 const remaining=p=>Math.max(0,MERGE_LIMIT-(p.mergeDay?.day===dayNumber()?p.mergeDay.count:0))
 const parentsText=r=>r.parents.map((key,i)=>(key===r.guest?.id?tr(r.guest.name):name(key))+' '+(i?100-r.share:r.share)+'%').join(' + ')
 
+const validHash=value=>typeof value==='string'&&/^0x[a-f0-9]{64}$/i.test(value)
+const hasFamily=r=>[r.left,r.right,r.child].every(validHash)
+const familyButton=id=>button('family-ids:'+id,t('รหัสครอบครัว','Family IDs'),'trim family-key','ticket')
+const hashLine=(hash,number='')=>html`<code id="courier-hash${number}" class="selectable courier-hash">${esc(hash)}</code>`
+on('courier-id',async key=>{
+ const id=idOf(key),title=t('รหัสประจำตัว','Courier ID')
+ if(!Object.hasOwn(S.p.units,id))throw Error('unit')
+ if(S.judge){
+   dialog(title,html`<p>${t('กลับบัญชีจริงเพื่อดูรหัสของเพื่อนในทีม','Leave demo mode to see your couriers’ IDs.')}</p>${button('normal',t('กลับบัญชีจริง','Leave demo'),'gold','home')}`)
+   return
+ }
+ dialog(title,html`<p id="id-loading" role="status">${t('กำลังเปิดสมุด','Opening passport')}</p>`)
+ const loading=$('id-loading')
+ try{
+   if((!connected()||inQueue())&&!await sync())throw Error('offline')
+   if(!loading.isConnected)return
+   const response=await sessionRequest({op:'courier-id',id})
+   if(!loading.isConnected)return
+   if(response.id!==id||!validHash(response.hash)||!S.p.units[id])throw Error('unit')
+   const hash=response.hash,u=fromBook(S.p,id)
+   const short=hash.slice(0,8)+'…'+hash.slice(-6)
+   dialog(title,html`
+    <div class="courier-pass">
+     <div class="courier-stamp">${faceOf(u)}</div>
+     <div><h2>${esc(tr(u.name))}</h2>${unitLabel(u)}<code>${short}</code></div>
+    </div>
+    ${hashLine(hash)}
+    <div class="merge-links">
+     ${button('courier-copy',t('คัดลอกรหัส','Copy ID'),'trim frost','copy')}
+     ${navigator.share?button('courier-share:'+id,t('แชร์','Share'),'trim','share'):''}
+    </div>
+    ${S.p.merges?.[id]&&hasFamily(S.p.merges[id])?familyButton(id):''}
+    ${button('go:merge:'+id,t('เลือกเป็นคู่ผสม','Merge with this courier'),'gold','sparkle')}`)
+ }catch(e){
+   if(!loading.isConnected)return
+   const note=e.message==='rate'?t('พักสักครู่แล้วลองอีกครั้ง','Try again in a moment.'):
+    t('ต่อเน็ตแล้วซิงก์ทีมเพื่อดูรหัส','Go online and sync your crew to view the ID.')
+   dialog(title,html`<p>${note}</p>${button('courier-id:'+id,t('ลองอีกครั้ง','Try again'),'gold','replay')}`)
+ }
+})
+on('courier-copy',async(number='')=>{
+ const el=$('courier-hash'+number)
+ if(!el||!validHash(el.textContent))return
+ try{await navigator.clipboard.writeText(el.textContent);toast(t('คัดลอกรหัสแล้ว','ID copied'))}
+ catch{
+   const range=document.createRange(),selection=window.getSelection()
+   range.selectNodeContents(el);selection?.removeAllRanges();selection?.addRange(range)
+   toast(t('แตะค้างเพื่อคัดลอก','Touch and hold to copy'))
+ }
+})
+on('courier-share',async id=>{
+ const hash=$('courier-hash')?.textContent
+ if(!validHash(hash)||!navigator.share)return
+ try{await navigator.share({title:'POSTWING',text:['POSTWING',name(idOf(id)),hash].join('\n')})}
+ catch(e){if(e.name!=='AbortError')toast(t('ลองคัดลอกรหัสแทน','Try copying the ID'))}
+})
+on('family-ids',id=>{
+ const r=S.p.merges?.[id]
+ if(!r||!hasFamily(r))return
+ const people=[...r.parents,id]
+ dialog(t('รหัสครอบครัว','Family IDs'),html`<div class="family-hashes">
+   ${[r.left,r.right,r.child].map((hash,i)=>{
+     const key=people[i],guest=key===r.guest?.id
+     const label=i===2?t('ลูก','Child'):t('ต้นแบบ ','Parent ')+(i+1)
+     const person=guest?tr(r.guest.name):name(key)
+     return html`<div>
+      <div class="row"><span>${label}</span><b>${esc(person)}</b>${button('courier-copy:'+i,t('คัดลอก','Copy'),'trim frost','copy')}</div>
+      ${hashLine(hash,i)}
+     </div>`
+   }).join('')}
+  </div>${button('courier-id:'+id,t('รหัสประจำตัวลูก','Child passport'),'gold','ticket')}`)
+})
+
 export function lineage(p,id){
  const r=p.merges[id]
  return html`<div class="merge-receipt">
@@ -24,6 +97,7 @@ export function lineage(p,id){
    <b>${esc(parentsText(r))}</b>
    ${r.guest?html`<small class="merge-credit">${t('ยืม ','Borrowed ')}${esc(tr(r.guest.name))} ${t('จาก','from')} ${esc(r.guest.owner)}</small>`:''}
    ${r.first===true?html`<small class="merge-first">${icon('crown')}${t('คนแรกที่พบ','First to discover')}</small>`:''}
+   ${hasFamily(r)?familyButton(id):''}
   </div>`
 }
 export function familyActions(id){
@@ -127,7 +201,7 @@ on('merge-open',openDiscovery)
 
 function inviteScreen(message,error=''){
  const retry=['guest','offline','rate'].includes(error)
- present('workshop merge-page',html`<div class="special-art"><img src="/art/forge.webp" alt=""></div>
+ present('workshop merge-page',html`<div class="special-art">${workshopArt()}</div>
   ${header(t('คำชวนผสม','Merge invite'),'go:merge','')}
   <div class="merge-wrap scroll"><div class="panel merge-card merge-wait">
     ${letter()}<h2 class="merge-notice" role="status">${message}</h2>
@@ -159,6 +233,9 @@ async function previewInvite(token){
 }
 on('merge-retry',()=>previewInvite(S.args[2]?.token))
 on('merge-exit',()=>go('merge'))
+function workshopArt(){
+ return html`<picture><source media="(max-aspect-ratio: 4/5) and (max-width: 640px)" srcset="/art/workshop.webp"><img src="/art/forge.webp" fetchpriority="high" alt=""></picture>`
+}
 view('merge',()=>{
  const fragment=new URLSearchParams(location.hash.slice(1))
  if(query.get('merge')==='1'&&fragment.has('invite')){
@@ -200,7 +277,7 @@ view('merge',()=>{
    !left?t('วันนี้ครบ 5 คู่แล้ว พรุ่งนี้ลองใหม่ได้','Five today. Come back tomorrow.'):
    invitation?t('ผสมฟรี ลูกอยู่กับคุณ','Free. Keep the child.'):
    t('เพื่อนทั้งสองยังอยู่','Keep both couriers')
- present('workshop merge-page',html`<div class="special-art"><img src="/art/forge.webp" alt=""><div class="magic-dust"></div></div>
+ present('workshop merge-page',html`<div class="special-art">${workshopArt()}<div class="magic-dust"></div></div>
   ${header(invitation?t('ผสมกับเพื่อน','Friend merge'):t('ผสมเพื่อน','Merge couriers'),invitation?'go:merge':'go:forge',button('merge-help',t('วิธีผสม','How it works'),'trim frost','info'))}
   <div class="merge-wrap scroll"><div class="panel merge-card">
    <div class="merge-mystery">${letter()}${stamps(all)}</div>

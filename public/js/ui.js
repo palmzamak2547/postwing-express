@@ -58,8 +58,10 @@ export const earnLabels={coin:{th:'เหรียญ',en:'Coins'},stamp:{th:'�
 export const coins=(m,withLabel=false)=>Object.entries(m||{}).filter(([,v])=>v>0).map(([key,n])=>html`<span class="money ${key}" title="${tr(earnLabels[key])}">${icon(key)}${fmt(n)}<small class="${withLabel?'earn-label':'sr'}">${tr(earnLabels[key])}</small></span>`).join('')
 const launchIds=[0,1,2,3,16,17,4,5,6]
 export const avatar=(unit,cls='',alt=true)=>{const u=typeof unit==='number'?{id:unit}:unit||{id:0},id=u.id
- const slot=cls==='dispatch'?launchIds.indexOf(id):-1,grid=slot>=0?slot:id
- if(typeof id==='number')return html`<span ${alt&&u.name?'role="img" aria-label="'+esc(tr(u.name))+'"':'aria-hidden="true"'} class="face ${cls} ${u.evolved?'evolved':''}" style="--atlas:url(/art/${slot>=0?'dispatch':'crew'+Math.floor(id/9)}.webp);--cx:${(grid%3)*50}%;--cy:${(Math.floor(grid/3)%3)*50}%">${u.evolved?icon('crown','seal'):''}</span>`
+ const small=cls==='dispatch'||S.view==='merge'
+ const slot=small?launchIds.indexOf(id):-1,grid=slot>=0?slot:id
+ const sheet=slot>=0?'dispatch':small&&id>=9&&id<18?'crew1-small':'crew'+Math.floor(id/9)
+ if(typeof id==='number')return html`<span ${alt&&u.name?'role="img" aria-label="'+esc(tr(u.name))+'"':'aria-hidden="true"'} class="face ${cls} ${u.evolved?'evolved':''}" style="--atlas:url(/art/${sheet}.webp);--cx:${(grid%3)*50}%;--cy:${(Math.floor(grid/3)%3)*50}%">${u.evolved?icon('crown','seal'):''}</span>`
  return html`<span class="face custom ${cls} ${u.evolved?'evolved':''}"><canvas width="200" height="200" data-face="${esc(id)}" aria-label="${esc(tr(u.name))}"></canvas>${u.evolved?icon('crown','seal'):''}</span>`
 }
 export const handlers=new Map(),views=new Map()

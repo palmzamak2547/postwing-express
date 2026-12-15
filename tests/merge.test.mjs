@@ -8,9 +8,20 @@ import {defaultPair,MERGE_LIMIT,FORGE_LIMIT} from '../public/js/merge.js'
 import {calendar,dayNumber} from '../public/js/events.js'
 import {createBattle,act,step,result} from '../public/js/battle.js'
 import {testFlight} from '../public/js/race.js'
-import {mergeCourier,forgeParent} from '../server/merge.js'
+import {mergeCourier,forgeParent,pinIdentities} from '../server/merge.js'
 import {startPractice} from '../scripts/dev.mjs'
 import {loadPlayer,commitPlayer,proof} from '../scripts/dev-store.mjs'
+
+test('existing family references and pinned IDs survive a new session secret',()=>{
+ const p=newProfile(),left='0x'+'2'.repeat(64),right='0x'+'1'.repeat(64)
+ p.merges={prior:{parents:[0,1],left,right}}
+ pinIdentities(p,'A',()=> '3'.repeat(64))
+ assert.equal(p._identities[0],left)
+ assert.equal(p._identities[1],right)
+ const previous=structuredClone(p._identities)
+ pinIdentities(p,'A',()=> '4'.repeat(64))
+ assert.deepEqual(p._identities,previous)
+})
 
 const key=randomBytes(32)
 const mac=(scope,value)=>createHmac('sha256',key).update(scope+'|'+value).digest('hex')

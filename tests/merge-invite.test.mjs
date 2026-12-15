@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {startPractice} from '../scripts/dev.mjs'
 import {loadPlayer} from '../scripts/dev-store.mjs'
 import {validateTeam} from '../public/js/progress.js'
+import {parseKit} from '../public/js/forge.js'
 
 const session=url=>{
  let cookie=''
@@ -17,6 +18,49 @@ const session=url=>{
 const change=(rev,cmd)=>({op:'do',key:rev.toString(16).padStart(32,'0'),rev,cmd})
 const preview=invite=>({op:'merge-preview',invite})
 const inviteFor=id=>({op:'merge-invite',id})
+const identity=id=>({op:'courier-id',id})
+
+test('owned public IDs are personal, match later lineage and never expose genes or previews',async t=>{
+ const app=await startPractice()
+ t.after(()=>app.close())
+ const a=session(app.url),b=session(app.url)
+ assert.equal((await a(identity(0))).error,'guest')
+ const self=await a({op:'open'}),friend=await b({op:'open'})
+ const first=await a(identity(0))
+ assert.deepEqual(Object.keys(first).sort(),['hash','id'])
+ assert.equal(first.id,0)
+ assert.match(first.hash,/^0x[a-f0-9]{64}$/)
+ assert.notEqual(first.hash,(await b(identity(0))).hash)
+ assert.deepEqual(await a(identity(0)),first)
+ assert.equal((await a({...identity(0),owner:friend.id})).error,'input')
+ assert.equal((await a({op:'courier-id',unit:0})).error,'input')
+ for(const id of ['0',5,null,{},[0],'__proto__','funknown']){
+  assert.equal((await a(identity(id))).error,'unit')
+ }
+ assert.equal((await loadPlayer(self.id)).rev,0)
+ const kit=parseKit('pink elephant medic')
+ const forge=(rev,id)=>change(rev,{type:'forge',kit,id})
+ await a(forge(0,'fcopy1'))
+ await a(forge(1,'fcopy2'))
+ await b(forge(0,'fcopy1'))
+ const sameLook=await a(identity('fcopy1'))
+ assert.notEqual(sameLook.hash,(await a(identity('fcopy2'))).hash)
+ assert.notEqual(sameLook.hash,(await b(identity('fcopy1'))).hash)
+ const child=await a(change(2,{type:'merge',ids:['fcopy1',0]}))
+ const record=child.p.merges[child.info.id]
+ assert.equal(record.left,first.hash)
+ assert.equal(record.right,sameLook.hash)
+ assert.deepEqual(await a(identity('fcopy1')),sameLook)
+ const childID=await a(identity(child.info.id))
+ assert.deepEqual(childID,{id:child.info.id,hash:record.child})
+ const next=await a(change(3,{type:'merge',ids:[child.info.id,1]}))
+ assert.equal(next.p.merges[next.info.id].right,childID.hash)
+ assert.deepEqual(await a(identity(child.info.id)),childID)
+ // Two ID reads by b so far. The account limit must not block a.
+ for(let i=2;i<60;i++)assert.ok((await b(identity(0))).hash)
+ assert.equal((await b(identity(0))).error,'rate')
+ assert.deepEqual(await a(identity(0)),first)
+})
 
 test('only the owner can issue a captain invitation and every actual merge checks active consent',async t=>{
  const app=await startPractice()
@@ -25,6 +69,8 @@ test('only the owner can issue a captain invitation and every actual merge check
  const source=await owner({op:'open'}),target=await player({op:'open'})
  const merged=await owner(change(0,{type:'merge',ids:[0,1]})),captain=merged.info.id
  const original=await loadPlayer(source.id)
+ const publicCaptain=await owner(identity(captain)),publicPlayer=await player(identity(0))
+ assert.equal((await player(identity(captain))).error,'unit')
  assert.equal(merged.p.merges[captain].first,true)
  assert.equal((await stranger(inviteFor(captain))).error,'guest')
  assert.equal((await player(inviteFor(captain))).error,'unit')
@@ -58,6 +104,10 @@ test('only the owner can issue a captain invitation and every actual merge check
  assert.deepEqual(discovery.parents,[0,captain])
  assert.deepEqual(discovery.guest,{id:captain,name:info.hero.name,owner:source.id})
  assert.equal(discovery.right,merged.p.merges[captain].child)
+ assert.equal(discovery.left,publicPlayer.hash)
+ assert.equal(discovery.right,publicCaptain.hash)
+ assert.equal((await player(identity(captain))).error,'unit')
+ assert.equal((await player(identity(child))).hash,discovery.child)
  assert.equal(result.p.team[0],child)
  assert.deepEqual(validateTeam(result.p,result.p.team),result.p.team)
  assert.equal(result.p.units[captain],undefined)

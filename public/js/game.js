@@ -32,7 +32,9 @@ export function init(){
 }
 export async function enter(dest){
  init()
- sound.unlock()
+ // A link or QR can enter without a gesture. Let the first tap/key unlock
+ // the audio bank instead of competing with the opening screen.
+ if(navigator.userActivation?.hasBeenActive)sound.unlock()
  S.matchReturn=null;S.swap=null;S.filter='all'
  if(dest==='stage'){const {startShow}=await import('./show.js');startShow();return}
  if(dest==='judge'){void warmPack();switchJudge(true);go('home');return}

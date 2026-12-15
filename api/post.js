@@ -7,7 +7,7 @@ import {familyRequest} from '../server/family-api.js'
 import {trial} from '../server/trial.js'
 import {simulateReceipt} from '../server/receipt-lab.js'
 import {newProfile,syncDay,change} from '../public/js/progress.js'
-import {forgeParent,mergeCourier,mergeRequest} from '../server/merge.js'
+import {forgeParent,mergeCourier,mergeRequest,pinIdentities} from '../server/merge.js'
 import {dayNumber,dayString,seasonFor} from '../public/js/events.js'
 
 const dictionary='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -26,7 +26,7 @@ function cookie(res,id){
  res.setHeader('Set-Cookie','pw1='+value+'.'+mac('session',value)+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+max+(process.env.VERCEL?'; Secure':''))
 }
 const stateView=({id,state,rev})=>{
- const {_recent,_genes,_leaderRev,...p}=state
+ const {_recent,_genes,_identities,_leaderRev,...p}=state
  return {id,p,rev,accepted:_recent||[]}
 }
 async function openPlayer(req,res,id,net,body){
@@ -38,6 +38,7 @@ async function openPlayer(req,res,id,net,body){
    const cap=dayString(dayNumber())==='2026-12-15'?1200:200
    assert(await reserve('guest.'+net,cap,3600),'rate')
    const state=newProfile(),newPlayer=stringId(10)
+   pinIdentities(state,newPlayer,mac)
    await live
    row={id:newPlayer,state,hash:mac('account',randomBytes(32).toString('hex')),card:cardFor(state,newPlayer),rev:0}
    await createPlayer(row)
@@ -64,6 +65,7 @@ async function mutate(row,body){
  assert(!p.demo)
  syncDay(p,dayNumber())
  const leader=p.team[0]
+ if(!p._identities)pinIdentities(p,id,mac)
  let outcome={},replacement=null
  switch(cmd.type){
    case 'recover':{
@@ -89,6 +91,7 @@ async function mutate(row,body){
    default:outcome.info=change(p,cmd,random)
  }
  if(leader!==p.team[0])p._leaderRev=row.rev+1
+ pinIdentities(p,id,mac)
  p._recent=[key,...(p._recent||[])].slice(0,64)
  row.rev=await commitPlayer(id,row.rev,p,cardFor(p,id),outcome.record||null,replacement)
  const info=outcome.info||{}
@@ -133,6 +136,10 @@ async function handle(req,res){
  if(body.op==='open')return openPlayer(req,res,id,net,body)
  if(body.op==='login')return signIn(res,body,net)
  assert(id,'guest')
+ if(body.op==='courier-id'){
+   assert(await reserve('courier-id.'+id,60,60),'rate')
+   return mergeRequest(body,id,mac,loadPlayer)
+ }
  if(body.op==='merge-invite'||body.op==='merge-preview'){
    assert(await reserve('invite.'+id,40,60),'rate')
    return mergeRequest(body,id,mac,loadPlayer)

@@ -7,10 +7,11 @@ const remote=existsSync('client.gz')
 if(remote){
   const files=JSON.parse(gunzipSync(readFileSync('client.gz')).toString('utf8'))
   for(const [key,value] of Object.entries(files)){
-   if(!/^[a-zA-Z0-9_/-]+\.(html|css|js|svg|webmanifest|json|txt)$/.test(key))throw Error('file '+key)
+   const card=/^art\/(workshop|postcard|crew1-small)\.webp$/.test(key)
+   if(!card&&!/^[a-zA-Z0-9_/-]+\.(html|css|js|svg|webmanifest|json|txt)$/.test(key))throw Error('file '+key)
    const path='public/'+key
    mkdirSync(dirname(path),{recursive:true})
-   writeFileSync(path,value)
+   writeFileSync(path,value,card?'base64':'utf8')
   }
 }
 const map=JSON.parse(readFileSync('media.json','utf8'))

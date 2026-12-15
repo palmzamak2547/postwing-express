@@ -18,7 +18,11 @@ for(const [file,source] of Object.entries(client)){
    if(!client[path])throw Error('missing worker '+path)
  }
 }
-for(const page of ['watch','book','team','kub'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
+for(const page of ['watch','book','team','kub','arrival'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
+for(const thumb of ['workshop','postcard','crew1-small']){
+ const file='art/'+thumb+'.webp'
+ client[file]=readFileSync('public/'+file).toString('base64')
+}
 const relayId=process.env.PUBLIC_REOWN_PROJECT_ID
 if(relayId){
  if(!/^[a-f0-9]{32}$/.test(relayId))throw Error('Invalid Reown public project ID')
