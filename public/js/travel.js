@@ -10,7 +10,7 @@ import {request,transact,nowCalendar,loadFriends,connected} from './net.js'
 import {POSTCARDS} from './postcards.js'
 import {seedNote} from './seed-note.js'
 import {traceDay} from './director.js'
-const labelOf=s=>s.mode==='campaign'?s.island+1+'–'+(s.index+1)+' · '+tr(s.name):tr(modes[s.mode])+' · '+tr(s.name)
+const labelOf=s=>s.mode==='campaign'?s.island+1+'–'+(s.index+1)+' '+tr(s.name):tr(modes[s.mode])+' '+tr(s.name)
 const unlocked=(p,i,tier=0)=>i>=0&&i<=p.unlocked[tier]&&(!tier||p.stars[(tier-1)*180+i])
 const tabs=(tier,cmd,check=()=>true)=>html`<div class="pill-toggle tiers">${TIERS.map((r,i)=>html`<button class="${tier===i?'on':''}" data-do="${cmd+i}" ${check(i)?'':'disabled'}>${tr(r)}${check(i)?'':icon('lock')}</button>`).join('')}</div>`
 const points=(num,portrait)=>{
@@ -32,7 +32,7 @@ function trailMarkup(island,tier,portrait,next){
  const i=island*15+j,ok=unlocked(p,i,tier),star=p.stars[180*tier+i]||0
  const s=stage(i,tier)
  const boss=s.boss!==null
- return html`<button style="left:${x}%;top:${y}%" class="map-stop ${ok?star?'cleared':'open':'locked'} ${boss?'chief':''} ${next===i?'destination':''}" data-do="${ok?'go:brief:campaign:'+i+':'+tier:'locked:'+i+':'+tier}" title="${esc(labelOf(s))}" aria-label="${esc(labelOf(s))} · ${star}/3">
+ return html`<button style="left:${x}%;top:${y}%" class="map-stop ${ok?star?'cleared':'open':'locked'} ${boss?'chief':''} ${next===i?'destination':''}" data-do="${ok?'go:brief:campaign:'+i+':'+tier:'locked:'+i+':'+tier}" title="${esc(labelOf(s))}" aria-label="${esc(labelOf(s))} ${star}/3">
   <span>${!ok?icon('lock'):boss?enemyBadge(s.boss,true):j+1}</span>${boss||!ok?html`<b>${j+1}</b>`:''}
   ${ok?stars(star):''}${next===i?icon('pin','destination-pin'):''}
  </button>`}).join('')}</div>`
@@ -46,7 +46,7 @@ view('map',(raw,tt)=>{
  ${header(t('แผนที่','Route map'),'go:home',button('go:album:'+island,t('โปสการ์ด','Postcards'),'trim','post'))}
  <section class="route-shell"><div class="island-head">
  ${round('go:map:'+((island+11)%12)+':'+tier,t('เกาะก่อน','Previous island'),'next','reverse')}
- <button data-do="islands" class="island-title"><b>${island+1} · ${tr(info.name)}</b> <small>${icon('star')}${starsOf(p,island,tier)}/45 ${icon('menu')}</small></button>
+ <button data-do="islands" class="island-title"><b>${island+1} ${tr(info.name)}</b> <small>${icon('star')}${starsOf(p,island,tier)}/45 ${icon('menu')}</small></button>
  ${round('go:map:'+((island+1)%12)+':'+tier,t('เกาะถัดไป','Next island'),'next')}
  </div>${tabs(tier,'go:map:'+island+':')}
  <div class="map-path">${trailMarkup(island,tier,true,next)}${trailMarkup(island,tier,false,next)}</div>
@@ -63,7 +63,7 @@ on('locked',(id,tt)=>{
 on('islands',()=>{
  const tier=S.mapTier
  dialog(t('หมู่เกาะไปรษณีย์','Mail islands'),html`<div class="islands-grid">${ISLANDS.map((a,i)=>html`<button data-do="go:map:${i}:${tier}" class="island-card">
- <img loading="lazy" src="/art/isle${i}.webp" alt=""><span>${i+1} · ${tr(a.name)}</span><small>${icon(unlocked(S.p,i*15,tier)?'star':'lock')} ${starsOf(S.p,i,tier)}/45</small></button>`).join('')}</div>`,'wide')
+ <img loading="lazy" src="/art/isle${i}.webp" alt=""><span>${i+1} ${tr(a.name)}</span><small>${icon(unlocked(S.p,i*15,tier)?'star':'lock')} ${starsOf(S.p,i,tier)}/45</small></button>`).join('')}</div>`,'wide')
 })
 const story=(id,after=false,delivered=false)=>{
  const entry=POSTCARDS[id]
@@ -78,7 +78,7 @@ view('album',(raw=0)=>{
  const count=Object.keys(p.stars).filter(v=>v<180).length
  page(t('โปสการ์ด','Postcards'),html`<div class="content stack">
  <div class="row">${round('go:album:'+((i+11)%12),t('เกาะก่อน','Previous'),'next','reverse')}
- <h2 class="island-label">${tr(ISLANDS[i].name)} · ${count}/180</h2>${round('go:album:'+((i+1)%12),t('เกาะถัดไป','Next'),'next')}</div>
+ <h2 class="island-label">${tr(ISLANDS[i].name)} ${count}/180</h2>${round('go:album:'+((i+1)%12),t('เกาะถัดไป','Next'),'next')}</div>
  <div class="postcards">${Array.from({length:15},(_,idx)=>{
   const a=i*15+idx,s=stage(a)
   return html`<button data-do="${p.stars[a]?'mail:'+a:unlocked(p,a)?'go:brief:campaign:'+a+':0':'locked:'+a+':0'}" class="sheet postcard ${p.stars[a]?'':'sealed'}">
@@ -126,21 +126,21 @@ function makeReq(mode,id,tier){
 const modeBack=(mode,id,tier)=>mode==='campaign'?'go:map:'+Math.floor(id/15)+':'+tier:mode==='raid'?(S.duoTrip?.raid===id?'go:duo:'+S.duoTrip.partner+':'+Math.floor(id/2):'go:raids'):mode==='arena'?'go:arena':'go:modes'
 function goals(s){
  const n=[75,88,97][s.tier]
- return [t('ส่งครบ ','Deliver ')+s.target+t(' ฉบับ',' letters')+(s.boss!==null?t(' และชนะบอส',' and stop the boss'):'')+(s.postmark&&!s.postmark.bonus?t(' เก็บตรา ',' · Route stamps ×')+s.postmark.order.length:''),t('จบใน ','Finish within ')+s.par+t(' วิ','s'),t('พลังฐานเหลืออย่างน้อย ','Home HP ≥ ')+n+'%'+(s.postmark?.bonus?t(' และเก็บตรา ',' · Route stamps ×')+s.postmark.order.length:'')]
+ return [t('ส่งครบ ','Deliver ')+s.target+t(' ฉบับ',' letters')+(s.boss!==null?t(' และชนะบอส',' and stop the boss'):'')+(s.postmark&&!s.postmark.bonus?t(' เก็บตรา ',' and stamps ×')+s.postmark.order.length:''),t('จบใน ','Finish within ')+s.par+t(' วิ','s'),t('พลังฐานเหลืออย่างน้อย ','Home HP ≥ ')+n+'%'+(s.postmark?.bonus?t(' และเก็บตรา ',' and stamps ×')+s.postmark.order.length:'')]
 }
 const waveNames=s=>[...new Set(s.threats)].map(n=>ENEMIES[n])
 function challenges(s,cal){
- const block=s.mode==='daily'&&cal.anchor?html`<button data-do="about" class="kub-pill">${icon('kub')}KUB Testnet · #${cal.anchor.number} ${icon('info')}</button>`:''
+ const block=s.mode==='daily'&&cal.anchor?html`<button data-do="about" class="kub-pill">${icon('kub')}KUB Testnet #${cal.anchor.number} ${icon('info')}</button>`:''
  if(!s.reference)return ''
  const r=s.reference
  return html`<div class="director-card">${block}
  <div class="row"><b>${t('ผู้กำกับด่าน AI','AI director')}</b>${button('director',t('ผลทดสอบ','Trials'),'trim','info')}</div>
- <p class="small">${t('ใช้ระดับทีมจริง · พลังฐานเท่ากันทุกคน','Your own levels · Same base HP for everyone')}</p>
- <p class="small"><b>${t('ทีมอ้างอิง','Reference squad')} Lv.${s.level}</b> · ${r.timed.win?t('จับจังหวะชนะใน ','Timed win in ')+(r.timed.ticks/HZ).toFixed(1)+t(' วิ','s'):t('ทีมจับจังหวะแพ้','Timed team lost')} · ${r.idle.win?t('ออโต้ชนะ','Auto won'):t('ออโต้แพ้','Auto lost')}</p></div>`
+ <p class="small">${t('ใช้ทีมจริง พลังฐานเท่ากัน','Your levels, equal base HP')}</p>
+ <p class="small"><b>${t('ทีมทดสอบ','Test squad')} Lv.${s.level}</b> ${r.timed.win?t('ชนะใน ','Timed win in ')+(r.timed.ticks/HZ).toFixed(1)+t(' วิ','s'):t('ทีมจับจังหวะแพ้','Timed team lost')} ${r.idle.win?t('ออโต้ชนะ','Auto won'):t('ออโต้แพ้','Auto lost')}</p></div>`
 }
 function trailOfDay(s,cal){
  const a=cal.anchor,path=s.mode==='daily'&&traceDay(a)
- if(!path)return html`<p class="muted small">${t('เลขจัดด่าน','Wave seed')} · ${s.directorSeed}</p>`
+ if(!path)return html`<p class="muted small">${t('เลขจัดด่าน','Wave seed')} ${s.directorSeed}</p>`
  const same=path.raw===a.seed&&cal.variants.daily===path.variant&&path.seed===s.directorSeed
  return html`<section class="seed-trace">
  <div class="row"><b>${icon('kub')} <a href="https://testnet.kubscan.com/block/${Number(a.number)}" target="_blank" rel="noopener">#${Number(a.number)} ↗</a></b>
@@ -154,8 +154,8 @@ on('director',()=>{
  const {s,cal}=S.brief
  dialog(t('ผลลองสนาม','Director trials'),html`<div class="director-flex"><section class="stack"><p>${t('ระบบเลือกชุดระลอก ทดสอบการบุก 2 วิธี แล้วปรับแรงกดดันก่อนเปิดด่าน ระดับเดียวกัน เจอขบวนเดียวกัน','The director composes waves, tests two tactics and tunes pressure before opening a shared stage per tier.')}</p>
  ${trailOfDay(s,cal)}</section><section class="stack">
- <p class="muted small">${t('ทีมอ้างอิง','Reference squad')} · Lv.${s.level}</p>
- ${s.trials.map((r,i)=>html`<div class="sheet stack"><b>${t('รอบ ','Trial ')}${i+1} · ×${r.pressure}</b>${[r.timed,r.idle].map((o,n)=>html`<div class="row"><span>${n?t('ออโต้','Auto'):t('จับจังหวะ','Timed')}</span>${badge(o.win?'check':'close',o.win?t('ชนะ','Won'):t('แพ้','Lost'))} <small>${(o.ticks/HZ).toFixed(1)}${t(' วิ','s')} · ${o.delivered}/${s.target}</small></div>`).join('')}</div>`).join('')}
+ <p class="muted small">${t('ทีมทดสอบ','Test squad')} Lv.${s.level}</p>
+ ${s.trials.map((r,i)=>html`<div class="sheet stack"><b>${t('รอบ ','Trial ')}${i+1} ×${r.pressure}</b>${[r.timed,r.idle].map((o,n)=>html`<div class="row"><span>${n?t('ออโต้','Auto'):t('จับจังหวะ','Timed')}</span>${badge(o.win?'check':'close',o.win?t('ชนะ','Won'):t('แพ้','Lost'))} <small>${(o.ticks/HZ).toFixed(1)}${t(' วิ','s')} ${o.delivered}/${s.target}</small></div>`).join('')}</div>`).join('')}
  </section></div>${button('close',t('กลับ','Back'),'gold','check')}`,'wide director-detail')
 })
 on('letter-goals',()=>{
@@ -177,7 +177,7 @@ view('brief',(mode='campaign',nid=0,nt=0)=>{
  const returnTo=modeBack(mode,id,tier)
  const heroImg=html`<div class="brief-banner"><img src="/art/isle${s.island}.webp" alt="">
  <div class="row">${badge('map',tr(ISLANDS[s.island].name))}${badge('time',s.limit+t(' วิ','s'))}</div>
- <div><h2>${esc(tr(s.name))}</h2>${storyMode?html`<button class="route-envelope" type="button" data-do="letter-goals" aria-haspopup="dialog">${stars(score)} ${icon('post')}${t('เป้าดาว · จดหมาย','Goals & letter')}</button>`:html`<strong>${tr(modes[mode])}</strong>`}</div>
+ <div><h2>${esc(tr(s.name))}</h2>${storyMode?html`<button class="route-envelope" type="button" data-do="letter-goals" aria-haspopup="dialog">${stars(score)} ${icon('post')}${t('เป้าดาวและจดหมาย','Goals & letter')}</button>`:html`<strong>${tr(modes[mode])}</strong>`}</div>
  ${b?enemyBadge(b.id,true,'solo-boss'):''}</div>`
  const main=html`<div class="brief-main stack">
  ${heroImg}${tabs(tier,'go:brief:'+mode+':'+id+':',n=>!storyMode||unlocked(p,id,n))}
@@ -193,14 +193,14 @@ view('brief',(mode='campaign',nid=0,nt=0)=>{
  <div class="enemy-line">${b?html`<button data-do="threat:boss:${b.id}">${enemyBadge(b.id,true)}${icon('crown')}</button>`:''}${waveNames(s).map(u=>html`<button data-do="threat:enemy:${u.id}" title="${tr(u.name)}">${enemyBadge(u.id)}</button>`).join('')}
  ${button('waves',t('ระลอก','Waves'),'trim','time')}</div>
  <p class="advice">${icon('sparkle')} ${esc(tr(s.hint))}</p>
- ${b&&s.bossWard?html`<p class="small">${t('แก้ทางพิเศษด้วย','Special counter')} ${skillName(b.reply)} · ${t('บอสคลั่งเมื่อผ่านไป ','Enrages after ')}${s.rage}s</p>`:''}
+ ${b&&s.bossWard?html`<p class="small">${t('แก้ทางพิเศษด้วย','Special counter')} ${skillName(b.reply)} ${t('บอสคลั่งที่ ','Enrages after ')}${s.rage}s</p>`:''}
  <div class="counter-tags">${s.counters.map(r=>badge(r,tr(ROLES[r].name)+(roles.has(r)?' ✓':''),roles.has(r)?'included':'needed')).join('')}</div>
  </div>${!storyMode?challenges(s,cal):''}</div>`
  const detail=html`<div class="stack brief-detail"><div class="sheet stack">
  ${studioLine(units,'edit-team')}${storyMode?html`<button class="helper-pick" data-do="go:friends">${who?faceOf(who.hero):icon('helper')}${who?t('ยืม ','Borrow ')+tr(who.hero.name):t('ยืมเพื่อนช่วยส่ง','Borrow a courier')} ${icon('next')}</button>`:''}</div>
  <div class="sheet goals">${goals(s).map(d=>html`<div>${icon('star')}${d}</div>`).join('')}</div>
  ${storyMode?story(s.id):''}
- ${req.practice?badge('heart',t('โหมดสบาย · รางวัลครบ','Relaxed · Full rewards')):''}</div>`
+ ${req.practice?badge('heart',t('เล่นสบาย ได้รางวัลครบ','Relaxed with full rewards')):''}</div>`
  present('page brief-page',html`<img class="page-scene" src="/art/isle${s.island}.webp" alt="">
  ${header(storyMode?t('เที่ยวบิน ','Flight ')+(s.island+1)+'–'+(s.index+1):tr(modes[mode]),returnTo,round('brief-settings',t('ตัวช่วย','Flight options'),'gear'))}
  <div class="paper-body scroll" id="page-body"><div class="content brief-grid">${main}${detail}</div></div>
@@ -219,7 +219,7 @@ on('threat',(kind,id)=>{
  const boss=kind==='boss',u=(boss?BOSSES:ENEMIES)[+id]
  if(boss)sound.voice('boss-'+id,{force:true})
  dialog(tr(u.name),html`<div class="center">${enemyBadge(+id,boss,'large-ink')}</div>
- <p>${tr(u.desc)}</p>${boss?html`<p><b>${tr(u.stance)}</b> · ${tr(u.warning)}</p>`:''}
+ <p>${tr(u.desc)}</p>${boss?html`<p><b>${tr(u.stance)}</b> ${tr(u.warning)}</p>`:''}
  <div class="row"><b>${t('รับมือด้วย','Counter with')}</b>${unitLabel({role:u.counter})}</div>
  <p class="muted">${tr(ROLES[u.counter].desc)}</p>
  ${button('close',t('เข้าใจแล้ว','Got it'),'gold','check')}`)
@@ -274,13 +274,13 @@ function renderAward(summary){
  let msg
  if(fail)msg=html`<p class="small hot">${fail==='offline'?t('ผลนี้ยังไม่ได้ยืนยัน เชื่อมต่อแล้วลองอีกครั้ง','Unverified. Reconnect and retry.'):t('ข้อมูลเปลี่ยนไป ผลนี้ยังไม่ได้รางวัล','Progress changed. This flight was not credited.')}</p>${button('resubmit',t('ส่งผลอีกครั้ง','Retry sync'),'trim','replay')}`
  else if(!info)msg=html`<div class="center small"><i class="spinner"></i>${t('กำลังตรวจผล','Checking replay')}</div>`
- else if(info.training)msg=t('สนามฝึก · ไม่คิดอันดับ','Training · No rating')
+ else if(info.training)msg=t('ซ้อมไม่จัดอันดับ','Unrated practice')
  else msg=html`
  ${Object.keys(info.grants||{}).length?html`<div class="reward-line">${coins(info.grants,true)}</div>`:''}
- ${info.direct?html`<div class="row direct-reward">${avatar(ROSTER[info.direct.id])}<b>${tr(ROSTER[info.direct.id].name)} · ${info.direct.owned?t('ฝากของมา','Duplicate gifts'):t('ปลดล็อกแล้ว','New recruit')}</b></div>`:''}
- ${info.seal?button('passport:'+info.seal.id,(info.seal.letter?t('บันทึกหัวหน้า · ','Captain · ')+esc(tr(g.team[0].name)):t('ตราใหม่','New stamp'))+ ' · '+info.seal.covered+'/12','seal-award',info.seal.letter?'post':'stamp'):''}
+ ${info.direct?html`<div class="row direct-reward">${avatar(ROSTER[info.direct.id])}<b>${tr(ROSTER[info.direct.id].name)} ${info.direct.owned?t('ฝากของมา','Duplicate gifts'):t('ปลดล็อกแล้ว','New recruit')}</b></div>`:''}
+ ${info.seal?button('passport:'+info.seal.id,(info.seal.letter?t('บันทึกหัวหน้า ','Captain ')+esc(tr(g.team[0].name)):t('ตราใหม่','New stamp'))+ ' '+info.seal.covered+'/12','seal-award',info.seal.letter?'post':'stamp'):''}
  ${info.direct?.bonus?html`<div class="reward-line">${coins(info.direct.bonus,true)}</div>`:''}
- ${g.enemy?html`<p>${info.first?t('คะแนนอารีนา ','Rating ')+info.score+' ('+(info.delta>0?'+':'')+info.delta+')':t('ประลองซ้ำ · อันดับคงเดิม','Rematch · Unrated')}</p>`:''}
+ ${g.enemy?html`<p>${info.first?t('คะแนนอารีนา ','Rating ')+info.score+' ('+(info.delta>0?'+':'')+info.delta+')':t('ประลองซ้ำ ไม่คิดอันดับ','Unrated rematch')}</p>`:''}
  ${info.pid?button('go:proof:'+info.pid,t('ดูใบรับรองผล','Verify receipt'),'frost full','kub'):''}
  ${summary.queued?html`<small class="muted">${t('รอเซิร์ฟเวอร์ตรวจผลซ้ำ','Pending server replay')}</small>`:info.settled?html`<small class="muted">${t('ตรวจผลและบันทึกแล้ว','Replay checked and saved')}</small>`:''}`
  el.innerHTML=msg
@@ -306,7 +306,7 @@ view('result',data=>{
  <div class="winner-group">${[1,0,2].map(i=>unitCanvas(g.team[i],'champion',win?'victory':'idle')).join('')}</div>
  </div><article class="panel award-sheet stack">
  <div class="flight-stats">${badge('time',(r.ticks/HZ).toFixed(1)+t(' วิ','s'))}${badge('post',r.delivered+'/'+g.target,'',t('ส่งจดหมายแล้ว ','Delivered ')+r.delivered+t(' จาก ',' of ')+g.target+t(' ฉบับ',' letters'))}${badge('shield',r.perfect,'',t('สะท้อนสำเร็จ ','Perfect parries ')+r.perfect+t(' ครั้ง',''))}<button data-do="score" class="score-breakdown" aria-label="${t('วิธีคิดคะแนน','Score details')} ${fmt(r.score)}">${badge('trophy',fmt(r.score)+' ›')}</button></div>
- ${g.enemy?html`<div class="time-contest"><b>${t('เวลาคุมสะพาน','Bridge control')}</b><strong>${(r.held/HZ).toFixed(2)} · ${(r.rivalHeld/HZ).toFixed(2)} ${t('วิ','s')}</strong></div><div class="versus-track"><i style="width:${Math.min(100,100*r.held/r.ticks)}%"></i><i style="width:${Math.min(100,100*r.rivalHeld/r.ticks)}%"></i></div>`:''}
+ ${g.enemy?html`<div class="time-contest"><b>${t('เวลาคุมสะพาน','Bridge control')}</b><strong>${(r.held/HZ).toFixed(2)} / ${(r.rivalHeld/HZ).toFixed(2)} ${t('วิ','s')}</strong></div><div class="versus-track"><i style="width:${Math.min(100,100*r.held/r.ticks)}%"></i><i style="width:${Math.min(100,100*r.rivalHeld/r.ticks)}%"></i></div>`:''}
  <section id="receipt-summary" class="mid"></section>
  ${S.prefs.hints||!win?html`<p class="post-coach">${icon('sparkle')} ${esc(tr(tip))}</p>`:''}
  <div class="row">${!win&&!g.enemy?button('edit-team',t('จัดทีม','Crew'),'grow','team'):''}${advance}</div>
@@ -314,7 +314,7 @@ view('result',data=>{
  ${isForge?html`<div class="row creator-actions">${button('go:notary:'+g.team[0].id,S.judge?t('ตัวอย่างใบผู้สร้าง','Sample receipt'):t('รับตราผู้สร้าง','Creator receipt'),'sea grow','kub')}${!S.judge&&S.id&&S.p.team[0]===g.team[0].id?button('invite-leader',t('ชวนเพื่อนยืม','Invite a friend'),'gold grow','share'):''}</div>`:''}
  ${!win&&s.mode==='raid'?button(home,home.startsWith('go:duo:')?t('กลับไปเลือกคู่บอส','Back to raid partners'):t('เลือกบอสตัวอื่น','Choose another boss'),'trim full','swords'):''}
  ${win&&storyMode?story(s.id,true,true):''}
- ${missed.length?html`<p class="small muted">${t('เป้าหมายต่อไป','Next goal')} · ${missed.join(' / ')}</p>`:''}
+ ${missed.length?html`<p class="small muted">${t('เป้าหมายต่อไป','Next goal')} ${missed.join(' / ')}</p>`:''}
  <div class="row award-actions">${button('go:home',t('ฐาน','Home'),'trim','home','data-back')}${!g.enemy&&win&&s.mode!=='tower'?button('again',t('บินซ้ำ','Retry'),'trim','replay'):''}
  ${button('watch:last',t('ดูซ้ำ','Replay'),'trim','play')}${button('stats',t('สถิติ','Stats'),'trim','info')}</div>
  </article></div></div>`)
@@ -354,7 +354,7 @@ on('stats',()=>{
  ...(g.lastCarrier?[[t('ผู้ส่งฉบับสุดท้าย','Final courier'),esc(tr(g.lastCarrier.name))]]:[]),
  ...(g.stage.postmark?[[t('ตราผ่านทาง','Route stamps'),g.stamps+'/'+g.stage.postmark.order.length]]:[]),
  [t('คำสั่งที่บันทึก','Recorded inputs'),g.inputs.length],[t('ตัวในสนามพร้อมกันสูงสุด','Peak units on field'),x.peak],[t('ส่งผู้ส่งสาร','Dispatched'),x.deploys],[t('หยุดศัตรู','Knockouts'),x.kills],[t('พลังที่ใช้','Energy spent'),x.energySpent],[t('ความเสียหายที่ทำ','Damage dealt'),x.damage],[t('ฐานโดนโจมตี','Home damage'),x.baseDamage],[t('จากตัวบิน','From flyers'),x.air],[t('จากสัญญาณเตือน','From warnings'),x.warningHits],[t('ฟื้นฟู','Healing'),x.healing],[t('สะท้อนแม่นยำ','Perfect timing'),x.perfect],[t('พลาดจังหวะ','Missed warnings'),x.missed],[t('คุมสะพาน','Bridge held'),(g.held/HZ).toFixed(1)+t(' วิ','s')],[t('เลขตั้งต้น','Seed'),g.seed],[t('รหัสรีเพลย์','Replay digest'),r.digest]
- ].map(([k,n])=>html`<div class="row"><b>${k}</b> <span>${n}</span></div>`).join('')}</div>${g.mailLog.length?html`<h3>${t('บันทึกส่งถึงมือ','Delivery log')}</h3><div class="sheet stack">${g.mailLog.map(e=>html`<div class="row"><b>${(e.tick/HZ).toFixed(1)}${t(' วิ','s')} · ${esc(tr(e.carrier.name))}</b> <span>+${e.count}</span></div>`).join('')}</div>`:''}${button('score',t('วิธีคิดคะแนน','Score breakdown')+' · '+fmt(r.score),'sea','trophy')}${button('watch:last',t('ดูซ้ำ','Watch replay'),'gold','play')}`)
+ ].map(([k,n])=>html`<div class="row"><b>${k}</b> <span>${n}</span></div>`).join('')}</div>${g.mailLog.length?html`<h3>${t('บันทึกส่งถึงมือ','Delivery log')}</h3><div class="sheet stack">${g.mailLog.map(e=>html`<div class="row"><b>${(e.tick/HZ).toFixed(1)}${t(' วิ','s')} ${esc(tr(e.carrier.name))}</b> <span>+${e.count}</span></div>`).join('')}</div>`:''}${button('score',t('วิธีคิดคะแนน','Score breakdown')+' '+fmt(r.score),'sea','trophy')}${button('watch:last',t('ดูซ้ำ','Watch replay'),'gold','play')}`)
 })
 let backAfterWatch=null
 on('watch',async (pid,verified)=>{

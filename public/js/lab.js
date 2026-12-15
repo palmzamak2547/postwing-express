@@ -33,15 +33,15 @@ function readout(source,s){
  const reject=s.checks.filter(c=>c.status==='reverted')
  const failures=reject.map(c=>html`<div class="lab-case"><b>${esc(c.id)}</b><span>${esc(c.error)}</span></div>`).join('')
  return html`<div class="lab-heading">${icon('check')} ${state}</div>
-  <p class="muted small">${esc(time)} · GMT+7 · <a href="${blockURL(s.parentBlock)}" target="_blank" rel="noopener noreferrer">#${s.parentBlock} ↗</a></p>
-  ${label('stamp',t('มินต์จำลองสำเร็จ ','Simulated mints · ')+s.supply+t(' ตัว',''),t('ทองเอกจังกับมอสร่างพิเศษตรงผู้รับ','The forged dragon and evolved Moss match their owners.'))}
-  ${label('helper',t('จำลองใบยืมมอส ','Simulated Moss loans · ')+s.couriers.Moss.uses+t(' ใบ',''),t('ผู้ฝึกมอสได้เครดิตจำลอง ','Simulated credit for the trainer · ')+s.couriers.Moss.credits+t(' หน่วย',''))}
-  ${label('swords',t('เรตติ้งจำลอง ','Simulated rating · ')+fmt(s.pvp.score),t('ผลอารีนาตรงกับใบที่ลงนาม','The recorded result matches the signed receipt.'))}
-  <details class="lab-inspect"><summary>${t('ปฏิเสธข้อมูลผิด ','Rejected cases · ')+s.reverted+t(' กรณี','')}</summary>
+  <p class="muted small">${esc(time)} GMT+7 <a href="${blockURL(s.parentBlock)}" target="_blank" rel="noopener noreferrer">#${s.parentBlock} ↗</a></p>
+  ${label('stamp',t('มินต์จำลอง ','Simulated mints ')+s.supply+t(' ตัว',''),t('ทองเอกจังกับมอสร่างพิเศษตรงผู้รับ','The forged dragon and evolved Moss match their owners.'))}
+  ${label('helper',t('จำลองใบยืมมอส ','Simulated Moss loans ')+s.couriers.Moss.uses+t(' ใบ',''),t('ผู้ฝึกมอสได้เครดิตจำลอง ','Simulated trainer credits ')+s.couriers.Moss.credits+t(' หน่วย',''))}
+  ${label('swords',t('เรตติ้งจำลอง ','Simulated rating ')+fmt(s.pvp.score),t('ผลอารีนาตรงกับใบที่ลงนาม','The recorded result matches the signed receipt.'))}
+  <details class="lab-inspect"><summary>${t('ปฏิเสธข้อมูลผิด ','Rejected cases ')+s.reverted+t(' กรณี','')}</summary>
     <p>${t('ทั้งการแก้คะแนน ใช้ลายเซ็นซ้ำ และนำไปใช้ผิดสัญญา','Includes changed scores, reused signatures and the wrong contract.')}</p>
     ${failures}
   </details>
-  <p class="small muted">eth_simulateV1 · ${s.calls} ${t('ขั้นตอน','steps')}</p>`
+  <p class="small muted">eth_simulateV1 ${s.calls} ${t('ขั้นตอน','steps')}</p>`
 }
 export function registerLab({shell,stamp}){
  view('lab',()=>{
@@ -58,7 +58,7 @@ export function registerLab({shell,stamp}){
     <section class="panel nt-tools lab-evidence">
     <h2>${icon('stamp')}${t('ใบรับรองจากการเล่นจริง','Signed game receipts')}</h2>
     <div class="lab-pair" id="lab-couriers"></div>
-    <p>${t('ผู้เล่นคนหนึ่งฝึกมอส อีกคนยืมไปชนะด่าน 1–2 ลองเปิดใบยืมหรือดูรีเพลย์อารีนา','Two players trained and borrowed Moss for 1–2. Inspect their receipts and replay the arena match.')}</p>
+    <p>${t('มอสช่วยเพื่อนชนะด่าน 1–2 ดูใบยืมหรือรีเพลย์อารีนาได้ที่นี่','Moss helped a friend beat 1–2. Check the loan or replay the arena match.')}</p>
     <div class="nt-actions">${link('Borrow',t('ใบยืมมอส','Moss loan'),'helper')}${link('PvP',t('ผลอารีนา','PvP result'),'swords')}</div>
     ${button('go:proof:sample',t('ดูรีเพลย์และตรวจผล','Replay and verify'),'gold','play')}
     <p class="muted small">${t('ใช้สัญญาจริงกับข้อมูลตัวอย่างในบล็อกชั่วคราว อาจใช้ผลล่าสุดร่วมกันในช่วง 90 วินาที','The contract runs against fixed examples in a temporary block. Recent results are shared for 90 seconds.')}</p>

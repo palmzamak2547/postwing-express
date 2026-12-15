@@ -168,6 +168,6 @@ export function markAllowed(kit){
 }
 export function hometown({origin,pattern}){
  const point=places[origin-1],motif=designs[pattern]
- return [point?'มาจาก'+point[0]:'',point?'From '+point[1]:''].map((label,i)=>[label,motif?.[i]].filter(Boolean).join(' · '))
+ return [point?'มาจาก'+point[0]:'',point?'From '+point[1]:''].map((label,i)=>[label,motif?.[i]].filter(Boolean).join(i===0?' ':', '))
 }
 

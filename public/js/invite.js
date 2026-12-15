@@ -102,7 +102,7 @@ function openInvite(){
   return
  }
  const u=leader(),native=typeof navigator.share==='function'
- const label=typeof u.id==='string'?t('หัวหน้าทีม · สร้างด้วย AI','Team leader · AI creation'):t('หัวหน้าทีม','Team leader')
+ const label=typeof u.id==='string'?t('หัวหน้าทีมจาก AI','AI-created leader'):t('หัวหน้าทีม','Team leader')
  const url=shareURL()
  const how=connected()&&!inQueue()?t('ในแคมเปญ เพื่อนยืมหัวหน้าทีมคนปัจจุบันได้เที่ยวละ 1 ครั้ง','Friends can call your current leader once per campaign flight.')
  :t('ในแคมเปญ เพื่อนยืมหัวหน้าทีมที่ซิงก์ล่าสุดได้เที่ยวละ 1 ครั้ง','Friends can call your last synced leader once per campaign flight.')

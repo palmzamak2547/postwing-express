@@ -33,7 +33,7 @@ on('about',()=>{
  const fresh=a?.number&&a.day===new Date(Date.now()+25200000).toISOString().slice(0,10)
  dialog(icon('kub')+' KUB Testnet',html`
  <p>${t('บล็อกแรกหลังเที่ยงคืนเวลาไทยเป็นตัวตั้งต้นของด่านประจำวัน ผู้เล่นทุกคนจึงได้รับโจทย์จากข้อมูลเดียวกัน','The first block of the Bangkok day seeds a shared challenge. Everyone starts from the same public record.')}</p>
- ${a?.number?html`<div class="panel proof-card stack"><b>${fresh?t('บล็อกวันนี้','Today’s block'):t('ข้อมูลล่าสุดที่บันทึกไว้','Last saved block')} • ${esc(a.day)}</b>
+ ${a?.number?html`<div class="panel proof-card stack"><b>${fresh?t('บล็อกวันนี้','Today’s block'):t('ข้อมูลล่าสุดที่บันทึกไว้','Last saved block')} ${esc(a.day)}</b>
  <a class="big" href="https://testnet.kubscan.com/block/${Number(a.number)}" target="_blank" rel="noopener">#${Number(a.number)} ↗</a>
  <span class="small break selectable">${esc(a.hash)}</span></div>`:html`<p>${t('กำลังรอข้อมูลบล็อก เล่นด่านฝึกได้ทุกเวลา','Waiting for the day’s block. Training is always available.')}</p>`}
  <p class="muted">${t('เกมตรวจผลการแข่งขันซ้ำและลงชื่อดิจิทัลให้ การมินต์จะสำเร็จเมื่อมีใบยืนยันธุรกรรมเท่านั้น เล่นได้โดยไม่ใช้กระเป๋า','The server replays and signs match results. A mint needs an on-chain transaction receipt. No wallet is needed to play.')}</p>

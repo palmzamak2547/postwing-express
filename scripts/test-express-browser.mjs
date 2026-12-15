@@ -19,6 +19,7 @@ try{
  await tap('takeoff:express')
  await page.locator('.ex-card').waitFor()
  assert.equal(await page.locator('.ex-card').evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1),true)
+ assert.doesNotMatch(await page.locator('.ex-card').innerText(),/[\u00b7\u2022\u2219\u22c5]/)
  await tap('ex-info:1')
  assert.match(await page.locator('#popup').innerText(),/37876272/)
  await tap('ex-info:2')
@@ -36,7 +37,7 @@ try{
   await next.tap({timeout:16000})
  }
  await page.waitForSelector('#ex-status',{timeout:16000})
- assert.match(await page.locator('#ex-status').innerText(),/^Practice · no signature$/)
+ assert.match(await page.locator('#ex-status').innerText(),/^Practice flights are unsigned$/)
  assert.equal(await page.locator('[data-do="ex-wallet"]').count(),0)
  assert.equal(await page.locator('.ex-card').evaluate(el=>el.scrollHeight<=el.clientHeight+1),true)
  await tap('ex-watch')
@@ -66,7 +67,7 @@ try{
  await page.context().clearCookies()
  await tap('ex-fly:guide')
  for(let i=0;i<6;i++)await page.locator('[data-do].teach:enabled').tap({timeout:18000})
- await page.getByText('Replay matched · signing unavailable').waitFor({timeout:18000})
+ await page.getByText('Replay matched, signature unavailable').waitFor({timeout:18000})
  assert.equal(opens,1)
  assert.equal(finishes,2)
  // Only a local provider stub is present. Refuse every call outside the preview.

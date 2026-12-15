@@ -2,11 +2,11 @@ const get=id=>document.getElementById(id)
 let index=0
 function field(id,name,value,cap=0){
  const box=document.createElement('div'),row=document.createElement('div'),label=document.createElement('label'),button=document.createElement('button'),area=document.createElement('textarea')
- area.id='value'+(++index);area.readOnly=true;area.value=value;area.rows=Math.min(8,Math.max(2,Math.ceil(value.length/44)))
+ area.id='value'+(++index);area.readOnly=true;area.value=value;area.rows=value.length<30?1:Math.min(5,Math.max(2,Math.ceil(value.length/39)))
  label.htmlFor=area.id;label.textContent=name
  if(cap){
   const count=document.createElement('small')
-  count.textContent=' · '+value.length+' / '+cap
+  count.textContent=' '+value.length+' / '+cap
   label.append(count)
  }
  button.type='button';button.className='minor';button.textContent='คัดลอก'
@@ -19,28 +19,37 @@ function field(id,name,value,cap=0){
  row.className='row';box.className='field'
  row.append(label,button);box.append(row,area);get(id).append(box)
 }
-field('intro','ชื่อเกม','POSTWING · Twin Sky Express')
-field('intro','เกมนี้คืออะไรในประโยคเดียว','เกมวางแผนส่งจดหมายข้ามเกาะลอยฟ้า จัดทีมสัตว์ส่งสาร ฝ่าคลื่นศัตรูจาก KUB และ Solana แล้วท้าเพื่อนด้วยใบส่งใบเดียวกัน',120)
-field('intro','อธิบายเกม','คุณเป็นนายไปรษณีย์บนเกาะลอยฟ้า ต้องพาจดหมายห้าฉบับข้ามสะพานให้ทัน เลือกบินตามคำแนะนำเพื่อเรียนรู้ในหนึ่งรอบ แล้วลองเล่นอิสระ เก็บพลังไว้เรียกคนส่งเพิ่มหรือใช้โล่รับคลื่นใหญ่ เลือกจังหวะเรียกผู้ช่วยฟรีได้เพียงครั้งเดียว ถ้ารอจนเพื่อนบาดเจ็บอาจพลิกเกมได้ แต่ช้าไปหนึ่งจังหวะก็เสียขบวนทั้งชุด\n\nโหมด Twin Sky Express ที่เราพัฒนาที่งานใช้บล็อกจากสองเครือข่ายจัดสนามร่วมกัน เมื่อจบเที่ยว เซิร์ฟเวอร์เล่นซ้ำจากคำสั่งจริงและลงนามผล ส่ง QR ให้เพื่อนเปิดดูรีเพลย์หรือแข่งบนสนามเดียวกันโดยไม่ต้องสมัครหรือมีกระเป๋า ขากลับเปลี่ยนเกาะและเพิ่มเป้าหมายเป็นเจ็ดฉบับ\n\nในเกมหลัก พิมพ์หนึ่งประโยคเพื่อสร้างเพื่อนร่วมทีมที่มีเสียงของตัวเอง จัดทีมจากผู้ส่งสาร 72 ตัว บุก 12 เกาะ 180 ด่าน 3 ระดับ เล่นบอสคู่หรือท้าทีมป้องกันของผู้เล่นอื่น',1000)
+field('intro','ชื่อเกม','POSTWING Twin Sky Express')
+field('intro','เกมในหนึ่งประโยค','พาทีมสัตว์ส่งจดหมายฝ่าคลื่นศัตรูที่เปลี่ยนตามบล็อก KUB และ Solana แล้วส่งรีเพลย์ท้าเพื่อนทำเวลาให้ดีกว่า',120)
+field('intro','อธิบายเกม','จดหมายห้าฉบับ ผู้ช่วยหนึ่งครั้ง คุณจะเรียกเพื่อนมาช่วยตอนนี้ หรือเก็บไว้ตอนที่สะพานใกล้แตก? กดเริ่มบินแล้วทำตามแสงเพื่อเรียนรู้จังหวะโล่และส่งด่วน จากนั้นเล่นอิสระ ลองแผนใหม่ แล้วส่ง QR ให้เพื่อนแข่งในสนามเดียวกัน\n\nโหมดไปรษณีย์สองฟ้าที่พัฒนาในงานใช้บล็อก KUB และ Solana จัดด่าน เซิร์ฟเวอร์ทวนการเล่นก่อนเซ็นใบส่ง ขากลับมีเจ็ดฉบับให้ส่งบนอีกเกาะ เล่นได้ฟรีโดยไม่ต้องต่อกระเป๋า\n\nในเกมหลัก พิมพ์ประโยคเดียวเพื่อสร้างเพื่อนมีเสียง จัดทีมจากผู้ส่งสาร 72 ตัว ออกเดินทางข้าม 12 เกาะ 180 ด่าน บุกบอสคู่หรือท้าทีมป้องกันของผู้เล่นอื่น',1000)
 field('urls','เกมที่เล่นได้','https://postwing.vercel.app/?express=1')
 field('urls','Source code','https://github.com/palmzamak2547/postwing-express')
+field('urls','วิดีโอเดโม (VT)','https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view')
 field('deck','Pitch deck','https://postwing.vercel.app/pitch.html')
-field('chain','อะไรอยู่บนเชนและทำไม','เกมใช้แฮชบล็อก KUB Mainnet ตั้งสนามให้ทุกคนแข่งโจทย์เดียวกัน เซิร์ฟเวอร์ทวนคำสั่งแล้วลงนาม EIP-712 ให้ตรวจผลได้ สัญญา ExpressBook ตรวจลายเซ็นและแฮชรีเพลย์ อ่านคะแนนจากผลที่เซ็น เก็บคะแนนคู่กับ digest และตราผู้ถือ USDT พร้อมกันการบันทึกเที่ยวเดิมซ้ำ ผู้เล่นเลือกบันทึกเมื่อจบเกม จึงเล่นได้ทันทีโดยไม่ต้องเสียแก๊สทุกครั้งที่แตะ',400)
+field('chain','อะไรอยู่บนเชนและทำไม','เกมใช้แฮชบล็อก KUB Mainnet ตั้งสนามให้ทุกคนแข่งโจทย์เดียวกัน เซิร์ฟเวอร์ทวนคำสั่งแล้วลงนาม EIP-712 ให้ตรวจผลได้ สัญญา ExpressBook ตรวจลายเซ็นและแฮชรีเพลย์ อ่านคะแนนจากผลที่เซ็น เก็บคะแนนคู่กับ digest และตราผู้ถือ USDT และกันการบันทึกเที่ยวเดิมซ้ำ ผู้เล่นเลือกบันทึกเมื่อจบเกม จึงเล่นได้ทันทีโดยไม่ต้องเสียแก๊สทุกครั้งที่แตะ',400)
 field('tools','AI ช่วยสร้างส่วนไหน','ใช้ Codex แยกงานระบบต่อสู้ การอ่านบล็อกสองเครือข่าย สัญญา Solidity และชุดทดสอบ ให้บอตเล่นทั้งขาไปกับขากลับ แล้วใช้รีเพลย์ตรวจว่าผลบนมือถือและเซิร์ฟเวอร์ตรงกัน ทดสอบการเปลี่ยนคะแนนและการส่งใบซ้ำบนเชนจำลอง ใช้เครื่องมือสร้างภาพช่วยออกแบบโลกกับตัวละคร และ ElevenLabs ผลิตเสียงพูดไว้ล่วงหน้า ในโรงพิมพ์ DeepSeek แปลงคำบรรยายภาษาไทยเป็นลักษณะและบทบาทจากชุดที่เกมรองรับ เช่น นกฮูกที่คอยพันแผลได้บทบาทพยาบาล หากโมเดลไม่ตอบ เกมยังจับคู่จากคลังในเครื่องได้',600)
 field('sol','ฟีเจอร์ Solana','เลือกบล็อก Solana Mainnet ที่ finalized ใกล้เวลาเดียวกับ KUB ผสม blockhash ทั้งคู่เพื่อกำหนดคลื่นศัตรู ตรวจซ้ำได้จากใบส่ง ตัวอย่างใช้ slot 481484566 ผู้เล่นเซ็นข้อความ Ed25519 เพื่อประทับตราพยานบนรีเพลย์ได้ ที่อยู่ด้านล่างใช้ตรวจลายเซ็นตัวอย่างนอกเชน ไม่มีการส่งธุรกรรมหรือย้ายเหรียญระหว่างเชน',400)
-field('sol','หลักฐาน Solana · ที่อยู่พยาน','5e772kLWbSSVfFVF6TjZH15GBMc2xPtRutp5jFqHp3u')
+field('sol','หลักฐาน Solana ที่อยู่พยาน','5e772kLWbSSVfFVF6TjZH15GBMc2xPtRutp5jFqHp3u')
 field('usdt','การใช้ USDT ในเกม','การโอน Bridged USDT ที่ยืนยันบน KUB ปลดล็อกผู้ช่วยฟรีหนึ่งครั้งต่อรอบให้ทุกคน เลขท้ายแฮชเลือกหนึ่งในแปดตัว ตัวอย่างวันงานได้โฟล ผู้ถือที่ยืนยันกระเป๋าได้รับลายซองทองบนใบส่ง ExpressBook ตรวจยอดผู้บันทึกอีกครั้งด้วย balanceOf เพื่อเก็บตรา โดยไม่เพิ่มคะแนนหรือขอสิทธิ์โอน',400)
 async function proof(){
+ const q=new URLSearchParams(location.search)
+ const id=q.get('id')||'QXHAEQXDTMB8BCTA9J'
+ if(!/^[A-Z2-9]{18}$/.test(id))throw Error('invalid')
+ const address=q.get('address'),txHash=q.get('tx')
+ const incoming=/^0x[a-f0-9]{40}$/i.test(address)&&/^0x[a-f0-9]{64}$/i.test(txHash)
+ const btn=document.querySelector('#mainnet a.primary')
+ btn.href='/book.html?'+new URLSearchParams(incoming?{id,address,tx:txHash}:{id})
+ if(q.has('id'))get('proof').textContent='ใบส่ง '+id+' ใช้แฮชบันทึกคะแนนหลังยืนยันครบ 3 ครั้ง'
  const api=async(action,params={})=>{
-  const response=await fetch('/api/post',{method:'POST',headers:{'Content-Type':'application/json','X-Postwing':'1'},body:JSON.stringify({op:'express-book',action,...params}),signal:AbortSignal.timeout(12000)})
+  const response=await fetch('/api/post',{method:'POST',headers:{'Content-Type':'application/json','X-Postwing':'1'},body:JSON.stringify({op:'express-book',action,id,...params}),signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('offline')
   return response.json()
  }
- const {saved}=await api('prepare')
+ const saved=incoming?{address,txHash}:(await api('prepare')).saved
  if(!saved)return
  const {receipt}=await api('register',saved)
- if(!receipt?.confirmed)return
- get('proof').textContent='ตรวจพบการบันทึกใบตัวอย่างสาธารณะแล้ว โปรดเทียบที่อยู่กับสัญญาที่ทีมสร้างก่อนใช้'
+ if(!receipt?.confirmed)throw Error('unconfirmed')
+ get('proof').textContent='ยืนยันใบส่ง '+id+' แล้ว เทียบที่อยู่กับสัญญาของทีมก่อนใช้'
  field('proof','Contract address',receipt.address)
  field('proof','ธุรกรรมจากเกม',receipt.txHash)
 }

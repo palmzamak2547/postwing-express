@@ -40,7 +40,7 @@ async function postcard(unit,b){
  label('POSTWING  /  '+t('สมุดเดินทาง','FLIGHT BOOK'),327,122,37,446,PAPER)
  rect(86,231,630,137,27,PAPER,INK,6)
  label(tr(unit.name),116,278,61,530,ink,'left')
- label(t('หัวหน้าทีม','CAPTAIN')+'   ·   Lv.'+unit.level+'   ·   '+t(...bindings[b.cover].slice(2)),116,333,27,542,INK,'left')
+ label(t('หัวหน้าทีม','CAPTAIN')+' Lv.'+unit.level+' '+t(...bindings[b.cover].slice(2)),116,333,27,542,INK,'left')
  c.save();rect(674,77,310,310,155,card,INK,9);c.clip()
  portrait(c,unit,676,77,306,306);c.restore()
  rect(49,422,982,616,34,'#fff8e7',ink,5)
@@ -50,8 +50,8 @@ async function postcard(unit,b){
     label(tr(ISLANDS[i].name),x,y+93,29,220,b.grades[i]?INK:'#725d4b')
  }
  label(b.covered+' / 12   '+t('เกาะ','ISLANDS'),92,1126,64,674,ink,'left')
- label(TIERS.map((tier,i)=>tr(tier)+' '+b.grades.filter(g=>g===i+1).length).join('   ·   '),92,1207,36,648,INK,'left')
- label((S.judge?'DEMO   ·   ':'')+'POSTWING.VERCEL.APP',92,1270,29,644,ink,'left')
+ label(TIERS.map((tier,i)=>tr(tier)+' '+b.grades.filter(g=>g===i+1).length).join(' '),92,1207,36,648,INK,'left')
+ label((S.judge?'DEMO ':'')+'POSTWING.VERCEL.APP',92,1270,29,644,ink,'left')
  const qr=document.createElement('canvas');qr.width=qr.height=328
  if(!drawQR(qr,'https://postwing.vercel.app/'))throw Error('qr')
  c.imageSmoothingEnabled=false
@@ -65,7 +65,7 @@ export async function previewBook(unit,b){
  const url=URL.createObjectURL(file)
  popup.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true})
  dialog(t('โปสการ์ดของ','Postcard from')+' '+esc(tr(unit.name)),html`
-  <img class="log-card" src="${url}" width="1080" height="1350" alt="${esc(tr(unit.name))} · ${b.covered}/12">
+  <img class="log-card" src="${url}" width="1080" height="1350" alt="${esc(tr(unit.name))} ${b.covered}/12">
   <a class="btn gold full" id="log-png" download="POSTWING-${unit.key||'Captain'}-${b.covered}.png" href="${url}">${icon('download')}${t('บันทึก PNG','Save PNG')}</a>
   <p class="small muted">${t('คิวอาร์เปิดเกม ไม่มีข้อมูลบัญชี ถ้าปุ่มไม่ทำงาน ให้กดรูปค้างเพื่อบันทึก','The QR opens the game. No account details. You can also hold the image to save it.')}</p>`,'log-print')
 }

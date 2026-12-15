@@ -96,7 +96,7 @@ on('show-daily',()=>{
  const {draft,unit}=owlProof()
  pair.className='show-decisions'
  pair.innerHTML=html`<button type="button" class="owl-study" data-do="show-owl" aria-haspopup="dialog">
-   <span class="owl-caption"><b>DeepSeek</b> · ${t('ตัวอย่างที่บันทึกไว้','Recorded example')} ${icon('sound')}</span>
+   <span class="owl-caption"><b>DeepSeek</b> ${t('ตัวอย่างที่บันทึกไว้','Recorded example')} ${icon('sound')}</span>
    <span class="owl-quote">${t('“นกฮูกจากเชียงใหม่คอย<strong>พันแผล</strong>ให้เพื่อนทุกตัว”','“An owl from Chiang Mai who <strong>bandages</strong> friends.”')}</span>
    <span class="owl-row"><canvas width="240" height="220" aria-hidden="true"></canvas>
     <span><small>${t('ร่างในเครื่อง','Local draft')}</small><b>${tr(ROLES[draft.role].name)}</b></span>

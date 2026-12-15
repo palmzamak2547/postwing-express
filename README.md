@@ -1,12 +1,12 @@
-# POSTWING · หน่วยส่งสารข้ามฟ้า
+# POSTWING หน่วยส่งสารข้ามฟ้า
 
-[เล่นทันที](https://postwing.vercel.app/) · [เดโม 3 นาที](https://postwing.vercel.app/?stage=1&lang=th) · [English demo](https://postwing.vercel.app/?stage=1&lang=en) · [บัญชีทดลอง](https://postwing.vercel.app/?judge=1) · [ตัวอย่างเกม](https://postwing.vercel.app/watch.html)
+[เล่นทันที](https://postwing.vercel.app/)  [เดโม 3 นาที](https://postwing.vercel.app/?stage=1&lang=th)  [English demo](https://postwing.vercel.app/?stage=1&lang=en)  [บัญชีทดลอง](https://postwing.vercel.app/?judge=1)  [ตัวอย่างเกม](https://postwing.vercel.app/watch.html)
 
 เริ่มจากปุ่ม **เริ่มออกบิน** ส่งมอสคุ้มกัน แล้วส่งปิ๊ปตาม เมื่อต้องรับมือบอส ให้ดูว่าปุ่มไหนสว่างตอนแถบเตือนเป็นสีเขียว ใช้โล่กับส่งด่วนคนละจังหวะ ดาวที่ได้เปิดเส้นทางและจดหมายตอบกลับ ถ้าอยากพาเพื่อนที่คิดเองลงสนาม เลือก **สร้างเพื่อนด้วย AI** ตั้งแต่หน้าปกได้เลย
 
-## Twin Sky Express · AI Arcade 2026
+## Twin Sky Express  AI Arcade 2026
 
-[แข่งรอบสด](https://postwing.vercel.app/?express=1) · [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html) · [ดูคลิป 36 วิ](pitch/POSTWING-Express.mp4) · [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html) · [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
+[แข่งรอบสด](https://postwing.vercel.app/?express=1)  [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html)  [เทรลเลอร์](pitch/POSTWING-First-Flight.mp4)  [เดโม 1 รอบ](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html)  [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
 
 เปิดขาไปแล้วแตะปุ่มที่สว่างทั้งหกครั้ง ส่งห้าฉบับให้ทันก่อนสะพานแตก จากนั้นเล่นอิสระหรือส่งใบผลให้เพื่อนแข่งสนามเดิม อ่าน [กติกาและจุดแก้](docs/EXPRESS.md) กับ [คู่มือตรวจผล](docs/VERIFY-EXPRESS.md) และ [สัญญา ExpressBook](docs/EXPRESS-BOOK.md)
 
@@ -14,9 +14,11 @@
 - ตรวจในเครื่องด้วย `node scripts/check-express.mjs docs/evidence/express-sol-2026-12-15.json` และเพิ่ม `--live` เมื่อต้องการเทียบกับ RPC โดยตรง [พยาน](docs/evidence/express-sol-2026-12-15.json) เป็นลายเซ็นข้อความครั้งเดียว ห้ามโอนเงินเข้า
 - ทดสอบเว็บได้ที่ `/team.html`, `/book.html` และ `/pitch.html` ในเครื่องผ่านคำสั่ง dev ด้านล่าง ไฟล์ภาพและวิดีโอมาจาก pitch/ ถ้าเปลี่ยนให้ทวน SHA-256 ใน scripts/build.mjs และเผยแพร่สื่อก่อนสร้างรุ่นเว็บ
 
+[วิธีตรวจรุ่นวันงาน](docs/evidence/venue.md)
+
 ## เริ่มพัฒนากับทีม
 
-**[คู่มือเพื่อนและเอเจนต์](CONTRIBUTING.md) · [คำสั่งสำหรับเอเจนต์](AGENTS.md) · [สร้างงาน](https://github.com/palmzamak2547/postwing-express/issues/new) · [ผลทดสอบ](https://github.com/palmzamak2547/postwing-express/actions)**
+**[คู่มือเพื่อนและเอเจนต์](CONTRIBUTING.md)  [คำสั่งสำหรับเอเจนต์](AGENTS.md)  [สร้างงาน](https://github.com/palmzamak2547/postwing-express/issues/new)  [ผลทดสอบ](https://github.com/palmzamak2547/postwing-express/actions)**
 
 ใช้ Node.js 24 และ Git ที่มีสิทธิ์เข้า repo นี้ เกมมีภาพ เสียง และฟอนต์ครบแล้ว เริ่มได้โดยไม่ต้องขอ API key
 
@@ -31,7 +33,7 @@ npm run dev
 
 ## ไปงาน
 
-เปิด [บัตรคิว](pitch/START.html) หรือพิมพ์ [ฉบับ A4](pitch/START.pdf) สำหรับซ้อม อ่าน [บทพูดและคำถาม](PITCH.md) แล้วเช็ก [ผังระบบ](pitch/Architecture.pdf) ก่อนพบกรรมการ เตรียมไฟล์ [ตัวอย่าง 79 วินาที](pitch/POSTWING.mp4) ไว้ในเครื่องด้วย รายการ [ต่อยอดตามโจทย์](docs/EXTEND.md) บอกจุดแก้และเวลาโดยประมาณ
+เปิด [บัตรคิว](pitch/START.html) หรือพิมพ์ [ฉบับ A4](pitch/START.pdf) สำหรับซ้อม อ่าน [บทพูดและคำถาม](PITCH.md) แล้วเช็ก [ผังระบบ](pitch/Architecture.pdf) ก่อนพบกรรมการ เตรียม [เทรลเลอร์ 36 วินาที](pitch/POSTWING-First-Flight-720.mp4) และ [เกมหลัก 79 วินาที](pitch/POSTWING.mp4) ไว้ในเครื่องด้วย รายการ [ต่อยอดตามโจทย์](docs/EXTEND.md) บอกจุดแก้และเวลาโดยประมาณ
 
 **สถานะเชน** เกมใช้บล็อกจริงของ KUB Testnet ทำโจทย์รายวัน มีใบรับรอง EIP-712 และเรียกสัญญาในสถานะจำลองของโหนดได้ ยังไม่มีการเผยแพร่สัญญาถาวรหรือธุรกรรมมินต์ ดู [หลักฐานและข้อจำกัด](chain/README.md) กับ [ขั้นตอนเมื่อมีแก๊สทดสอบ](chain/KUB-RUNBOOK.md)
 

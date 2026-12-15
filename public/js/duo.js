@@ -12,7 +12,7 @@ import {raidPairs,partnerScores,raidTape} from './raid-pairs.js'
 const friends=()=>demo()?[]:S.links.filter(c=>validID(c?.id)&&c.id!==S.id&&S.p.friends.includes(c.id)&&!c.test&&validUnit(c.hero))
 const title=()=>t('ล่าบอสคู่หู','Raid partners')
 const byId=id=>friends().find(c=>c.id===id)
-const companionName=friend=>friend?esc(tr(friend.hero.name))+' · '+esc(friend.id.slice(-4)):t('ทีมบอต','Bot squad')
+const companionName=friend=>friend?esc(tr(friend.hero.name))+' #'+esc(friend.id.slice(-4)):t('ทีมบอต','Bot squad')
 const context=()=>{
  const friend=byId(S.duoPartner),scores=friend?friend.raid:partnerScores
  if(S.duoPartner!=='bot'&&!friend)return null
@@ -51,7 +51,7 @@ view('duo',(choice='',target='')=>{
  <article class="duo-pass sheet stack">
   <div class="row"><div class="duo-owner">${faceOf(fromBook(S.p,S.p.team[0]))}${icon('plus')}${pick}<b>${companionName(friend)}</b></div>
   ${demo()?'':button('duo-choose',t('เลือกคู่หู','Partner'),'trim','team')}</div>
-  <div class="duo-counter"><div class="duo-marks">${pairs.map((p,i)=>html`<button data-do="duo-jump:${i}" aria-label="${t('คู่ที่ ','Pair ')}${i+1} · ${p.count}/2" class="${p.complete?'filled':''}">${p.complete?icon('stamp'):i+1}</button>`).join('')}</div><b>${done}/9</b></div>
+  <div class="duo-counter"><div class="duo-marks">${pairs.map((p,i)=>html`<button data-do="duo-jump:${i}" aria-label="${t('คู่ที่ ','Pair ')}${i+1} ${p.count}/2" class="${p.complete?'filled':''}">${p.complete?icon('stamp'):i+1}</button>`).join('')}</div><b>${done}/9</b></div>
   <p>${friend?t('ชนะบอสคนละตัวในคู่เดียวกัน เวลาไหนก็ได้ แล้วเปิดโปสการ์ดคู่กัน','Clear different bosses in a pair at any time to unlock a shared postcard.'):
    t('ซ้อมกับบอตที่บันทึกไว้ เลือกชนะหนึ่งตัว บอตจะรับอีกตัวให้ แล้วเปิดโปสการ์ดได้','Play with recorded bots. Beat either boss and the bot covers the other to unlock a postcard.')}</p>
   <div class="row"><small class="muted">${cached?t('ใช้ข้อมูลล่าสุดในเครื่อง','Last saved on this device'):friend?t('รวมสถิติดีที่สุดของทั้งสองคน','Best score from each player'):t('ดูรีเพลย์บอตได้ทั้ง 18 ตัว','18 replayable bot plans')}</small>

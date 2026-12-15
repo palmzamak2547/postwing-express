@@ -37,3 +37,11 @@ code{display:block;overflow-wrap:anywhere;user-select:all;font:600 14px/1.5 mono
 button:active{transform:translateY(2px)}
 [hidden]{display:none!important}
 @media(max-width:380px){header a{font-size:16px}section{padding:12px}button,.primary{font-size:14px}}
+
+.num{display:inline-grid;place-items:center;width:1.45em;height:1.45em;font:600 .83em/1 Post,sans-serif;border-radius:50%;background:var(--navy);color:var(--gold);font-style:normal;vertical-align:middle;margin-right:.2em}
+textarea[rows="1"]{min-height:46px}
+header a:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #da6716;outline-offset:4px}
+.banner{background:linear-gradient(75deg,#081e44ee 8%,#102e5970 60%,transparent 95%),url(/art/sky-s.webp) center/cover}
+.banner p{max-width:68%;font-weight:750;text-shadow:0 1px 3px #0c254f}
+#score{max-width:64%}
+@media(max-width:540px){.banner h1{font-size:24px}.banner p{font-size:15px}.banner{min-height:170px}}

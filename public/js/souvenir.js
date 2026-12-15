@@ -10,7 +10,7 @@ import { ISLANDS } from './battle/world.js'
 import { HZ, ROLES, TALENTS } from './battle/catalog.js'
 
 const ivory = '#fff9e9', red = '#c73832', blue = '#1768ac'
-const separator = '  ·  '
+const separator = ' '
 
 // Public art and catalog labels only. Never print player input, bios, records
 // from the current save, recipient addresses or details from the relay.
@@ -21,7 +21,7 @@ function describe({kind,units,stage,result,score}) {
     const place = places[u.origin-1]
     const origin = place ? t(...place) : ''
     const detail = [tr(ROLES[u.role].name),tr(TALENTS[u.skill].name),origin].filter(Boolean).join(separator)
-    return {title,detail,heading:u.evolved ? t('ตราผู้สร้าง · ร่างพิเศษ','Creator · Evolved') : t('ตราผู้สร้าง','Creator stamp'),
+    return {title,detail,heading:u.evolved ? t('ตราผู้สร้างร่างพิเศษ','Evolved creator stamp') : t('ตราผู้สร้าง','Creator stamp'),
       scene:typeof u.id==='string' ? 'forge' : 'port'}
   }
   const island = ISLANDS[stage.island], scene = 'isle'+island.id
@@ -241,7 +241,7 @@ export async function preview(card,practice=null) {
           </a>
           <button class="btn" type="button" aria-expanded="false" aria-controls="nt-card-qr">${enlarge}</button>
         </div>
-        <p class="muted">${practice?t('เวลาซ้อมในเครื่อง ไม่จัดอันดับ · QR เปิดใบต้นฉบับให้เพื่อนลองทีมเดียวกัน','Local practice time, unranked. The QR opens the original receipt so friends can try the same team.'):t('สร้างภาพในเครื่องนี้ · QR เปิดใบรับรองสาธารณะ','Made on this device. The QR opens a public receipt.')}</p>
+        <p class="muted">${practice?t('เวลาซ้อมในเครื่อง ไม่จัดอันดับ สแกน QR เพื่อลองทีมเดิม','Local practice, unranked. Scan to try the same team.'):t('สร้างภาพในเครื่อง สแกน QR ดูใบสาธารณะ','Made on this device. The QR opens a public receipt.')}</p>
       </div>`
     // Enlarge the exact code from the PNG without re-rendering the artwork.
     qr.hidden=true

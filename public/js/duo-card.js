@@ -38,7 +38,7 @@ function draw(i,pair,me,other,bot,sky,wordmark){
  if(wordmark)c.drawImage(wordmark,61,61,303,96)
  else text('POSTWING',220,101,45,302,cream,true)
  p.rect(842,67,292,70,33,dark,cream,3)
- text((bot?t('ซ้อม','Practice'):t('คู่หู','Raid duo'))+'  ·  '+String(i+1).padStart(2,'0')+' / 09',988,103,32,257,cream)
+ text((bot?t('ซ้อม','Practice'):t('คู่หู','Raid duo'))+' '+String(i+1).padStart(2,'0')+' / 09',988,103,32,257,cream)
  const paint=(u,x,dir)=>{
    c.save();c.translate(x,489)
    p.oval(0,0,112,15,'#0c204f70',null)
@@ -54,11 +54,11 @@ function draw(i,pair,me,other,bot,sky,wordmark){
  p.rect(425,414,350,75,36,dark,cream,4)
  text(fmt(pair.points),600,454,49,310,sun)
  for(const [x,u,n,col] of [[284,me,pair.own,mint],[916,other,pair.other,sun]]){
-  text(tr(u.name)+'  ·  '+fmt(n),x,543,34,454,col,true)
+  text(tr(u.name)+' '+fmt(n),x,543,34,454,col,true)
  }
  c.restore()
  text(tr(BOSSES[pair.me].name)+'   ×   '+tr(BOSSES[pair.friend].name),600,647,43,1078)
- text(t('บอสคู่หู','Raid partners')+'   /   '+(bot?t('ซ้อมกับบอต','Bot practice'):t('สถิติของสองคน','Two personal bests'))+'    ·    postwing.vercel.app',600,714,28,1060,'#275584')
+ text(t('บอสคู่หู','Raid partners')+' '+(bot?t('ซ้อมกับบอต','Bot practice'):t('สถิติของสองคน','Two personal bests'))+' postwing.vercel.app',600,714,28,1060,'#275584')
  return paper.toDataURL('image/png')
 }
 export async function postcard(i,pair,me,other,bot){
@@ -68,7 +68,7 @@ export async function postcard(i,pair,me,other,bot){
  const [sky,mark]=await Promise.all([asset('/art/isle'+(pair.me%12)+'.webp'),asset('/art/wordmark.svg'),document.fonts.ready])
  if(!box?.isConnected)return
  const url=draw(i,pair,me,other,bot,sky,mark)
- box.innerHTML=html`<img alt="${title} · ${fmt(pair.points)}" class="duo-print">
+ box.innerHTML=html`<img alt="${title} ${fmt(pair.points)}" class="duo-print">
  <p class="muted">${t('ภาพหัวหน้าทีมปัจจุบัน ไม่ใส่รหัสเพื่อน กดภาพค้างเพื่อบันทึกได้','Current leaders, no friend codes. You can also hold the image to save it.')}</p>
  <a class="btn gold full" download="POSTWING-duo-${i+1}.png">${icon('download')}${t('บันทึกรูป','Save image')}</a>
  ${button('close',t('กลับไปล่าบอส','Back to raids'),'trim','replay')}`

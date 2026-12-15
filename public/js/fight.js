@@ -27,7 +27,7 @@ const skillInfo=()=>[
 ]
 function actionCard(u,i){
  const name=esc(tr(u.name))
- return html`<button data-do="act:${i}" class="slot" id="deploy-${i}" title="${name} · ${u.cost} [${i+1}]" aria-label="${name} ${u.cost}">
+ return html`<button data-do="act:${i}" class="slot" id="deploy-${i}" title="${name} ${u.cost} [${i+1}]" aria-label="${name} ${u.cost}">
  ${avatar(u,'dispatch',false)}<span class="role-badge">${icon(u.role)}</span>
  <span class="slot-caption"><span>${name}</span><b>${icon('bolt')}${u.cost}</b></span>
  <span class="cooldown"></span><span class="cool-label"></span><kbd>${i+1}</kbd></button>`
@@ -98,7 +98,7 @@ class Flight{
      const assist=$('deploy-5')
      assist.classList.add('ex-assist')
      assist.querySelector('span:nth-child(2)').textContent='USDT'
-     assist.title=assist.ariaLabel=tr(g.helper.name)+' · USDT [F]'
+     assist.title=assist.ariaLabel=tr(g.helper.name)+' USDT [F]'
    }
    if(this.beat){
      const label=document.createElement('span')
@@ -119,13 +119,13 @@ class Flight{
      ref.el.classList.toggle('beat-target',i===this.beat.code)
    }
    sound.pause(false);sound.music(g.enemy?'arena':g.stage.mode==='raid'?'boss':g.stage.island);sound.preload([...g.team.map(cueFor),'boss-'+g.stage.boss])
-   if(this.beat)this.signal(t('รอสีเขียว แล้วแตะ','Wait for green · ')+words(this.beat.code),4,8,'tip')
+   if(this.beat)this.signal(t('รอเขียวแล้วแตะ','On green, tap ')+words(this.beat.code),4,8,'tip')
    else if(this.plan)this.cuePlan()
    else if(this.raceReady)this.signal(t('แตะคำสั่งแรกเพื่อเริ่มจับเวลา','Clock starts on your first move'),g.stage.limit,4,'tip')
    else if(this.guided===1)this.guide(1,t('แตะมอส ให้โล่นำขบวน','Tap Moss to lead with a shield.'))
    else if(this.guided===4)this.guide(0,t('แตะส่ง','Send')+' '+tr(g.team[0].name)+t(' ลงสนามเลย!',' into the lane!'))
    else if(g.enemy&&!watch)this.signal(t('ส่งครบ 5 ฉบับก่อน หรือคุมกลางไว้ตัดสินตอนเสมอ','First to 5. Hold the bridge to break ties.'),4.3,1)
-   else if(g.nextStamp&&!watch)this.signal((g.stage.postmark?.bonus?t('ตราลุ้นดาว ·','Bonus stamp ·'):t('เก็บตรา เริ่มด้วย','First stamp ·'))+' '+words(g.nextStamp)+t(' ตอนแถบเขียว',' on green'),3.1,2)
+   else if(g.nextStamp&&!watch)this.signal((g.stage.postmark?.bonus?t('ตราพิเศษ ใช้','Bonus stamp with'):t('เริ่มด้วย','First stamp with'))+' '+words(g.nextStamp)+t(' ตอนเขียว',' on green'),3.1,2)
    else if(!watch)this.signal(t('ส่งจดหมายให้ครบ ','Deliver ')+g.target+t(' ฉบับ',' letters')+(g.stage.boss!==null?t(' และหยุดบอส',' and stop the boss'):''),2.3,1)
    this.update(true);this.field.draw(1,0);this.tick=this.tick.bind(this)
    this.last=performance.now();this.raf=requestAnimationFrame(this.tick)
@@ -153,7 +153,7 @@ class Flight{
    if(!next||next[0]!==g.tick||g.outcome!=='playing')return
    const i=next[1]
    const action=i<5?tr(g.team[i].name):i===11?(g.auto?t('ปิดออโต้','Auto off'):t('เปิดออโต้','Auto on')):i===5&&this.args.challenge.express?'USDT':words(i)
-   this.planHint=(n+1)+'/'+this.plan.length+' · '+action
+   this.planHint=(n+1)+'/'+this.plan.length+' '+action
    this.priority=0
    this.guide(i,this.planHint)
    this.priority=10
@@ -210,7 +210,7 @@ class Flight{
      case 'spawn':
       if(e.boss){
         fx('boss');sound.voice('boss-'+e.id)
-        this.signal(tr(BOSSES[e.id].name)+' • '+sound.line('boss-'+e.id),2.3,3,'enemy')
+        this.signal(tr(BOSSES[e.id].name)+' “'+sound.line('boss-'+e.id)+'”',2.3,3,'enemy')
       }else if(e.side===1){
         fx('deploy',.78)
         const u=g.team.find(r=>r.id===e.id)||g.helper
@@ -218,7 +218,7 @@ class Flight{
           this.barked.add(e.id);this.narration=g.tick+82
           const key=cueFor(u)
           sound.voice(key,{force:typeof u.id==='string'&&g.tick===0})
-          if(g.tick>95&&!g.warning&&S.prefs.hints)this.signal(tr(u.name)+' · '+sound.line(key),1.75,0)
+          if(g.tick>95&&!g.warning&&S.prefs.hints)this.signal(tr(u.name)+' “'+sound.line(key)+'”',1.75,0)
         }
       }
       break
@@ -232,7 +232,7 @@ class Flight{
      case 'base':
       fx('tower');this.stop=38
       if(e.kind==='warning'&&g.stage.postmark){
-        const tail=g.nextStamp?t(' · เก็บ',' · Save ')+words(g.nextStamp):t(' · รอสีเขียว',' · Wait for green')
+        const tail=g.nextStamp?t(' เก็บ',' Save ')+words(g.nextStamp):t(' รอเขียว',' Wait for green')
         this.signal(t('ฐาน −','Home −')+e.amount+tail,2.35,7,'enemy')
       }
       break
@@ -253,7 +253,7 @@ class Flight{
      case 'postmark':
      case 'perfect':{
       const stamped=t('ได้ตรา ','Stamped ')+g.stamps+'/'+(g.stage.postmark?.order.length||0)
-      const extra=e.convoy?t(' · เร่งทีม!',' · Team rush!'):''
+      const extra=e.convoy?t(' เร่งทีม!',' Team rush!'):''
       fx('perfect');this.stop=64
       this.signal(e.stamped||e.type==='postmark'?stamped+(e.type==='perfect'?' +14':'')+extra:
        g.nextStamp?t('โล่ป้องกันได้! รอใช้','Blocked. Save')+' '+words(g.nextStamp):t('สะท้อนสำเร็จ! พลัง +14','Perfect!  +14 energy'),1.95,9,'praise')
@@ -296,7 +296,7 @@ class Flight{
        $('stamp-'+j).className='order-slot'+(j===g.stamps?' pending':j<g.stamps?' sealed':'')
      }
      $('stamp-guide').classList.toggle('signed',!g.nextStamp)
-     if(g.nextStamp)uiText($('battle-title'),words(g.nextStamp)+' · '+tr(ROLES[s.counters[g.stamps]].name))
+     if(g.nextStamp)uiText($('battle-title'),words(g.nextStamp)+' '+tr(ROLES[s.counters[g.stamps]].name))
      else uiText($('battle-title'),(s.island+1)+'–'+(s.index+1)+'  '+tr(s.name))
    }
    if(g.nextStamp&&g.bossDead&&g.delivered===g.target&&s.postmark?.lesson&&!s.tier&&!w){
@@ -304,7 +304,7 @@ class Flight{
      uiText($('battle-title'),words(g.nextStamp)+t(' ใน ',' in ')+n+t(' วิ','s'))
      this.waitingStamp=true
    }else if(this.waitingStamp&&g.nextStamp){
-     uiText($('battle-title'),words(g.nextStamp)+' · '+tr(ROLES[s.counters[g.stamps]].name))
+     uiText($('battle-title'),words(g.nextStamp)+' '+tr(ROLES[s.counters[g.stamps]].name))
      this.waitingStamp=false
    }
    if(this.until<=g.tick){$('signal').hidden=true;this.priority=0}
@@ -313,20 +313,20 @@ class Flight{
    if(!this.watch&&g.nextStamp&&g.bossDead&&g.delivered===g.target&&!s.postmark?.bonus&&
       !w&&this.priority<9&&g.outcome==='playing'){
      const last=s.postmark.order.length-g.stamps===1
-     this.signal(t('ส่งครบแล้ว · แตะ “','All delivered! Tap ')+words(g.nextStamp)+t('”','')+
-       (last?t(' ตอนแถบเขียวเพื่อผ่าน',' on green to finish.'):t(' ตอนแถบเขียวเพื่อเก็บตรา',' on green for a stamp.')),s.limit,9,'tip')
+     this.signal(t('ส่งครบ! แตะ “','All delivered! Tap ')+words(g.nextStamp)+t('”','')+
+       (last?t(' ตอนเขียวเพื่อผ่าน',' on green to finish.'):t(' ตอนเขียวเพื่อเก็บตรา',' on green for a stamp.')),s.limit,9,'tip')
    }
    const c=this.args.challenge
    if(this.plan){
      const next=this.plan[g.inputs.length]
      const text=this.inputMarker>=0?this.planHint:next?
        t('ปุ่มถัดไปใน ','Next tap in ')+Math.ceil((next[0]-g.tick)/HZ)+t(' วิ','s'):
-       t('แตะครบแล้ว · ลุ้นผล','All tapped · Watch the finish')
+       t('แตะครบแล้ว!','All moves in!')
      uiText($('battle-title'),text)
    }else if(c&&!g.nextStamp){
      const sent=c.splits.filter(tick=>tick<=g.tick).length
      const label=c.kind==='usage'&&!g.usedHelper?t('เรียกเพื่อนมาช่วย','Call helper'):c.label
-     uiText($('battle-title'),label+(c.splits.length?' · '+t('เดิม ','Rival ')+sent+'/'+g.target:''))
+     uiText($('battle-title'),label+(c.splits.length?' '+t('เดิม ','Rival ')+sent+'/'+g.target:''))
    }
    $('alert').hidden=!guard
    if(guard){
@@ -334,10 +334,10 @@ class Flight{
      const alt=w.counter>7&&g.wait[w.counter]===0?w.counter:null
      const choice=this.beat?words(this.beat.code):prompt?words(prompt):alt&&g.wait[7]===0&&!this.guided?words(7)+' / '+words(alt):words(alt&&g.wait[7]>0?alt:7)
      $('alert').classList.toggle('perfect',green)
-     const hint=stamp?available?(w.nextCounter?t('โล่ก่อน รอบหน้าใช้ส่งด่วน','Guard first, Express next'):words(stamp)+t(' · รอสีเขียว',' · Wait for green')):g.wait[7]?t('โล่กำลังชาร์จ รอจังหวะถัดไป','Guard charging · Wait for next cue'):t('สกิลยังไม่พร้อม ใช้โล่ก่อน','Charging · Guard first'):w.nextCounter?t('โล่ก่อน รอบหน้าใช้ส่งด่วน','Guard first, Express next'):(w.boss===null&&!g.enemy?t('พายุ · ','Storm · '):'')+tr(w.name)+t(' • รอสีเขียว',' • Wait for green')
+     const hint=stamp?available?(w.nextCounter?t('โล่ก่อน แล้วส่งด่วน','Guard first, Express next'):words(stamp)+t(' รอเขียว',' on green')):g.wait[7]?t('โล่กำลังชาร์จ','Guard recharging'):t('ใช้โล่ก่อน','Guard first'):w.nextCounter?t('โล่ก่อน แล้วส่งด่วน','Guard first, Express next'):(w.boss===null&&!g.enemy?t('พายุ ','Storm '):'')+tr(w.name)+t(' รอเขียว','. Wait for green')
      const canUse=this.beat?this.beat.target&&g.wait[this.beat.code]===0:prompt?g.wait[prompt]===0:!!alt||g.wait[7]===0
      uiText($('alert-label'),this.plan?(this.inputMarker>=0?this.planHint:t('รอลูกศร','Wait for the arrow')):this.watch&&!this.watch.comparison?(green?t('ช่วงสะท้อน','Parry window'):tr(w.name)):
-       green?(canUse?choice+t(' ตอนนี้!',' now!'):t('กำลังชาร์จสกิล','Skills charging')):this.beat?words(this.beat.code)+t(' · รอสีเขียว',' · Wait for green'):hint)
+       green?(canUse?choice+t(' ตอนนี้!',' now!'):t('กำลังชาร์จสกิล','Skills charging')):this.beat?words(this.beat.code)+t(' รอเขียว',' on green'):hint)
      uiText($('alert-time'),(Math.ceil(left*10/HZ)/10).toFixed(1))
      $('warn-tick').style.left=percent(1-left/span)
    }
@@ -411,13 +411,13 @@ class Flight{
    this.weatherKey=key;this.weatherTime=time
    const chip=$('rule-chip')
    const msg={
-    night:t('กลางคืน ศัตรูวิ่งเร็ว','Night · fast foes'),day:t('กลางวัน ศัตรูมีเกราะ','Day · armor'),gust:t('ลมสวน','Headwind'),still:t('ลมสงบ','Calm'),
-    wave:t('ยึดสะพาน เติมพลังเร็ว','Bridge held · energy boost'),slow:t('กลางสะพาน เดินช้า','High tide · slow bridge'),
+    night:t('กลางคืน ศัตรูวิ่งเร็ว','Faster foes at night'),day:t('กลางวัน ศัตรูมีเกราะ','Armored by day'),gust:t('ลมสวน','Headwind'),still:t('ลมสงบ','Calm'),
+    wave:t('ยึดสะพาน เติมพลังเร็ว','Bridge energy boost'),slow:t('กลางสะพาน เดินช้า','High tide slows crossing'),
     gear:t('ศัตรูเร่งฝีเท้า','Gear rush'), 'gear-off':t('เร่งใน','Rush in'),shade:t('อยู่ใกล้โล่เพื่อฝ่าหมอก','Hug a guard in fog'),storm:t('อย่าส่งชิดกัน พายุจะชิ่ง','Stagger to avoid lightning')
    }[key]
    $('weather').className='weather '+key
    chip.className='rule-chip '+key
-   chip.hidden=false;uiText(chip,msg+(time?' · '+time+t(' วิ','s'):''))
+   chip.hidden=false;uiText(chip,msg+(time?' '+time+t(' วิ','s'):''))
  }
  scope(){
    const f=this.field
@@ -470,7 +470,7 @@ class Flight{
    if(this.args.challenge)return go('race-end',this.summary)
    if(this.watch){
     const ok=this.watch.result?.digest===result(this.g).digest
-    dialog(this.watch.comparison?t('จบรอบซ้อม','Trial complete'):t('จบการเล่นซ้ำ','Replay complete'),html`<p>${ok?t('ผลตรงกับบันทึก','Match verified'):t('ผลต่างจากต้นฉบับ','Replay differs from original')} · ${result(this.g).digest}</p>${button('replay-back',t('กลับ','Back'),'gold','replay')}`,'',()=>execute('replay-back'))
+    dialog(this.watch.comparison?t('จบรอบซ้อม','Trial complete'):t('จบการเล่นซ้ำ','Replay complete'),html`<p>${ok?t('ผลตรงกับบันทึก','Match verified'):t('ผลต่างจากต้นฉบับ','Replay differs from original')} <code>${result(this.g).digest}</code></p>${button('replay-back',t('กลับ','Back'),'gold','replay')}`,'',()=>execute('replay-back'))
    }else go('result',this.summary)
  }
  toggleSpeed(){
@@ -488,14 +488,14 @@ class Flight{
    dialog(t('พักเที่ยวบิน','Paused'),html`<div class="row">${button('close',t('บินต่อ','Resume'),'gold grow','play')}${button('leave',t('ออก','Leave'),'','home')}</div>
     ${!this.watch?button('restart',t('เริ่มใหม่','Restart'),'frost','replay'):''}
     <p>${this.g.enemy?t('ใครส่งครบ 5 ฉบับก่อนชนะ หมดเวลาให้ดูจำนวนจดหมาย แล้วเทียบเวลาคุมสะพาน ถ้ายังเสมอ ฝ่ายรับชนะ','First to 5 wins. At timeout, compare letters, then time holding the bridge. Exact ties go to the defender.'):t('แตะผู้ส่งสารเพื่อส่งจดหมาย รักษาฐานไว้จนส่งครบ ถ้ามีบอสต้องหยุดบอสด้วย','Tap couriers to deliver mail. Protect home, deliver the target and stop any boss.')}</p>
-    ${this.g.stage.postmark?html`<h3>${t('ตราผ่านทาง','Route stamps')} · ${this.g.stamps}/${this.g.stage.postmark.order.length}</h3>
+    ${this.g.stage.postmark?html`<h3>${t('ตราผ่านทาง','Route stamps')} ${this.g.stamps}/${this.g.stage.postmark.order.length}</h3>
     <b>${this.g.stage.postmark.order.map(words).join(' → ')}</b>
     <p>${t('เก็บสกิลไว้ให้พร้อมก่อนสัญญาณมา แล้วแตะตอนแถบเขียว ถ้าสกิลยังไม่พร้อม ใช้โล่ป้องกันแล้วรอรอบหน้า','Keep the named skill ready before the warning. Tap on green. If it is charging, Guard now and collect the stamp next time.')}</p>
     ${this.g.nextStamp?html`<p>${t('รอบนี้ถ้ามี','Keep a')} ${tr(ROLES[this.g.stage.counters[this.g.stamps]].name)} ${t('ในสนามตอนเก็บตรา ทีมจะวิ่งเร็วขึ้น 3 วิ','on the field for a 3s team speed boost.')}</p>`:''}`:''}
     ${toggle('muted',t('ปิดเสียง','Mute'))}${toggle('calm',t('ลดภาพเคลื่อนไหว','Reduce motion'))}
     ${line()}<h3>${tr(this.g.stage.ruleName)}</h3><p>${tr(this.g.stage.desc)}</p><p>${tr(this.g.stage.hint)}</p>
-    ${line()}${details.map((v,i)=>i===0&&!this.g.helper?'':html`<div class="flex">${icon(marks[i])}<p><b>${words(i+5)} · ${keymap[i+5].toUpperCase()}</b> ${v}</p></div>`).join('')}
-    <p class="small muted">1–5 · ${t('ส่งคน','Dispatch')} &nbsp; A · ${t('ออโต้','Auto')} &nbsp; X · ${t('ความเร็ว','Speed')} &nbsp; Esc · ${t('พัก','Pause')}</p>`,'',()=>{this.pause=false;this.last=performance.now();sound.pause(false)})
+    ${line()}${details.map((v,i)=>i===0&&!this.g.helper?'':html`<div class="flex">${icon(marks[i])}<p><b>${words(i+5)} ${keymap[i+5].toUpperCase()}</b> ${v}</p></div>`).join('')}
+    <p class="small muted">1–5 ${t('ส่งคน','Dispatch')} &nbsp; A ${t('ออโต้','Auto')} &nbsp; X ${t('ความเร็ว','Speed')} &nbsp; Esc ${t('พัก','Pause')}</p>`,'',()=>{this.pause=false;this.last=performance.now();sound.pause(false)})
  }
 }
 function measureY(el,r){const value='scaleY('+r+')';if(el.style.transform!==value)el.style.transform=value}
@@ -506,7 +506,7 @@ view('flight',args=>{
    f.signal(t('ออโต้ส่งคนให้ คุณกดสกิลเอง','Auto deploys. You time skills.'),3.4,3)
    const lineup=document.createElement('small')
    lineup.className='learn-goal'
-   lineup.textContent=t('12–15 · เปลี่ยนเป็นทีมตัวอย่าง','12–15 · Switched to a demo team')
+   lineup.textContent=t('12–15 ใช้ทีมตัวอย่างแล้ว','12–15 Demo team selected')
    $('signal').prepend(lineup)
  }
  teardown(()=>f.dispose())

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102848"><title>POSTWING · Twin Sky Express · CosQueue</title>
+<meta name="theme-color" content="#102848"><title>POSTWING Twin Sky Express CosQueue</title>
 <link rel="icon" href="/art/favicon.png"><link rel="stylesheet" href="/venue.css">
 <style>
 html{scroll-snap-type:y proximity;background:#102848}
@@ -10,12 +10,12 @@ main{margin:0;width:100%;padding:0}
 section{border:0;border-radius:0;margin:0;background:none;box-shadow:none;padding:6vw;min-height:100svh;scroll-snap-align:start;display:grid;align-items:center;grid-template-columns:42fr 58fr;gap:4vw;position:relative;isolation:isolate}
 section:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0f2545f7,#0a214987),var(--art,url(/art/sky.webp)) center/cover;z-index:-1}
 section+section{border-top:6px solid #fdc65c}
-section:nth-child(even){--art:url(/art/port.webp)}
+section#hook:before{background:linear-gradient(90deg,#061737ed,#09214b9c 36%,transparent 76%),url(/art/sky.webp) center/cover}#hook img{max-width:480px;width:80%;border:none;box-shadow:none;border-radius:0;margin-bottom:2vh}#hook h1{font-size:clamp(34px,4vw,72px)} @media(max-width:800px) and (orientation:portrait){section#hook{align-content:end;min-height:95svh}section#hook:before{background:linear-gradient(0deg,#061737 0%,#09214bc9 38%,transparent 72%),url(/art/cover.webp) center 18%/cover}#hook img{max-width:56%}}section:nth-child(even){--art:url(/art/port.webp)}
 #ai{--art:url(/art/forge.webp)}
 #next{--art:url(/art/dispatch.webp)}
 span{font:800 clamp(14px,1.3vw,26px)/1.35 Note,sans-serif;color:#90ecff;letter-spacing:.07em}
 h1,h2{color:#ffd25b;font-size:clamp(34px,4.3vw,84px);line-height:1.16;margin:18px 0}
-p{font-size:clamp(18px,1.75vw,34px);line-height:1.52}
+p{font-size:clamp(18px,1.65vw,34px);line-height:1.52}
 b{color:#a0f5e3}
 a{color:#fff;text-underline-offset:5px}
 img,video{width:100%;display:block;border-radius:18px;border:3px solid #fff6d8;box-shadow:0 8px 0 #061833}
@@ -28,15 +28,23 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 @media(max-width:800px) and (orientation:portrait){section{grid-template-columns:1fr;align-content:center;gap:25px;padding:34px 6vw}video{height:49svh}#next img{max-width:65vw}h1,h2{margin:12px 0}}
 @media print{@page{size:16in 9in;margin:0}*{print-color-adjust:exact}section{height:9in;min-height:0;break-after:page}section:last-child{break-after:auto}}
 </style></head><body><main>
-<section id="hook"><div><span>COSQUEUE · 01 / 06</span><h1>ไปรษณีย์สองฟ้า</h1><p>คุณมีจดหมายห้าฉบับ ผู้ช่วยหนึ่งครั้ง และสะพานที่กำลังจะแตก จะส่งเพื่อนออกไปตอนนี้ หรือเก็บพลังไว้กางโล่ให้ทั้งทีม?</p><nav><a class="primary" href="/?express=1">เล่นทันที</a><a href="#play">ดูรอบจริง ↓</a></nav></div>
-<img src="/submission/cover.jpg" alt="POSTWING · Twin Sky Express"></section>
-<section id="play"><div><span>02 / 06 · LIVE DEMO</span><h2>หนึ่งจังหวะ<br>เปลี่ยนทั้งขบวน</h2><p>กดผู้ช่วยก่อนศัตรูถึงสะพาน รักษาเพื่อนตอนพลังลด แล้วกางโล่ให้ทันคลื่นใหญ่ ส่งครบห้าฉบับแล้วท้าเพื่อนด้วย QR ของรอบนั้น</p><nav><a class="primary" target="_blank" rel="noopener" href="/?express=1">บินตามคำแนะนำ ↗</a><a href="#kub">ตรวจผล ↓</a></nav></div>
-<video playsinline controls preload="metadata" src="/express.mp4" aria-label="เกมจริงจากมือถือจำลอง ส่งครบห้าฉบับ"></video></section>
-<section id="kub"><div><span>03 / 06 · KUB MAINNET</span><h2>แข่งสนามเดียวกัน<br>เปิดดูได้ทุกคำสั่ง</h2><p>แฮชบล็อก KUB เลือกสนาม เซิร์ฟเวอร์เล่นซ้ำและเซ็นผล <b>ExpressBook</b> ตรวจลายเซ็น อ่านคะแนนจากรีเพลย์และรับใบเดิมเพียงครั้งเดียวต่อสัญญา</p><nav><a class="primary" href="/book.html" target="_blank" rel="noopener">ตรวจสถานะสัญญา ↗</a><a href="#ai">สร้างด้วย AI ↓</a></nav></div>
-<div class="stamp"><span>15 DEC 2026 · GUIDED FLIGHT</span><strong>2,902</strong><p>5 / 5 ฉบับ · 17.73 วินาที · 6 คำสั่ง</p><p>ใบรีเพลย์ลงนามนอกเชน ตรวจแฮชธุรกรรมได้หลังบันทึกคะแนนสำเร็จ</p><nav><a href="https://kubscan.com/block/37876272">KUB #37876272</a><a href="/?express=QXHAEQXDTMB8BCTA9J">ดูใบส่ง</a></nav></div></section>
-<section id="ai"><div><span>04 / 06 · BUILT WITH AI</span><h2>จากประโยคเดียว<br>สู่เพื่อนร่วมทีม</h2><p>DeepSeek จับคู่คำบรรยายกับบทบาทและรูปลักษณ์ในคลัง เสียงจาก ElevenLabs เตรียมไว้ให้เล่นทันที</p><p>เราใช้ Codex เขียนเกมและสัญญา ทดสอบบอตข้ามด่าน แล้วลองแก้คะแนนและส่งซ้ำเพื่อดูว่าสัญญาปฏิเสธจริง</p><nav><a href="/" class="primary">สร้างเพื่อน</a><a href="#bonus">สองเครือข่าย ↓</a></nav></div>
-<img src="/submission/2.jpg" alt="ออกแบบผู้ส่งสารจากคำบรรยายแมวส้มในโรงพิมพ์"></section>
-<section id="bonus"><div><span>05 / 06 · SOLANA × USDT</span><h2>คลื่นศัตรูเปลี่ยน<br>ผู้ช่วยก็เปลี่ยน</h2><p>เกมจับคู่บล็อก KUB กับ <a href="https://explorer.solana.com/block/481484566">Solana slot 481484566</a> เพื่อจัดคลื่นศัตรู ผู้เล่นลงชื่อเป็นพยานในใบส่งได้</p><p>กิจกรรม Bridged USDT บน KUB เลือกผู้ช่วยฟรีประจำสนาม ผู้ถือรับลายซองทองโดยไม่ต้องโอนเหรียญ</p><nav><a class="primary" href="/?express=CNHDUF369REUMEV6YM">ดูพยาน Solana</a><a href="#next">เที่ยวต่อไป ↓</a></nav></div>
-<img src="/submission/3.jpg" alt="หน้าสนามพร้อมบล็อกจากสองเครือข่ายและผู้ช่วย"></section>
-<section id="next"><div><span>06 / 06 · NEXT FLIGHT</span><h2>ใครส่งครบ<br>ก่อน 17.73 วิ?</h2><p>สแกนแล้วลองเล่นอิสระ บินต่อได้กับผู้ส่งสาร 72 ตัว ใน 12 เกาะ 180 ด่าน</p><p>เที่ยวถัดไป เราอยากให้คนดูบนมือถือรวมทีมผลัดกันส่งจดหมายฉบับเดียวจนถึงเกาะสุดท้าย</p><nav><a class="primary" href="/?express=1">รับคำท้า</a><a href="#hook">กลับต้นเรื่อง ↑</a><a href="https://github.com/palmzamak2547/postwing-express">Source</a></nav></div>
-<img src="/express.png" alt="QR เปิด postwing.vercel.app/?express=1"></section></main></body></html>
+<section id="hook"><div>
+<img src="/art/wordmark.svg" alt="POSTWING"><span>COSQUEUE &nbsp; 01 / 06</span><h1>ไปรษณีย์สองฟ้า</h1>
+<p>จดหมายห้าฉบับ ผู้ช่วยหนึ่งครั้ง<br>คุณจะเรียกเพื่อนมาช่วยตอนไหน?</p>
+<nav><a class="primary" href="/watch.html" target="_blank" rel="noopener">ดูเทรลเลอร์</a><a href="#play">เล่นหนึ่งรอบ ↓</a></nav></div></section>
+<section id="play"><div><span>02 / 06 &nbsp; LIVE DEMO</span><h2>รออีกนิด<br>หรือกางโล่เลย?</h2><p>รอแถบเขียวเพื่อสะท้อนหมึก แล้วส่งเพื่อนข้ามสะพาน จบรอบส่ง QR ท้าเพื่อนได้ทันที</p><nav><a class="primary" target="_blank" rel="noopener" href="/?express=1">เริ่มบิน ↗</a><a href="#kub">ตรวจผล ↓</a></nav></div>
+<video playsinline controls preload="metadata" src="/express.mp4" aria-label="รอบตัวอย่างแนวตั้ง ส่งครบห้าฉบับ"></video></section>
+<section id="kub"><div><span>03 / 06 &nbsp; KUB MAINNET</span><h2>สนามเดียวกัน<br>ทวนได้ทุกคำสั่ง</h2>
+<p>บล็อก KUB เลือกสนาม เซิร์ฟเวอร์เล่นซ้ำและเซ็นผล ExpressBook ตรวจลายเซ็นและบันทึกคะแนนได้ครั้งเดียวต่อใบ</p>
+<nav><a class="primary" href="/book.html" target="_blank" rel="noopener">ตรวจสมุดคะแนน ↗</a><a href="#ai">สร้างเพื่อน ↓</a></nav></div>
+<div class="stamp"><span>15 DEC 2026 &nbsp; GUIDED FLIGHT</span><strong>2,902</strong><p>ส่งครบ 5 ฉบับใน 17.73 วินาที</p><p>ใบเซ็นนอกเชน ใช้แฮชยืนยันหลังบันทึกสำเร็จ</p><nav><a href="https://kubscan.com/block/37876272">KUB #37876272</a><a href="/?express=QXHAEQXDTMB8BCTA9J">ดูใบส่ง</a></nav></div></section>
+<section id="ai"><div><span>04 / 06 &nbsp; BUILT WITH AI</span><h2>พิมพ์หนึ่งประโยค<br>ได้เพื่อนหนึ่งตัว</h2>
+<p>DeepSeek จับคู่คำกับรูปร่างและบทบาทในคลัง ตัวละครพูดด้วยเสียงที่เราทำไว้กับ ElevenLabs</p>
+<p>Codex ช่วยเขียนเกมและสัญญา แล้วทดสอบการแก้คะแนนกับการส่งใบซ้ำ</p><nav><a href="/" class="primary">ลองสร้าง</a><a href="#bonus">ดูเบื้องหลัง ↓</a></nav></div>
+<img src="/submission/2.jpg" alt="ออกแบบผู้ส่งสารจากคำบรรยายแมวส้ม"></section>
+<section id="bonus"><div><span>05 / 06 &nbsp; SOLANA × USDT</span><h2>ใครจะโผล่มา<br>ที่สะพาน?</h2>
+<p><a href="https://explorer.solana.com/block/481484566">บล็อก Solana</a> จับคู่กับ KUB เพื่อจัดคลื่นศัตรู</p>
+<p>รายการ Bridged USDT ของชุมชนเลือกผู้ช่วยให้ทุกคนใช้ฟรี ผู้ถือได้ลายซองทองโดยไม่ต้องโอน</p><nav><a class="primary" href="/?express=CNHDUF369REUMEV6YM">ดูพยาน Solana</a><a href="#next">เที่ยวถัดไป ↓</a></nav></div>
+<img src="/submission/3.jpg" alt="สนามสองฟ้าและผู้ช่วยจากกิจกรรม USDT"></section>
+<section id="next"><div><span>06 / 06 &nbsp; NEXT FLIGHT</span><h2>ใครจะชนะ<br>17.73 วินาที?</h2><p>สแกนแล้วลองเล่นอิสระ</p><p>เที่ยวหน้าเราอยากให้ทั้งห้องช่วยกันส่งจดหมายฉบับเดียวไปถึงเกาะสุดท้าย</p><nav><a class="primary" href="/?express=1">รับคำท้า</a><a href="#hook">กลับต้นเรื่อง ↑</a><a href="https://github.com/palmzamak2547/postwing-express">Source</a></nav></div>
+<img src="/express.png" alt="QR แข่งไปรษณีย์สองฟ้า"></section></main></body></html>

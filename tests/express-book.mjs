@@ -97,7 +97,15 @@ test('ExpressBook verifies a real signed public flight on isolated Anvil chain 9
   const send = async request=>{
     const gas = await rpc('eth_estimateGas',[request])
     const txHash = await rpc('eth_sendTransaction',[{...request,gas}])
-    const receipt = await rpc('eth_getTransactionReceipt',[txHash])
+    // The node may acknowledge the hash before the auto-mined block is visible.
+    // Poll the original hash only. Never resend a transaction.
+    let receipt
+    for(let attempt=0;attempt<80;attempt++){
+      receipt=await rpc('eth_getTransactionReceipt',[txHash])
+      if(receipt)break
+      await delay(50)
+    }
+    assert.ok(receipt,'Anvil did not mine the test transaction')
     assert.equal(receipt.status,'0x1')
     return {receipt,txHash,estimated:Number(gas),used:Number(receipt.gasUsed)}
   }

@@ -18,14 +18,14 @@ export function walletDialog(ticket,done){
  const entry=stamp?.confirmed?null:stamp||pendingMemory.get(record.id)||local(pendingKey(record.id),null)
  const pending=relayAddress(entry?.address)&&/^0x[0-9a-f]{64}$/i.test(entry?.txHash)?entry:null
  active={ticket,done,pending}
- dialog(t('เพิ่มตราในใบใหม่','Add a public seal'),html`<p>${t('เลือกตามสมัครใจ ใช้เบราว์เซอร์กระเป๋าที่รองรับ ที่อยู่และลายเซ็นจะแสดงบนใบที่แชร์ได้','Optional. Open in a wallet browser. The address and signature will be public on the ticket.')}</p>
- ${!marks.sol?button('ex-sign:sol',t('พยาน Solana · ฟรี','Solana witness · free'),'navy','sparkle'):html`<b>✓ Solana</b>`}
- ${!marks.usdt?button('ex-sign:usdt',t('ซองทองผู้ถือ USDT · ฟรี','USDT holder finish · free'),'gold','stamp'):html`<b>✓ USDT</b>`}
- <p class="small">${t('สองตรานี้ใช้การเซ็นข้อความเท่านั้น ตรา USDT ตรวจยอดมากกว่าศูนย์บน KUB ไม่มีการอนุมัติโทเคนหรือโอนเงิน','Message signatures only. USDT requires a positive Bridged USDT balance on KUB. No approvals or transfers.')}</p>
- <hr class="line"><strong>KUB Mainnet · 96</strong>
- ${stamp?.confirmed?html`<p>✓ ${t('บันทึกแฮชแล้ว','Hash recorded')}</p>`:pending?button('ex-confirm',t('ตรวจธุรกรรมที่ส่งแล้ว','Check submitted transaction'),'frost','replay'):button('ex-estimate',t('แฮชส่วนตัว · เสียแก๊ส · ใช้ส่งงานไม่ได้','Self-stamp only · gas fee'),'','kub')}
+ dialog(t('เพิ่มตราในใบส่ง','Add a public seal'),html`<p>${t('เปิดในเบราว์เซอร์กระเป๋า ที่อยู่และลายเซ็นจะปรากฏบนใบสาธารณะ','Use a wallet browser. Anyone with the ticket can see your address and signature.')}</p>
+ ${!marks.sol?button('ex-sign:sol',t('ลงชื่อพยาน Solana','Sign as Solana witness'),'navy','sparkle'):html`<b>✓ Solana</b>`}
+ ${!marks.usdt?button('ex-sign:usdt',t('ซองทองผู้ถือ USDT','USDT holder seal'),'gold','stamp'):html`<b>✓ USDT</b>`}
+ <p class="small">${t('เซ็นข้อความฟรี ไม่มีการอนุมัติหรือโอนเหรียญ ซองทองต้องมี Bridged USDT บน KUB','Free message signing. No approvals or transfers. The gold seal requires Bridged USDT on KUB.')}</p>
+ <hr class="line"><strong>KUB Mainnet (96)</strong>
+ ${stamp?.confirmed?html`<p>✓ ${t('บันทึกแฮชแล้ว','Hash recorded')}</p>`:pending?button('ex-confirm',t('ตรวจธุรกรรม','Check transaction'),'frost','replay'):button('ex-estimate',t('ดูค่าแก๊สประทับแฮช','Estimate self-stamp gas'),'','kub')}
  ${pending?html`<a class="ex-jump" target="_blank" rel="noopener" href="https://kubscan.com/tx/${pending.txHash}">KUBSCAN ↗ ${pending.txHash}</a>`:''}
- <p class="small">${t('บันทึกแฮชของใบปัจจุบันเท่านั้น เพิ่มพยานก่อนบันทึกเพราะตราใหม่จะเปลี่ยนแฮช','This records the current hash only. Add witnesses first because each seal changes the hash.')}</p>${marker()}`)
+ <p class="small">${t('ประทับแฮชถึงตัวเองเสียค่าแก๊ส ใช้ส่งงานไม่ได้ เพิ่มพยานก่อนเพราะตราใหม่เปลี่ยนแฮช','A self-stamp costs gas and cannot be submitted as a score. Add witnesses first. Each seal changes the hash.')}</p>${marker()}`)
 }
 async function evm(){
  const provider=window.ethereum
@@ -81,10 +81,10 @@ on('ex-estimate',async()=>{
   tx.type='0x0';tx.gasPrice=price
   x.intent={provider,tx}
   const cost=Number(BigInt(gas)*BigInt(price))/1e18
-  dialog(t('ทวนธุรกรรมก่อนส่ง','Review before sending'),html`<p>${t('บันทึกแฮชถาวรด้วยธุรกรรมถึงตัวเองบน KUB Mainnet (96) กระเป๋าจ่ายค่าแก๊สจริง ยกเลิกได้ก่อนกดยืนยันในกระเป๋า','Permanently record a hash in a self-transaction on KUB Mainnet (96). You pay gas. Cancel before confirming in your wallet.')}</p>
+  dialog(t('ทวนธุรกรรมก่อนส่ง','Review before sending'),html`<p>${t('ส่งถึงตัวเองบน KUB Mainnet (96) เพื่อบันทึกแฮชถาวร เสียค่าแก๊สจริง ยกเลิกได้ก่อนยืนยัน','Send to yourself on KUB Mainnet (96) to store the hash permanently. You pay gas. Cancel before confirming.')}</p>
   <div class="ex-fact"><b>${t('จากและถึง','From and to')}</b><span>${esc(address)}</span></div>
-  <div class="ex-fact"><b>PWS1 · Data</b><span>${tx.data}</span></div>
-  <b>0 KUB · ${t('ค่าแก๊สประมาณ','Estimated gas')} ${cost.toPrecision(4)} KUB</b>
+  <div class="ex-fact"><b>PWS1</b><span>${tx.data}</span></div>
+  <b>${t('ยอดโอน','Amount')} 0 KUB<br>${t('ค่าแก๊สประมาณ','Estimated gas')} ${cost.toPrecision(4)} KUB</b>
   <p class="small">${t('เช็กค่าจริงในกระเป๋า ไม่มีการมินต์หรือใช้ USDT','Check the final fee in your wallet. No mint or USDT transfer.')}</p>
   ${button('close',t('ยกเลิก','Cancel'),'frost','back')}${button('ex-send',t('เปิดกระเป๋าเพื่อยืนยัน','Review in wallet'),'','kub')}${marker()}`)
  }catch(e){if(live(x))clear(explain(e))}finally{x.busy=false}

@@ -14,7 +14,7 @@ const chip=(cmd,name,glyph,cls='',extra='')=>html`<button class="harbor-short ${
 const chooseNext=p=>p.unlocked[0]
 const chipTitle=(msg,id,num)=>html`<span class="supply-label">${icon(id)}${msg} <b>${fmt(num)}</b></span>`
 function demoButton(){
- return html`<button class="dock-note judge-sign" data-do="normal">${icon('ticket')}<span class="wide-exit">${t('กรรมการ · กลับบัญชีจริง','Demo · Return to game')}</span><span class="short-exit">${t('ออกจากเดโม','Exit demo')}</span></button>`
+ return html`<button class="dock-note judge-sign" data-do="normal">${icon('ticket')}<span class="wide-exit">${t('ออกจากเดโมกรรมการ','Exit judge demo')}</span><span class="short-exit">${t('ออกจากเดโม','Exit demo')}</span></button>`
 }
 view('home',()=>{
  S.matchReturn=null;S.swap=null;S.filter='all'
@@ -44,7 +44,7 @@ view('home',()=>{
  </div>
  <div class="departure-wrap">
  <button class="departure" data-do="${first?'launch:campaign:0:0:learn':'go:brief:campaign:'+i+':0'}">
- <span class="post-wing">${icon('send')}</span><span>${first?t('ออกบินครั้งแรก','First flight'):t('ออกเดินทาง','Take flight')}<small>${s.island+1}–${s.index+1} · ${tr(s.name)}</small></span>${icon('next')}</button>
+ <span class="post-wing">${icon('send')}</span><span>${first?t('ออกบินครั้งแรก','First flight'):t('ออกเดินทาง','Take flight')}<small>${s.island+1}–${s.index+1} ${tr(s.name)}</small></span>${icon('next')}</button>
  </div>${nav('home')}`)
  motion();sound.music('home');updateBadges()
 })
@@ -87,10 +87,10 @@ function aim(p){
  if(!p.demo&&p.totals.crafted<1&&p.totals.tries<=3)return ['go:forge','forge',t('สร้างเพื่อนจากประโยคแรก','Bring your first idea to life')]
  if(average<recommended)return ['go:team','team',t('ฝึกทีมให้ถึงระดับ ','Raise your team to level ')+recommended]
  if(p.totals.evolved<1&&lineup(p).some(u=>u.level>=15))return ['go:team','crown',t('เปลี่ยนร่างเพื่อนคนแรกที่ระดับ 20','Evolve a courier at level 20')]
- if(!p.stars[179])return ['go:map','map',t('ส่งต่อถึง ','Deliver to ')+tr(ISLANDS[Math.floor(last/15)].name)+' · '+(last%15+1)+'/15']
+ if(!p.stars[179])return ['go:map','map',t('ส่งต่อถึง ','Deliver to ')+tr(ISLANDS[Math.floor(last/15)].name)+' '+(last%15+1)+'/15']
  if(!p.stars[539]){
    const tier=!p.stars[359]?1:2,id=p.unlocked[tier]
-   return ['go:brief:campaign:'+id+':'+tier,'star',t('ลุยระดับ','Take on ')+(tier===1?t('ท้าทาย','Hard'):t('ตำนาน','Legend'))+' · '+(Math.floor(id/15)+1)+'–'+(id%15+1)]
+   return ['go:brief:campaign:'+id+':'+tier,'star',t('ลุยระดับ','Take on ')+(tier===1?t('ท้าทาย','Hard'):t('ตำนาน','Legend'))+' '+(Math.floor(id/15)+1)+'–'+(id%15+1)]
  }
  if(n<72)return ['open-book','team',t('สะสมผู้ส่งสาร ','Collect couriers ')+n+'/72']
  if(p.totalStars<1620){
@@ -105,8 +105,8 @@ view('missions',(tab='daily')=>{
  page(t('สมุดภารกิจ','Missions'),html`<div class="content stack">
  <div class="route-lead"><div class="grow"><small>${t('เป้าหมายถัดไป','Next goal')}</small><h2>${a[2]}</h2></div>${round(a[0],a[2],a[1],'gold')}</div>
  <div class="pill-toggle"><button data-do="go:missions:daily" class="${tab==='daily'?'on':''}">${t('วันนี้','Daily')}</button>
- <button data-do="go:missions:all" class="${tab!=='daily'?'on':''}">${t('ความสำเร็จ','Milestones')} · ${p.claim.length}/${achievementCount}</button></div>
- <div class="row"><p class="note grow">${tab==='daily'?t('รับรางวัลวันนี้ก่อนเที่ยงคืนไทย ภารกิจจะเริ่มใหม่ทุกวัน','Claim daily rewards before midnight Bangkok time. Tasks reset daily.'):t('รับรางวัลแล้วจะเห็นเป้าหมายถัดไป','Claim a milestone to see the next goal.')}</p>${button('claim:all',t('รับทั้งหมด','Claim all')+(can?' · '+can:''),'gold trim','gift',can?'':'disabled')}</div>
+ <button data-do="go:missions:all" class="${tab!=='daily'?'on':''}">${t('ความสำเร็จ','Milestones')} ${p.claim.length}/${achievementCount}</button></div>
+ <div class="row"><p class="note grow">${tab==='daily'?t('รับรางวัลก่อนเที่ยงคืนไทยทุกวัน','Claim daily rewards before midnight in Bangkok.'):t('รับรางวัลเพื่อดูเป้าถัดไป','Claim to see the next goal.')}</p>${button('claim:all',t('รับทั้งหมด','Claim all')+(can?' ('+can+')':''),'gold trim','gift',can?'':'disabled')}</div>
  <div class="mission-list">${tasks.sort((a,b)=>Number(!b.claimed&&b.value>=b.goal)-Number(!a.claimed&&a.value>=a.goal)).map(q=>html`<article class="sheet task">
  <div class="row"><h3>${tr(q.name)}</h3><b>${fmt(Math.min(q.value,q.goal))} / ${fmt(q.goal)}</b></div>
  <div class="progress-rail"><i style="width:${Math.min(100,q.value/q.goal*100)}%"></i></div>
@@ -116,11 +116,11 @@ view('missions',(tab='daily')=>{
 on('claim',async id=>{
  const {grants,n}=await transact({type:'claim',id})
  sound.fx('reward');refresh()
- dialog(t('รับรางวัลแล้ว ','Rewards collected · ')+n+t(' รายการ',''),html`<div class="reward-line">${coins(grants,true)}</div>${button('close',t('เยี่ยม!','Great!'),'gold','check')}`)
+ dialog(t('รับรางวัลแล้ว ','Rewards claimed ×')+n+t(' รายการ',''),html`<div class="reward-line">${coins(grants,true)}</div>${button('close',t('เยี่ยม!','Great!'),'gold','check')}`)
 })
 const designNotice=()=>S.prefs.localInk?
- t('ใช้ชุดในเครื่อง ไม่ส่งข้อความออกไป · จังหวัดที่เลือกเป็นสาธารณะ','Local kit. Text stays here. Provinces are public.'):
- t('อาจส่งข้อความให้ DeepSeek อย่าใส่ข้อมูลส่วนตัว คนอื่นเห็นจังหวัดได้','DeepSeek may receive your text. Avoid personal data. Provinces are public.')
+ t('ข้อความอยู่ในเครื่อง คนอื่นเห็นจังหวัดได้','Text stays here. Province is public.'):
+ t('DeepSeek อาจได้รับข้อความ งดข้อมูลส่วนตัว จังหวัดแสดงสาธารณะ','DeepSeek may see text. Omit personal data. Province is public.')
 const modelChoice=()=>html`<button class="option" data-do="ink-switch" role="switch" aria-checked="${!!S.prefs.localInk}"${S.making?' disabled':''}>${t('สร้างจากคลังในเครื่องเท่านั้น','Use only the local kit')}<span class="toggle ${S.prefs.localInk?'on':''}"></span></button>`
 const ownJob=()=>Object.hasOwn(ROLES,$('dream')?.dataset.job)?$('dream').dataset.job:''
 const jobTitle=code=>code?tr(ROLES[code].name):t('เลือกสาย','Pick role')
@@ -143,7 +143,7 @@ on('job-pick',choice=>{
  const code=choice==='auto'?'':choice
  input.dataset.job=code
  btn.innerHTML=jobChip(code)
- btn.setAttribute('aria-label',code?t('เลือกสาย · ','Pick role · ')+jobTitle(code):jobTitle(code))
+ btn.setAttribute('aria-label',code?t('เลือกสาย ','Choose ')+jobTitle(code):jobTitle(code))
  btn.classList.toggle('chosen',!!code)
  close();sound.fx('letter')
  input.dispatchEvent(new Event('change'))
@@ -156,7 +156,7 @@ view('forge',()=>{
  ${header(t('โรงพิมพ์เวทมนตร์','Magic letterpress'),'go:home',round('forge-help',t('วิธีสร้าง','How it works'),'info'))}
  <div class="work-card-wrap scroll"><div class="panel work-card stack">
  <div class="row press-choices">${printName()}<button type="button" class="cast-book" data-do="ink-job" id="ink-job" aria-haspopup="dialog">${jobChip('')}</button>${printChoice()}</div>
- <label for="dream">${t('บอกไอเดีย เราจะจับคู่ลุคกับท่าจากคลัง','Your idea, matched to looks and moves in our kit.')}</label>
+ <label for="dream">${t('บอกหน้าตาและพลังที่อยากได้','Describe a look and a power.')}</label>
  <textarea rows="2" id="dream" autocomplete="off" aria-describedby="ink-privacy" maxlength="160" placeholder="${esc(hints[1])}">${esc(prefill)}</textarea>
  <div class="sample-chips">${[t('แมวสายฟ้า','Bolt cat'),t('ช้างหมอ','Elephant medic'),t('มังกรโล่','Guardian dragon'),t('นกฮูกดีดซึง','Owl bard'),t('ช้างสุรินทร์','Surin silk')].map((v,i)=>html`<button data-do="example:${i}" aria-label="${v}"><span class="sample-long">${v}</span><span class="sample-short" aria-hidden="true">${t(['แมว','ช้าง','มังกรโล่','นกฮูก','สุรินทร์'][i],['Cat','Medic','Dragon','Owl','Surin'][i])}</span></button>`).join('')}</div>
  <button type="button" id="ink-privacy" class="muted work-note" data-do="forge-help" aria-haspopup="dialog">${icon('info')} <span>${designNotice()}</span></button>
@@ -282,9 +282,9 @@ function inkSummary(data){
  if(!d||!['model','cache'].includes(engine))return ''
  const values=inkValues()
  const i=[1,3,0,2].find(n=>values[n][1](u)!==values[n][1](d))
- const note=i===undefined?t('ตรงกับร่างทั้ง 4 ข้อ','All 4 match draft'):t('ร่าง','Draft')+' · '+values[i][1](d)
+ const note=i===undefined?t('ตรงกับร่างทั้ง 4 ข้อ','All 4 match draft'):t('ร่าง','Draft')+' '+values[i][1](d)
  const from=i===undefined?note:note+' → '+values[i][1](u)
- return html`<button type="button" class="ink-shift" data-do="ink-decisions" aria-label="${esc(t(...engineNames[engine])+' · '+from+' · '+t('ดูผลเทียบ','Compare details'))}" aria-haspopup="dialog">
+ return html`<button type="button" class="ink-shift" data-do="ink-decisions" aria-label="${esc(t(...engineNames[engine])+' '+from+' '+t('ดูผลเทียบ','Compare details'))}" aria-haspopup="dialog">
    <span class="ink-change">${i===undefined?note:html`<span>${note}</span>${icon('next')}<b>${values[i][1](u)}</b>`}</span><span class="badge ink-reason">${icon('info')}${t(...engineNames[engine])}</span>
  </button>`
 }
@@ -299,14 +299,14 @@ export function inkDecisions(data){
  const changed=values.some(([,label])=>label(d)!==label(u))
  dialog(t('จากประโยคสู่สนาม','From words to the lane'),html`
   <div class="row"><b class="flex">${icon('forge')} ${t(...engineNames[engine])}</b>${unitLabel(u)}</div>
-  <p class="small">${recognized}${data.job?html` <b>${t('คุณเลือกสาย','You picked the role · ')}${jobTitle(data.job)}</b>`:''}</p>
+  <p class="small">${recognized}${data.job?html` <b>${t('สาย','Role ')}${jobTitle(data.job)}</b>`:''}</p>
   <table class="ink-options"><thead><tr><th>${t('ตัวเลือก','Detail')}</th>${learned?html`<th>${t('ร่างในเครื่อง','Local draft')}</th>`:''}<th>${t('ลงสนาม','Final')}</th></tr></thead>
     <tbody>${values.map(([key,value])=>html`<tr><th>${key}</th>${learned?html`<td>${value(d)}</td>`:''}<td class="${learned&&value(d)!==value(u)?'ink-diff':''}">${value(u)}</td></tr>`).join('')}</tbody></table>
   ${learned&&!changed?html`<p class="small muted">${t('ทั้งสองแบบเลือก 4 ข้อนี้ตรงกัน','Both designs agree on these four choices.')}</p>`:''}
   <div class="sheet stack">
-   <b>${tr(TALENTS[u.skill].name)} · ${t('1 ใน 4 ท่าของสายนี้','1 of 4 talents for this role')}</b>
+   <b>${tr(TALENTS[u.skill].name)} (${t('1 ใน 4 ท่า','1 of 4 talents')})</b>
    <p>${tr(trainingDetail(u).desc)}</p>
-   <p class="flex">${icon('bolt')} ${t('ใช้พลัง ','Energy ')}${u.cost} · ${icon('time')} ${t('รอ ','Wait ')}${u.cd}${t(' วิ','s')}</p>
+   <p class="flex">${icon('bolt')} ${t('ใช้พลัง ','Energy ')}${u.cost} ${icon('time')} ${t('รอ ','Wait ')}${u.cd}${t(' วิ','s')}</p>
    <p class="small muted">${t('เกมกำหนดค่าพลังและเวลารอ ตัวเลขที่พิมพ์เพิ่มพลังไม่ได้','The game sets stats and cooldowns. Numbers in a prompt grant no extra power.')}</p>
   </div>
   ${button('close',engine==='record'?t('กลับไปดูโจทย์วันนี้','Back to the daily challenge'):t('กลับไปหาผู้ส่งสาร','Back to courier'),'gold','check')}`)
@@ -324,12 +324,12 @@ view('reveal',data=>{
  present('reveal reveal-'+type,html`<div class="rays"></div><div class="twinklers">${Array.from({length:16},(_,i)=>html`<b style="--x:${(i*17)%98}%;--y:${(i*43)%93}%;animation-delay:-${i*.14}s">${icon('sparkle')}</b>`).join('')}</div>
  <div class="reveal-host scroll"><div class="reveal-grid">
  <div class="reveal-hero"><h1>${name}</h1><div class="new-actor">${unitCanvas(u,'showcase')}<div class="floor-shine"></div></div>
- <button class="hero-say" data-do="bark:${u.id}" aria-label="${t('ฟังเสียง','Listen')} · ${esc(sound.line(cue))}">${icon('sound')}${esc(sound.line(cue))}</button></div>
+ <button class="hero-say" data-do="bark:${u.id}" aria-label="${t('ฟังเสียง','Listen')} ${esc(sound.line(cue))}">${icon('sound')}${esc(sound.line(cue))}</button></div>
  <div class="reveal-text panel stack"><div class="row"><h2>${esc(tr(u.name))}</h2>${unitLabel(u)}</div>
- ${forge&&inkSummary(data)||html`<div class="row"><span class="rarity rank-${u.rarity}">${stars(u.rarity,u.rarity)}${tr(rankTitle[u.rarity])}</span>${forge?html`<button type="button" class="badge ink-reason" data-do="ink-decisions" aria-label="${t(...engineNames[engine])} · ${t('ดูวิธีเลือกท่า','See how the talent was chosen')}">${icon('info')}${t(...engineNames[engine])}</button>`:ev?badge('crown',t('ร่างพิเศษ','Evolved')):''}</div>`}
+ ${forge&&inkSummary(data)||html`<div class="row"><span class="rarity rank-${u.rarity}">${stars(u.rarity,u.rarity)}${tr(rankTitle[u.rarity])}</span>${forge?html`<button type="button" class="badge ink-reason" data-do="ink-decisions" aria-label="${t(...engineNames[engine])} ${t('ดูวิธีเลือกท่า','See how the talent was chosen')}">${icon('info')}${t(...engineNames[engine])}</button>`:ev?badge('crown',t('ร่างพิเศษ','Evolved')):''}</div>`}
  ${forge?matchedText(data.match):''}
- <p><b>${tr(TALENTS[u.skill].name)}</b> · ${tr(trainingDetail(u).desc)}</p>
- ${forge?html`<p class="muted small">${tr(u.bio)} ${S.judge?t('รับตำแหน่งหัวหน้าทีมแล้ว','Now leading your squad.'):html`<span class="ink-lead">${t('เป็นหัวหน้าทีมแล้ว','Now leading')} <button type="button" data-do="keep-team">${icon('replay')}${t('คืนทีมเดิม','Restore team')}</button></span>`}</p>`:''}
+ <p><b>${tr(TALENTS[u.skill].name)}</b> ${tr(trainingDetail(u).desc)}</p>
+ ${forge?html`<p class="muted small">${tr(u.bio)} ${S.judge?t('เป็นหัวหน้าแล้ว','Now leading.'):html`<span class="ink-lead">${t('เป็นหัวหน้าทีมแล้ว','Now leading')} <button type="button" data-do="keep-team">${icon('replay')}${t('คืนทีมเดิม','Restore team')}</button></span>`}</p>`:''}
  ${list}${Object.keys(perks).length?html`<div class="reward-line">${coins(perks)}</div>`:''}
  ${next}<div class="row">${forge||ev?button('go:notary:'+u.id,S.judge?t('ตัวอย่างตรา','Sample stamp'):t('ตรา KUB','KUB proof'),'grow frost','kub'):button('go:summon',t('เปิดอีก','Open more'),'grow','summon')}
  ${button('go:home',t('กลับฐาน','Home'),'grow','','data-back')}</div>

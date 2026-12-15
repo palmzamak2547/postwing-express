@@ -87,7 +87,7 @@ async function status(){
  requireIt(addressInput()===addr,'ที่อยู่เปลี่ยนไป กรุณาตรวจอีกครั้ง')
  requireIt(s.valid,s.status==='offline'?'ติดต่อ KUB ไม่ได้ ยังไม่ควรส่งรายการ':'ไม่พบโค้ด ExpressBook รุ่นที่ถูกต้องที่ที่อยู่นี้')
  el('contract-state').replaceChildren(link(s.url,s.address))
- el('contract-state').append(s.recorded?' · บันทึกใบนี้แล้ว '+s.score+' คะแนน'+(s.holder?' · ตราซองทอง USDT':''):' · โค้ดสัญญาตรงกัน')
+ el('contract-state').append(s.recorded?' บันทึกใบนี้แล้ว '+s.score+' คะแนน'+(s.holder?' ตราซองทอง USDT':''):' โค้ดสัญญาตรงกัน')
  state.address=s.address;save()
  el('prepare-register').disabled=!!s.recorded||!!state.register||!!state.deploy
  el('prepare-deploy').disabled=true
@@ -98,6 +98,17 @@ async function verify(kind,txHash,addr,quiet=false){
  if(kind==='register')requireIt(address(addr),'ใส่ที่อยู่สัญญาก่อนตรวจคะแนน')
  const {receipt:r}=await api(kind,{txHash,address:addr})
  if(!r.confirmed){
+  if(r.status==='invalid'&&state[kind]?.txHash===txHash&&!el('dismiss-'+kind)){
+   const reset=document.createElement('button')
+   reset.id='dismiss-'+kind;reset.className='minor'
+   reset.textContent='ตรวจประวัติแล้ว เลิกรอรายการนี้'
+   el(kind+'-pending').append(reset)
+   action(reset.id,()=>{
+    delete state[kind];save();showPending(kind)
+    el('address').readOnly=false;invalidate()
+    notice('หยุดติดตามบนเครื่องแล้ว ธุรกรรมบนเชนยังคงเดิม ตรวจ KUB Scan ก่อนส่งใหม่')
+   })
+  }
   if(!quiet)notice(r.status==='pending'?'ยังรอการยืนยัน ตรวจซ้ำได้โดยไม่ต้องส่งใหม่':r.status==='offline'?'โหนดไม่ตอบ ลองตรวจอีกครั้งภายหลัง':'ธุรกรรมไม่ตรงกับใบนี้หรือสัญญารุ่นนี้ ตรวจที่ KUB Scan ก่อนทำต่อ',r.status!=='pending')
   return false
  }
@@ -115,10 +126,11 @@ async function verify(kind,txHash,addr,quiet=false){
   el('prepare-register').disabled=true
   const box=el('evidence');box.replaceChildren()
   field(box,'Contract address',r.address,true)
-  field(box,'ธุรกรรมจากเกม · tx hash',r.txHash,true)
-  field(box,'คะแนน · บล็อก',r.score+' · #'+r.blockNumber+(r.holder?' · ซองทอง USDT':''))
+  field(box,'ธุรกรรมจากเกม tx hash',r.txHash,true)
+  field(box,'คะแนน บล็อก',r.score+' #'+r.blockNumber+(r.holder?' ซองทอง USDT':''))
   const url=new URL('/book.html',location.origin)
   url.searchParams.set('id',id);url.searchParams.set('address',r.address);url.searchParams.set('tx',r.txHash)
+  setTeamLinks(url.searchParams)
   field(box,'ลิงก์ตรวจผล',url.href,true)
   box.append(document.createElement('hr'),link(r.url,'เปิดธุรกรรม KUB Scan'))
   el('verified').hidden=false
@@ -155,9 +167,9 @@ async function prepare(kind){
  tx.gas=toHex(limit)
  const box=el('review');box.replaceChildren()
  el('headline').textContent=deploy?'ทวนการสร้าง ExpressBook':'ทวนการบันทึก '+data.flight.score+' คะแนน'
- field(box,'KUB Mainnet 96 · จาก',from)
- field(box,deploy?'สร้างสัญญา · รหัสไบต์โค้ด':'ถึงสัญญา',deploy?data.deploy.initHash:addr)
- field(box,'มูลค่าโอน','0 KUB · 0 USDT')
+ field(box,'KUB Mainnet 96  จาก',from)
+ field(box,deploy?'สร้างสัญญา รหัสไบต์โค้ด':'ถึงสัญญา',deploy?data.deploy.initHash:addr)
+ field(box,'มูลค่าโอน','0 KUB 0 USDT')
  field(box,'ค่าแก๊สโดยประมาณ',kub(gas*price))
  field(box,'วงเงินค่าแก๊สที่ขอ (เผื่อ 20%)',kub(limit*price))
  field(box,'ยอดในกระเป๋า',kub(BigInt(balance)))
@@ -183,10 +195,14 @@ async function send(){
  notice(stored?'กระเป๋าส่งรายการแล้ว รอการยืนยัน':'เครื่องนี้จำข้อมูลไม่ได้ เก็บแฮชรายการและอย่าเพิ่งปิดหน้า')
  await verify(kind,txHash,addr)
 }
+function setTeamLinks(params){
+ for(const a of document.querySelectorAll('a[href^="/team.html"]'))a.href='/team.html?'+params.toString()+'#mainnet'
+}
 async function init(){
  requireIt(/^[A-Z2-9]{18}$/.test(id),'รหัสใบส่งไม่ถูกต้อง')
+ setTeamLinks(new URLSearchParams({id}))
  data=await api('prepare')
- el('score').textContent=data.flight.score+' คะแนน · '+data.flight.day+' · #'+data.flight.block
+ el('score').textContent=data.flight.score.toLocaleString('en-US')+' คะแนน จากบล็อก #'+data.flight.block
  el('digest').textContent=data.flight.digest
  el('ticket').href='/?express='+id
  const addr=query.get('address')||state.address||data.saved?.address
@@ -210,6 +226,6 @@ async function init(){
  }
 }
 init().catch(e=>{
- if(el('flight').hidden){el('score').textContent='ตรวจใบส่งไม่ได้ · เปิดใบวันงาน';el('score').append(' ',link('/book.html','ลองอีกครั้ง'))}
+ if(el('flight').hidden){el('score').textContent='ตรวจใบส่งไม่ได้ เปิดใบวันงาน';el('score').append(' ',link('/book.html','ลองอีกครั้ง'))}
  else reportError(e)
 })

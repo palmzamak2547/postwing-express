@@ -98,7 +98,7 @@ export const syncText=()=>S.judge?t('โหมดกรรมการ','Judge d
 export function updateBadges(){
  if(S.p)for(const el of document.querySelectorAll('[data-funds]'))el.textContent=fmt(S.p[el.dataset.funds])
  if($('link-state'))$('link-state').innerHTML=icon(S.offline?'offline':S.judge?'ticket':'wifi')+syncText()
- if($('save-label'))$('save-label').textContent=S.id||'••••••'
+ if($('save-label'))$('save-label').textContent=S.id||'—'
  if($('queue-note'))$('queue-note').hidden=!S.busyNetwork;if($('net-tag'))execute('updateTitle')
  const n=S.p?pendingCount(S.p):0
  if($('mail-ping')){

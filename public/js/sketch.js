@@ -34,7 +34,7 @@ function nameLabel(input){
  el.querySelector('span').textContent=slot?tr(nameBook[slot-1]):asked?t('ใช้ชื่ออื่น','Rename'):t('ชื่อเล่น','Name')
  el.classList.toggle('chosen',!!slot)
  el.classList.toggle('unavailable',!slot&&asked)
- el.setAttribute('aria-label',t('เลือกชื่อเล่น','Pick a name')+(slot?' · '+tr(nameBook[slot-1]):''))
+ el.setAttribute('aria-label',t('เลือกชื่อเล่น','Pick a name')+(slot?' '+tr(nameBook[slot-1]):''))
 }
 on('call-book',()=>{
  const input=$('dream')
@@ -84,7 +84,7 @@ export function sketchPad(){
      remember({...ink,id:'local-ink'})
      const name=tr(kindLabels[ink.kind])
      frame.querySelector('canvas')?.setAttribute('aria-label',name)
-     label.textContent=t('แบบร่าง · ','Sketch · ')+name
+     label.textContent=t('แบบร่าง ','Sketch ')+name
      afterPaint(frame)
    }else{
      frame.querySelector('canvas')?.removeAttribute('aria-label')
@@ -126,7 +126,7 @@ export function describeMatch(raw,kit){
 }
 export function matchedText(match){
  if(!match||match.exact||!kindLabels[match.kind])return ''
- return html`<div class="match-note">${icon('stamp')} ${t('ใช้แบบที่ใกล้เคียง · ','Closest match · ')}${esc(tr(kindLabels[match.kind]))}</div>`
+ return html`<div class="match-note">${icon('stamp')} ${t('แบบใกล้เคียง ','Closest match ')}${esc(tr(kindLabels[match.kind]))}</div>`
 }
 on('cast-book',()=>{
  const input=$('dream')
@@ -135,7 +135,7 @@ on('cast-book',()=>{
  try{current=identifyKind(input.value)}catch{}
  const first=['dog','cat','whale','dragon','pangolin','rabbit','hornbill','elephant','owl','monkey','buffalo','redpanda','betta','crocodile']
  const kinds=[...new Set([...first.filter(k=>kindLabels[k]),...partNames.kind])]
- dialog(t('เลือกสัตว์','Choose an animal'),html`<p class="small">${t('แตะรูปเพื่อใส่สัตว์ในประโยค แล้วเติมสี บ้านเกิด หรือพลังได้เลย','Tap to add an animal to your sentence. Add a color, hometown or power.')}</p>
+ dialog(t('เลือกสัตว์','Choose an animal'),html`<p class="small">${t('แตะรูปแล้วเติมสี บ้านเกิด หรือพลัง','Choose an animal, then add a color, hometown or power.')}</p>
  <div class="print-cast">${kinds.map(k=>html`<button data-do="cast-pick:${k}" aria-pressed="${current===k}" aria-label="${esc(tr(kindLabels[k]))}">${faceOf(sample(k))}<span>${esc(tr(kindLabels[k]))}</span></button>`).join('')}</div>`,'animal-book')
 })
 on('cast-pick',(kind)=>{

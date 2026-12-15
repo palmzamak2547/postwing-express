@@ -7,7 +7,7 @@ import {transact} from './net.js'
 import {trainingDetail} from './training-detail.js'
 import {HIRE,cost,canPay,trainingQuotes,GEAR,MAX_LEVEL,MAX_GEAR,MAX_RANK,EVOLVE_LEVEL} from './economy.js'
 const rarity=u=>html`<div class="rarity rank-${u.rarity}">${stars(u.rarity,u.rarity)}<span>${tr(rankTitle[u.rarity])}</span></div>`
-const slot=(u,i,selected=false)=>html`<button class="unit-slot rank-${u.rarity} ${selected?'selected':''}" data-do="select-slot:${i}" aria-label="${i+1} · ${tr(u.name)}" aria-pressed="${selected}">
+const slot=(u,i,selected=false)=>html`<button class="unit-slot rank-${u.rarity} ${selected?'selected':''}" data-do="select-slot:${i}" aria-label="${i+1} ${tr(u.name)}" aria-pressed="${selected}">
  ${faceOf(u)}<span class="role-badge">${icon(u.role)}</span>
  ${i===0?icon('crown','captain'):''}<span class="slot-info"><small>Lv.${u.level}</small>${icon('bolt')}${u.cost}</span>
  </button>`
@@ -31,7 +31,7 @@ function grid(tab){
  if(!rows.length)return html`<div class="sheet stack mid"><p>${filter==='new'?t('ยังไม่มีเพื่อนที่สร้างเอง','You haven’t forged a courier yet.'):t('ยังไม่มีเพื่อนสายนี้ในทีม','You don’t have this role yet.')}</p>${button(filter==='new'?'go:forge':'go:team:book',filter==='new'?t('สร้างเพื่อน','Forge a courier'):t('เปิดสมุดสะสม','Explore the book'),'gold',filter==='new'?'forge':'team')}</div>`
  return html`<div class="crew-grid">${rows.map(u=>{
   const own=p.units[u.id],n=p.team.indexOf(u.id)
-  return html`<button class="card-unit rank-${u.rarity} ${own?'owned':'missing'} ${!book&&n===S.swap?'focus':''}" data-do="${!book&&Number.isInteger(S.swap)?'put':'go:person'}:${u.id}" title="${tr(u.name)} · ${tr(ROLES[u.role].name)}">
+  return html`<button class="card-unit rank-${u.rarity} ${own?'owned':'missing'} ${!book&&n===S.swap?'focus':''}" data-do="${!book&&Number.isInteger(S.swap)?'put':'go:person'}:${u.id}" title="${tr(u.name)} ${tr(ROLES[u.role].name)}">
   <div>${faceOf(u)}<span class="role-badge">${icon(u.role)}</span>${n>=0?html`<i>${n+1}</i>`:''}</div>
   <b>${esc(tr(u.name))}</b>
   ${book?stars(u.rarity,u.rarity):''}
@@ -48,7 +48,7 @@ function teamDeck(){
  <b class="number-em">${icon('bolt')} ${fmt(teamPower(team))}</b>${button('sets',t('ชุดทีม','Presets'),'trim','bag')}</div>
  <div class="crew-tiles">${team.map((u,i)=>slot(u,i,S.swap===i)).join('')}</div>
  <button data-do="synergies" class="bonuses left">${texts.map((v,i)=>html`<div>${icon(i?'sparkle':'crown')}${tr(v)}</div>`).join('')}</button>
- <div class="row">${selected?html`<b class="small">${t('เลือกตัวแทน','Replace')} ${tr(team[S.swap].name)}</b>${button('select-slot:'+S.swap,t('ยกเลิก','Cancel'),'trim','','')}`:html`<span class="small muted">${t('แตะช่องเพื่อสลับ · ช่องแรกคือหัวหน้า','Tap to swap. First slot leads.')}</span>${button('synergies',t('คู่หู','Bonds'),'trim','sparkle')}`}</div>
+ <div class="row">${selected?html`<b class="small">${t('เลือกตัวแทน','Replace')} ${tr(team[S.swap].name)}</b>${button('select-slot:'+S.swap,t('ยกเลิก','Cancel'),'trim','','')}`:html`<span class="small muted">${t('แตะเพื่อสลับ ช่องแรกนำทีม','Tap to swap. First leads.')}</span>${button('synergies',t('คู่หู','Bonds'),'trim','sparkle')}`}</div>
  </section>`
 }
 on('open-book',()=>{S.filter='all';S.swap=null;go('team','book')})
@@ -58,9 +58,9 @@ view('team',(tab='lineup')=>{
  if(tab==='book')S.swap=null
  const n=Object.keys(p.units).filter(x=>Number.isInteger(+x)).length
  page(t('หน่วยส่งสาร','Couriers'),html`<div class="content stack crew-content">
- <div class="pill-toggle"><button data-do="go:team:lineup" class="${tab!=='book'?'on':''}">${t('จัดทีม','Formation')}</button><button data-do="go:team:book" class="${tab==='book'?'on':''}">${t('สมุดสะสม','Collection')} · ${n}/72</button></div>
+ <div class="pill-toggle"><button data-do="go:team:lineup" class="${tab!=='book'?'on':''}">${t('จัดทีม','Formation')}</button><button data-do="go:team:book" class="${tab==='book'?'on':''}">${t('สมุดสะสม','Collection')} ${n}/72</button></div>
  <div class="team-layout ${tab==='book'?'is-book':''}">
- ${tab==='book'?html`<div class="row"><p class="note grow">${Object.keys(p.forged).length?html`<b>${t('สร้างเอง ','Forged ')}${Object.keys(p.forged).length} · </b>`:''}${t('แตะดูพลังหรือใช้แสตมป์ปลดล็อก','Tap to inspect or recruit with stamps.')}</p>${button('go:forge',t('สร้างเอง','Forge'),'gold trim','forge')}</div>`:teamDeck()}
+ ${tab==='book'?html`<div class="row"><p class="note grow">${Object.keys(p.forged).length?html`<b>${t('สร้างเอง ','Forged ')}${Object.keys(p.forged).length} </b>`:''}${t('แตะดูพลังหรือปลดล็อก','Tap to inspect or recruit.')}</p>${button('go:forge',t('สร้างเอง','Forge'),'gold trim','forge')}</div>`:teamDeck()}
  <div class="stack unit-list">${filters()}<div id="crew-grid">${grid(tab)}</div>
  ${tab==='lineup'?button('open-book',t('เลือกเพิ่มจากสมุดสะสม','Recruit from the collection'),'frost','team'):''}</div>
  </div></div>`,{cls:'team-page',back:teamBack(),theme:2,active:'team'})
@@ -115,8 +115,8 @@ const attributes=u=>[[t('ชีวิต','Health'),u.hp,'heart'],[t('พลั�
 function upgradeLine(u,k,n,cap,label,mark){
  const offers=trainingQuotes(S.p,u,k)
  const talent=k==='rank'?trainingDetail(u):null
- return html`<section class="train-row"><div class="row"><b class="flex">${icon(mark)}${label} · ${n}/${cap}</b>${offers.length?'':badge('check','MAX','light')}</div>
- ${talent?html`<p class="talent-line"><b>${tr(talent.label)} · ${tr(talent.value)}</b><small>${talent.fixed?t('ผลของท่าคงเดิม','Talent effect stays fixed'):t('พลังโจมตี ','Attack ')+talent.factor}</small></p>`:''}
+ return html`<section class="train-row"><div class="row"><b class="flex">${icon(mark)}${label} ${n}/${cap}</b>${offers.length?'':badge('check','MAX','light')}</div>
+ ${talent?html`<p class="talent-line"><b>${tr(talent.label)} ${tr(talent.value)}</b><small>${talent.fixed?t('ผลท่าคงเดิม','Effect unchanged'):t('พลังโจมตี ','Attack ')+talent.factor}</small></p>`:''}
  ${offers.length?html`<div class="train-offers">${offers.map(({amount,done,price})=>{
     const heading=done?t('ฝึก +','Train +')+done:t('หาเพิ่มเพื่อฝึก +1','Get supplies for +1')
     return button('train:'+k+':'+amount,html`<span>${heading}</span>${talent?html`<small class="train-preview">${tr(talent.value)} → ${tr(trainingDetail(u,n+(done||1)).value)}</small>`:''}<span class="train-price">${coins(price)}</span>`, 'trim train-offer '+(amount===1&&done?'gold':'frost'))
@@ -139,13 +139,13 @@ function details(u){
  <div class="sheet stack train-card">
  <div class="row"><h2>${tr(u.name)}</h2>${lv(u)}</div>
  <div class="stat-grid">${attributes(u).map(([name,value,mark])=>html`<div>${icon(mark)}<small>${name}</small><b>${value}</b></div>`).join('')}</div>
- <div class="ability-note"><b>${talentLabel(u)} · ${t('ท่าประจำตัว','Talent')}</b><p>${tr(trainingDetail(u).desc)}</p>
+ <div class="ability-note"><b>${talentLabel(u)}</b><p>${tr(trainingDetail(u).desc)}</p>
  <p class="small muted">${tr(LEADERS[u.role])}</p><p class="small muted">${tr(ROLES[u.role].desc)}</p></div>
  ${have?html`
  ${upgradeLine(u,'level',u.level,MAX_LEVEL,t('ระดับ','Level'),'star')}
  ${upgradeLine(u,'rank',u.rank,MAX_RANK,t('ท่า','Talent'),'plume')}
  <div class="gear-group">${GEAR.map(k=>html`<button data-do="wear:${k}" aria-pressed="${k===u.gearType}" title="${tr(gearHint[k])}">${icon(k)}${tr(gearTitles[k])}</button>`).join('')}</div>
- <p class="small muted">${u.gear?tr(gearHint[u.gearType]):t('โบนัสเริ่มที่อุปกรณ์ระดับ 1','Bonuses start at gear level 1')} · ${t('สลับฟรี ระดับคงเดิม','Swap freely. Gear level stays the same.')}</p>
+ <p class="small muted">${u.gear?tr(gearHint[u.gearType]):t('โบนัสเริ่มที่ระดับ 1','Bonuses start at Lv. 1')} ${t('สลับฟรี ระดับเดิม','Free swaps keep the level.')}</p>
  ${upgradeLine(u,'gear',u.gear,MAX_GEAR,t('อุปกรณ์','Gear'),'bag')}
  <div class="evo-block"><div class="row"><b>${u.evolved?t('ร่างพิเศษ','Evolved'):t('เปลี่ยนร่าง','Evolution')}</b>${u.evolved?badge('crown',t('สำเร็จ','Done'),'light'):bill?coins(bill):badge('lock','Lv.'+EVOLVE_LEVEL)}</div>
  <p class="small">${t('ได้ปีกสีทองและท่าทางใหม่ พลังชีวิตและพลังโจมตีเพิ่ม 23% ของค่าเริ่มต้น','Golden wings and new animations. Adds 23% of base HP and attack.')}</p>
@@ -184,7 +184,7 @@ on('train',async (kind,count)=>{
  if(!canPay(S.p,bill))return dialog(t('เก็บของเพิ่มอีกนิด','A few more supplies'),html`<p>${t('ต้องใช้อีก','Still needed')}</p>
  <div class="reward-line">${coins(Object.fromEntries(Object.entries(bill||{}).map(([k,n])=>[k,Math.max(0,n-S.p[k])])))} </div>
  ${button('go:missions',t('รับของภารกิจ','Collect rewards'),'gold','gift')}${button('go:modes',t('หาวัสดุ','Hunt materials'),'frost','compass')}`)
- if(kind==='evolve')return confirm(t('พร้อมเปลี่ยนร่างไหม','Ready to evolve?'),tr(u.name)+' · '+t('เพิ่มพลังและปลดปีกสีทอง','Unlock golden wings and extra power'),'evolve:'+id,t('เปลี่ยนร่าง','Evolve'))
+ if(kind==='evolve')return confirm(t('พร้อมเปลี่ยนร่างไหม','Ready to evolve?'),tr(u.name)+' '+t('เพิ่มพลังและปลดปีกสีทอง','Unlock golden wings and extra power'),'evolve:'+id,t('เปลี่ยนร่าง','Evolve'))
  const {done}=await transact({type:'upgrade',kind,id,amount:+count})
  if(S.view!=='person')return
  sound.fx('upgrade');fixScroll()
@@ -206,9 +206,9 @@ on('evolve',async key=>{
 on('adopt',key=>{
  const id=idOf(key),unit=ROSTER[id]
  const missing=HIRE[unit.rarity-1]-S.p.stamp
- if(missing>0)return dialog(t('แสตมป์ไม่พอ','Not enough stamps'),html`<p>${esc(tr(unit.name))} · ${t('ขาดอีก ','You need ')}${fmt(missing)}${t(' ดวง รับเพิ่มได้จากภารกิจและเที่ยวบินที่ชนะ',' more. Earn stamps from missions and wins.')}</p>
+ if(missing>0)return dialog(t('แสตมป์ไม่พอ','Not enough stamps'),html`<p>${esc(tr(unit.name))} ${t('ขาดอีก ','You need ')}${fmt(missing)}${t(' ดวง ทำภารกิจหรือชนะเพิ่ม',' more. Win flights or finish missions.')}</p>
   ${button('go:missions',t('ดูภารกิจ','Missions'),'gold','gift')}${button('go:map',t('ออกบิน','Take flight'),'','map')}`)
- confirm(t('ยืนยันการปลดล็อก','Confirm recruitment'),tr(unit.name)+' · '+HIRE[unit.rarity-1]+t(' แสตมป์',' stamps'),'hire:'+id)
+ confirm(t('ยืนยันการปลดล็อก','Confirm recruitment'),tr(unit.name)+' '+HIRE[unit.rarity-1]+t(' แสตมป์',' stamps'),'hire:'+id)
 })
 on('hire',async key=>{
  const id=idOf(key)

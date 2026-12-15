@@ -27,7 +27,7 @@ view('show-plan',data=>{
  const panel=(r,stamps,timed)=>html`<section class="demo-side ${timed?'precise':'plain'}">
   <b>${icon(timed?'shield':'time')} ${timed?t('กดสกิลตอนเขียว','Skills on green'):t('ออโต้อย่างเดียว','Auto only')}</b>
   <strong>${r.delivered}<small>/${g.target}</small></strong>
-  <p>${t('ตรา','Stamps')} ${stamps}/${g.stage.postmark.order.length} · ${seconds(r.ticks)}</p>
+  <p>${t('ตรา','Stamps')} ${stamps}/${g.stage.postmark.order.length} ${seconds(r.ticks)}</p>
   ${button(timed?'try-replay':'show-auto',t('ดูซ้ำ','Replay'),'trim frost','play')}
  </section>`
  const mobile=best.greens.length>6
@@ -37,11 +37,11 @@ view('show-plan',data=>{
   <article class="demo-timing">
     <header><div class="demo-squad">${g.team.map(u=>faceOf(u)).join('')}</div>
       <div><h1>${t('ทีมเดิม เปลี่ยนแค่จังหวะ','Same team. New timing.')}</h1>
-      <p>${t('จำลองบอส','Boss trials')} 12–15 · ${t('เลขตั้งต้น','Seed')} ${g.seed}</p></div>
+      <p>${t('จำลองบอส','Boss trials')} 12–15 ${t('เลขตั้งต้น','Seed')} ${g.seed}</p></div>
     </header>
     <div class="demo-split">${panel(res,g.stamps,false)}<i>${icon('next')}</i>${panel(best.result,best.stamps,true)}</div>
     <div class="demo-steps">
-      <b>${t('เร่งพลัง → มอส → ออโต้ · แตะเวลาซ้อม','Boost → Moss → Auto · Tap a beat')}${mobile?t(' · 6 ครั้งแรก',' · First 6'):''}</b>
+      <b>${t('เร่งพลัง → มอส → ออโต้ แตะเวลาซ้อม','Boost → Moss → Auto Tap to drill')}${mobile?t(' (6 จังหวะแรก)',' (first 6)'):''}</b>
       <div class="demo-beats">${best.greens.slice(0,6).map(([tick,code],i)=>html`<button data-do="try-beat:${i}" title="${skillName(code)}" aria-label="${skillName(code)} ${seconds(tick)}" class="cue-${code}">${icon(keys[code-7])}<span>${seconds(tick)}</span></button>`).join('')}</div>
       ${button('try-free',t('เล่นต่อจากออโต้','Same opening'),'gold','replay')}
     </div>

@@ -23,7 +23,7 @@ export function applyPrefs(){
  const changed=document.documentElement.hasAttribute('data-calm')!==p.calm
  document.documentElement.toggleAttribute('data-calm',p.calm)
  if(changed)document.dispatchEvent(new Event('pw-motion'))
- document.title='POSTWING • '+(p.lang==='th'?'หน่วยส่งสารข้ามฟ้า':'Sky Mail Squadron')
+ document.title='POSTWING '+(p.lang==='th'?'หน่วยส่งสารข้ามฟ้า':'Sky Mail Squadron')
  sound.configure({lang:p.lang,music:p.muted?0:p.music,effects:p.muted?0:p.effects})
  save('settings',p)
 }
@@ -38,7 +38,11 @@ reduceMotion.addEventListener?.('change',e=>{
  }
 })
 export const t=(th,en)=>S.prefs.lang==='th'?th:en
-export const tr=entry=>typeof entry==='object'&&entry?entry[S.prefs.lang]??entry.en??'':String(entry??'')
+// Older stage and courier copy is part of the signed replay. Clean only its presentation.
+export const tr=entry=>{
+ const text=typeof entry==='object'&&entry?entry[S.prefs.lang]??entry.en??'':String(entry??'')
+ return typeof text==='string'?text.replace(/\s+[\u00b7\u2022\u22c5\u2219]\s+/gu,' '):text
+}
 export const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 export const fmt=n=>Number(n||0).toLocaleString('en-US')
 export const choose=(x,y,z)=>x?y:z

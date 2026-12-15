@@ -104,8 +104,8 @@ function dayCard() {
       </div>
       ${round('nt-block',t('ดูที่มาของด่าน','How it works'),'info','frost')}
     </div>
-    <p>${url && today ? t('บล็อกแรกของวันกำหนดด่านเดียวกันให้ทุกคน','Today’s first Bangkok block sets the same route for everyone.')
-      : url ? t('บล็อกล่าสุดที่บันทึกไว้','Last saved block') + ' · ' + esc(a.day)
+    <p>${url && today ? t('บล็อกแรกของวันกำหนดด่านให้ทุกคน','Bangkok’s first block sets today’s route for everyone.')
+      : url ? t('บล็อกที่บันทึกไว้','Last saved block') + ' ' + esc(a.day)
       : t('ระหว่างนี้ออกบินซ้อมได้เลย','You can still fly a practice route.')}</p>
     ${button('go:daily',t('เล่นด่านประจำวัน','Fly the daily route'),'frost','compass')}
   </section>`
@@ -113,12 +113,12 @@ function dayCard() {
 
 on('nt-block', () => {
   const a = block(), url = blockURL(a?.number)
-  dialog('KUB Testnet · 25925', html`
-    <p>${t('ทุกเที่ยงคืนตามเวลาไทย เราใช้แปดหลักแรกของแฮชบล็อกแรกหลังเปลี่ยนวันเป็นเลขตั้งต้นของด่าน ทุกคนจึงตรวจที่มาของโจทย์ได้','At midnight in Bangkok, the first eight hex digits of the new day’s first block hash become the route seed. Anyone can check it.')}</p>
+  dialog('KUB Testnet (25925)', html`
+    <p>${t('ด่านวันนี้ใช้แฮช 8 หลักแรกจากบล็อกแรกหลังเที่ยงคืนเวลาไทยเป็นเลขตั้งต้น','The first block after midnight in Bangkok sets the route seed using the first eight hex digits of its hash.')}</p>
     ${url ? html`<div class="nt-details">
-      <b>${esc(a.day)} · ${external(url,'#'+a.number)}</b>
+      <b>${esc(a.day)} ${external(url,'#'+a.number)}</b>
       ${mono(a.hash)}
-      <b>${t('เลขตั้งต้น','Block seed')} · ${esc(a.seed)}</b>
+      <b>${t('เลขตั้งต้น','Block seed')} ${esc(a.seed)}</b>
       <p>${t('ระบบผสมเลขนี้กับรหัสด่านประจำวัน 917 ได้เลขจัดด่าน','Daily code 917 mixes this value into wave seed')} <b>${traceDay(a)?.seed}</b></p>
       <div class="seed-trace">${seedNote(traceDay(a))}</div>
     </div>` : ''}
@@ -180,14 +180,14 @@ function catalog(data) {
       <div class="grow">
         <div class="nt-over">${label(u.evolved)}</div>
         <h2>${esc(tr(u.name))}</h2>
-        <div class="nt-role">${icon(u.role)} ${esc(tr(ROLES[u.role].name))} · Lv.${fmt(u.level)}</div>
+        <div class="nt-role">${icon(u.role)} ${esc(tr(ROLES[u.role].name))} Lv.${fmt(u.level)}</div>
       </div>
     </div>
     ${ids.length > 1 ? html`<button data-do="nt-pick" class="nt-switch">
       ${icon('team')}${t('เลือกเพื่อน','Choose courier')} <b>${ids.indexOf(id)+1} / ${ids.length}</b>${icon('next')}</button>` : ''}
     <p>${description}</p>
     <div class="nt-form stack">
-      ${demo() ? html`${(Object.hasOwn(S.p.forged,id)?button('go:proof:'+featured.Trang,t('ใบผู้สร้าง · ข้าวนิลจัง','Creator · Onyx Bee'),'gold','stamp'):button('go:proof:'+featured.Moss,t('ใบผู้ฝึก · มอส','Trainer · Moss'),'gold','stamp'))}
+      ${demo() ? html`${(Object.hasOwn(S.p.forged,id)?button('go:proof:'+featured.Trang,t('ใบผู้สร้างข้าวนิลจัง','Onyx Bee’s creator'),'gold','stamp'):button('go:proof:'+featured.Moss,t('ใบผู้ฝึกมอส','Moss’s trainer'),'gold','stamp'))}
         ${openLab()}
         ${button('normal-forge',t('สร้างเพื่อนในบัญชีของฉัน','Forge on my account'),'','forge')}`
         : receipt ? html`${button('go:proof:'+receipt.pid,t('เปิดใบรับรอง','Open receipt'),'gold','stamp')}
@@ -319,7 +319,7 @@ on('nt-method', kind => {
     return
   }
   const creating = kind === 'new'
-  const passLabel = creating ? t('ตั้งรหัสใหม่อย่างน้อย 10 ตัว','New password · 10+ characters') : t('รหัสเปิดไฟล์','File password')
+  const passLabel = creating ? t('ตั้งรหัสใหม่อย่างน้อย 10 ตัว','New password (10+ characters)') : t('รหัสเปิดไฟล์','File password')
   stage(state,creating?t('สร้างกระเป๋าทดสอบ','Create test wallet'):t('เปิดกระเป๋าทดสอบ','Restore test wallet'),html`
     <p>${creating ? t('กุญแจจะอยู่ในไฟล์ที่เข้ารหัสไว้บนเครื่อง เกมกู้กุญแจหรือรหัสให้ไม่ได้','Your key lives in an encrypted file on this device. We can’t recover your key or password.')
       : t('เลือกไฟล์กระเป๋า POSTWING ที่เคยเก็บไว้ เครื่องนี้ถอดรหัสให้โดยไม่ส่งไฟล์หรือรหัสออกไป','Select your POSTWING wallet file. The file and password stay on this device.')}</p>
@@ -405,7 +405,7 @@ function review(s,address) {
     ${button('close',t('เรียบร้อย','Done'),'','check')}`)
   stage({...s,address},t('ตรวจผู้รับ','Review recipient'),html`
     <div class="nt-review flex">${stamp(s.unit)}<div class="grow">
-      <h3>${esc(tr(s.unit.name))}</h3><p>${label(s.unit.evolved)} · KUB Testnet</p>
+      <h3>${esc(tr(s.unit.name))}</h3><p>${label(s.unit.evolved)} (KUB Testnet)</p>
     </div></div>
     ${mono(address)}
     <p>${t('ที่อยู่นี้จะแสดงบนใบรับรองสาธารณะและเปลี่ยนไม่ได้ ตรวจให้แน่ใจว่าเป็นของคุณ','This address will be public on the receipt and can’t be changed. Check that it’s yours.')}</p>
@@ -439,7 +439,7 @@ on('nt-sample', () => go('proof','sample'))
 on('nt-import', () => {
   stage({},t('เปิดใบรับรอง','Open receipt'),html`
     <p>${t('ใช้ไฟล์ POSTWING-receipt เท่านั้น อย่าเลือกไฟล์กุญแจ เราตรวจลายเซ็นในเครื่องโดยไม่อัปโหลดไฟล์','Choose a POSTWING-receipt file. Keep wallet files private. Signature checks run locally without uploading.')}</p>
-    <label>${t('ไฟล์ใบรับรอง','Receipt file')} · JSON
+    <label>${t('ไฟล์ใบรับรอง','Receipt file')} (JSON)
       <input id="nt-file" type="file" accept=".json,application/json">
     </label>
     ${button('nt-load',t('ตรวจบนเครื่องนี้','Check on this device'),'gold','shield')}`)
@@ -499,7 +499,7 @@ function registry(data) {
   return html`<details class="nt-details nt-signed-fields">
     <summary>${t('ดูข้อมูลที่ลงนาม','View signed fields')}</summary>
     <dl>
-      ${field(t('เครือข่าย','Network'),'KUB Testnet · 25925')}
+      ${field(t('เครือข่าย','Network'),'KUB Testnet (25925)')}
       ${field(t('ผู้ลงนาม','Signer'),v.signer)}
       ${field(t('ที่อยู่เป้าหมายของลายเซ็น','Signature target'),v.typedData.domain.verifyingContract)}
       ${field(t('รหัสผู้สร้าง','Creator code'),payload?.creator)}
@@ -537,7 +537,7 @@ function loanLine(data){
  return html`<div class="nt-loan stack">
   <div class="row"><b>${t('ผู้ฝึก','Trainer')}</b><span>${esc(proof.creator)}</span></div>
   ${payload?html`<div class="row"><b>${t('ผู้ยืม','Borrower')}</b><span>${esc(payload.borrower)}</span></div>
-  <div class="row"><b>${t('ด่าน','Route')} ${route}</b><span>${payload.result.delivered}/${level.target} · ${payload.inputs.length}${t(' คำสั่ง',' inputs')} · ${(payload.result.ticks/30).toFixed(2)}${t(' วิ','s')}</span></div>`:html`<p class="small">${t('รหัสตัวละครตรงกับใบผู้ฝึก ใบยืมรุ่นนี้ยืนยันการยืมเท่านั้น ไม่ได้ลงนามด่านหรือผลการเล่น','Courier ID matches a signed trainer receipt. This earlier loan confirms use only, without a signed stage or outcome.')}</p>`}
+  <div class="row"><b>${t('ด่าน','Route')} ${route}</b><span>${payload.result.delivered}/${level.target} ${payload.inputs.length}${t(' คำสั่ง',' inputs')} ${(payload.result.ticks/30).toFixed(2)}${t(' วิ','s')}</span></div>`:html`<p class="small">${t('รหัสตรงกับใบผู้ฝึก ใบนี้ยืนยันการยืมเท่านั้น ไม่รวมด่านหรือผลเล่น','Courier ID verified. This receipt covers the loan only. The stage and result are unsigned.')}</p>`}
   ${button('go:proof:'+proof.source,t('ดูใบผู้ฝึก','Trainer receipt'),'frost trim','stamp')}
  </div>`
 }
@@ -545,8 +545,8 @@ function matchLine({result:r,inputs}) {
   if (!r || !Array.isArray(inputs) || ![r.delivered,r.rivalDelivered,r.ticks].every(Number.isSafeInteger)) return ''
   const tie=r.reason==='bridge'&&[r.held,r.rivalHeld].every(Number.isSafeInteger)
   const sec=n=>(n/30).toFixed(2)
-  return html`<div class="nt-breakdown small"><b>${t('ส่งจดหมาย','Letters')} ${r.delivered}–${r.rivalDelivered}</b> · ${inputs.length}${t(' คำสั่ง',' inputs')} · ${+(r.ticks/30).toFixed(1)}${t(' วิ','s')}
-   ${tie?html`<div>${r.held===r.rivalHeld?t('เวลาเท่ากัน ฝ่ายรับชนะ','Time tied • defense wins'):t('ตัดสินที่สะพาน','Bridge tiebreak')} · <b>${sec(r.held)} / ${sec(r.rivalHeld)}${t(' วิ','s')}</b></div>`:''}</div>`
+  return html`<div class="nt-breakdown small"><b>${t('ส่งจดหมาย','Letters')} ${r.delivered}–${r.rivalDelivered}</b> ${inputs.length}${t(' คำสั่ง',' inputs')} ${+(r.ticks/30).toFixed(1)}${t(' วิ','s')}
+   ${tie?html`<div>${r.held===r.rivalHeld?t('เวลาเท่ากัน ฝ่ายรับชนะ','Time tied. Defense wins.'):t('ตัดสินที่สะพาน','Bridge tiebreak')} <b>${sec(r.held)} / ${sec(r.rivalHeld)}${t(' วิ','s')}</b></div>`:''}</div>`
 }
 function proofCard(data) {
   const {v,pid,file,payload,relay} = data
@@ -563,8 +563,8 @@ function proofCard(data) {
     return html`<div class="nt-versus" aria-hidden="true">${pair.map((u,i)=>avatar(portraitUnit(u,'team'+i),'nt-face',false)).join('')}<i>VS</i></div>`
   }
   const kind = mint ? (unit ? label(m.form) : t('ที่อยู่รับตรา','Recipient on file'))
-    : result ? (data.season ? esc(data.season)+' · ' : '')+t('เรตติ้ง','Rating')+' · '+fmt(m.score)
-    : payload?.config ? t('ออกไปช่วยเพื่อน','On loan')+' · '+(payload.result.outcome==='win'?t('ชนะ','Victory'):t('แพ้','Defeat')) : t('ออกไปช่วยเพื่อน','Couriers on loan')+' · '+fmt(m.uses.length)
+    : result ? (data.season ? esc(data.season)+' ' : '')+t('เรตติ้ง','Rating')+' '+fmt(m.score)
+    : payload?.config ? (payload.result.outcome==='win'?t('ช่วยเพื่อนชนะ','Victory on loan'):t('ช่วยเพื่อนแต่แพ้','Defeat on loan')) : t('ออกไปช่วยเพื่อน','Couriers on loan')+' '+fmt(m.uses.length)
   const preview = pid === 'sample'||data.fromArchive
   return html`<section class="panel nt-certificate">
     <div class="nt-airmail"></div>
@@ -582,7 +582,7 @@ function proofCard(data) {
       ${result && payload ? matchLine(payload) : loan ? loanLine(data) : ''}
       ${mint ? html`<div class="nt-recipient"><b>${t('ที่อยู่ผู้รับ','Recipient')}</b>${mono(m.recipient)}</div>` : ''}
       <div id="nt-record-badge">${transaction(v,relay,file)}</div>
-      ${data.card ? button('nt-challenge',mint?t('ยืมไปลองบิน','Try this courier'):payload.result.outcome==='win'?t('แข่งกับเวลา ','Race the clock · ')+(payload.result.ticks/30).toFixed(2)+t(' วิ','s'):t('ลองพลิกผลด้วยทีมเดิม','Try to turn it around'),'gold full nt-race','swords') : ''}
+      ${data.card ? button('nt-challenge',mint?t('ยืมไปลองบิน','Try this courier'):payload.result.outcome==='win'?t('แข่งกับเวลา ','Beat ')+(payload.result.ticks/30).toFixed(2)+t(' วิ','s'):t('ลองพลิกผลด้วยทีมเดิม','Try to turn it around'),'gold full nt-race','swords') : ''}
       ${(result||loan) && payload?.config ? html`<div class="nt-actions">
         ${button(loan||file||data.fromArchive&&pid!==featured.PvP?'nt-watch-proof':'watch:'+(data.fromArchive?'sample':pid),t('ดูรีเพลย์','Watch replay'),'gold','play')}
         ${button('nt-repeat-match',t('จำลองผลซ้ำ','Recalculate'),'','replay')}
@@ -626,10 +626,10 @@ on('nt-record',async () => {
   target.innerHTML = html`<b class="good">${external(transactionURL(record.tx),title)}</b>
     ${record.snapshot ? html`<small>${t('ข้อมูล ณ บล็อก','Snapshot at block')} #${record.snapshot}</small>` : ''}
     ${c ? html`<b>${t('เจ้าของปัจจุบัน','Current owner')}</b>${mono(c.owner)}
-      <p>${t('ใช้เพื่อนตัวนี้','Courier uses')} · ${fmt(c.uses)}<br>
-        ${t('เครดิตผู้สร้างทั้งหมด','All creator credits')} · ${fmt(c.creatorCredits)}</p>` : ''}
-    ${r ? html`${r.rank ? html`<b>${t('อันดับบนเชน','On-chain rank')} · ${fmt(r.rank)} / ${fmt(r.total)}</b>` : ''}
-      <p>${t('เรตติ้ง','Rating')} ${fmt(r.score)} · ${t('ชนะ','Wins')} ${fmt(r.wins)} · ${t('แพ้','Losses')} ${fmt(r.losses)}</p>` : ''}`
+      <p>${t('ใช้งาน','Courier uses')} ${fmt(c.uses)}<br>
+        ${t('เครดิตผู้สร้าง','Creator credits')} ${fmt(c.creatorCredits)}</p>` : ''}
+    ${r ? html`${r.rank ? html`<b>${t('อันดับบนเชน','On-chain rank')} ${fmt(r.rank)} / ${fmt(r.total)}</b>` : ''}
+      <p>${t('เรตติ้ง','Rating')} ${fmt(r.score)} ${t('ชนะ','Wins')} ${fmt(r.wins)} ${t('แพ้','Losses')} ${fmt(r.losses)}</p>` : ''}`
 })
 
 // This simulation always belongs to the open receipt. An offline example
@@ -644,12 +644,12 @@ function sandboxMarkup(s,source){
  const image=card&&/^data:image\/svg\+xml;base64,[A-Za-z0-9+/]+=*$/.test(card.image)
  const localTime=new Date(s.observedAt).toLocaleString(S.prefs.lang==='en'?'en-GB':'th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
  return html`<div class="nt-sim-preview">
-  <strong>${label} · ${esc(localTime)} ICT</strong>
-  <p>${external(blockURL(s.parentBlock),'#'+s.parentBlock)} · ${t('บล็อกตั้งต้น','Parent block')}</p>
+  <strong>${label} ${esc(localTime)} ICT</strong>
+  <p>${t('บล็อกตั้งต้น','Parent block')} ${external(blockURL(s.parentBlock),'#'+s.parentBlock)}</p>
   ${image?html`<figure><img src="${esc(card.image)}" width="132" height="154" alt="${t('ตัวอย่างตราจากสัญญาจำลอง','Simulated certificate from the contract')}">
     <figcaption><b>${esc(card.name)}</b><br>${card.form?t('ร่างพิเศษ','Evolved'):t('ร่างแรก','First flight')}<br>${t('เจ้าของจำลองตรงกับใบ','Simulated owner matches')}<br>
     ${s.kind==='mint'?t('มินต์จำลองสำเร็จ','Simulated mint passed'):t('เครดิตผู้สร้างจำลอง','Simulated creator credits')+' +'+fmt(s.credits)}</figcaption></figure>`:''}
-  ${p?html`<p class="nt-example-standing">${t('เรตติ้งจำลอง','Simulated rating')} <b>${fmt(p.score)}</b> · ${p.wins?t('ชนะ','Won'):t('แพ้','Lost')}</p>`:''}
+  ${p?html`<p class="nt-example-standing">${t('เรตติ้งจำลอง','Simulated rating')} <b>${fmt(p.score)}</b> ${p.wins?t('ชนะ','Won'):t('แพ้','Lost')}</p>`:''}
   <p>${t('ตรวจครบ','Checked')} ${s.calls} ${t('ขั้น ปฏิเสธทั้งการแก้เลขใช้ครั้งเดียวและส่งใบเดิมซ้ำ','steps. A changed nonce and a duplicate were both rejected.')}</p>
   <p class="hot"><b>${t('จำลองใบนี้เท่านั้น ไม่มีธุรกรรม NFT หรือเครดิตถาวร','Simulation only. No transaction, NFT or permanent credit.')}</b></p>
   <details><summary>${t('ดูผลแต่ละคำสั่ง','Contract calls')}</summary>
@@ -700,7 +700,7 @@ function checks(data) {
       <h2>${icon('shield')}${t('ผลตรวจบนเครื่อง','Device checks')}</h2>
       ${row('check',t('ลายเซ็น POSTWING ถูกต้อง','Valid POSTWING signature'),'good')}
       ${payload ? row('check',v.kind==='mint'?t('แบบตัวละครตรงกับใบรับรอง','Courier design matches'):t('ข้อมูลรีเพลย์ตรงกับใบรับรอง','Replay data matches'),'good') : ''}
-      ${v.anchor ? row('kub',external(blockURL(v.anchor.number),'#'+v.anchor.number)+' · '+esc(v.anchor.day)) :
+      ${v.anchor ? row('kub',external(blockURL(v.anchor.number),'#'+v.anchor.number)+' '+esc(v.anchor.day)) :
         row('info',t('ไม่มีบล็อกอ้างอิง','No block reference'))}
       ${payload?.config ? html`<p id="nt-replay-status" role="status" hidden></p>` : ''}
       ${button('nt-live',t('ตรวจซ้ำบน KUB','Recheck on KUB'),'gold','kub')}
@@ -840,10 +840,10 @@ on('nt-trail',async()=>{
  if(!target.isConnected)return
  target.innerHTML=html`
   <h3>${stored?t('ใบตัวอย่างที่บันทึกไว้','Saved example'):t('ประวัติจากใบรับรอง','Receipt history')}</h3>
-  <p>${t('เพื่อนยืม','Loans')} <b>${fmt(data.loan)}</b> · ${t('ป้องกันอารีนา','Defenses')} <b>${fmt(data.arena)}</b></p>
+  <p>${t('เพื่อนยืม','Loans')} <b>${fmt(data.loan)}</b> ${t('ป้องกันอารีนา','Defenses')} <b>${fmt(data.arena)}</b></p>
   <p class="small muted">${t('นับจากใบที่เกมลงนามเท่านั้น ยอดบนเชนต้องตรวจสัญญาแยก','Counts signed game receipts. On-chain totals require a separate contract check.')}</p>
   ${!data.recent.length?html`<p>${t('ให้เพื่อนเพิ่มรหัสคุณ แล้วตั้งตัวนี้เป็นหัวหน้าทีมเพื่อให้เพื่อนยืม','Set this courier as your leader and share your friend code to start lending.')}</p>`:''}
-  ${data.recent.filter(m=>validID(m.id)).map(m=>button('go:proof:'+m.id,(m.kind==='usage'?(m.replay?t('ยืม · ดูรีเพลย์','Loan · Replay'):t('ใบยืมเท่านั้น','Loan slip')):t('อารีนา','Arena'))+' · '+esc(m.day)+' · '+esc(m.id.slice(0,6)),'trim frost',m.kind==='usage'?'helper':'swords')).join('')}`
+  ${data.recent.filter(m=>validID(m.id)).map(m=>button('go:proof:'+m.id,(m.kind==='usage'?(m.replay?t('รีเพลย์ยืม','Loan replay'):t('ใบยืมเท่านั้น','Loan slip')):t('อารีนา','Arena'))+' '+esc(m.day)+' #'+esc(m.id.slice(0,6)),'trim frost',m.kind==='usage'?'helper':'swords')).join('')}`
  target.scrollIntoView({block:'nearest',behavior:'instant'})
 })
 on('nt-repeat-match',async () => {

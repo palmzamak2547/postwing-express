@@ -5,7 +5,7 @@ import {HZ} from './battle.js'
 import {trial,compare,seconds} from './race.js'
 
 const sec=ticks=>seconds(ticks)+t(' วิ','s')
-const practice=()=>t('สนามซ้อม · ไม่มีรางวัล ไม่เปลี่ยนอันดับหรือเครดิต','Practice · No rewards, rating or creator credit')
+const practice=()=>t('ซ้อมไม่มีรางวัล อันดับและเครดิตคงเดิม','Practice only. No rewards, rating or credit.')
 const courier=c=>c.config.helper||c.config.team[0]
 const names=c=>esc(tr(courier(c).name))
 let pending
@@ -20,7 +20,7 @@ export async function invite(data,current) {
  c.card=data.card
  c.payload=o?data.payload:null
  c.back=['proof',data.pid,data.source]
- c.label=!o?t('ซ้อม · ส่งหัวหน้าลงสนาม','Practice · Deploy leader'):o.outcome==='win'?t('เป้า ','Beat ')+sec(o.ticks):t('ซ้อม · พลิกผล','Practice · Turn it around')
+ c.label=!o?t('ลองส่งหัวหน้าลงสนาม','Practice with your leader'):o.outcome==='win'?t('เป้า ','Beat ')+sec(o.ticks):t('ซ้อมพลิกเกม','Try a comeback')
  pending=c
  remember(u)
  if(arena)remember(c.config.defense[0])
@@ -28,9 +28,9 @@ export async function invite(data,current) {
  <div class="race-call">${avatar(u)}${arena?html`<strong>VS</strong>${avatar(c.config.defense[0])}`:''}<b>${goal}</b></div>
  <p>${!o?t('ยืมหัวหน้าจากใบนี้มาบินกับทีมเริ่มต้นได้หนึ่งเที่ยว ลองซ้ำได้ทุกเมื่อ','Try the certified leader with a starter team. Practice as often as you like.'):
  t('ตรวจผลเดิมตรงกับลายเซ็นแล้ว ใช้ทีม ด่าน และลำดับสุ่มเดียวกัน','Signed replay matched. Same teams, route and seed.')}</p>
- ${arena?html`<p>${t('ผลเดิม','Original')} ${o.delivered}–${o.rivalDelivered} · ${t('คุมสะพาน','Bridge')} ${sec(o.held)} / ${sec(o.rivalHeld)}</p>`:''}
+ ${arena?html`<p>${t('ผลเดิม','Original')} ${o.delivered}–${o.rivalDelivered} ${t('คุมสะพาน','Bridge')} ${sec(o.held)} / ${sec(o.rivalHeld)}</p>`:''}
  <p class="small muted">${practice()}</p>
- ${button('race-start',t('ลงสนาม · จับเวลาเมื่อกดครั้งแรก','Start · Clock waits for your first move'),'gold full','play')}`,'race-modal',()=>{pending=null})
+ ${button('race-start',t('เริ่มจับเวลาเมื่อแตะครั้งแรก','Start on your first move'),'gold full','play')}`,'race-modal',()=>{pending=null})
 }
 function launch(c) {
  c.config.team.forEach(remember);c.config.defense?.forEach(remember);if(c.config.helper)remember(c.config.helper)
@@ -76,7 +76,7 @@ view('race-end',data=>{
     </div>
     <article class="panel award-sheet stack">
      ${o?line(t('ต้นฉบับ','Original'),o):''}${line(t('รอบนี้','This run'),r)}
-     ${lead!==null&&success&&used?html`<small class="muted">${t('ผลต่าง ','Gap ')}${Math.abs(lead)}${t(' จังหวะ · คิดจากเวลาจริงก่อนปัดเศษที่ ',' ticks · Computed before rounding at ')}${HZ}${t(' จังหวะ/วิ',' ticks/s')}</small>`:''}
+     ${lead!==null&&success&&used?html`<small class="muted">${t('ผลต่าง ','Gap ')}${Math.abs(lead)}${t(' จังหวะ คิดก่อนปัดเศษที่ ',' ticks before rounding at ')}${HZ}${t(' จังหวะ/วิ',' ticks/s')}</small>`:''}
      <p class="post-coach">${icon('sparkle')} ${!used?(c.kind==='usage'?t('กดปุ่มเพื่อนเพื่อเรียกผู้ช่วยก่อนส่งครบ','Call the helper before your final delivery.'):t('กดช่องแรกเพื่อส่งหัวหน้าลงสนาม','Tap the first slot to deploy the leader.')):esc(tr(tip))}</p>
      <div class="row">${button('race-back',t('ใบรับรอง','Receipt'),'grow','stamp','data-back')}${button('race-again',t('แข่งอีกครั้ง','Try again'),'gold grow','replay')}</div>
      <div class="row race-controls">${o?button('race-watch:signed',t('ต้นฉบับ','Original'),'grow trim','play'):''}${button('race-watch:self',t('รอบนี้','Your run'),'grow trim','play')}${button('go:home',t('ฐาน','Home'),'trim','home')}</div>

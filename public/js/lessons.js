@@ -19,7 +19,7 @@ function stepGuide(best){
  let auto=false
  const rows=best.inputs.map(([tick,i],n)=>{
    if(i===11)auto=!auto
-   const label=i<5?(i+1)+' · '+tr(team[i].name):i===5?t('เพื่อน','Assist'):i===6?t('เร่งพลัง','Boost'):i===11?(auto?t('เปิดออโต้','Auto on'):t('ปิดออโต้','Auto off')):skillName(i)
+   const label=i<5?(i+1)+' '+tr(team[i].name):i===5?t('เพื่อน','Assist'):i===6?t('เร่งพลัง','Boost'):i===11?(auto?t('เปิดออโต้','Auto on'):t('ปิดออโต้','Auto off')):skillName(i)
    return html`<li data-step="${i}"><span>${sec(tick)}</span><b>${esc(label)}</b></li>`
  }).join('')
  return html`<div class="step-plan">
@@ -35,7 +35,7 @@ function conclusion(data){
    dialog(title(),html`<h3>${t('ยังไม่เจอแผนที่ดีกว่า','No better run found')}</h3>
     <p>${t('เทียบวิธีที่ใช้ได้ ','Compared ')}${count}${t(' แผนแล้ว ลองเปลี่ยนจังหวะส่งคนหรือฝึกทีมอีกนิด',' valid plans. Try changing dispatch timing or training your crew.')}</p>
     <p class="sheet">${esc(tr(data.tip))}</p>
-    ${button('try-free',t('ซ้อมเองเลขเดิม · ไม่มีรางวัล','Practice same seed · No rewards'),'sea','play')}
+    ${button('try-free',t('ซ้อมด่านเดิม (ไม่มีรางวัล)','Same seed (no rewards)'),'sea','play')}
     <div class="row">${home()}${button('edit-team',t('จัดทีม','Crew'),'gold grow','team')}</div>`)
    return
  }
@@ -51,13 +51,13 @@ function conclusion(data){
   t('ใช้คำสั่งเดิมที่คุณกด เปลี่ยนแค่ทีม','Your taps stay the same. Only the lineup changed.'))+
   (usedAuto?t(' ออโต้ปรับตามสนาม',' Auto adapts to the fight.'):'')
  const cue=best.swap?t('ให้','Move ')+esc(tr(team[0].name))+t(' นำทีมแทน',' to the lead'):
-  roster?t('ช่อง ','Slot ')+(slot+1)+' · '+esc(tr(g.team[slot].name))+' → '+esc(tr(team[slot].name)):t('ใช้ทีมเดิม','Same five couriers')
+  roster?t('ช่อง ','Slot ')+(slot+1)+' '+esc(tr(g.team[slot].name))+' → '+esc(tr(team[slot].name)):t('ใช้ทีมเดิม','Same five couriers')
  dialog(title(),html`<h3 class="row">${icon(win?'trophy':'sparkle')} ${win?t('รอบซ้อมนี้ชนะ','This trial won'):t('ไปได้ไกลขึ้น แต่ยังไม่ชนะ','More progress, still a loss')}</h3>
    <div class="sheet stack">
      <div class="row">${roster?faceOf(team[slot]):icon('team')}<b class="grow">${cue}</b></div>
      <p class="small">${caption}</p>
      ${stepGuide(best)}
-     ${route.length?html`<p class="small beat-label">${t('แตะเพื่อซ้อมทีละจังหวะ','Tap a beat to practice it')}${best.greens.length>3?t(' · 3 จังหวะแรก',' · First 3'):''}</p>${cueRow(route)}
+     ${route.length?html`<p class="small beat-label">${t('แตะจังหวะที่อยากซ้อม','Tap a beat to practice')}${best.greens.length>3?t(' (3 จังหวะแรก)',' (first 3)'):''}</p>${cueRow(route)}
      ${best.greens.length>3?html`<details class="beat-more"><summary>${t('ดูอีก ','Show ')+(best.greens.length-3)+t(' จังหวะ',' more')}</summary>${cueRow(best.greens.slice(3),3)}</details>`:''}`:''}
      <table class="plan-table"><thead><tr><th>${t('บันทึก','Flight')}</th><th>${t('ของคุณ','Yours')}</th><th>${t('จำลอง','Trial')}</th></tr></thead>
      <tbody>${rows.map((k,i)=>html`<tr><th>${k}</th><td>${a[i]}</td><td>${b[i]}</td></tr>`).join('')}</tbody></table>
@@ -108,14 +108,14 @@ function practiceRun(guided){
  const config=best?.config||data.args.config
  config.team.forEach(remember)
  if(config.helper)remember(config.helper)
- const challenge={kind:'practice',plan:guided?best.inputs:null,label:guided?t('ฝึกตามแผน','Follow the plan'):t('ซ้อม · เลขเดิม','Practice · Same seed'),splits:[],back:[practicePage(data),data],
+ const challenge={kind:'practice',plan:guided?best.inputs:null,label:guided?t('ฝึกตามแผน','Follow the plan'):t('ซ้อมเลขเดิม','Same seed practice'),splits:[],back:[practicePage(data),data],
    report:({g,res,tip})=>{
      go(practicePage(data),data)
      const labels=[t('ส่งถึงมือ','Delivered'),...(g.stage.postmark?[t('ตรา','Stamps')]:[]),t('สะท้อน','Parries'),t('คุมสะพาน','Bridge held'),t('เวลา','Duration')]
      const before=stats(data.res,data.g.stamps,g.stage),after=stats(res,g.stamps,g.stage)
      dialog(res.outcome==='win'?t('ซ้อมผ่านแล้ว!','Practice won!'):t('จบรอบซ้อม','Practice complete'),html`
        ${guided?html`<p class="step-match">${res.digest===best.result.digest?t('ทำตามแผนครบ ผลตรงกับรอบจำลอง','Every command matched the trial.'):t('ผลต่างจากแผน ลองดูรอบจำลองอีกครั้ง','Different result. Check the trial replay.')}</p>`:''}
-       <p class="small"><b>${t('เลขตั้งต้นเดิม','Same seed')} · ${g.seed}</b> · ${t('ไม่เปลี่ยนทีมหรือรางวัล','Team and rewards unchanged')}</p>
+       <p class="small"><b>${t('เลขตั้งต้นเดิม','Same seed')} ${g.seed}</b> ${t('ทีมและรางวัลคงเดิม','Team and rewards unchanged')}</p>
        <table class="plan-table"><thead><tr><th>${t('บันทึก','Flight')}</th><th>${t('ครั้งแรก','Original')}</th><th>${t('ซ้อมเอง','Practice')}</th></tr></thead>
        <tbody>${labels.map((k,i)=>html`<tr><th>${k}</th><td>${before[i]}</td><td>${after[i]}</td></tr>`).join('')}</tbody></table>
        <p class="small">${esc(tr(tip))}</p>
@@ -158,16 +158,16 @@ function workshop(data,index){
    if(hit)seen.add(index)
    const millis=Math.abs(Math.round((outcome.delta||0)*1000/HZ))
    const head=hit?t('สะท้อนได้แล้ว!','Perfect parry!'):early?t('เร็วไปนิด','A little early'):t('พลาดจังหวะ','Missed the signal')
-   const tip=hit?t('แตะหลังเริ่มแถบเขียว ','Tapped ')+millis+t(' มิลลิวินาที',' ms after green began'):
+   const tip=hit?t('แตะหลังเขียว ','Tapped ')+millis+t(' มิลลิวินาที',' ms after green began'):
     early?t('แตะก่อนแถบเขียว ','Tapped ')+millis+t(' มิลลิวินาที รอให้ปุ่มสว่างก่อน',' ms early. Wait for the skill to light up.'):
-    t('รอแถบเปลี่ยนเป็นสีเขียว แล้วแตะ','Tap on green · ')+skillName(code)
+    t('รอเขียวแล้วแตะ','On green, tap ')+skillName(code)
    const next=(index+1)%total
    dialog(head,html`
-    <div class="sheet stack"><div class="row"><b>${skillName(code)} · ${n}/${total}</b>${icon(hit?'check':'time')}</div>
+    <div class="sheet stack"><div class="row"><b>${skillName(code)} ${n}/${total}</b>${icon(hit?'check':'time')}</div>
     <p>${tip}</p>
     <div class="beat-gauge" aria-hidden="true"><i style="left:${Math.min(99,Math.max(1,100*(45+(outcome.delta??24))/(until-green+45)))}%"></i></div>
-    <small>${t('ช่วงสะท้อน','Green window')} · ${sec(green)} – ${sec(until)}</small></div>
-    <p class="small muted">${t('ซ้อมผ่านแล้ว ','Beats mastered ')}${seen.size}/${total} · ${t('ไม่นับรางวัล','No rewards')}</p>
+    <small>${t('ช่วงสะท้อน','Green window')} ${sec(green)} – ${sec(until)}</small></div>
+    <p class="small muted">${t('ซ้อมผ่านแล้ว ','Beats mastered ')}${seen.size}/${total} ${t('ไม่นับรางวัล','No rewards')}</p>
     <div class="row">${button('beat-retry',t('ซ้อมอีกครั้ง','Again'),hit&&total>1?'grow':'grow gold','replay')}${total>1?button('beat-next',next?t('จังหวะต่อไป','Next beat'):t('จังหวะแรก','First beat'),hit?'grow gold':'grow','next'):''}</div>
     ${button('beat-back',t('กลับห้องซ้อม','Back to flight practice'),'frost','team')}`,'beat-grade',back)
  }

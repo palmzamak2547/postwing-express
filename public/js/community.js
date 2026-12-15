@@ -30,9 +30,9 @@ function friendRows(){
  <p>${t('เพิ่มรหัสเพื่อน 10 ตัวเพื่อเทียบดาวและเรียกหัวหน้าทีมมาช่วยได้เที่ยวละ 1 ครั้งในแคมเปญ','Enter a 10-character code to compare stars and borrow a leader once per campaign battle.')}</p>
  ${button('invite-leader',t('ชวนเพื่อนยืมตัว','Lend your leader'),'gold','share')}</article>`
  return [publicCard(p,S.id),...rows].map(c=>html`<article class="sheet friend-entry">
- <div class="flex">${faceOf(c.hero)}<div class="grow"><h3>${esc(tr(c.hero.name))} · Lv.${Number(c.hero.level)}</h3><small>${esc(c.id)} ${c.id===S.id?t(' · ฉัน',' · Me'):''}</small></div>${unitLabel(c.hero)}</div>
+ <div class="flex">${faceOf(c.hero)}<div class="grow"><h3>${esc(tr(c.hero.name))} Lv.${Number(c.hero.level)}</h3><small>${esc(c.id)} ${c.id===S.id?t(' (ฉัน)',' (me)'):''}</small></div>${unitLabel(c.hero)}</div>
  <div class="row">${badge('star',fmt(c.stars))}${badge('team',fmt(c.crew))}${badge('tower',fmt(c.floor))}${badge('trophy',c.rating?fmt(c.rating):'—')}</div>
- ${c.id!==S.id?html`<div class="row">${button('helper:'+(p.helper===c.id?'':c.id),p.helper===c.id?t('ยืมอยู่ · ยกเลิก','Borrowed · Undo'):t('ยืมเพื่อน','Borrow'),'grow '+(p.helper===c.id?'sea':'gold'),'helper')}${button('remove:'+c.id,t('ลบ','Remove'),'trim','close')}</div>${button('go:duo:'+c.id,t('ล่าบอสคู่กัน','Pair up for raids'),'frost trim full','swords')}`:''}
+ ${c.id!==S.id?html`<div class="row">${button('helper:'+(p.helper===c.id?'':c.id),p.helper===c.id?t('เลิกยืม','Return'):t('ยืมเพื่อน','Borrow'),'grow '+(p.helper===c.id?'sea':'gold'),'helper')}${button('remove:'+c.id,t('ลบ','Remove'),'trim','close')}</div>${button('go:duo:'+c.id,t('ล่าบอสคู่','Raid together'),'frost trim full','swords')}`:''}
  </article>`).join('')
 }
 function offer(markup=''){
@@ -52,7 +52,7 @@ function courierOffer(c){
   :t('ยืมหัวหน้าทีมคนปัจจุบันของเพื่อนมาช่วยในแคมเปญได้เที่ยวละ 1 ครั้ง','Call this friend’s current leader once per campaign flight.')
  return html`<article class="sheet loan-offer">
   <div class="loan-leader flex">${faceOf(u)}<div class="grow">
-   <small>${ready?t('พร้อมบิน','Ready to fly'):t('คำชวนจาก','Invitation from')} · ${codeText(c.id)}</small>
+   <small>${ready?t('พร้อมบิน','Ready to fly'):t('คำชวนจาก','Invitation from')} ${codeText(c.id)}</small>
    <h2>${esc(tr(u.name))} <span>Lv.${Number(u.level)}</span></h2>
   </div></div>
   <p>${text}</p>
@@ -180,7 +180,7 @@ function defense(){
  <article class="sheet stack">
  <div class="row"><h2>${t('แนวรับของฉัน','My defense')}</h2>${has?badge('check',t('เผยแพร่แล้ว','Active'),'light'):badge('info',t('ส่วนตัว','Private'))}</div>
  ${has?html`<div class="rival-team">${lineup(p,p.defense).map(u=>faceOf(u)).join('')}</div>
- <p class="small">${t('แผนปัจจุบัน','Active strategy')} · ${strategies()[p.style][0]}</p>`:''}
+ <p class="small">${t('แผน','Strategy')} ${strategies()[p.style][0]}</p>`:''}
  <p>${t('เลือกวิธีสั่งการให้ AI แล้วบันทึกทีมปัจจุบัน ผู้เล่นอื่นจะพบทีมนี้พร้อมรหัสเพื่อนของคุณ','Coach the AI and save your current team. Players can see this roster and your friend code.')}</p>
  <div class="strategy-select">${Object.entries(strategies()).map(([k,[name,desc]])=>html`<button aria-pressed="${k===S.style}" data-do="style:${k}"><b>${name}</b><small>${desc}</small></button>`).join('')}</div>
  ${button('publish',S.judge?t('ทดลองตั้งแนวรับ','Save demo defense'):t('บันทึกทีมนี้เป็นแนวรับ','Publish current team'),'gold','shield')}
@@ -206,7 +206,7 @@ const rival=(a)=>html`<article class="sheet rival">
  ${button('duel:'+a.id,a.test||S.judge?t('ซ้อม','Spar'):S.p.daily['versus'+a.id]?t('ประลองซ้ำ','Rematch'):t('ประลอง','Challenge'),'gold trim','swords')}</div>
  </article>`
 const record=(c,i)=>html`<article class="sheet row standing">
- <b class="rank-num">${i+1}</b>${faceOf(c.hero)}<div class="grow"><b>${esc(c.id)}</b><p class="small">${c.wins}/${c.matches} · ${rankName(c.rating)}</p></div>${badge('trophy',fmt(c.rating))}${c.pid?round('go:proof:'+c.pid,t('ตรวจผล','Verify'),'kub','frost'):''}
+ <b class="rank-num">${i+1}</b>${faceOf(c.hero)}<div class="grow"><b>${esc(c.id)}</b><p class="small">${c.wins}/${c.matches} ${rankName(c.rating)}</p></div>${badge('trophy',fmt(c.rating))}${c.pid?round('go:proof:'+c.pid,t('ตรวจผล','Verify'),'kub','frost'):''}
  </article>`
 function arenaData(){
  const {players=[],board=[]}=S.lobby||{},p=S.p
@@ -216,15 +216,15 @@ function arenaData(){
  if(S.arenaTab==='coach')el.innerHTML=defense()
  else if(S.arenaTab==='board')el.innerHTML=html`<div class="stack">
   <p class="note">${t('นับเฉพาะผลที่เซิร์ฟเวอร์เล่นซ้ำและลงนามแล้ว','Rankings use server-replayed, signed matches.')}</p>
-  ${board.length?board.map(record).join(''):html`<div class="sheet stack mid"><h3>${t('ฤดูกาลใหม่เริ่มแล้ว','A new season')}</h3><p>${t('ยังไม่มีผลการแข่งขันที่ยืนยันแล้ว','No signed results on this board yet.')}</p>${button('go:arena',t('ประลอง','Challenge'),'gold','swords')}${button('go:proof:sample',t('KUB · ดูผลตัวอย่าง','KUB · Sample result'),'frost','kub')}</div>`}
+  ${board.length?board.map(record).join(''):html`<div class="sheet stack mid"><h3>${t('ฤดูกาลใหม่เริ่มแล้ว','A new season')}</h3><p>${t('ยังไม่มีผลการแข่งขันที่ยืนยันแล้ว','No signed results on this board yet.')}</p>${button('go:arena',t('ประลอง','Challenge'),'gold','swords')}${button('go:proof:sample',t('ดูผลตัวอย่างบน KUB','Sample KUB result'),'frost','kub')}</div>`}
   </div>`
  else el.innerHTML=html`<div class="stack">
   ${!p.defense.length&&!S.judge?html`<div class="sheet row"><b>${t('ตั้งแนวรับเพื่อเริ่มไต่อันดับ','Set your defense to rank up.')}</b>${button('go:arena:coach',t('ตั้งทีม','Set up'),'gold trim','shield')}</div>`:''}
   ${p.active?html`<div class="sheet stack"><p>${t('ศึกค้างอยู่กับทีม ','Open match against ')}${esc(p.active.other)}</p><div class="row">${button('resume-match',t('ประลองต่อ','Resume'),'grow gold','play')}${button('concede-confirm',t('ยอมแพ้','Concede'),'trim')}</div></div>`:''}
   <p class="note">${t('ส่งให้ครบ 5 ฉบับก่อน หมดเวลาใครส่งมากกว่าชนะ ถ้าเสมอให้ดูเวลาคุมกลางสะพาน ฝ่ายรับชนะถ้าเท่ากันอีก','First to 5 letters wins. On timeout, most letters wins, then time holding the bridge. An exact tie goes to the defender.')}</p>
   <p class="note">${S.judge?t('โหมดกรรมการใช้ทีมที่บันทึกไว้ ไม่คิดอันดับ','Judge demo uses saved teams without rating.'):t('แข่งกับทีมที่ผู้เล่นฝากไว้ นัดแรกต่อคู่ในแต่ละวันมีผลต่ออันดับ ซ้อมได้ไม่จำกัด','Fight saved defenses. Only the first match per opponent each day is rated. Unlimited practice.')}</p>
-  ${players.length?html`<div class="rivals">${players.map(rival).join('')}</div>`:html`<div class="sheet mid">${S.lobbyLoading?t('กำลังหาเพื่อนร่วมประลอง…','Finding rivals…'):S.lobbyOffline?t('ออฟไลน์ · ซ้อมกับทีมฝึกได้','Offline · Training available'):t('ยังไม่มีแนวรับจากผู้เล่นอื่น แชร์รหัสเพื่อชวนเพื่อน','No other defenses yet. Invite a friend.')}</div>`}
-  <h2 class="note">${t('ทีมฝึก · ไม่คิดอันดับ','Training · Unrated')}</h2>
+  ${players.length?html`<div class="rivals">${players.map(rival).join('')}</div>`:html`<div class="sheet mid">${S.lobbyLoading?t('กำลังหาเพื่อนร่วมประลอง…','Finding rivals…'):S.lobbyOffline?t('ออฟไลน์ ยังซ้อมได้','Offline. Try training.'):t('ยังไม่มีคู่แข่ง แชร์รหัสชวนเพื่อน','No rivals yet. Invite a friend.')}</div>`}
+  <h2 class="note">${t('ทีมฝึก ไม่คิดอันดับ','Unrated practice')}</h2>
   <div class="rivals">${practice.map(rival).join('')}</div></div>`
  afterPaint(el)
 }
@@ -233,7 +233,7 @@ view('arena',(tab='duel')=>{
  const p=S.p
  S.style=p.style
  page(t('อารีนา','Arena'),html`<div class="content stack">
- <div class="route-lead"><div><small>${p.season} · ${t('ฤดูกาลละ 28 วัน','28-day season')}</small><h2>${S.judge?t('ทดลองประลอง','Demo arena'):rankName(p.rating)+' · '+fmt(p.rating)}</h2></div>
+ <div class="route-lead"><div><small>${p.season} ${t('ฤดูกาลละ 28 วัน','28-day season')}</small><h2>${S.judge?t('ทดลองประลอง','Demo arena'):rankName(p.rating)+' '+fmt(p.rating)}</h2></div>
  <div>${t('ชนะ ','Wins ')}${p.seasonWins} / ${p.seasonMatches}</div></div>
  <div class="pill-toggle">${[['duel',t('ประลอง','Play')],['coach',t('แนวรับ','Defense')],['board',t('อันดับ','Ranks')]].map(([v,s])=>html`<button data-do="go:arena:${v}" class="${tab===v?'on':''}">${s}</button>`).join('')}</div>
  <div id="arena-region"></div></div>`,{theme:10,active:'modes',right:round('go:friends',t('เพื่อน','Friends'),'helper')})
@@ -294,7 +294,7 @@ view('profile',()=>{
  <p class="small muted" id="queue-note" ${S.busyNetwork?'':'hidden'}>${t('เครือข่ายนี้มีคนใช้พร้อมกันมาก ด่านเนื้อเรื่องเล่นต่อได้ เปลี่ยนเครือข่ายหรือกดซิงก์ภายหลัง','This network is busy. Continue the campaign. Switch networks or sync again later.')}</p>
  <div class="flight-stats">${badge('trophy',t('ชนะ ','Won ')+p.totals.wins)}${badge('post',fmt(p.totals.sent))}${badge('star',fmt(p.totalStars))}${badge('shield',p.totals.perfect)}</div>
  <div class="row">${button('go:friends',t('เพื่อน','Friends'),'grow','helper')}${button('go:album:0',t('โปสการ์ด','Letters'),'grow','post')}</div>
- ${button('passport:'+p.team[0],t('สมุดเดินทางของ','Flight book · ')+esc(tr(fromBook(p,p.team[0]).name)),'frost full','post')}
+ ${button('passport:'+p.team[0],t('สมุดเดินทางของ','Flight book for ')+esc(tr(fromBook(p,p.team[0]).name)),'frost full','post')}
  <div class="row">${button('go:notary',t('คลังตรา KUB','KUB proofs'),'grow sea','kub')}${button('settings',t('ตั้งค่า','Settings'),'grow','gear')}</div>
  </div>
  <div class="sheet stack"><h3>${t('เก็บความคืบหน้า','Keep your progress')}</h3>
@@ -304,7 +304,7 @@ view('profile',()=>{
  <p id="file-count" class="small muted">${packLabel()}</p>
  </div>
  <div class="sheet stack"><div class="row"><h3>${t('เที่ยวบินล่าสุด','Recent flights')}</h3>${(S.judge?S.demoSaved:local('lastReplay',null))?button('watch:last',t('ดูซ้ำ','Replay'),'trim','play'):''}</div>
- ${!p.history.length?button('go:map',t('เริ่มออกบิน','Take flight'),'gold','send'):p.history.slice(0,12).map(h=>html`<div class="row history"><b>${tr(modes[h.mode])} ${h.mode==='campaign'?Math.floor(h.id/15)+1+'–'+(h.id%15+1)+' · '+tr(TIERS[h.tier??0]):h.mode==='arena'?'':tr(TIERS[h.tier??0])}</b> ${h.won?stars(h.stars):badge('close',t('แพ้','Lost'))} <small>${(h.time/30).toFixed(1)}s · ${fmt(h.score)}</small></div>`).join('')}</div>
+ ${!p.history.length?button('go:map',t('เริ่มออกบิน','Take flight'),'gold','send'):p.history.slice(0,12).map(h=>html`<div class="row history"><b>${tr(modes[h.mode])} ${h.mode==='campaign'?Math.floor(h.id/15)+1+'–'+(h.id%15+1)+' '+tr(TIERS[h.tier??0]):h.mode==='arena'?'':tr(TIERS[h.tier??0])}</b> ${h.won?stars(h.stars):badge('close',t('แพ้','Lost'))} <small>${(h.time/30).toFixed(1)}s ${fmt(h.score)}</small></div>`).join('')}</div>
  ${S.judge?'':button('judge',t('โหมดกรรมการ','Judge demo'),'violet','ticket')}
  ${button('go:title',t('หน้าปก','Title screen'),'','home')}
  </div>`,{theme:6,active:'home'})
@@ -329,7 +329,7 @@ function packLabel(){
  const n=S.stored
  if(!('serviceWorker'in navigator))return t('โหมดนี้เก็บไฟล์ออฟไลน์ไม่ได้','Offline cache unavailable in this browser.')
  if(!n)return t('กดเตรียมออฟไลน์เพื่อบันทึกภาพ เพลง และเสียงทั้งหมด','Save all art and sound for offline play.')
- return (n.have===n.total?t('พร้อมออฟไลน์','Offline ready'):t('บันทึกแล้ว','Saved'))+' · '+n.have+' / '+n.total
+ return (n.have===n.total?t('พร้อมออฟไลน์','Offline ready'):t('บันทึกแล้ว','Saved'))+' '+n.have+' / '+n.total
 }
 export async function cacheMessage(name){
  if(!('serviceWorker'in navigator))return false

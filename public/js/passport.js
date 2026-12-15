@@ -36,7 +36,7 @@ function letterPanel(u,b){
 }
 function die(b,i){
  const level=b.grades[i],name=tr(ISLANDS[i].name)
- return html`<button class="log-die grade-${level}" data-do="log-stop:${i}" aria-label="${esc(name)} · ${grade(level)}">
+ return html`<button class="log-die grade-${level}" data-do="log-stop:${i}" aria-label="${esc(name)} ${grade(level)}">
  <canvas width="156" height="156" data-stop="${i}" aria-hidden="true"></canvas>
  <span>${esc(name)}</span></button>`
 }
@@ -70,15 +70,15 @@ view('passport',(id,back)=>{
  if(!S.p.units[id])return go('team')
  const p=S.p,b=passport(p,id),u=fromBook(p,id),isLeader=p.team[0]===id
  const dest=route(p,b),name=esc(tr(u.name)),current=b.cover
- const next=dest?(1+Math.floor(dest[0]/15))+'–'+(dest[0]%15+1)+' · '+tr(TIERS[dest[1]]):''
+ const next=dest?(1+Math.floor(dest[0]/15))+'–'+(dest[0]%15+1)+' '+tr(TIERS[dest[1]]):''
  const leadButton=!isLeader?button('place:'+id,t('เลือกช่องหัวหน้าทีม','Pick the leader slot'),'gold full','crown'):
    dest?button('go:brief:campaign:'+dest.join(':'),t('บินต่อ ','Fly ')+next,'gold full','next'):button('go:map',t('ครบทั้ง 12 เกาะระดับตำนาน','Legend on all 12 islands'),'gold full','crown')
  const rec=Object.keys(p.seals||{}).filter(k=>p.seals[k].marks).length
  page(t('สมุดเดินทาง','Flight book'),html`<div class="logbook bind-${current}">
   <article class="log-left">
-   <div class="log-mast"><b>POSTWING</b><span>${t('สมุดหัวหน้า','CAPTAIN')} · ${b.covered}/12</span></div>
+   <div class="log-mast"><b>POSTWING</b><span>${t('สมุดหัวหน้า','CAPTAIN')} ${b.covered}/12</span></div>
    <div class="log-owner">${unitCanvas(u,'log-pose','idle')}<div><h2>${name}</h2>
-    <p>${skin(current)} · Lv.${u.level}</p>
+    <p>${skin(current)} Lv.${u.level}</p>
     <div class="log-counters">${[1,2,3].map(n=>html`<span>${grade(n)} <b>${b.grades.filter(k=>k===n).length}</b></span>`).join('')}</div></div>
     ${button('bark:'+id,'','trim','sound','aria-label="'+t('ฟังเสียง','Listen')+'"')}</div>
    <div class="log-sheet">${letterPanel(u,b)}</div>
@@ -92,7 +92,7 @@ view('passport',(id,back)=>{
   <div class="log-tools">
     ${button('log-covers',t('เปลี่ยนปก','Covers'),'frost','gear')}
     ${button('log-save',t('โปสการ์ด','Postcard'),'sea','download')}
-    ${button('log-shelf',t('สมุดทั้งหมด','Books')+' · '+rec,'','team')}
+    ${button('log-shelf',t('สมุดทั้งหมด','Books')+' ('+rec+')','','team')}
   </div>
  </div>`,{cls:'log-page',menu:false,active:'team',theme:dest?Math.floor(dest[0]/15):11,back:'log-back'})
  printMarks(b);motion()
@@ -104,9 +104,9 @@ on('log-stop',raw=>{
  const level=b.grades[i],lead=p.team[0]===b.id
  dialog(tr(ISLANDS[i].name),html`
    <div class="log-peek"><img src="/art/isle${i}.webp" alt=""><canvas width="156" height="156" data-stop="${i}"></canvas></div>
-   <b>${grade(level)} · ${tr(ISLANDS[i].ruleName)}</b>
+   <b>${grade(level)} ${tr(ISLANDS[i].ruleName)}</b>
    <p>${tr(ISLANDS[i].hint)}</p>
-   ${!lead?button('place:'+b.id,t('จัดหัวหน้าลงช่องแรกก่อน','Pick this courier in slot one'),'gold','team'):TIERS.map((tier,j)=>gate(p,i,j)?button('go:map:'+i+':'+j,tr(tier)+' · '+(i+1)+'–1',j===level?'gold':'frost','map'):html`<span class="small muted">${icon('lock')} ${tr(tier)} · ${t('ยังไม่เปิดเส้นทาง','Route locked')}</span>`).join('')}`)
+   ${!lead?button('place:'+b.id,t('จัดลงช่องแรก','Put in slot one'),'gold','team'):TIERS.map((tier,j)=>gate(p,i,j)?button('go:map:'+i+':'+j,tr(tier)+' '+(i+1)+'–1',j===level?'gold':'frost','map'):html`<span class="small muted">${icon('lock')} ${tr(tier)} ${t('ยังไม่เปิด','Locked')}</span>`).join('')}`)
  printMarks(b,popup)
 })
 on('log-shelf',()=>{
@@ -124,7 +124,7 @@ function covers(b,index=b.cover){
  const cta=index===b.cover?t('กำลังใช้อยู่','In use'):locked?t('ต้องมีตรา ','Requires ')+need+t(' เกาะ',' islands'):owned?t('ใช้ปกนี้','Use this cover'):
  !afford?t('ขาดอีก ','Need ')+fmt(price-S.p.coin)+t(' เหรียญ',' coins'):t('ปลดล็อกและใช้ ','Unlock for ')+fmt(price)+' '+icon('coin')
  dialog(t('ปกสมุดเดินทาง','Choose a cover'),html`
-   <div class="log-cover bind-${index}">${faceOf(u)}<div><b>${skin(index)}</b><p>${esc(tr(u.name))} · ${b.covered}/12</p></div></div>
+   <div class="log-cover bind-${index}">${faceOf(u)}<div><b>${skin(index)}</b><p>${esc(tr(u.name))} ${b.covered}/12</p></div></div>
    <div class="log-swatches">${bindings.map((v,i)=>html`<button data-do="log-see:${i}" class="bind-${i}" aria-label="${skin(i)}" aria-pressed="${i===index}">${b.covered<v[0]?icon('lock'):i===b.cover?icon('check'):''}</button>`).join('')}</div>
    <div class="row"><b>${t('เหรียญที่มี','Balance')} ${fmt(S.p.coin)}</b><span class="flex">${owned?t('มีแล้ว','Owned'):fmt(price)+' '+icon('coin')}</span></div>
    ${button('log-buy:'+index,cta,'gold full',locked?'lock':'',locked||!afford||index===b.cover?'disabled':'')}

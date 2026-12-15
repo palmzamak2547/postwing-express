@@ -21,6 +21,11 @@ if(remote)map['trailer.mp4']='media/269fbab63dc60b78c81bd1c9e0d339d03d1d3d32a9e3
 // Copy to the hosted bundle only. Downloads stay out of the offline game cache.
 const showcase=[
  [
+  "flight.mp4",
+  "POSTWING-First-Flight-720.mp4",
+  "e7e0d9117b589a95bcef6921ebf937255d38ad28eb5cb081500cd093e0e71054"
+ ],
+ [
   "submission/cover.jpg",
   "submission/cover.jpg",
   "e3aafb015c73ee416e31bb8b638e78a96dae68b00072ffc30186907bfcc6825f"
