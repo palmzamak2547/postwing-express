@@ -1,0 +1,67 @@
+# POSTWING · หน่วยส่งสารข้ามฟ้า
+
+[เล่นทันที](https://postwing.vercel.app/) · [เดโม 3 นาที](https://postwing.vercel.app/?stage=1&lang=th) · [English demo](https://postwing.vercel.app/?stage=1&lang=en) · [บัญชีทดลอง](https://postwing.vercel.app/?judge=1) · [ตัวอย่างเกม](https://postwing.vercel.app/watch.html)
+
+เริ่มจากปุ่ม **เริ่มออกบิน** ส่งมอสคุ้มกัน แล้วส่งปิ๊ปตาม เมื่อต้องรับมือบอส ให้ดูว่าปุ่มไหนสว่างตอนแถบเตือนเป็นสีเขียว ใช้โล่กับส่งด่วนคนละจังหวะ ดาวที่ได้เปิดเส้นทางและจดหมายตอบกลับ ถ้าอยากพาเพื่อนที่คิดเองลงสนาม เลือก **สร้างเพื่อนด้วย AI** ตั้งแต่หน้าปกได้เลย
+
+## Twin Sky Express · AI Arcade 2026
+
+[แข่งรอบสด](https://postwing.vercel.app/?express=1) · [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html) · [ดูคลิป 36 วิ](pitch/POSTWING-Express.mp4) · [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html) · [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
+
+เปิดขาไปแล้วแตะปุ่มที่สว่างทั้งหกครั้ง ส่งห้าฉบับให้ทันก่อนสะพานแตก จากนั้นเล่นอิสระหรือส่งใบผลให้เพื่อนแข่งสนามเดิม อ่าน [กติกาและจุดแก้](docs/EXPRESS.md) กับ [คู่มือตรวจผล](docs/VERIFY-EXPRESS.md) และ [สัญญา ExpressBook](docs/EXPRESS-BOOK.md)
+
+- สนามใช้บล็อก KUB Mainnet กับ Solana และตรวจ Transfer ของ Bridged USDT เพื่อเลือกผู้ช่วย ผลจบเกมเซ็น EIP-712 นอกเชน การบันทึกคะแนนถาวรต้องใช้กระเป๋าและค่าแก๊สแยกต่างหาก
+- ตรวจในเครื่องด้วย `node scripts/check-express.mjs docs/evidence/express-sol-2026-12-15.json` และเพิ่ม `--live` เมื่อต้องการเทียบกับ RPC โดยตรง [พยาน](docs/evidence/express-sol-2026-12-15.json) เป็นลายเซ็นข้อความครั้งเดียว ห้ามโอนเงินเข้า
+- ทดสอบเว็บได้ที่ `/team.html`, `/book.html` และ `/pitch.html` ในเครื่องผ่านคำสั่ง dev ด้านล่าง ไฟล์ภาพและวิดีโอมาจาก pitch/ ถ้าเปลี่ยนให้ทวน SHA-256 ใน scripts/build.mjs และเผยแพร่สื่อก่อนสร้างรุ่นเว็บ
+
+## เริ่มพัฒนากับทีม
+
+**[คู่มือเพื่อนและเอเจนต์](CONTRIBUTING.md) · [คำสั่งสำหรับเอเจนต์](AGENTS.md) · [สร้างงาน](https://github.com/palmzamak2547/postwing-express/issues/new) · [ผลทดสอบ](https://github.com/palmzamak2547/postwing-express/actions)**
+
+ใช้ Node.js 24 และ Git ที่มีสิทธิ์เข้า repo นี้ เกมมีภาพ เสียง และฟอนต์ครบแล้ว เริ่มได้โดยไม่ต้องขอ API key
+
+```sh
+git clone https://github.com/palmzamak2547/postwing-express.git
+cd postwing-express
+npm ci --ignore-scripts
+npm run dev
+```
+
+เปิด [เล่นจากศูนย์](http://127.0.0.1:4111/) หรือ [ข้ามไปทีมเต็ม](http://127.0.0.1:4111/?judge=1) แล้วหยุดด้วย Ctrl+C โหมดนี้เก็บผู้เล่นใน `.postwing/` ของเครื่องตัวเอง ใช้คลังตัวละครในเกมและแข่งกันได้โดยไม่ส่งคะแนนขึ้นเว็บ ก่อนเปิด PR ให้รัน `npm run check` และ `npm run test:browser` ด้วย Chrome
+
+## ไปงาน
+
+เปิด [บัตรคิว](pitch/START.html) หรือพิมพ์ [ฉบับ A4](pitch/START.pdf) สำหรับซ้อม อ่าน [บทพูดและคำถาม](PITCH.md) แล้วเช็ก [ผังระบบ](pitch/Architecture.pdf) ก่อนพบกรรมการ เตรียมไฟล์ [ตัวอย่าง 79 วินาที](pitch/POSTWING.mp4) ไว้ในเครื่องด้วย รายการ [ต่อยอดตามโจทย์](docs/EXTEND.md) บอกจุดแก้และเวลาโดยประมาณ
+
+**สถานะเชน** เกมใช้บล็อกจริงของ KUB Testnet ทำโจทย์รายวัน มีใบรับรอง EIP-712 และเรียกสัญญาในสถานะจำลองของโหนดได้ ยังไม่มีการเผยแพร่สัญญาถาวรหรือธุรกรรมมินต์ ดู [หลักฐานและข้อจำกัด](chain/README.md) กับ [ขั้นตอนเมื่อมีแก๊สทดสอบ](chain/KUB-RUNBOOK.md)
+
+## เชื่อมบริการสำหรับทีมพัฒนาเมื่อจำเป็น
+
+สร้าง `.env.local` จาก [.env.example](.env.example) และใช้ `npm run dev:services` เฉพาะโครงการพัฒนาที่แยกไว้
+
+- ใช้ฐานข้อมูลว่างของ POSTWING เท่านั้น ใช้ `db/schema.sql` โดยแทน `__TOKEN_HASH__` ด้วย SHA-256 ตัวพิมพ์เล็กของ `PW_DB_TOKEN` จากนั้นรัน `db/creator-trail.sql` สคีมา `private` ต้องอยู่นอกสคีมาที่เปิดให้ Data API อ่านโดยตรง
+- กำหนด `PW_DB_URL`, `PW_DB_KEY`, `PW_DB_TOKEN`, `PW_SESSION` และ `PW_TICKET` ในระบบจัดการความลับของเซิร์ฟเวอร์ ใช้ค่าแยกสำหรับ MAC ของเซสชันกับบัญชี ห้ามเปลี่ยนค่าที่ใช้งานอยู่โดยไม่มีแผนย้ายบัญชี
+- `DEEPSEEK_API_KEY` ใช้เฉพาะการตีความคำขอที่ยังไม่มีในแคช ตั้ง `PW_NO_MODEL=1` เพื่อทดสอบคลังสำรองเมื่อไม่มีคำตอบในแคช ชื่อ ข้อความพากย์ ท่าทางและงบพลังผ่านกติกาเกมเสมอ คลิป ElevenLabs เป็นไฟล์ที่สร้างไว้แล้ว
+- `POSTWING_PROOF_KEY` ลงนามใบรับรอง แยกจาก `POSTWING_KUB_KEY` สำหรับผู้เผยแพร่และผู้จ่ายแก๊ส ดูคู่มือ KUB ก่อนเปิดใช้ ห้ามนำไฟล์สภาพแวดล้อม ไฟล์สำรองกระเป๋า หรือคุกกี้ทดสอบใส่ในโครงการ
+- `scripts/release.mjs` รวมไฟล์เบราว์เซอร์และ API เป็นชุดอนุญาต ตรวจค่าลับที่ส่งเข้ากระบวนการ แล้วเขียนรายการไฟล์ชั่วคราว `.postwing/build.json` เพื่อส่งผ่าน Vercel เฉพาะโปรเจกต์ POSTWING การ build ฝั่ง Vercel จะดึงสื่อจาก R2 แล้วตรวจ hash ก่อนเสิร์ฟ ไม่ต้องใช้สิทธิ์เขียนคลัง
+- `scripts/publish.mjs` ใช้เมื่อเปลี่ยนสื่อเท่านั้น ต้องเปิดสิทธิ์เขียน R2 ชั่วคราวตามผู้ดูแล `scripts/dispatch.mjs` สร้างแผ่นภาพย่อจากต้นฉบับเมื่อภาพชุดแรกเปลี่ยน ใช้ sharp ในเครื่องมือผลิตภาพ ไม่ต้องรันเพื่อเล่นหรือ build
+
+### แผนที่ไฟล์
+
+| จุดที่ต้องการปรับ | แหล่งข้อมูลและจุดตรวจ |
+| --- | --- |
+| การต่อสู้และภาพ | `public/js/battle.js`, `battle/`, `fight.js`, `field.js`, `courier.js`, `inklings.js` ใน `public/js/` |
+| โลกและเป้าหมาย | `public/js/stages.js`, `battle/letters.js`, `postcards.js`, `crew.js`, `progress.js`, `economy.js` |
+| เวรประจำวันและบอส | `public/js/events.js`, `director.js`, `battle/orders.js` และ `scripts/bots/` |
+| ตัวละครที่คิดเอง | `public/js/forge.js`, `postmark.js`, `portrait.js`, `server/ai.js` และ `tests/forge-friends.mjs` |
+| เซฟและการตัดสิน | `public/js/net.js`, `api/post.js`, `server/store.js`, `server/matches.js` และ `db/` |
+| ตรวจใบรับรอง | `public/js/notary.js`, `server/receipt-lab.js`, `chain/protocol.js`, `chain/Postwing.sol` และ `public/data/` |
+| แถบขึ้นเวทีและฝึกมือ | `public/js/show.js`, `compare-show.js`, `rethink.js` และ `lessons.js` |
+
+ข้อมูล `private.pw_content` แถว `live` รองรับการปรับคลื่นด่าน ตารางเทศกาล และค่าสมดุลตัวละครที่มีอยู่ ค่าที่เซิร์ฟเวอร์เก็บไว้มีอายุ 30 วินาที เพิ่มหรือเปลี่ยนงานภาพ รูปแบบท่า หรือกติกานอกชุดเดิมต้องออกบิลด์ใหม่
+
+### ตรวจซ้ำ
+
+อ่าน [ระบบและเหตุผลการออกแบบ](docs/DESIGN.md), [ที่มา](docs/REFERENCES.md), [เศรษฐกิจ](docs/ECONOMY-PLAYTEST.md), [บอต](scripts/bots/README.md), [การเคลื่อนไหว](docs/evidence/motion.md) และ [การฟังเสียง](docs/evidence/voice-review.md) ใช้ `npm run test:chain` สำหรับชุดทดสอบสัญญาพร้อม Anvil ในเครื่อง คำสั่ง `node chain/deploy.mjs` ที่ไม่มีธงส่งธุรกรรมใช้ตรวจยอดและสถานะเท่านั้น
+
+ผลทดสอบเว็บจริง การจำลอง KUB และข้อจำกัดอยู่ใน [บันทึกตรวจรับ](docs/evidence/acceptance.md) พร้อม [ข้อมูลวัดผล](docs/evidence/live.json) และ [ผลผู้เล่นจำลอง](docs/evidence/reviews.md)

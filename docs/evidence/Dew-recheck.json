@@ -1,0 +1,113 @@
+{
+  "simulated": true,
+  "broadcast": false,
+  "method": "eth_simulateV1",
+  "chainId": 25925,
+  "kind": "mint",
+  "digest": "0xa306bbbdfb146d402a2eeb073347c9c8c376eb2b058bbdb9840fd0ca2c91770b",
+  "parentBlock": 37420063,
+  "parentHash": "0xd5d263e28303e2fdb2cef2ca40cab11c914660cf107fe1011654d366022940ef",
+  "simulatedBlock": 37420064,
+  "anchorBlock": 37384260,
+  "signed": true,
+  "repeatRejected": true,
+  "nonceRejected": true,
+  "supply": 1,
+  "credits": 0,
+  "preview": {
+    "name": "POSTWING 0xa3cd5a70",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgNTYwIj48cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjU2MCIgcng9IjQ4IiBmaWxsPSIjMTIzNTUxIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDMyIiBoZWlnaHQ9IjUxMiIgcng9IjMyIiBmaWxsPSIjZmZmNWRhIi8+PHJlY3QgeD0iMzciIHk9IjM3IiB3aWR0aD0iNDA2IiBoZWlnaHQ9IjQ4NiIgcng9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOTdkNTgiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWRhc2hhcnJheT0iOCAxMSIvPjxnIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzEyMzU1MSI+PHRleHQgeD0iMjQwIiB5PSIxMDQiIGZvbnQtc2l6ZT0iMzkiIGxldHRlci1zcGFjaW5nPSI1Ij5QT1NUV0lORzwvdGV4dD48Y2lyY2xlIGN4PSIyNDAiIGN5PSIyNjAiIHI9IjEyOCIgZmlsbD0iIzE4OGI5NSIvPjxwYXRoIGQ9Ik03NSAxODVoMTEydjkwUTEwMSAyNjkgNzUgMTg1TTQwNSAxODVIMjkzdjkwUTM3OSAyNjkgNDA1IDE4NSIgZmlsbD0iI2ZmZjVkYSIgc3Ryb2tlPSIjMTIzNTUxIiBzdHJva2Utd2lkdGg9IjEwIi8+PHJlY3QgeD0iMTQxIiB5PSIxOTUiIHdpZHRoPSIxOTgiIGhlaWdodD0iMTI3IiByeD0iMTgiIGZpbGw9IiNmZmNkNjQiIHN0cm9rZT0iIzEyMzU1MSIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxwYXRoIGQ9Ik0xNDkgMjA2bDkxIDY1IDkxLTY1IiBzdHJva2U9IiMxMjM1NTEiIHN0cm9rZS13aWR0aD0iMTEiIGZpbGw9IiNmZmY1ZGEiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIyNjQiIHI9IjIxIiBmaWxsPSIjZDk1MTQ3IiBzdHJva2U9IiMxMjM1NTEiIHN0cm9rZS13aWR0aD0iNyIvPjx0ZXh0IHg9IjI0MCIgeT0iNDMwIiBmb250LXNpemU9IjI1Ij5GaXJzdCBmbGlnaHQgLyAwIHJlbGF5czwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjQ3NCIgZm9udC1zaXplPSIyMyIgbGV0dGVyLXNwYWNpbmc9IjMiPjB4YTNjZDVhNzA8L3RleHQ+PC9nPjwvc3ZnPg==",
+    "form": 0,
+    "uses": 0
+  },
+  "standing": null,
+  "calls": 12,
+  "reverted": 2,
+  "checks": [
+    {
+      "id": "create",
+      "status": "ok",
+      "gasUsed": 2879331
+    },
+    {
+      "id": "domain",
+      "status": "ok",
+      "gasUsed": 22887
+    },
+    {
+      "id": "signer",
+      "status": "ok",
+      "gasUsed": 21372
+    },
+    {
+      "id": "badNonce",
+      "status": "reverted",
+      "gasUsed": 30550,
+      "error": "InvalidClaim"
+    },
+    {
+      "id": "receipt",
+      "status": "ok",
+      "gasUsed": 196465,
+      "events": [
+        "Stamped",
+        "Postmarked",
+        "Transfer"
+      ]
+    },
+    {
+      "id": "repeat",
+      "status": "reverted",
+      "gasUsed": 31510,
+      "error": "AlreadyStamped"
+    },
+    {
+      "id": "stamped",
+      "status": "ok",
+      "gasUsed": 24204
+    },
+    {
+      "id": "supply",
+      "status": "ok",
+      "gasUsed": 23344
+    },
+    {
+      "id": "owner.0",
+      "status": "ok",
+      "gasUsed": 24238
+    },
+    {
+      "id": "courier.0",
+      "status": "ok",
+      "gasUsed": 28804
+    },
+    {
+      "id": "credits.0",
+      "status": "ok",
+      "gasUsed": 24450
+    },
+    {
+      "id": "token",
+      "status": "ok",
+      "gasUsed": 286716
+    }
+  ],
+  "runtimeHashes": {
+    "create": "0xe450b635a3b4555451c39f2a064f0d8184cd7057fa448d2896607a37bb0f78b8"
+  },
+  "requestHash": "0x92ffa65bb645014f574cd2a0280a12276f6b5ee6fdd98fd55ebb16a0335d6eb6",
+  "creationHash": "0x865b09cbb29237865f0d0ce8ed38e3fdf8fd2b9e3369da3593b1503d65922cd9",
+  "contractInstalled": false,
+  "parentTimestamp": 1797303417,
+  "observedAt": "2026-12-15T02:56:57.032Z",
+  "genesisHash": "0x4b96d514cdc1c5575aa1d08d53e93696cbed58ce28c7126acb5ea29e7c898409",
+  "anchorHash": "0x3582dce731a36237ac58686e9d468bcf0681745275fa6b188980c9eca2678ce6",
+  "before": {
+    "deployerNonce": 0,
+    "targetCode": "0x"
+  },
+  "after": {
+    "deployerNonce": 0,
+    "targetCode": "0x"
+  }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="684" height="217" viewBox="0 0 684 217">
+ <title>POSTWING</title>
+ <defs>
+  <g id="word" fill-rule="evenodd">
+   <path d="M0 3H48Q68 3 68 23V46Q68 69 42 69H29V105H0ZM29 24V49H35Q41 49 41 43V30Q41 24 35 24Z"/>
+   <path d="M73 27Q73 0 109 0T145 27V80Q145 108 109 108T73 80ZM102 29V78Q102 86 109 86T116 78V29Q116 21 109 21T102 29Z"/>
+   <path d="M152 30Q152 0 187 0Q219 0 219 26V36H191V27Q191 20 185 20Q180 20 180 28Q180 34 190 40L206 50Q220 59 220 79Q220 108 185 108Q150 108 150 79V69H179V79Q179 87 186 87Q192 87 192 79Q192 73 185 68L167 55Q152 46 152 30Z"/>
+   <path d="M220 3H289V27H270V105H240V27H220Z"/>
+   <path d="M292 3H322L327 70L337 3H366L371 70L381 3H409L387 105H354L348 52L339 105H306Z"/>
+   <path d="M412 3H441V105H412Z"/>
+   <path d="M449 3H477L497 53V3H522V105H493L475 57V105H449Z"/>
+   <path d="M529 30Q529 0 566 0Q601 0 601 27V37H572V28Q572 20 565 20Q558 20 558 28V78Q558 86 566 86Q573 86 573 78V68H564V48H602V82Q602 108 565 108Q529 108 529 79Z"/>
+   <path d="M-91 3H-8V23H-62Q-86 23 -91 3ZM-65 30H-8V49H-37Q-58 49 -65 30ZM-39 56H-8V74Q-29 74 -39 56Z"/>
+  </g>
+  <linearGradient id="fill" x2="0" y2="1"><stop stop-color="#fffdf2"/><stop offset=".75" stop-color="#fff5d6"/><stop offset=".76" stop-color="#ffdf9c"/><stop offset="1" stop-color="#ffecc1"/></linearGradient>
+ </defs>
+ <g transform="translate(101 60) rotate(-4.8) scale(.931 .98) skewX(-13)" stroke-linejoin="round">
+   <path d="M-13 121L600 118L552 147L-30 149L-7 136Z" fill="#101f43" stroke="#101f43" stroke-width="10"/>
+   <path d="M-4 120L595 116L557 129L-13 132ZM-18 137L552 135L533 143L-27 145Z" fill="#ef382d"/>
+   <use xlink:href="#word" y="10" fill="#101f43" stroke="#101f43" stroke-width="18"/>
+   <use xlink:href="#word" fill="#101f43" stroke="#101f43" stroke-width="14"/>
+   <use xlink:href="#word" y="3" fill="#ffb043"/>
+   <use xlink:href="#word" fill="url(#fill)"/>
+ </g>
+</svg>

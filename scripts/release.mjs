@@ -1,0 +1,59 @@
+// One in-memory compilation. A minimal allowlist keeps server-only sources,
+// test material, environment files and source artwork out of the release.
+import {build} from 'esbuild'
+import {readFileSync,readdirSync,writeFileSync,mkdirSync} from 'node:fs'
+import {gzipSync} from 'node:zlib'
+import {createHash} from 'node:crypto'
+import {relative} from 'node:path'
+const client={}
+const opts={bundle:true,write:false,charset:'utf8',minify:true,format:'esm',legalComments:'none'}
+const bundle=await build({...opts,entryPoints:['public/js/main.js','public/js/rethink.js'],target:'es2021',outdir:'public/js',splitting:true,metafile:true,chunkNames:'part-[hash]'})
+for(const f of bundle.outputFiles)client[relative('public',f.path).replaceAll('\\','/')]=f.text
+for(const f of readdirSync('public',{recursive:true}).map(k=>k.replaceAll('\\','/')).filter(k=>/\.(html|svg|css|webmanifest|json|txt)$/.test(k)))client[f]=readFileSync('public/'+f,'utf8')
+// Worker URLs are resolved by the browser, independently of dynamic imports.
+for(const [file,source] of Object.entries(client)){
+ if(!file.endsWith('.js'))continue
+ for(const ref of source.matchAll(/new Worker\(new URL\(["'](\.\/[^"']+)["'],import\.meta\.url\)/g)){
+   const path=new URL(ref[1],'https://play.invalid/'+file).pathname.slice(1)
+   if(!client[path])throw Error('missing worker '+path)
+ }
+}
+for(const page of ['watch','book','team'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
+if(!client['js/rethink.js'])throw Error('practice worker entry required')
+// Preload transitive title/game imports alongside the critical art on a cold network.
+const graph=bundle.metafile.outputs,initial=new Set(),title=new Set()
+for(const [file,info] of Object.entries(graph)){
+ if(!['public/js/main.js','public/js/game.js'].includes(info.entryPoint))continue
+ if(info.entryPoint.endsWith('game.js'))initial.add(file)
+ for(const dep of info.imports)if(dep.kind==='import-statement')(info.entryPoint.endsWith('main.js')?title:initial).add(dep.path)
+}
+for(const k of title)initial.delete(k)
+const links=(files,priority)=>Array.from(files,k=>'<link rel="modulepreload" fetchpriority="'+priority+'" href="/'+k.replace(/^public\//,'')+'">').join('\n')
+client['index.html']=client['index.html']
+ .replace('href="/js/main.js">','fetchpriority="high" href="/js/main.js">\n'+links(title,'high'))
+ .replace('</head>',links(initial,'auto')+'\n</head>')
+const server=await build({...opts,entryPoints:['api/post.js'],platform:'node',target:'node24',packages:'external'})
+const api=server.outputFiles[0].contents
+const entries={
+ 'client.gz':gzipSync(JSON.stringify(client),{level:9}),
+ 'api/post.js':api,
+ ...Object.fromEntries(['vercel.json','package.json','package-lock.json','media.json','scripts/build.mjs','scripts/sw.js'].map(k=>[k,readFileSync(k)]))
+}
+const manifest=JSON.parse(entries['package.json'])
+const lock=JSON.parse(entries['package-lock.json'])
+delete manifest.devDependencies
+delete lock.packages[''].devDependencies
+for(const [name,info] of Object.entries(lock.packages))if(info.dev===true)delete lock.packages[name]
+entries['package.json']=Buffer.from(JSON.stringify(manifest))
+entries['package-lock.json']=Buffer.from(JSON.stringify(lock))
+const rows=[]
+for(const [file,bytes] of Object.entries(entries)){
+ const b=Buffer.from(bytes)
+ const sha=createHash('sha1').update(b).digest('hex')
+ for(const [key,v] of Object.entries(process.env))if(/^PW_|^DEEPSEEK_API_KEY|^POSTWING_/.test(key)&&v?.length>14&&(b.includes(v)||JSON.stringify(client).includes(v)))throw Error('private data in '+file)
+ rows.push({file,size:b.length,sha,data:b.toString('base64')})
+}
+mkdirSync('.postwing',{recursive:true})
+writeFileSync('.postwing/build.json',JSON.stringify(rows))
+console.log(rows.map(({file,size})=>[file,size]),Object.keys(client))
+

@@ -1,0 +1,378 @@
+{
+  "days": 180,
+  "seedsPerProfile": 24,
+  "price": {
+    "coin": 49720,
+    "plume": 70,
+    "thread": 88
+  },
+  "draws": 100000,
+  "counts": [
+    46584,
+    32156,
+    13118,
+    8142
+  ],
+  "maxGap": 14,
+  "summary": [
+    {
+      "attempts": 6,
+      "firstEvoWins": [
+        18,
+        22
+      ],
+      "firstMaxWins": [
+        117,
+        125
+      ],
+      "ownedDay30": [
+        27,
+        36
+      ],
+      "maxedDay180": [
+        6,
+        7
+      ]
+    },
+    {
+      "attempts": 20,
+      "firstEvoWins": [
+        20,
+        23
+      ],
+      "firstMaxWins": [
+        131,
+        137
+      ],
+      "ownedDay30": [
+        51,
+        62
+      ],
+      "maxedDay180": [
+        24,
+        25
+      ]
+    },
+    {
+      "attempts": 50,
+      "firstEvoWins": [
+        20,
+        24
+      ],
+      "firstMaxWins": [
+        137,
+        142
+      ],
+      "ownedDay30": [
+        60,
+        71
+      ],
+      "maxedDay180": [
+        59,
+        60
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "attempts": 6,
+      "adapt": 0.68,
+      "seed": 20261215,
+      "won": 661,
+      "firstEvo": 20,
+      "firstMax": 120,
+      "pulls": 135,
+      "peakMiss": 5,
+      "history": [
+        {
+          "day": 1,
+          "won": 1,
+          "cleared": 1,
+          "owned": 9,
+          "evolved": 0,
+          "maxed": 0,
+          "next": "level",
+          "coin": 123,
+          "stamp": 25
+        },
+        {
+          "day": 1,
+          "won": 4,
+          "cleared": 3,
+          "owned": 9,
+          "evolved": 0,
+          "maxed": 0,
+          "next": "level",
+          "coin": 6,
+          "stamp": 75
+        },
+        {
+          "day": 7,
+          "won": 29,
+          "cleared": 19,
+          "owned": 14,
+          "evolved": 1,
+          "maxed": 0,
+          "next": "level",
+          "coin": 247,
+          "stamp": 73
+        },
+        {
+          "day": 8,
+          "won": 30,
+          "cleared": 20,
+          "owned": 15,
+          "evolved": 1,
+          "maxed": 0,
+          "next": "level",
+          "coin": 93,
+          "stamp": 18
+        },
+        {
+          "day": 30,
+          "won": 126,
+          "cleared": 86,
+          "owned": 33,
+          "evolved": 1,
+          "maxed": 1,
+          "next": "evolve",
+          "coin": 1079,
+          "stamp": 59
+        },
+        {
+          "day": 60,
+          "won": 249,
+          "cleared": 166,
+          "owned": 48,
+          "evolved": 3,
+          "maxed": 2,
+          "next": "level",
+          "coin": 554,
+          "stamp": 85
+        },
+        {
+          "day": 90,
+          "won": 362,
+          "cleared": 239,
+          "owned": 54,
+          "evolved": 4,
+          "maxed": 3,
+          "next": "level",
+          "coin": 494,
+          "stamp": 72
+        },
+        {
+          "day": 180,
+          "won": 661,
+          "cleared": 419,
+          "owned": 65,
+          "evolved": 7,
+          "maxed": 6,
+          "next": "level",
+          "coin": 571,
+          "stamp": 928
+        }
+      ]
+    },
+    {
+      "attempts": 20,
+      "adapt": 0.87,
+      "seed": 20261215,
+      "won": 3058,
+      "firstEvo": 21,
+      "firstMax": 135,
+      "pulls": 144,
+      "peakMiss": 5,
+      "history": [
+        {
+          "day": 1,
+          "won": 1,
+          "cleared": 1,
+          "owned": 9,
+          "evolved": 0,
+          "maxed": 0,
+          "next": "level",
+          "coin": 123,
+          "stamp": 25
+        },
+        {
+          "day": 1,
+          "won": 19,
+          "cleared": 13,
+          "owned": 10,
+          "evolved": 0,
+          "maxed": 0,
+          "next": "evolve",
+          "coin": 757,
+          "stamp": 62
+        },
+        {
+          "day": 2,
+          "won": 30,
+          "cleared": 20,
+          "owned": 13,
+          "evolved": 1,
+          "maxed": 0,
+          "next": "level",
+          "coin": 27,
+          "stamp": 12
+        },
+        {
+          "day": 7,
+          "won": 111,
+          "cleared": 71,
+          "owned": 25,
+          "evolved": 1,
+          "maxed": 0,
+          "next": "level",
+          "coin": 60,
+          "stamp": 92
+        },
+        {
+          "day": 30,
+          "won": 448,
+          "cleared": 284,
+          "owned": 54,
+          "evolved": 5,
+          "maxed": 4,
+          "next": "level",
+          "coin": 344,
+          "stamp": 42
+        },
+        {
+          "day": 60,
+          "won": 796,
+          "cleared": 465,
+          "owned": 65,
+          "evolved": 8,
+          "maxed": 7,
+          "next": "level",
+          "coin": 196,
+          "stamp": 392
+        },
+        {
+          "day": 90,
+          "won": 1297,
+          "cleared": 540,
+          "owned": 72,
+          "evolved": 12,
+          "maxed": 11,
+          "next": "level",
+          "coin": 435,
+          "stamp": 119
+        },
+        {
+          "day": 180,
+          "won": 3058,
+          "cleared": 540,
+          "owned": 72,
+          "evolved": 25,
+          "maxed": 24,
+          "next": "level",
+          "coin": 849,
+          "stamp": 112
+        }
+      ]
+    },
+    {
+      "attempts": 50,
+      "adapt": 1,
+      "seed": 20261215,
+      "won": 8552,
+      "firstEvo": 23,
+      "firstMax": 140,
+      "pulls": 146,
+      "peakMiss": 3,
+      "history": [
+        {
+          "day": 1,
+          "won": 1,
+          "cleared": 1,
+          "owned": 9,
+          "evolved": 0,
+          "maxed": 0,
+          "next": "level",
+          "coin": 123,
+          "stamp": 25
+        },
+        {
+          "day": 1,
+          "won": 30,
+          "cleared": 23,
+          "owned": 14,
+          "evolved": 1,
+          "maxed": 0,
+          "next": "level",
+          "coin": 272,
+          "stamp": 27
+        },
+        {
+          "day": 1,
+          "won": 49,
+          "cleared": 38,
+          "owned": 17,
+          "evolved": 1,
+          "maxed": 0,
+          "next": "gear",
+          "coin": 607,
+          "stamp": 20
+        },
+        {
+          "day": 7,
+          "won": 316,
+          "cleared": 238,
+          "owned": 49,
+          "evolved": 3,
+          "maxed": 2,
+          "next": "rank",
+          "coin": 109,
+          "stamp": 55
+        },
+        {
+          "day": 30,
+          "won": 1222,
+          "cleared": 540,
+          "owned": 65,
+          "evolved": 11,
+          "maxed": 10,
+          "next": "rank",
+          "coin": 409,
+          "stamp": 430
+        },
+        {
+          "day": 60,
+          "won": 2692,
+          "cleared": 540,
+          "owned": 72,
+          "evolved": 20,
+          "maxed": 19,
+          "next": "level",
+          "coin": 631,
+          "stamp": 120
+        },
+        {
+          "day": 90,
+          "won": 4152,
+          "cleared": 540,
+          "owned": 72,
+          "evolved": 30,
+          "maxed": 29,
+          "next": "level",
+          "coin": 351,
+          "stamp": 170
+        },
+        {
+          "day": 180,
+          "won": 8552,
+          "cleared": 540,
+          "owned": 72,
+          "evolved": 60,
+          "maxed": 59,
+          "next": "level",
+          "coin": 1067,
+          "stamp": 180
+        }
+      ]
+    }
+  ]
+}

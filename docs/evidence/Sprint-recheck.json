@@ -1,0 +1,101 @@
+{
+  "simulated": true,
+  "broadcast": false,
+  "method": "eth_simulateV1",
+  "chainId": 25925,
+  "kind": "result",
+  "digest": "0xcee0536c92c114d15f5e095f77552f4a7f7dfe51597f920c99e92cf45de44fb4",
+  "parentBlock": 37420063,
+  "parentHash": "0xd5d263e28303e2fdb2cef2ca40cab11c914660cf107fe1011654d366022940ef",
+  "simulatedBlock": 37420064,
+  "anchorBlock": 37384260,
+  "signed": true,
+  "repeatRejected": true,
+  "nonceRejected": true,
+  "supply": 0,
+  "credits": 0,
+  "preview": null,
+  "standing": {
+    "score": 1016,
+    "wins": 1,
+    "losses": 0
+  },
+  "calls": 10,
+  "reverted": 2,
+  "checks": [
+    {
+      "id": "create",
+      "status": "ok",
+      "gasUsed": 2879331
+    },
+    {
+      "id": "domain",
+      "status": "ok",
+      "gasUsed": 22887
+    },
+    {
+      "id": "signer",
+      "status": "ok",
+      "gasUsed": 21372
+    },
+    {
+      "id": "badNonce",
+      "status": "reverted",
+      "gasUsed": 34240,
+      "error": "InvalidClaim"
+    },
+    {
+      "id": "receipt",
+      "status": "ok",
+      "gasUsed": 151786,
+      "events": [
+        "Stamped",
+        "Rated"
+      ]
+    },
+    {
+      "id": "repeat",
+      "status": "reverted",
+      "gasUsed": 35200,
+      "error": "AlreadyStamped"
+    },
+    {
+      "id": "stamped",
+      "status": "ok",
+      "gasUsed": 24204
+    },
+    {
+      "id": "supply",
+      "status": "ok",
+      "gasUsed": 23344
+    },
+    {
+      "id": "score",
+      "status": "ok",
+      "gasUsed": 26972
+    },
+    {
+      "id": "rank",
+      "status": "ok",
+      "gasUsed": 30380
+    }
+  ],
+  "runtimeHashes": {
+    "create": "0xe450b635a3b4555451c39f2a064f0d8184cd7057fa448d2896607a37bb0f78b8"
+  },
+  "requestHash": "0x5c822bc11cc3b0f513249bf5a4cdc53698e04403d34ec1b30036ad86c4bf49e9",
+  "creationHash": "0x865b09cbb29237865f0d0ce8ed38e3fdf8fd2b9e3369da3593b1503d65922cd9",
+  "contractInstalled": false,
+  "parentTimestamp": 1797303417,
+  "observedAt": "2026-12-15T02:56:57.386Z",
+  "genesisHash": "0x4b96d514cdc1c5575aa1d08d53e93696cbed58ce28c7126acb5ea29e7c898409",
+  "anchorHash": "0x3582dce731a36237ac58686e9d468bcf0681745275fa6b188980c9eca2678ce6",
+  "before": {
+    "deployerNonce": 0,
+    "targetCode": "0x"
+  },
+  "after": {
+    "deployerNonce": 0,
+    "targetCode": "0x"
+  }
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POSTWING · Twin Sky Express จากบล็อกสู่ใบส่ง</title>
+<style>
+@font-face{font-family:Note;src:url(../public/fonts/thai.woff2);font-weight:400 900;unicode-range:U+0E00-0E7F}
+@font-face{font-family:Note;src:url(../public/fonts/latin.woff2);font-weight:400 900;unicode-range:U+0-024F}
+@font-face{font-family:Mitr;src:url(../public/fonts/mitr.woff2);font-weight:600;unicode-range:U+0E00-0E7F}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#e4edf0}
+body,h1,h2,h3,p{margin:0}
+body{max-width:1400px;margin:auto;color:#122a4d;background:#fff9ea;font:510 19px/1.4 Note,Arial,sans-serif}
+a{color:inherit;text-decoration-thickness:1.4px;text-underline-offset:4px}
+a:hover,a:focus-visible{text-decoration-thickness:3px}
+h1,h2,h3{font:600 26px/1.51 Mitr,Note,Arial,sans-serif}
+strong,b{font-weight:780}
+.keep{white-space:nowrap}
+header,footer{color:white;background:#132c52;display:flex;align-items:center;padding:0 42px;gap:33px}
+header{height:124px}
+.mark{width:232px}
+.headline{flex:1}
+h1{font-size:38px;letter-spacing:-.5px}
+h1 span::before{content:" · "}
+header p{margin-top:4px;color:#ffe19a;font-size:19px}
+header a{color:#c2fff2}
+header .qr,header .qr img{display:block;width:103px;height:103px}
+.flow,.system{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:49px;padding:21px 42px}
+.flow{background:#dcf6f0;min-height:271px}
+.flow article{position:relative}
+.flow article+article::before{content:"";position:absolute;top:13px;left:-41px;width:26px;height:11px;border-top:3px solid #067060;transform:translateY(5px)}
+.flow article+article::after{content:"";position:absolute;top:12px;left:-26px;width:12px;height:12px;border-top:3px solid #067060;border-right:3px solid #067060;transform:rotate(45deg)}
+.flow h2{color:#005e53;display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.flow h2 span{color:#fff;background:#006c60;border-radius:50%;font:800 21px/38px Note;text-align:center;width:38px;flex:none}
+.datum{margin-top:6px;line-height:1.33}
+.datum b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px}
+.datum a{color:#00594e;font-size:17px}
+.flow p+p{margin-top:9px}
+.flow strong{color:#005e53}
+.seals{background:#075a55;color:#fff;display:grid;grid-template-columns:auto 1fr 1fr;gap:28px;padding:14px 42px;align-items:center;min-height:85px}
+.seals h2{color:#ffe198;font-size:25px}
+.seals p{font-size:18px;border-left:1px solid #80bcb3;padding-left:26px}
+.seals strong{color:#ffe198}
+.system{gap:22px;padding-block:14px 16px;min-height:365px}
+.stack{min-width:0;display:grid;grid-template-rows:133px 1fr}
+.stack>div{padding:0 17px 10px}
+.stack h2,.stack h3{font:800 24px/1.5 Note,Arial,sans-serif;margin-bottom:1px}
+.stack h2,.stack h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.stack h2 small,.stack h3 small{color:#155e60;font-size:16px;font-weight:710}
+.stack section{border-top:3px solid #d5a653;padding:13px 17px;background:#fff0c9;border-radius:0 0 16px 16px}
+.stack section p{font-size:18px}
+.stack section p+p{margin-top:6px}
+.stack .testnet{background:#f5e7f0;border-color:#905483}
+.testnet h3,.testnet h3 small,.testnet strong{color:#722f5d}
+.links{display:flex;flex-wrap:wrap;gap:3px 15px;font-size:16px;color:#692653;font-weight:710;margin-top:8px}
+footer{min-height:142px;align-items:flex-start;padding-block:15px;gap:53px}
+footer section:first-child{flex:1.34}
+footer section+section{flex:1}
+footer h2{font-size:21px;color:#ffdb78;margin-bottom:3px}
+footer p{font-size:17.5px;line-height:1.4}
+footer a{color:#b8fff1}
+@media screen and (max-width:1320px){
+  header,footer,.seals,.flow,.system{padding:19px 24px;height:auto}
+  header{gap:24px}.mark{width:170px}h1{font-size:30px}
+  .stack{display:flex;flex-direction:column}
+  .stack section{flex:1}
+  .stack>div{padding:0 7px 15px}
+  .flow{gap:38px}.flow h2{gap:7px;font-size:22px}
+  .flow article+article::before{left:-34px}.flow article+article::after{left:-20px}
+  .stack h2,.stack h3,.seals h2{font-size:22px}
+  body,header p,.stack section p,.seals p,footer p{font-size:17px}
+  .system{gap:16px}.stack section{padding:12px}
+}
+@media screen and (max-width:990px){
+  header{display:grid;grid-template-columns:1fr auto;gap:9px}
+  .headline{grid-column:1/-1;grid-row:2}
+  header .qr,header .qr img{height:82px;width:82px}
+  .flow,.system,.seals,footer{display:grid;grid-template-columns:1fr;gap:19px}
+  .flow article+article::before,.flow article+article::after{display:none}
+  .flow h2{margin-bottom:8px}.flow p+p,.datum{margin-top:6px}
+  .datum b{justify-content:flex-start;gap:0 14px}
+  .seals{gap:10px}.seals p{padding-left:14px}
+  .stack>div{padding:0 0 12px}
+}
+@media screen and (max-width:480px){
+  header,footer,.flow,.system,.seals{padding:17px}
+  h1{font-size:26px}h1 span{display:block}h1 span::before{content:none}header p{font-size:15px}
+  .datum a{font-size:16px}.stack h2,.stack h3{font-size:21px}
+  .stack section{padding:12px}
+}
+@media print{html{background:white}body{zoom:.8015;margin:0;width:1400px}}
+</style>
+</head>
+<body>
+<header>
+  <img class="mark" src="../public/art/wordmark.svg" alt="POSTWING">
+  <div class="headline">
+    <h1>Twin Sky Express<span>จากบล็อกสู่ใบส่ง</span></h1>
+    <p>AI Arcade on KUB Chain · กรุงเทพฯ 15 ธ.ค. 2569 · <a href="https://postwing.vercel.app/?express=1">เล่นที่ postwing.vercel.app</a></p>
+  </div>
+  <a class="qr" href="https://postwing.vercel.app/?express=1"><img src="POSTWING-Express.png" alt="สแกนเพื่อเล่น Twin Sky Express"></a>
+</header>
+<main>
+  <section class="flow" aria-label="เส้นทางของใบส่ง Express บน Mainnet">
+    <article>
+      <h2><span>1</span>สองเชนกำหนดด่าน</h2>
+      <div class="datum"><b>KUB Mainnet · 96 <a href="https://kubscan.com/block/37876272">บล็อก 37876272</a></b>บล็อกแรกหลังเที่ยงคืนไทยเลือกเกาะ</div>
+      <div class="datum"><b>Solana Mainnet <a href="https://explorer.solana.com/block/481484566">Slot 481484566</a></b>จับคู่เวลากับ KUB ใช้สองแฮชจัดระลอกศัตรู</div>
+      <div class="datum"><b>Bridged USDT บน KUB <a href="https://kubscan.com/tx/0x1044e26ba38a9dfc00a3b37c5f7a00a91584b56ea13f5281e64a15bf4a66c3e5">หลักฐาน 1 USDT</a></b>รายการสาธารณะปลดผู้ช่วยให้ทุกคน</div>
+    </article>
+    <article>
+      <h2><span>2</span>เล่นแล้วทวนทุกคำสั่ง</h2>
+      <p><strong>เล่นฟรีโดยไม่ต้องต่อกระเป๋า</strong> ทุกคนใช้ทีมเดียวกัน <span class="keep">ขาไปส่ง 5 ฉบับ</span> <span class="keep">ขากลับส่ง 7 ฉบับ</span> เรียกผู้ช่วยได้ครั้งเดียวต่อเที่ยว</p>
+      <p>มือถือส่งคำสั่งให้เซิร์ฟเวอร์เล่นซ้ำในด่านเดิม ตรวจผลชนะและระบุว่าเล่นอิสระหรือบินตามแผน</p>
+      <p>อ่านรายการสาธารณะ ผู้เล่นไม่ต้องจ่าย USDT</p>
+    </article>
+    <article>
+      <h2><span>3</span>ตรวจใบส่งนอกเชน</h2>
+      <p>เซิร์ฟเวอร์ลงนาม <strong>EIP-712</strong> ผูกบล็อกทั้งสอง รายการ USDT และรีเพลย์ไว้กับรหัสเที่ยวบิน</p>
+      <p>ส่งลิงก์ให้เพื่อนตรวจได้ 31 วัน หรือเก็บไฟล์ JSON ไว้ทวนในเครื่อง</p>
+      <p>เทียบบล็อกกับโหนด KUB ใช้ <strong>eth_call</strong> <span class="keep">ตรวจลายเซ็น</span>โดยไม่ส่งธุรกรรม</p>
+    </article>
+  </section>
+  <section class="seals">
+    <h2>ตราเสริมตามสมัครใจ</h2>
+    <p><strong>เซ็นข้อความฟรี</strong> เพิ่มพยาน Solana หรือตราผู้ถือ Bridged USDT เมื่อมียอดบน KUB มากกว่าศูนย์</p>
+    <p><strong>บันทึกแฮชบน KUB มีค่าแก๊ส</strong> ผู้เล่นยืนยันธุรกรรมมูลค่า 0 KUB ถึงตัวเองเพื่อเก็บแฮชของใบส่ง</p>
+  </section>
+  <section class="system" aria-label="ระบบเกมและสนามทดลอง">
+    <article class="stack">
+      <div>
+        <h2>Mobile PWA <small>ไทยและอังกฤษ</small></h2>
+        <p>จำลองเกม 30 ครั้งต่อวินาที เล่นออฟไลน์แล้วซิงก์ได้ มือถือตรวจบล็อกและลายเซ็น Testnet ผ่าน RPC ได้โดยตรง</p>
+      </div>
+      <section>
+        <h3>ElevenLabs · Cloudflare R2</h3>
+        <p>เก็บเสียงพูด 286 คลิป เพลง 15 เพลง และเอฟเฟกต์ 24 เสียงใน R2 ไม่ส่งข้อความผู้เล่นไปสร้างเสียงสด</p>
+        <p>ตรวจแฮชไฟล์จาก Worker ก่อนส่งผ่าน Vercel CDN ไปเก็บในเครื่อง</p>
+      </section>
+    </article>
+    <article class="stack">
+      <div>
+        <h2>Vercel Functions <small>สิงคโปร์</small></h2>
+        <p>ตรวจผลและรางวัลก่อนบันทึก ใบส่ง Express แยกจากเงินในเกมและอันดับ PvP การซ้อมออฟไลน์ไม่ออกใบส่ง</p>
+      </div>
+      <section>
+        <h3>DeepSeek Flash <small>สร้างเพื่อนจากประโยค</small></h3>
+        <p>เลือกบทบาท ทักษะ รูปลักษณ์ และนิสัยจากรายการที่กำหนด เกมคำนวณพลังเอง</p>
+        <p>จำกัด 14 ครั้งต่อคนต่อวัน 42 ครั้งต่อ IP ต่อชั่วโมง รวม 120 ครั้งต่อวัน รอ 4.9 วินาทีแล้วใช้ชุดในเครื่อง</p>
+      </section>
+    </article>
+    <article class="stack">
+      <div>
+        <h2>Supabase Postgres <small>สิงคโปร์</small></h2>
+        <p>เปิด RLS ทั้ง 5 ตาราง เก็บบัญชี ใบรับรอง โควตา แคช และเนื้อหารายวัน ตรวจรุ่นข้อมูลก่อนเขียนเพื่อกันรางวัลซ้ำ</p>
+      </div>
+      <section class="testnet">
+        <h3>KUB Testnet · 25925 <small>แยกจาก Express</small></h3>
+        <p>บล็อกแรกของวันไทยกำหนดด่าน บอตลองสองแผน ใบ EIP-712 ผูกเชน สัญญา และเลขใช้ครั้งเดียว จำลอง 36 คำสั่งผ่าน RPC <strong>ยังไม่มินต์หรือบันทึกอันดับบนเชน</strong></p>
+        <nav class="links" aria-label="หลักฐาน Testnet">
+          <a href="https://testnet.kubscan.com/block/37384260">บล็อก</a>
+          <a href="https://postwing.vercel.app/?proof=1c98720567d0a1c1b4db61d353108548">ผู้สร้าง</a>
+          <a href="https://postwing.vercel.app/?proof=430639dbed0e4bd73ba4e27acdfcb529">ยืมแข่ง</a>
+          <a href="https://postwing.vercel.app/?proof=6b248ae3e3db47a8e92570862d164b0f">อารีนา</a>
+          <a href="https://postwing.vercel.app/?lab=1">ทดลอง</a>
+        </nav>
+      </section>
+    </article>
+  </section>
+</main>
+<footer>
+  <section>
+    <h2>แผน Tencent Cloud · ยังไม่เปิดใช้</h2>
+    <p>เข้าคิวทวนรีเพลย์ตามรหัสแมตช์บน <a href="https://www.tencentcloud.com/document/product/213/6091">CVM ในกรุงเทพฯ</a> เพิ่มเครื่องตามเวลารอ เก็บไฟล์ที่ตรวจแฮชแล้วใน <a href="https://www.tencentcloud.com/document/product/436/6224">COS</a> และเทียบค่าหน่วงกับต้นทุนต่อแมตช์ก่อนย้ายจริง</p>
+  </section>
+  <section>
+    <h2>ขอบเขตการใช้บริการพาร์ตเนอร์</h2>
+    <p>อ่านเชนสาธารณะและใช้เสียงจาก ElevenLabs ส่วน Superteam TH, Tether, AIROVA และ ShardLab สนับสนุนงาน เกมยังไม่ได้เชื่อม API ของทั้งสี่ราย</p>
+  </section>
+</footer>
+</body>
+</html>

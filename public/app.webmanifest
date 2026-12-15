@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "POSTWING • หน่วยส่งสารข้ามฟ้า",
+  "short_name": "POSTWING",
+  "description": "สร้างเพื่อนส่งสารแล้วปกป้องจดหมายบนฟ้า",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "lang": "th",
+  "display": "standalone",
+  "background_color": "#09294f",
+  "theme_color": "#0853bf",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/art/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/art/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/art/mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

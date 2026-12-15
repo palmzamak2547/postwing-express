@@ -1,0 +1,205 @@
+{
+  "record": {
+    "id": "CNHDUF369REUMEV6YM",
+    "kub": {
+      "day": "2026-12-15",
+      "url": "https://kubscan.com/block/37876272",
+      "hash": "0x0b99af5a157f3168778080aed9f5e738a3a75a3479ddacac47ce7608bf11f8ad",
+      "seed": 194621274,
+      "number": 37876272,
+      "source": "rpc",
+      "chainId": 96,
+      "timestamp": 1797267601,
+      "parentHash": "0xfdf91a9faf72aa3c31c7770556c039cf89229bea8731e0c8cdfacc8a40bec85d",
+      "genesisHash": "0x8a0f3e54f57e9307b63470c37fbc34d41b45a7c63e3095a8d4511faff7158071"
+    },
+    "sol": {
+      "url": "https://explorer.solana.com/block/481484566",
+      "seed": 2658107744,
+      "slot": 481484566,
+      "digest": "0x9e6f8160257d87e881820febf940bf4385cf751dfa5ecb8b21f554420e776b6b",
+      "source": "rpc",
+      "network": "mainnet-beta",
+      "blockTime": 1797267601,
+      "blockhash": "25Whd23dWnsNz7BxsPiXdwrWvyaQxaHJ5vymZzTFeUJC",
+      "parentSlot": 481484565,
+      "parentTime": 1797267600,
+      "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+      "previousBlockhash": "6j5MfRREPvVGcN1o55tCBXFoPgzk2txNwT7364Mm6yky"
+    },
+    "usdt": {
+      "day": "2026-12-15",
+      "token": {
+        "name": "Bridged Tether USD",
+        "symbol": "USDT",
+        "address": "0x21CdC3706B8C7B1836Df0E533Dd884069521350B",
+        "chainId": 96,
+        "decimals": 6,
+        "explorer": "https://kubscan.com/token/0x21CdC3706B8C7B1836Df0E533Dd884069521350B"
+      },
+      "source": "rpc",
+      "transfer": {
+        "tx": "0x1044e26ba38a9dfc00a3b37c5f7a00a91584b56ea13f5281e64a15bf4a66c3e5",
+        "url": "https://kubscan.com/tx/0x1044e26ba38a9dfc00a3b37c5f7a00a91584b56ea13f5281e64a15bf4a66c3e5",
+        "block": 37879893,
+        "amount": "1",
+        "logIndex": 0,
+        "amountRaw": "1000000",
+        "blockHash": "0x808df9a8f75e1fcf3cfc3db2f4d04855cadfb5f9a06d884988023897d0a5959b",
+        "timestamp": 1797278464
+      }
+    },
+    "replay": {
+      "leg": 0,
+      "course": "0x21aea272e635a5d9dd8367d3f1799ee4911cbf6e166eeecb9f5ee8526a68451e",
+      "guided": true,
+      "inputs": [
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          180,
+          9
+        ],
+        [
+          225,
+          7
+        ],
+        [
+          405,
+          10
+        ],
+        [
+          405,
+          8
+        ]
+      ],
+      "result": {
+        "hp": 825,
+        "held": 381,
+        "seal": 0,
+        "goals": [
+          true,
+          true,
+          true
+        ],
+        "kills": 7,
+        "score": 2902,
+        "stars": 3,
+        "stats": {
+          "air": 0,
+          "lost": 0,
+          "peak": 11,
+          "armor": 0,
+          "kills": 7,
+          "active": 4,
+          "capped": 0,
+          "damage": 936,
+          "missed": 0,
+          "streak": 1,
+          "wasted": 0,
+          "blocked": 1,
+          "deploys": 9,
+          "healing": 205,
+          "lastHit": -1,
+          "perfect": 1,
+          "breaches": 0,
+          "firstHit": -1,
+          "baseDamage": 0,
+          "bestStreak": 1,
+          "energySpent": 182,
+          "firstDeploy": 0,
+          "warningHits": 0,
+          "firstDelivery": 516
+        },
+        "ticks": 532,
+        "digest": "0a88a391",
+        "reason": "mail",
+        "outcome": "win",
+        "perfect": 1,
+        "delivered": 5,
+        "rivalHeld": 0,
+        "rivalDelivered": 0
+      },
+      "version": 1,
+      "assisted": true
+    },
+    "issuedAt": 1797307291,
+    "marks": {
+      "sol": {
+        "address": "5e772kLWbSSVfFVF6TjZH15GBMc2xPtRutp5jFqHp3u",
+        "signature": "0xec8bf2fd913fbc76f86d1979a491e230bb9ac2091394af4f1bec5924b9a395bb19883183b98e8ceb76525fc4c393b4a8bb3526baed1040f287b6fe6381258d0f",
+        "digest": "0x0b8cbc4fc8f470552334e57c9394de15249423326f95a478c6d69091bb7b08ae",
+        "parent": "QXHAEQXDTMB8BCTA9J"
+      }
+    }
+  },
+  "seal": {
+    "version": 1,
+    "chainId": 96,
+    "signer": "0x20234853898b0d33489d2F1b9a8B40985D4E897c",
+    "digest": "0x32b97690f0e3ba523bc19657d8ca54fd0de6ef84b5bd88adc9b3450e40c347db",
+    "signature": "0xa01470510da8e42b143397820e4ee9aa6e7f845701b36b7136a2e65ac59f05e5065c8ca962b8170392e8cb15173ee2924687f7e0e1fb9bae54c1619f2ebb6c601b",
+    "typedData": {
+      "domain": {
+        "name": "POSTWING Mainnet",
+        "version": "1",
+        "chainId": 96,
+        "salt": "0x8a0f3e54f57e9307b63470c37fbc34d41b45a7c63e3095a8d4511faff7158071"
+      },
+      "primaryType": "MainSeal",
+      "types": {
+        "MainSeal": [
+          {
+            "name": "runId",
+            "type": "string"
+          },
+          {
+            "name": "blockNumber",
+            "type": "uint64"
+          },
+          {
+            "name": "blockHash",
+            "type": "bytes32"
+          },
+          {
+            "name": "solSlot",
+            "type": "uint64"
+          },
+          {
+            "name": "solBlockhash",
+            "type": "string"
+          },
+          {
+            "name": "usdtEvent",
+            "type": "bytes32"
+          },
+          {
+            "name": "replay",
+            "type": "bytes32"
+          },
+          {
+            "name": "manifest",
+            "type": "bytes32"
+          }
+        ]
+      },
+      "message": {
+        "runId": "CNHDUF369REUMEV6YM",
+        "blockNumber": 37876272,
+        "blockHash": "0x0b99af5a157f3168778080aed9f5e738a3a75a3479ddacac47ce7608bf11f8ad",
+        "solSlot": 481484566,
+        "solBlockhash": "25Whd23dWnsNz7BxsPiXdwrWvyaQxaHJ5vymZzTFeUJC",
+        "usdtEvent": "0xa0d5ba32ddc1b0e492a3080844c1e72e2e04d346ae91066d60e2016354667818",
+        "replay": "0x721d9ab6110b71f35b27e106011f4e76608b0665aff1cb502c63b4432b7a28b1",
+        "manifest": "0xcb1cc97ddbbd2c6db04b664089cf566be580c9d9a46abcd4d39e9b129f487655"
+      }
+    },
+    "checkedByKUB": true
+  }
+}

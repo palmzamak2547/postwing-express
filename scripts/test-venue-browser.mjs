@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+import {startPractice} from './dev.mjs'
+const app=await startPractice()
+let browser
+try{
+ browser=await chromium.launch({channel:process.env.PW_BROWSER||'chrome',args:['--mute-audio']})
+ const page=await browser.newPage({viewport:{width:360,height:740},hasTouch:true,isMobile:true,permissions:['clipboard-read','clipboard-write']})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
+ const tap=async id=>page.locator('#'+id).tap({timeout:4500})
+ const layout=async()=>assert.deepEqual(await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,[...document.images].every(i=>i.naturalWidth>0)]),[true,true])
+ await page.goto(app.url+'/team.html')
+ await layout()
+ const values=await page.locator('textarea').evaluateAll(nodes=>nodes.map(n=>n.value.length))
+ assert.deepEqual(values.map((n,i)=>n>0&&n<=[60,120,1000,150,150,150,400,600,400,44,400][i]),Array(11).fill(true))
+ await page.locator('#intro button').first().tap()
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'POSTWING · Twin Sky Express')
+ await page.goto(app.url+'/pitch.html')
+ await layout()
+ assert.equal(await page.locator('section').count(),6)
+ await page.locator('video').evaluate(v=>{v.muted=true;return v.play()})
+ await page.waitForFunction(()=>document.querySelector('video').currentTime>0.08)
+ await page.goto(app.url+'/book.html')
+ await page.locator('#flight').waitFor({timeout:5000})
+ assert.match(await page.locator('#score').innerText(),/2902/)
+ await tap('check')
+ assert.match(await page.locator('#notice').innerText(),/0x/)
+ await page.locator('#new summary').tap()
+ await tap('prepare-deploy')
+ assert.match(await page.locator('#notice').innerText(),/MetaMask/)
+ await page.evaluate(()=>{
+  window.walletCalls=[];window.chain=1;window.balance='0x0'
+  window.ethereum={request:async({method,params})=>{
+   window.walletCalls.push(method)
+   switch(method){
+    case 'eth_chainId':return '0x'+window.chain.toString(16)
+    case 'eth_accounts':case 'eth_requestAccounts':return ['0x'+'a'.repeat(40)]
+    case 'eth_gasPrice':return '0x6fc23ac00'
+    case 'eth_estimateGas':window.transaction=params[0];return '0x94cca'
+    case 'eth_getBalance':return window.balance
+    default:throw Error('Unexpected wallet request')
+   }
+  }}
+ })
+ await tap('prepare-deploy')
+ assert.match(await page.locator('#notice').innerText(),/96/)
+ await page.evaluate(()=>{window.chain=96})
+ await tap('prepare-deploy')
+ assert.equal(await page.locator('#confirm').isDisabled(),true)
+ await tap('cancel')
+ await page.evaluate(()=>{window.balance='0xDE0B6B3A7640000'})
+ await tap('prepare-deploy')
+ assert.equal(await page.locator('#confirm').isEnabled(),true)
+ const tx=await page.evaluate(()=>window.transaction)
+ assert.equal(tx.value,'0x0')
+ assert.equal(tx.chainId,'0x60')
+ assert.equal(tx.type,'0x0')
+ assert.equal(tx.to,undefined)
+ assert.ok(tx.data.length>4000&&BigInt(tx.gasPrice)>0n)
+ await tap('cancel')
+ await layout()
+ assert.equal(await page.evaluate(()=>window.walletCalls.includes('eth_sendTransaction')),false)
+ assert.deepEqual(errors,[])
+ console.log('PASS · mobile form limits, clipboard, artwork, pitch video, signed score, wallet missing, wrong chain, insufficient balance and cancel without sending')
+}finally{await browser?.close();await app.close()}

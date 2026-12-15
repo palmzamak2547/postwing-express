@@ -1,0 +1,2062 @@
+{
+  "site": "https://postwing.vercel.app/",
+  "timeZone": "Asia/Bangkok",
+  "day": "2026-12-15",
+  "build": "dpl_4SQ4BZgmqFLqykXofRHSrCJuZ6fL",
+  "regressionBuild": "dpl_9Ktd2Ha2mZrFgmY3mE615DWiX1yP",
+  "notes": [
+    "Mobile touch emulation in desktop Chrome. Separate clean storage per test except deliberate profile continuity.",
+    "mint is a signed voucher endpoint. No mined transaction. Ranked profiles used for QA were disposable.",
+    "V31 changes copy and a post-win suggestion, V32 fixes Thai coat colours. V31 full gameplay tests, V32 dedicated colour and performance tests. Identical battle rules, supporting v30 measurements separated.",
+    "Timing entries are milliseconds since navigation. Kbps, RTT ms, CPU slowdown. Task times include Playwright actions."
+  ],
+  "buildTests": {
+    "app": 87,
+    "chain": 36,
+    "appLog": [
+      "✔ literal Thai and English art survives offline, stale and contradictory model choices",
+      "✔ fictional local pins honor all existing IDs and explicit motifs take priority",
+      "✔ public art is allowlisted, strips free text and rejects invalid optional values",
+      "✔ cosmetics preserve all 96 role, talent and mood budgets with 24 prerecorded voice pairs",
+      "✔ a locally made lead round-trips through a saved profile and deterministic replay",
+      "✔ the original signed Goldwing exhibit still verifies offline with its legacy kit",
+      "✔ all shipped actors and routes are named and their scripts are distinct",
+      "✔ all 72 couriers and their evolved forms have deployable roles, talents and growth",
+      "✔ lead and pair bonuses use the chosen order and unique roles",
+      "✔ intro boss is visible and all five blind policies can learn without penalties",
+      "✔ counter window accepts both boundaries and distinguishes a regular guard",
+      "✔ the coach uses the same tenth of a second as the result screen",
+      "✔ a matching specialist can reflect, with no duplicate refund from a second button",
+      "✔ initial warnings recommend an achievable counter, including the 12-15 opening",
+      "✔ the published arena ticket can still be played offline",
+      "✔ a broken phase stays broken and a fallen escort removes its own ward",
+      "✔ a timed specialist breaks a real linked ward before the escort falls",
+      "✔ the commander reads actual deployments for the same route and seed",
+      "✔ resource, cooldown, helper call, no double-spend and no state edit by rejected actions",
+      "✔ zero and uint32 ceiling seeds replay identically across render step sizes",
+      "✔ impossible logs, impossible configurations and unsupported data are rejected",
+      "✔ a forged identifier is data, cosmetic fields cannot confer enemy mechanics",
+      "✔ bot assist and a required tactical read have different outcomes",
+      "✔ express routes announce the time and double runner letters without requiring a runner",
+      "✔ new wave packs on the introductory backdrop schedule all waves at finite times",
+      "✔ movement phase accumulates traveled distance and actors are retired only after their poses",
+      "✔ all boss identities have live telegraphs, escorts and distinct stances",
+      "✔ three coached arena styles run from legal symmetric starts and are replayable",
+      "✔ counter defense uses an observed Express and can be baited by waiting",
+      "✔ historical relaxed flights keep their original early guard outcome without stamps",
+      "✔ a returning overlevelled squad retains its earned stats and easier guard",
+      "✔ director evaluates the same generated route against blind and timed dispatch",
+      "✔ tower difficulty extends beyond roster level limits and campaign remains accessible in practice",
+      "✔ Claim all sweeps every overlapping milestone, never twice",
+      "✔ Capped crews retain earned goals and get playable alternatives for unavailable training",
+      "✔ Signed public PvP evidence replays from 26 inputs without network",
+      "✔ A raid pair needs two players on different bosses, even when one record is huge",
+      "✔ Both phones credit the same winning orientation and the next best attempt can swap sides",
+      "✔ Every bot partner is an exact, watchable, normal-tier win at the suggested level",
+      "✔ Public raid history is bounded to scores. Pairing is read-only and grants no currency",
+      "✔ one confirmed bundle is worth the same as individual conversions",
+      "✔ forged quantities and short payments fail without changing balances",
+      "✔ only a replayed win with a deployed first slot opens a captain’s letter",
+      "✔ all islands fit in 24 bits, letters arrive once at 1 and 12, grades only improve",
+      "✔ covers are per-courier, cosmetic, gated, server-priced, and cannot be double charged",
+      "✔ each stamp book label is an exact Thai and English prompt, even with stale model data",
+      "✔ do not infer an animal from partial names, ordinary Thai words or stationery",
+      "✔ selecting a stamp replaces exactly the animal span without normalizing the rest of the draft",
+      "✔ literal body, origin, shield and lantern survive offline, stale and restored designs",
+      "✔ one full book of duplicates has persistent, safe names independent of object ordering",
+      "✔ unchanged hash pools and role budgets, including lanterns and every new animal",
+      "✔ contact-like descriptions stay out of the design service",
+      "✔ shelter beats the walking speed of the courier, while explicit treatment still wins",
+      "✔ a selected role can override a prompt without adding stats, equipment, or out-of-role skills",
+      "✔ three Thai healer requests keep their hometown, trade and a different story",
+      "✔ six audible props have Thai and English clues and 576 identical combat budgets",
+      "✔ themed speech has 24 distinct caption pairs and 48 timed, shipped clips",
+      "✔ a bilingual nickname can be requested or selected but free text is never returned",
+      "✔ every marked crossing asks for distinct skills in a reachable order, with an optional role for each",
+      "✔ harbor hints are optional before the first boss and idle dispatch cannot finish later stamp lessons",
+      "✔ relaxed flights accept the named button on amber without a perfect bonus, never idle dispatch",
+      "✔ the advertised cost matches the first warning and coaching names the real cause and the next counter",
+      "✔ green guard still protects on a specialist turn but cannot sign the wrong stamp",
+      "✔ each signal prints once, eligible teammates trigger a three-second convoy, and final carriers stay in the log",
+      "✔ bundled signed proof results are byte-for-byte compatible with today’s scorer",
+      "✔ eight signed challenges keep the certified seed and bind their original replay or form",
+      "✔ a player can beat both signed loan records, only with the helper",
+      "✔ the flight book has an opening and a closing letter for every captain in both languages",
+      "✔ the signed 5–0 win uses the level-one Thai forge and a faster human-paced opening exists",
+      "✔ offline testnet reports are scoped to all eight signed receipts and show no permanent changes",
+      "✔ a missed 2–1 can be retimed on the same seed, with no change to the original battle or inventory",
+      "✔ clean counters plus poor bridge control yield formation advice, not a repetition of an already perfect move",
+      "✔ practice rejects a changed digest, PvP, invalid inputs and wins",
+      "✔ drill jumps to a real warning, accepts exact counters and never mutates its source",
+      "✔ stage comparison uses the actual auto opening and a separately replayable timing policy",
+      "✔ a slow opener uses two actual named slots across atypical teams, with both languages",
+      "✔ all 77 Thai and Romanized place names map to a controlled fictional postmark",
+      "✔ cultural details and story are local enums and never grant power",
+      "✔ KUB daily block conversion is transparent and preserves unsigned high bit in the input",
+      "✔ current and proposed talent values across both forms, including fixed effects",
+      "✔ training page shows the actual rank-adjusted hit before leadership and target buffs",
+      "✔ Thai segment boundaries, diving verbs and scarf colours do not override species or coat",
+      "✔ Thai food names and incidental scenery do not repaint an explicit coat, including cached model responses",
+      "✔ each visible training quote agrees with the server command, including partial batches and caps",
+      "✔ all four public receipts produce the same call sequence as the recorded KUB simulation",
+      "✔ a burst of lab scans makes a single RPC simulation and labels its cache",
+      "✔ network failure or out-of-policy data yields a labelled historical simulation"
+    ],
+    "chainLog": [
+      "  ✔ public courier and replay attachments must match signed canonical data on-device",
+      "  ✔ compiled Paris runtime, ERC-721 and signature authority match the deployment",
+      "  ✔ reject wrong signer, chain, contract, changed recipient, empty signature and wrong form",
+      "  ✔ server relay distinguishes unconfirmed, confirmed, idempotent and replayed mints",
+      "  ✔ evolved badge distinct, transfer preserves creator and live metadata",
+      "  ✔ reject tampered score, replay, opponent use list, nonce and wrong result signer",
+      "  ✔ verified PvP accepts one receipt and credits a borrowed/fought courier once",
+      "  ✔ friend credits exclude self-play and deduplicate within and across signed operations",
+      "  ✔ old packets cannot overwrite newer ratings, seasons isolate results and exact ranks can be read",
+      "  ✔ independent RPC checks find only canonical receipts, current owner, usage and exact standing",
+      "  ✔ metadata decodes to complete, self-contained dynamic SVGs for both forms",
+      "  ✔ missing key, gas reserve and malformed claims fail closed without a spend",
+      "✔ KUB-compatible EVM · real deploy, relay and ownership on isolated Anvil",
+      "✔ verification sends exact Paris standard input and one constructor argument",
+      "✔ an acknowledged upload alone cannot pass verification",
+      "✔ an already verified contract needs no upload and a rate limit stops the attempt",
+      "✔ signed loan binds the helper, the trainer, the borrower and a reproducible campaign replay",
+      "✔ a changed or missing attachment cannot identify itself as the signed loan",
+      "✔ historical loan slip verifies the receipt only and cannot borrow a different replay",
+      "✔ each of the six archived responses proves exactly the open voucher, with no synthetic transaction IDs",
+      "✔ a mismatched creator, a switched receipt or a changed metadata payload fails closed",
+      "✔ personal receipt endpoint binds a public id to stored signatures, resolves the correct helper and coalesces scans",
+      "✔ production helper uses only signed public fields and exact constructor data",
+      "✔ saved KUB execution verifies both mints, PvP, one credit and all expected reverts",
+      "✔ reject changed proof payloads and an unrelated deployment artifact before simulation",
+      "✔ offline verifier rejects altered bytecode, logs, owner, score, credit and accepted replays",
+      "✔ read-only transport checks genesis, parent, code and nonce without broadcasting",
+      "✔ published domain and checksummed target derive from the new testnet deployer",
+      "✔ canonical records ignore field order, retain array order and reject lossy values",
+      "✔ nonces scope mint to creator, immutable DNA and form, never the retry address",
+      "✔ competitive facts reject impossible score, malformed outcome and oversized usage list",
+      "✔ Bangkok calendar rolls over at 17:00 UTC, independent of host locale",
+      "✔ daily anchor finds the first eligible block through skipped seconds and longer pauses",
+      "✔ wallet stays opt-in and refuses silent account or network changes",
+      "✔ portable encrypted backup restores via browser and independent Node AES-CTR implementation",
+      "✔ wrong passwords, relabeled addresses, changed IV/MAC and unbounded KDF work are rejected"
+    ]
+  },
+  "progression": {
+    "sameGuest": true,
+    "operations": [
+      [
+        "open",
+        "ok",
+        200
+      ],
+      [
+        "status",
+        "ok",
+        200
+      ],
+      [
+        "battle",
+        1,
+        200
+      ],
+      [
+        "claim",
+        2,
+        200
+      ],
+      [
+        "battle",
+        3,
+        200
+      ],
+      [
+        "claim",
+        4,
+        200
+      ],
+      [
+        "upgrade",
+        5,
+        200
+      ],
+      [
+        "claim",
+        6,
+        200
+      ],
+      [
+        "battle",
+        7,
+        200
+      ],
+      [
+        "claim",
+        8,
+        200
+      ],
+      [
+        "upgrade",
+        9,
+        200
+      ],
+      [
+        "claim",
+        10,
+        200
+      ],
+      [
+        "upgrade",
+        11,
+        200
+      ],
+      [
+        "claim",
+        12,
+        200
+      ],
+      [
+        "upgrade",
+        13,
+        200
+      ],
+      [
+        "equip",
+        14,
+        200
+      ],
+      [
+        "team",
+        15,
+        200
+      ],
+      [
+        "preset",
+        16,
+        200
+      ],
+      [
+        "team",
+        17,
+        200
+      ],
+      [
+        "team",
+        18,
+        200
+      ],
+      [
+        "pull",
+        19,
+        200
+      ]
+    ],
+    "nextOperations": [
+      [
+        "status",
+        "ok",
+        200
+      ],
+      [
+        "open",
+        19,
+        200
+      ],
+      [
+        "hire",
+        20,
+        200
+      ],
+      [
+        "battle",
+        21,
+        200
+      ],
+      [
+        "claim",
+        22,
+        200
+      ],
+      [
+        "upgrade",
+        23,
+        200
+      ],
+      [
+        "upgrade",
+        24,
+        200
+      ],
+      [
+        "upgrade",
+        25,
+        200
+      ],
+      [
+        "upgrade",
+        26,
+        200
+      ],
+      [
+        "battle",
+        27,
+        200
+      ],
+      [
+        "claim",
+        28,
+        200
+      ],
+      [
+        "upgrade",
+        29,
+        200
+      ],
+      [
+        "upgrade",
+        30,
+        200
+      ],
+      [
+        "battle",
+        31,
+        200
+      ],
+      [
+        "claim",
+        32,
+        200
+      ],
+      [
+        "upgrade",
+        33,
+        200
+      ],
+      [
+        "battle",
+        34,
+        200
+      ],
+      [
+        "claim",
+        35,
+        200
+      ],
+      [
+        "upgrade",
+        36,
+        200
+      ],
+      [
+        "battle",
+        37,
+        200
+      ],
+      [
+        "upgrade",
+        38,
+        200
+      ],
+      [
+        "battle",
+        39,
+        200
+      ],
+      [
+        "claim",
+        40,
+        200
+      ],
+      [
+        "battle",
+        41,
+        200
+      ],
+      [
+        "claim",
+        42,
+        200
+      ],
+      [
+        "battle",
+        43,
+        200
+      ],
+      [
+        "claim",
+        44,
+        200
+      ]
+    ],
+    "flights": [
+      {
+        "key": "campaign.1",
+        "flight": {
+          "id": 1,
+          "tier": 0,
+          "mode": "campaign",
+          "variant": 0,
+          "won": true,
+          "stars": 3,
+          "time": 505,
+          "score": 2339,
+          "digest": "88b28bbc"
+        },
+        "paid": {
+          "coin": 320,
+          "plume": 4,
+          "thread": 1
+        }
+      },
+      {
+        "key": "campaign.2",
+        "flight": {
+          "id": 2,
+          "tier": 0,
+          "mode": "campaign",
+          "variant": 0,
+          "won": true,
+          "stars": 3,
+          "time": 453,
+          "score": 3704,
+          "digest": "9a01cc3e"
+        },
+        "paid": {
+          "coin": 320,
+          "plume": 3,
+          "thread": 2
+        }
+      },
+      {
+        "key": "campaign.3",
+        "flight": {
+          "id": 3,
+          "tier": 0,
+          "mode": "campaign",
+          "variant": 0,
+          "won": true,
+          "stars": 3,
+          "time": 507,
+          "score": 3699,
+          "digest": "2a8633fe"
+        },
+        "paid": {
+          "coin": 320,
+          "plume": 3,
+          "thread": 1
+        }
+      },
+      {
+        "key": "daily",
+        "flight": {
+          "id": 164,
+          "tier": 0,
+          "mode": "daily",
+          "variant": 897768679,
+          "won": true,
+          "stars": 2,
+          "time": 1404,
+          "score": 3741,
+          "digest": "fc3bd706"
+        },
+        "paid": {
+          "coin": 420,
+          "plume": 1,
+          "thread": 3
+        }
+      },
+      {
+        "key": "event",
+        "flight": {
+          "id": 171,
+          "tier": 0,
+          "mode": "event",
+          "variant": 6934,
+          "won": true,
+          "stars": 3,
+          "time": 1307,
+          "score": 3660,
+          "digest": "e71dacb9"
+        },
+        "paid": {
+          "coin": 449,
+          "plume": 2,
+          "thread": 2
+        }
+      },
+      {
+        "key": "weekly",
+        "flight": {
+          "id": 8,
+          "tier": 0,
+          "mode": "weekly",
+          "variant": 2972,
+          "won": true,
+          "stars": 3,
+          "time": 1036,
+          "score": 3201,
+          "digest": "04c05ab7"
+        },
+        "paid": {
+          "coin": 350,
+          "plume": 2,
+          "thread": 3
+        }
+      },
+      {
+        "key": "raid",
+        "flight": {
+          "id": 14,
+          "tier": 0,
+          "mode": "raid",
+          "variant": 0,
+          "won": true,
+          "stars": 3,
+          "time": 1126,
+          "score": 4215,
+          "digest": "6ba553fe"
+        },
+        "paid": {
+          "coin": 350,
+          "plume": 3,
+          "thread": 3
+        }
+      },
+      {
+        "key": "tower",
+        "flight": {
+          "id": 2,
+          "tier": 0,
+          "mode": "tower",
+          "variant": 3,
+          "won": true,
+          "stars": 3,
+          "time": 754,
+          "score": 3298,
+          "digest": "59447e3c"
+        },
+        "paid": {
+          "coin": 200,
+          "plume": 2,
+          "thread": 2
+        }
+      }
+    ],
+    "errors": []
+  },
+  "pvp": {
+    "v30": {
+      "opsA": [
+        [
+          "status",
+          "ok",
+          200
+        ],
+        [
+          "open",
+          "ok",
+          200
+        ],
+        [
+          "design",
+          "model",
+          200
+        ],
+        [
+          "forge",
+          1,
+          200
+        ],
+        [
+          "mint",
+          2,
+          200
+        ],
+        [
+          "friend",
+          3,
+          200
+        ],
+        [
+          "battle",
+          4,
+          200
+        ],
+        [
+          "arena",
+          "ok",
+          200
+        ],
+        [
+          "defense",
+          5,
+          200
+        ],
+        [
+          "arena",
+          "ok",
+          200
+        ],
+        [
+          "pair",
+          6,
+          200
+        ],
+        [
+          "ranked",
+          7,
+          200
+        ],
+        [
+          "proof",
+          "ok",
+          200
+        ],
+        [
+          "proof",
+          "ok",
+          200
+        ]
+      ],
+      "opsB": [
+        [
+          "status",
+          "ok",
+          200
+        ],
+        [
+          "open",
+          "ok",
+          200
+        ],
+        [
+          "arena",
+          "ok",
+          200
+        ],
+        [
+          "defense",
+          1,
+          200
+        ],
+        [
+          "arena",
+          "ok",
+          200
+        ]
+      ],
+      "publicTransactions": 0,
+      "inputs": 16,
+      "delivered": 5,
+      "rivalDelivered": 0,
+      "ticks": 1706,
+      "digest": "c65ba48a",
+      "perfect": 3,
+      "outcome": "win",
+      "errors": []
+    },
+    "v31": {
+      "opsA": [
+        [
+          "status",
+          "ok",
+          200
+        ],
+        [
+          "open",
+          "ok",
+          200
+        ],
+        [
+          "design",
+          "cache",
+          200
+        ],
+        [
+          "forge",
+          1,
+          200
+        ],
+        [
+          "mint",
+          2,
+          200
+        ],
+        [
+          "friend",
+          3,
+          200
+        ],
+        [
+          "battle",
+          4,
+          200
+        ],
+        [
+          "arena",
+          "ok",
+          200
+        ],
+        [
+          "defense",
+          5,
+          200
+        ],
+        [
+          "arena",
+          "ok",
+          200
+        ],
+        [
+          "pair",
+          6,
+          200
+        ],
+        [
+          "ranked",
+          7,
+          200
+        ],
+        [
+          "proof",
+          "ok",
+          200
+        ],
+        [
+          "proof",
+          "ok",
+          200
+        ]
+      ],
+      "opsB": [
+        [
+          "open",
+          "ok",
+          200
+        ],
+        [
+          "status",
+          "ok",
+          200
+        ],
+        [
+          "arena",
+          "ok",
+          200
+        ],
+        [
+          "defense",
+          1,
+          200
+        ],
+        [
+          "arena",
+          "ok",
+          200
+        ]
+      ],
+      "publicTransactions": 0,
+      "inputs": 11,
+      "delivered": 5,
+      "rivalDelivered": 0,
+      "ticks": 1098,
+      "digest": "3e02136a",
+      "perfect": 2,
+      "outcome": "win",
+      "errors": []
+    }
+  },
+  "forge": [
+    {
+      "pattern": "batik",
+      "kind": "hornbill",
+      "result": "1–1 · จดหมายฉบับแรก\nส่งถึงมือแล้ว!\n16.5 วิ\n3/3\n0\n2,261 ›\n320\nเหรียญ\n19\nแสตมป์\n3\nขนนก\n1\nด้ายทอง\nบันทึกหัวหน้า · คราม · 1/12\nตรวจผลและบันทึกแล้ว\n\n ส่งครบแล้ว! รอบหน้าลองสะท้อนให้ได้ 1 ครั้ง แตะโล่ตอนแถบเป็นสีเขียว\n\nด่",
+      "errors": []
+    },
+    {
+      "pattern": "batik",
+      "kind": "hornbill",
+      "result": "1–1 · First delivery\nDelivered!\n16.5s\n3/3\n0\n2,261 ›\n320\nCoins\n19\nStamps\n3\nPlumes\n1\nThread\nCaptain · Onyx · 1/12\nReplay checked and saved\n\n All delivered! Try one perfect block next time. Tap Guard when the bar turns",
+      "errors": []
+    }
+  ],
+  "guided": [
+    {
+      "taps": [
+        [
+          "deploy-11",
+          "1/6 · เปิดออโต้",
+          ""
+        ],
+        [
+          "deploy-7",
+          "2/6 · กางโล่",
+          "2/6 · กางโล่"
+        ],
+        [
+          "deploy-10",
+          "3/6 · ส่งด่วน",
+          "3/6 · ส่งด่วน"
+        ],
+        [
+          "deploy-10",
+          "4/6 · ส่งด่วน",
+          "4/6 · ส่งด่วน"
+        ],
+        [
+          "deploy-7",
+          "5/6 · กางโล่",
+          "5/6 · กางโล่"
+        ],
+        [
+          "deploy-10",
+          "6/6 · ส่งด่วน",
+          "6/6 · ส่งด่วน"
+        ]
+      ],
+      "report": "ซ้อมผ่านแล้ว!\n\nทำตามแผนครบ ผลตรงกับรอบจำลอง\n\nเลขตั้งต้นเดิม · 1094160346 · ไม่เปลี่ยนทีมหรือรางวัล\n\nบันทึก\tครั้งแรก\tซ้อมเอง\nส่งถึงมือ\t0/7\t7/7\nตรา\t0/2\t2/2\nสะท้อน\t0\t5\nคุมสะพาน\t0.3 วิ\t22.7 วิ\nเวลา\t18.4 วิ\t55.1 วิ\n\nสะท้อนได้ 5 ครั้ง! ใช้พลังที่ได้คืนส่งคนต่อทันที\n\nซ้อมเลขเดิมอีกครั้ง\nกลับไปดูแผน"
+    },
+    {
+      "taps": [
+        [
+          "deploy-11",
+          "1/6 · Auto on",
+          ""
+        ],
+        [
+          "deploy-7",
+          "2/6 · Guard",
+          "2/6 · Guard"
+        ],
+        [
+          "deploy-10",
+          "3/6 · Express",
+          "3/6 · Express"
+        ],
+        [
+          "deploy-10",
+          "4/6 · Express",
+          "4/6 · Express"
+        ],
+        [
+          "deploy-7",
+          "5/6 · Guard",
+          "5/6 · Guard"
+        ],
+        [
+          "deploy-10",
+          "6/6 · Express",
+          "6/6 · Express"
+        ]
+      ],
+      "report": "Practice won!\n\nEvery command matched the trial.\n\nSame seed · 1094160346 · Team and rewards unchanged\n\nFlight\tOriginal\tPractice\nDelivered\t0/7\t7/7\nStamps\t0/2\t2/2\nParries\t0\t5\nBridge held\t0.3s\t22.7s\nDuration\t18.4s\t55.1s\n\n5 perfect blocks! Spend the recovered energy on a follow-up.\n\nRepeat same seed\nReview plan"
+    }
+  ],
+  "rehearsal": {
+    "W": "844",
+    "H": "390",
+    "language": "th",
+    "marks": [
+      [
+        "open",
+        0.36
+      ],
+      [
+        "dragon",
+        5.25
+      ],
+      [
+        "flying",
+        15.01
+      ],
+      [
+        "first-done",
+        28
+      ],
+      [
+        "boss",
+        28.61
+      ],
+      [
+        "parry",
+        36.71
+      ],
+      [
+        "counter",
+        42.12
+      ],
+      [
+        "express",
+        47.71
+      ],
+      [
+        "progress",
+        49.02
+      ],
+      [
+        "practice",
+        49.78
+      ],
+      [
+        "drillfinish",
+        61.01
+      ],
+      [
+        "daily",
+        61.65
+      ],
+      [
+        "bot",
+        62.19
+      ],
+      [
+        "fair",
+        91.01
+      ],
+      [
+        "proof",
+        92.34
+      ],
+      [
+        "pvp",
+        112.01
+      ],
+      [
+        "lab",
+        113.7
+      ],
+      [
+        "credit",
+        148.01
+      ],
+      [
+        "qr",
+        148.48
+      ],
+      [
+        "finish",
+        173.01
+      ]
+    ],
+    "bossSecond": 18.669,
+    "testplan": "ทีมเดิม เปลี่ยนแค่จังหวะ\n\nจำลองบอส 12–15 · เลขตั้งต้น 1570276281\n\nออโต้อย่างเดียว\n0/7\n\nตรา 0/2 · 19.7 วิ\n\nดูซ้ำ\nกดสกิลตอนเขียว\n7/7\n\nตรา 2/2 · 60.4 วิ\n\nดูซ้ำ\nเร่งพลัง → มอส → ออโต้ · แตะเวลาซ้อม\n8.2 วิ\n19.2 วิ\n29.2 วิ\n45.1 วิ\n57.6 วิ\nเล่นต่อจากออโต้",
+    "isolated": true,
+    "errors": [],
+    "voiceStarts": 16
+  },
+  "handouts": {
+    "START": [
+      {
+        "width": 320,
+        "page": 320,
+        "height": 2152,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      },
+      {
+        "width": 390,
+        "page": 390,
+        "height": 2088,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      },
+      {
+        "width": 844,
+        "page": 844,
+        "height": 1339,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      },
+      {
+        "width": 1280,
+        "page": 1280,
+        "height": 843,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      },
+      {
+        "width": 768,
+        "page": 768,
+        "height": 1339,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      }
+    ],
+    "Architecture": [
+      {
+        "width": 320,
+        "page": 320,
+        "height": 2258,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      },
+      {
+        "width": 390,
+        "page": 390,
+        "height": 2152,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      },
+      {
+        "width": 844,
+        "page": 844,
+        "height": 1704,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      },
+      {
+        "width": 1280,
+        "page": 1280,
+        "height": 848,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      },
+      {
+        "width": 768,
+        "page": 768,
+        "height": 1704,
+        "broken": 0,
+        "overflow": [],
+        "missing": []
+      }
+    ]
+  },
+  "offline": {
+    "tag": "pack31",
+    "pack": "พร้อมออฟไลน์ · 130 / 130",
+    "cached": [
+      130,
+      "pw-flight-f06a6ea985a27edc9d"
+    ],
+    "onlineFlagBefore": false,
+    "onlineFlagAfter": true,
+    "connection": "offline",
+    "range": [
+      206,
+      "bytes 200-599/229146",
+      400
+    ],
+    "heard": [
+      [
+        "36.57",
+        "0.392"
+      ],
+      [
+        "19.04",
+        "0.627"
+      ],
+      [
+        "19.04",
+        "0.627"
+      ],
+      [
+        "19.04",
+        "0.627"
+      ],
+      [
+        "14.88",
+        "0.560"
+      ]
+    ],
+    "local": "ผลจำลองบนเครื่องตรงกับผลที่ลงนาม",
+    "queue": 1,
+    "blocked": 12,
+    "wins": 1,
+    "rev": 1,
+    "coin": 1520
+  },
+  "receipts": {
+    "online": [
+      {
+        "name": "Goldwing",
+        "mode": "rpc",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      {
+        "name": "Moss",
+        "mode": "rpc",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "name": "Borrow",
+        "mode": "rpc",
+        "steps": 14,
+        "overflow": [],
+        "viewport": [
+          320,
+          568
+        ]
+      },
+      {
+        "name": "PvP",
+        "mode": "rpc",
+        "steps": 10,
+        "overflow": [],
+        "viewport": [
+          568,
+          320
+        ]
+      },
+      {
+        "name": "Trang",
+        "mode": "rpc",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      {
+        "name": "Relay",
+        "mode": "rpc",
+        "steps": 14,
+        "overflow": [],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "name": "Dew",
+        "mode": "rpc",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          320,
+          568
+        ]
+      },
+      {
+        "name": "Sprint",
+        "mode": "rpc",
+        "steps": 10,
+        "overflow": [],
+        "viewport": [
+          568,
+          320
+        ]
+      }
+    ],
+    "archived": [
+      {
+        "name": "Goldwing",
+        "mode": "archive",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      {
+        "name": "Moss",
+        "mode": "archive",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "name": "Borrow",
+        "mode": "archive",
+        "steps": 14,
+        "overflow": [],
+        "viewport": [
+          320,
+          568
+        ]
+      },
+      {
+        "name": "PvP",
+        "mode": "archive",
+        "steps": 10,
+        "overflow": [],
+        "viewport": [
+          568,
+          320
+        ]
+      },
+      {
+        "name": "Trang",
+        "mode": "archive",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      {
+        "name": "Relay",
+        "mode": "archive",
+        "steps": 14,
+        "overflow": [],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "name": "Dew",
+        "mode": "archive",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          320,
+          568
+        ]
+      },
+      {
+        "name": "Sprint",
+        "mode": "archive",
+        "steps": 10,
+        "overflow": [],
+        "viewport": [
+          568,
+          320
+        ]
+      }
+    ]
+  },
+  "relay": {
+    "rows": [
+      "ต้นฉบับ\n3/3\n13.13 วิ",
+      "รอบนี้\n3/3\n13.27 วิ"
+    ],
+    "errors": []
+  },
+  "earlier": {
+    "pair23": [
+      {
+        "points": "8,956",
+        "unchanged": true
+      },
+      {
+        "points": "8,956",
+        "unchanged": true
+      }
+    ],
+    "widthChecks": [
+      [
+        390,
+        844,
+        []
+      ],
+      [
+        568,
+        320,
+        []
+      ],
+      [
+        320,
+        568,
+        []
+      ],
+      [
+        844,
+        390,
+        []
+      ],
+      [
+        1280,
+        720,
+        []
+      ],
+      [
+        1024,
+        768,
+        []
+      ],
+      [
+        412,
+        839,
+        []
+      ],
+      [
+        600,
+        800,
+        []
+      ],
+      [
+        720,
+        540,
+        []
+      ],
+      [
+        375,
+        667,
+        []
+      ]
+    ],
+    "offline30": {
+      "tag": "pack30",
+      "pack": "พร้อมออฟไลน์ · 130 / 130",
+      "cached": [
+        130,
+        "pw-flight-ebb6d086a821e5ba6e"
+      ],
+      "onlineFlagBefore": false,
+      "onlineFlagAfter": true,
+      "connection": "offline",
+      "range": [
+        206,
+        "bytes 200-599/229146",
+        400
+      ],
+      "heard": [
+        [
+          "19.04",
+          "0.627"
+        ],
+        [
+          "36.57",
+          "0.392"
+        ],
+        [
+          "19.04",
+          "0.627"
+        ],
+        [
+          "19.04",
+          "0.627"
+        ],
+        [
+          "14.88",
+          "0.560"
+        ]
+      ],
+      "local": "ผลจำลองบนเครื่องตรงกับผลที่ลงนาม",
+      "queue": 1,
+      "blocked": 10,
+      "wins": 1,
+      "rev": 1,
+      "coin": 1520
+    },
+    "proofs30": [
+      {
+        "name": "Goldwing",
+        "mode": "rpc",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      {
+        "name": "Moss",
+        "mode": "rpc",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "name": "Borrow",
+        "mode": "rpc",
+        "steps": 14,
+        "overflow": [],
+        "viewport": [
+          320,
+          568
+        ]
+      },
+      {
+        "name": "PvP",
+        "mode": "rpc",
+        "steps": 10,
+        "overflow": [],
+        "viewport": [
+          568,
+          320
+        ]
+      },
+      {
+        "name": "Trang",
+        "mode": "rpc",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      {
+        "name": "Relay",
+        "mode": "rpc",
+        "steps": 14,
+        "overflow": [],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "name": "Dew",
+        "mode": "rpc",
+        "steps": 12,
+        "overflow": [],
+        "viewport": [
+          320,
+          568
+        ]
+      },
+      {
+        "name": "Sprint",
+        "mode": "rpc",
+        "steps": 10,
+        "overflow": [],
+        "viewport": [
+          568,
+          320
+        ]
+      }
+    ],
+    "lab30": [
+      {
+        "version": "13.8.0",
+        "score": 96,
+        "metrics": {
+          "first-contentful-paint": 1329.397,
+          "largest-contentful-paint": 2752.397,
+          "total-blocking-time": 66,
+          "cumulative-layout-shift": 0.00104,
+          "interactive": 3252.4970000000003,
+          "total-byte-weight": 598281
+        }
+      },
+      {
+        "version": "13.8.0",
+        "score": 96,
+        "metrics": {
+          "first-contentful-paint": 1335.575,
+          "largest-contentful-paint": 2762.575,
+          "total-blocking-time": 54.5,
+          "cumulative-layout-shift": 0.001846,
+          "interactive": 3255.925,
+          "total-byte-weight": 598277
+        }
+      },
+      {
+        "version": "13.8.0",
+        "score": 96,
+        "metrics": {
+          "first-contentful-paint": 1331.672,
+          "largest-contentful-paint": 2757.672,
+          "total-blocking-time": 47,
+          "cumulative-layout-shift": 0.001846,
+          "interactive": 3243.3720000000003,
+          "total-byte-weight": 598327
+        }
+      }
+    ],
+    "frames30": [
+      {
+        "viewport": [
+          844,
+          390,
+          1.5
+        ],
+        "measurement": {
+          "seconds": 62.46,
+          "rafHz": 159.4,
+          "canvasHz": 157.72,
+          "raf": {
+            "n": 9956,
+            "mean": 6.274,
+            "p50": 6.1,
+            "p90": 6.2,
+            "p95": 6.3,
+            "p99": 12.2,
+            "max": 133.5,
+            "above25": 4,
+            "above50": 1
+          },
+          "canvas": {
+            "n": 9851,
+            "mean": 6.341,
+            "p50": 6.1,
+            "p90": 6.2,
+            "p95": 6.3,
+            "p99": 12.2,
+            "max": 133.5,
+            "above25": 26,
+            "above50": 5
+          },
+          "cpu": {
+            "n": 9852,
+            "mean": 0.892,
+            "p50": 0.8,
+            "p90": 1.4,
+            "p95": 1.6,
+            "p99": 2,
+            "max": 6,
+            "above25": 0,
+            "above50": 0
+          },
+          "visibilityEvents": []
+        },
+        "errors": [],
+        "runtime": "148.0.7778.168",
+        "lane": [
+          1266,
+          395,
+          844,
+          263
+        ],
+        "end": "ผลตรงกับบันทึก · a5698fc2\n\nกลับ"
+      },
+      {
+        "viewport": [
+          390,
+          844,
+          2
+        ],
+        "measurement": {
+          "seconds": 62.54,
+          "rafHz": 141.91,
+          "canvasHz": 140.31,
+          "raf": {
+            "n": 8875,
+            "mean": 7.047,
+            "p50": 6.1,
+            "p90": 11.9,
+            "p95": 12.3,
+            "p99": 18.5,
+            "max": 175.7,
+            "above25": 15,
+            "above50": 1
+          },
+          "canvas": {
+            "n": 8775,
+            "mean": 7.127,
+            "p50": 6.1,
+            "p90": 11.9,
+            "p95": 12.4,
+            "p99": 18.8,
+            "max": 175.7,
+            "above25": 37,
+            "above50": 5
+          },
+          "cpu": {
+            "n": 8776,
+            "mean": 1.053,
+            "p50": 0.9,
+            "p90": 1.8,
+            "p95": 2.3,
+            "p99": 3.8,
+            "max": 26.1,
+            "above25": 1,
+            "above50": 0
+          },
+          "visibilityEvents": []
+        },
+        "errors": [],
+        "runtime": "148.0.7778.168",
+        "lane": [
+          780,
+          1113,
+          390,
+          557
+        ],
+        "end": "ผลตรงกับบันทึก · a5698fc2\n\nกลับ"
+      }
+    ],
+    "otherTestsRunning": [
+      {
+        "down": "9000",
+        "up": "2000",
+        "lat": "85",
+        "rate": "4",
+        "times": [
+          [
+            "#takeoff",
+            1480
+          ],
+          [
+            "takeoff:start",
+            3786
+          ],
+          [
+            "#lane",
+            5846
+          ],
+          [
+            "#deploy-1.teach",
+            5846
+          ],
+          [
+            "act:1",
+            7112
+          ],
+          [
+            "#deploy-0.teach",
+            7128
+          ]
+        ],
+        "final": {
+          "id": 0,
+          "tier": 0,
+          "mode": "campaign",
+          "variant": 0,
+          "won": true,
+          "stars": 3,
+          "time": 411,
+          "score": 2473,
+          "digest": "610aa241"
+        },
+        "errors": []
+      },
+      {
+        "down": "1600",
+        "up": "750",
+        "lat": "150",
+        "rate": "4",
+        "times": [
+          [
+            "#takeoff",
+            2215
+          ],
+          [
+            "takeoff:start",
+            4149
+          ],
+          [
+            "#lane",
+            6052
+          ],
+          [
+            "#deploy-1.teach",
+            6052
+          ],
+          [
+            "act:1",
+            6585
+          ],
+          [
+            "#deploy-0.teach",
+            6809
+          ]
+        ],
+        "final": {
+          "id": 0,
+          "tier": 0,
+          "mode": "campaign",
+          "variant": 0,
+          "won": true,
+          "stars": 3,
+          "time": 411,
+          "score": 2473,
+          "digest": "610aa241"
+        },
+        "errors": []
+      }
+    ]
+  },
+  "performance": {
+    "lab": [
+      {
+        "version": "13.8.0",
+        "score": 100,
+        "metrics": {
+          "first-contentful-paint": 1105.905,
+          "largest-contentful-paint": 1780.905,
+          "total-blocking-time": 14.5,
+          "cumulative-layout-shift": 0,
+          "interactive": 2782.4049999999997,
+          "total-byte-weight": 598571
+        }
+      },
+      {
+        "version": "13.8.0",
+        "score": 96,
+        "metrics": {
+          "first-contentful-paint": 1309.2640000000001,
+          "largest-contentful-paint": 2759.264,
+          "total-blocking-time": 10,
+          "cumulative-layout-shift": 0.001846,
+          "interactive": 3233.264,
+          "total-byte-weight": 598617
+        }
+      },
+      {
+        "version": "13.8.0",
+        "score": 96,
+        "metrics": {
+          "first-contentful-paint": 1312.4299999999998,
+          "largest-contentful-paint": 2759.43,
+          "total-blocking-time": 21.5,
+          "cumulative-layout-shift": 0.001846,
+          "interactive": 3241.08,
+          "total-byte-weight": 598647
+        }
+      }
+    ],
+    "cold": [
+      {
+        "down": "9000",
+        "up": "2000",
+        "lat": "85",
+        "rate": "4",
+        "times": [
+          [
+            "#takeoff",
+            742
+          ],
+          [
+            "takeoff:start",
+            1295
+          ],
+          [
+            "#lane",
+            1695
+          ],
+          [
+            "#deploy-1.teach",
+            1696
+          ],
+          [
+            "act:1",
+            1967
+          ],
+          [
+            "#deploy-0.teach",
+            2016
+          ]
+        ],
+        "final": {
+          "id": 0,
+          "tier": 0,
+          "mode": "campaign",
+          "variant": 0,
+          "won": true,
+          "stars": 3,
+          "time": 411,
+          "score": 2473,
+          "digest": "610aa241"
+        },
+        "errors": []
+      },
+      {
+        "down": "1600",
+        "up": "750",
+        "lat": "150",
+        "rate": "4",
+        "times": [
+          [
+            "#takeoff",
+            1934
+          ],
+          [
+            "takeoff:start",
+            2570
+          ],
+          [
+            "#lane",
+            3488
+          ],
+          [
+            "#deploy-1.teach",
+            3488
+          ],
+          [
+            "act:1",
+            3676
+          ],
+          [
+            "#deploy-0.teach",
+            3738
+          ]
+        ],
+        "final": {
+          "id": 0,
+          "tier": 0,
+          "mode": "campaign",
+          "variant": 0,
+          "won": true,
+          "stars": 3,
+          "time": 411,
+          "score": 2473,
+          "digest": "610aa241"
+        },
+        "errors": []
+      }
+    ],
+    "frames": [
+      {
+        "viewport": [
+          844,
+          390,
+          1.5
+        ],
+        "measurement": {
+          "seconds": 62.47,
+          "rafHz": 152.61,
+          "canvasHz": 150.99,
+          "raf": {
+            "n": 9533,
+            "mean": 6.553,
+            "p50": 6.1,
+            "p90": 6.2,
+            "p95": 12.1,
+            "p99": 12.2,
+            "max": 127.2,
+            "above25": 4,
+            "above50": 1
+          },
+          "canvas": {
+            "n": 9432,
+            "mean": 6.623,
+            "p50": 6.1,
+            "p90": 6.2,
+            "p95": 12.1,
+            "p99": 12.2,
+            "max": 127.2,
+            "above25": 25,
+            "above50": 5
+          },
+          "cpu": {
+            "n": 9433,
+            "mean": 0.91,
+            "p50": 0.8,
+            "p90": 1.4,
+            "p95": 1.6,
+            "p99": 2.2,
+            "max": 5.1,
+            "above25": 0,
+            "above50": 0
+          },
+          "visibilityEvents": []
+        },
+        "errors": [],
+        "runtime": "148.0.7778.168",
+        "lane": [
+          1266,
+          395,
+          844,
+          263
+        ],
+        "end": "ผลตรงกับบันทึก · a5698fc2\n\nกลับ"
+      },
+      {
+        "viewport": [
+          390,
+          844,
+          2
+        ],
+        "measurement": {
+          "seconds": 62.53,
+          "rafHz": 160.6,
+          "canvasHz": 158.87,
+          "raf": {
+            "n": 10042,
+            "mean": 6.227,
+            "p50": 6.1,
+            "p90": 6.2,
+            "p95": 6.3,
+            "p99": 12.1,
+            "max": 193.9,
+            "above25": 4,
+            "above50": 1
+          },
+          "canvas": {
+            "n": 9934,
+            "mean": 6.294,
+            "p50": 6.1,
+            "p90": 6.2,
+            "p95": 6.3,
+            "p99": 12.1,
+            "max": 193.9,
+            "above25": 26,
+            "above50": 5
+          },
+          "cpu": {
+            "n": 9935,
+            "mean": 0.874,
+            "p50": 0.8,
+            "p90": 1.4,
+            "p95": 1.7,
+            "p99": 2.1,
+            "max": 7.1,
+            "above25": 0,
+            "above50": 0
+          },
+          "visibilityEvents": []
+        },
+        "errors": [],
+        "runtime": "148.0.7778.168",
+        "lane": [
+          780,
+          1113,
+          390,
+          557
+        ],
+        "end": "ผลตรงกับบันทึก · a5698fc2\n\nกลับ"
+      }
+    ]
+  },
+  "audioProbe": [
+    {
+      "type": "normal",
+      "metrics": {
+        "rate": 48000,
+        "preload": [
+          true,
+          true
+        ],
+        "music": true,
+        "musicPeak": 0.05764368548989296,
+        "mutedPeak": 0,
+        "fx": true,
+        "throttle": false,
+        "fxPeak": 0.6943053007125854,
+        "speech": true,
+        "speechPeak": 0.4511023759841919,
+        "background": "suspended",
+        "paused": false,
+        "foreground": "running",
+        "silentSpeech": false,
+        "silentFx": false,
+        "english": "Don’t blink! Special delivery!",
+        "sources": [
+          {
+            "duration": 31.31,
+            "loop": true,
+            "start": 0.120159
+          },
+          {
+            "duration": 19.037458333333333,
+            "loop": false,
+            "start": 3.796712,
+            "len": 0.741995
+          },
+          {
+            "duration": 11.900333333333334,
+            "loop": false,
+            "start": 0.09102,
+            "len": 1.885079
+          },
+          {
+            "duration": 31.31,
+            "loop": true,
+            "start": 0.120159
+          }
+        ],
+        "ink": {
+          "voices": 48,
+          "voicePeak": 0.3057285249233246,
+          "motifs": 6,
+          "motifPeak": 0.08122337609529495,
+          "muted": false,
+          "invalid": false,
+          "quiet": 0,
+          "files": 8
+        }
+      },
+      "requests": 15
+    },
+    {
+      "type": "unavailable",
+      "metrics": {
+        "rate": 48000,
+        "preload": [
+          false,
+          false
+        ],
+        "music": true,
+        "musicPeak": 0.04383472725749016,
+        "mutedPeak": 0,
+        "fx": true,
+        "throttle": false,
+        "fxPeak": 0.09299714863300323,
+        "speech": false,
+        "speechPeak": 0,
+        "background": "suspended",
+        "paused": false,
+        "foreground": "running",
+        "silentSpeech": false,
+        "silentFx": false,
+        "english": "Don’t blink! Special delivery!",
+        "sources": [
+          {
+            "duration": 8,
+            "loop": true,
+            "start": 0
+          },
+          {
+            "duration": 8,
+            "loop": true,
+            "start": 0
+          }
+        ]
+      },
+      "requests": 6
+    },
+    {
+      "type": "unsupported",
+      "observed": {
+        "music": false,
+        "voice": false,
+        "effect": false
+      }
+    },
+    {
+      "type": "legacy",
+      "observed": {
+        "music": true,
+        "voice": true,
+        "effect": true
+      }
+    }
+  ],
+  "chain": {
+    "chainId": 25925,
+    "network": "KUB Testnet",
+    "deployer": "0x765E951B4A62edD673D2cF34F24Cdc442CB9B450",
+    "balanceTKUB": "0",
+    "gasPriceWei": "30000000000",
+    "nonce": 0,
+    "deployed": false,
+    "contract": null,
+    "explorer": "https://testnet.kubscan.com/address/0x765E951B4A62edD673D2cF34F24Cdc442CB9B450"
+  },
+  "mango": [
+    {
+      "kind": "cat",
+      "color": "orange",
+      "role": "medic",
+      "result": "1–1 · จดหมายฉบับแรก\nส่งถึงมือแล้ว!\n16.9 วิ\n3/3\n0\n2,261 ›\n320\nเหรียญ\n19\nแสตมป์\n3\nขนนก\n1\nด้ายทอง\nบันทึกหัวหน้า · ส้มซ่าจัง · 1/12\nตรวจผลและบันทึกแล้ว\n\n ส่งครบแล้ว! รอบหน้าลองสะท้อนให้ได้ 1 ครั้ง แตะโล่ตอนแถบเป็นสีเขีย",
+      "errors": []
+    },
+    {
+      "kind": "cat",
+      "color": "orange",
+      "role": "medic",
+      "result": "1–1 · First delivery\nDelivered!\n16.9s\n3/3\n0\n2,261 ›\n320\nCoins\n19\nStamps\n3\nPlumes\n1\nThread\nCaptain · Zest Bee · 1/12\nReplay checked and saved\n\n All delivered! Try one perfect block next time. Tap Guard when the bar t",
+      "errors": []
+    }
+  ]
+}

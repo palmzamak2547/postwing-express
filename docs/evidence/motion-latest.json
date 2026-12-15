@@ -1,0 +1,214 @@
+{
+  "cels": {
+    "couriers": 144,
+    "foes": 60,
+    "bosses": 18,
+    "unique": 222,
+    "frames": 2664,
+    "joins": 1554
+  },
+  "outlines": {
+    "samples": 72,
+    "clipped": 0,
+    "missing": 0
+  },
+  "motion": {
+    "courier": {
+      "ankle": 5.09518,
+      "slip": 0,
+      "vertical": 0,
+      "peak": 0,
+      "landing": 0,
+      "contacts": 44
+    },
+    "enemy": {
+      "ankle": 5.10973,
+      "slip": 0,
+      "vertical": 0,
+      "peak": 0,
+      "landing": 0,
+      "contacts": 44
+    },
+    "boss": {
+      "ankle": 6.51841,
+      "slip": 0,
+      "vertical": 0,
+      "peak": 0,
+      "landing": 0,
+      "contacts": 39
+    },
+    "fractional": {
+      "ankle": 5.171,
+      "slip": 0.00002,
+      "vertical": 0,
+      "peak": 0,
+      "contacts": 45
+    },
+    "slowWalk": {
+      "ankle": 3.35157,
+      "slip": 0.00003,
+      "vertical": 0,
+      "peak": 0,
+      "contacts": 88
+    },
+    "fastWalk": {
+      "ankle": 11.40538,
+      "slip": 0.00001,
+      "vertical": 0,
+      "peak": 0,
+      "contacts": 13
+    },
+    "leap": {
+      "ankle": 0,
+      "slip": 0,
+      "vertical": 4.84375,
+      "peak": 40,
+      "landing": 0,
+      "contacts": 0
+    },
+    "nova": {
+      "ankle": 0,
+      "slip": 0,
+      "vertical": 5.15556,
+      "peak": 40,
+      "landing": 0,
+      "contacts": 0
+    },
+    "chilly": {
+      "ankle": 0,
+      "slip": 0,
+      "vertical": 5.5102,
+      "peak": 40,
+      "landing": 0,
+      "contacts": 0
+    },
+    "gravity": {
+      "ankle": 0,
+      "slip": 0,
+      "vertical": 8.15584,
+      "peak": 92.99952,
+      "landing": 0,
+      "contacts": 0
+    },
+    "fast": {
+      "ankle": 0,
+      "slip": 0,
+      "vertical": 16.42748,
+      "peak": 92.61,
+      "landing": 0,
+      "contacts": 0
+    },
+    "calm": {
+      "ankle": 0,
+      "slip": 0,
+      "vertical": 8.20777,
+      "peak": 92.04883,
+      "landing": 0,
+      "contacts": 0
+    }
+  },
+  "matches": [
+    {
+      "mode": "campaign",
+      "boss": 11,
+      "ticks": 1279,
+      "digest": "1b4d8b1d",
+      "frames": 36,
+      "airborne": 2
+    },
+    {
+      "mode": "raid",
+      "boss": 6,
+      "ticks": 847,
+      "digest": "c105dfa1",
+      "frames": 229,
+      "airborne": 1
+    },
+    {
+      "mode": "raid",
+      "boss": 10,
+      "ticks": 847,
+      "digest": "f49928e0",
+      "frames": 229,
+      "airborne": 2
+    },
+    {
+      "mode": "raid",
+      "boss": 16,
+      "ticks": 847,
+      "digest": "186d0305",
+      "frames": 229,
+      "airborne": 3
+    },
+    {
+      "mode": "raid",
+      "boss": 1,
+      "ticks": 847,
+      "digest": "d2b06dd6",
+      "frames": 229,
+      "airborne": 2
+    },
+    {
+      "mode": "raid",
+      "boss": 11,
+      "ticks": 513,
+      "digest": "0ba4cef2",
+      "frames": 220,
+      "airborne": 2
+    },
+    {
+      "mode": "arena",
+      "boss": null,
+      "ticks": 3150,
+      "digest": "2e190688",
+      "frames": 88,
+      "airborne": 0
+    }
+  ],
+  "benchmark": {
+    "frames": 300,
+    "units": 15.37333,
+    "paths": 10,
+    "fps": 145.15895,
+    "frame": {
+      "mean": 6.889,
+      "p95": 12.1,
+      "p99": 18.1,
+      "max": 18.2
+    },
+    "draw": {
+      "mean": 1.143,
+      "p95": 1.9,
+      "p99": 2.4,
+      "max": 2.6
+    },
+    "over33": 0
+  },
+  "touch": {
+    "digest": "610aa241",
+    "ticks": 411,
+    "stars": 3,
+    "states": [
+      [
+        "attack",
+        "hit",
+        "idle",
+        "ko",
+        "move",
+        "spawn",
+        "talent",
+        "victory"
+      ],
+      [
+        "attack",
+        "hit",
+        "idle",
+        "ko",
+        "move",
+        "spawn",
+        "talent",
+        "victory"
+      ]
+    ]
+  }
+}

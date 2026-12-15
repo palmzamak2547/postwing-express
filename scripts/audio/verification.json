@@ -1,0 +1,2431 @@
+{
+  "version": 1,
+  "models": {
+    "voice": "eleven_v4",
+    "effect": "eleven_text_to_sound_v3",
+    "music": "music_v2_5",
+    "check": "scribe_v3"
+  },
+  "files": {
+    "theme-0-05838f3eba.mp3": {
+      "kind": "music",
+      "bytes": 501968,
+      "sha256": "05838f3ebada44c0be9b4a9bf842ddab7fd5d9d84663c0ab270f9ec27dece7ed",
+      "duration": 31.31,
+      "lufs": -22.4,
+      "dbtp": -10.4
+    },
+    "theme-home-1e894133df.mp3": {
+      "kind": "music",
+      "bytes": 585977,
+      "sha256": "1e894133df083335be9307583ea6c1e76ebe1d9ec692eeb65ac1267bb117b86d",
+      "duration": 36.57,
+      "lufs": -22.4,
+      "dbtp": -5.5
+    },
+    "theme-1-0e50099494.mp3": {
+      "kind": "music",
+      "bytes": 536240,
+      "sha256": "0e50099494eaa553a4bfcac35f4bdad10682dc00633e1f448bad3b011f719968",
+      "duration": 33.44,
+      "lufs": -22.5,
+      "dbtp": -7.8
+    },
+    "theme-2-a01e9a9936.mp3": {
+      "kind": "music",
+      "bytes": 458082,
+      "sha256": "a01e9a9936cd7dd85fca03aa62996f4e3a419868f852b4bf02abe8e87352cb87",
+      "duration": 28.57,
+      "lufs": -22.4,
+      "dbtp": -10.5
+    },
+    "theme-3-4bc813fabe.mp3": {
+      "kind": "music",
+      "bytes": 555048,
+      "sha256": "4bc813fabeccfb0dc939df9ac2f10145a89167493e1bb98a30b3b973cfc96fa9",
+      "duration": 34.63,
+      "lufs": -22.5,
+      "dbtp": -8.7
+    },
+    "theme-4-9f708140a7.mp3": {
+      "kind": "music",
+      "bytes": 518686,
+      "sha256": "9f708140a77d8d6251c1ec8fcd0dc89eb47d4d8eb11cb917d68046d946f534da",
+      "duration": 32.34,
+      "lufs": -22.5,
+      "dbtp": -8.1
+    },
+    "theme-5-5a9717ab5a.mp3": {
+      "kind": "music",
+      "bytes": 575528,
+      "sha256": "5a9717ab5aabec38fabd03d41f60dfe0d72a2663da263a63a78dc40f00971478",
+      "duration": 35.9,
+      "lufs": -22.4,
+      "dbtp": -10.1
+    },
+    "theme-6-24415777e9.mp3": {
+      "kind": "music",
+      "bytes": 471874,
+      "sha256": "24415777e9e05db13229c2f6612d546c585090e0cf24caa9833b59c50511fc42",
+      "duration": 29.43,
+      "lufs": -22.5,
+      "dbtp": -10.8
+    },
+    "theme-7-1c56765436.mp3": {
+      "kind": "music",
+      "bytes": 486503,
+      "sha256": "1c56765436165da950f51071f5d68d0d755e8f5bcf2e57373346c1408121de2f",
+      "duration": 30.34,
+      "lufs": -22.5,
+      "dbtp": -7.6
+    },
+    "theme-8-68de2ad6d4.mp3": {
+      "kind": "music",
+      "bytes": 486503,
+      "sha256": "68de2ad6d45fa8bb01b97e9e1bad5e9d823173ff9664ca4d8982235513654946",
+      "duration": 30.34,
+      "lufs": -22.4,
+      "dbtp": -9.2
+    },
+    "theme-9-c60a0edf5d.mp3": {
+      "kind": "music",
+      "bytes": 445543,
+      "sha256": "c60a0edf5d80735195a58d5902b88c1027c3f6e541b8f5e07b167bd1693db47a",
+      "duration": 27.77,
+      "lufs": -22.5,
+      "dbtp": -8.3
+    },
+    "theme-10-d20ac5db1d.mp3": {
+      "kind": "music",
+      "bytes": 518686,
+      "sha256": "d20ac5db1d4b7d228185600b9c1f4bd999455960091d76c8fb8ad0e0420bab35",
+      "duration": 32.34,
+      "lufs": -22.5,
+      "dbtp": -9.3
+    },
+    "theme-11-fd01ccff6c.mp3": {
+      "kind": "music",
+      "bytes": 486503,
+      "sha256": "fd01ccff6c760bc9d1f398609ac998c78a9482f3b0d75fdbe3cdfa98d4c55610",
+      "duration": 30.34,
+      "lufs": -22.5,
+      "dbtp": -9.6
+    },
+    "theme-boss-64fa1617a8.mp3": {
+      "kind": "music",
+      "bytes": 433004,
+      "sha256": "64fa1617a8c7835aef60ef6a731c89398689098f6223af6705d9ab81fdb54278",
+      "duration": 27.01,
+      "lufs": -22.5,
+      "dbtp": -7.3
+    },
+    "theme-arena-72f59fd628.mp3": {
+      "kind": "music",
+      "bytes": 471874,
+      "sha256": "72f59fd6285a37d362bd85d82d63e444f2e09dabf1e4360fa92b9c47e409c7d2",
+      "duration": 29.43,
+      "lufs": -22.4,
+      "dbtp": -7.8
+    },
+    "th-crew-0-eb123fc43b.mp3": {
+      "kind": "voice",
+      "bytes": 95711,
+      "sha256": "eb123fc43b1f1cefacf4f891267bf2966afb732e8577bca5fa2fbb5602fd2562",
+      "duration": 11.90034,
+      "lufs": -17.9,
+      "dbtp": -3.8
+    },
+    "en-crew-0-94dd1a3796.mp3": {
+      "kind": "voice",
+      "bytes": 87979,
+      "sha256": "94dd1a3796e7bdbacccc28d19cc5ce790cf47d902bf9b7c05ee18bab6598f447",
+      "duration": 10.920431,
+      "lufs": -17.9,
+      "dbtp": -3.7
+    },
+    "th-crew-1-3d3097e9f0.mp3": {
+      "kind": "voice",
+      "bytes": 180766,
+      "sha256": "3d3097e9f0ee8117c2b72fb80e006fb147d515b66bdc882edbe598256237e349",
+      "duration": 22.537392,
+      "lufs": -17.8,
+      "dbtp": -3.2
+    },
+    "en-crew-1-5679353c00.mp3": {
+      "kind": "voice",
+      "bytes": 176168,
+      "sha256": "5679353c0076d68e1f6b4765d48852651ab26cd677ea8e7838650413ceb9e3ff",
+      "duration": 21.950839,
+      "lufs": -17.8,
+      "dbtp": -2.9
+    },
+    "th-crew-2-7d267c8ca8.mp3": {
+      "kind": "voice",
+      "bytes": 182647,
+      "sha256": "7d267c8ca8361a43a4711c65e525304262cac0819e2242b79bedd365e606687c",
+      "duration": 22.776122,
+      "lufs": -17.8,
+      "dbtp": -3.7
+    },
+    "en-crew-2-8b65a1f1a8.mp3": {
+      "kind": "voice",
+      "bytes": 191633,
+      "sha256": "8b65a1f1a8230f610214c06c884c8d78acd719ce1aab87a8633ac1c819c7ae95",
+      "duration": 23.878549,
+      "lufs": -17.8,
+      "dbtp": -3
+    },
+    "th-crew-3-c3d4bcd27e.mp3": {
+      "kind": "voice",
+      "bytes": 183692,
+      "sha256": "c3d4bcd27e4e1051757a78efe1e4a45e13e6903105cc1ae296a3e92b9f8036cd",
+      "duration": 22.887007,
+      "lufs": -17.7,
+      "dbtp": -3.1
+    },
+    "en-crew-3-c2f220c13f.mp3": {
+      "kind": "voice",
+      "bytes": 185781,
+      "sha256": "c2f220c13fe39e0de42a6a339f485ffe89b2168f06dcd37947d793f4754bfab9",
+      "duration": 23.156984,
+      "lufs": -17.8,
+      "dbtp": -3.1
+    },
+    "th-crew-4-c049320238.mp3": {
+      "kind": "voice",
+      "bytes": 188080,
+      "sha256": "c049320238c6cb094b8a96eafc32d93759a022231ce60b90bfa59020be0235a0",
+      "duration": 23.436531,
+      "lufs": -17.9,
+      "dbtp": -2.8
+    },
+    "en-crew-4-d8f45cd1ca.mp3": {
+      "kind": "voice",
+      "bytes": 194350,
+      "sha256": "d8f45cd1ca08b325c665299a1ccd9289b0903950bcce5cf3d8b5dc51c7023c1c",
+      "duration": 24.233628,
+      "lufs": -17.7,
+      "dbtp": -1.5
+    },
+    "th-crew-5-d5486ec400.mp3": {
+      "kind": "voice",
+      "bytes": 184528,
+      "sha256": "d5486ec40045f13d0a306a020b7cf751495478c5239331522577f0339569c0b1",
+      "duration": 22.993288,
+      "lufs": -17.9,
+      "dbtp": -3.3
+    },
+    "en-crew-5-319d2fe971.mp3": {
+      "kind": "voice",
+      "bytes": 194768,
+      "sha256": "319d2fe97159cd7221b744415d8a6af755a8fc131fbbc7a1b3e76754ae29a382",
+      "duration": 24.278503,
+      "lufs": -17.7,
+      "dbtp": -3.1
+    },
+    "th-crew-6-4572b317f9.mp3": {
+      "kind": "voice",
+      "bytes": 195185,
+      "sha256": "4572b317f97f8f48dc1d6bc7d7422945aeed729f83917ff60553e11a68aa3122",
+      "duration": 24.328367,
+      "lufs": -17.8,
+      "dbtp": -3.3
+    },
+    "en-crew-6-d3d653d268.mp3": {
+      "kind": "voice",
+      "bytes": 188080,
+      "sha256": "d3d653d268194c86e1b30374e0e2272b177f86a0fbade99a7f7bf0af045be638",
+      "duration": 23.450522,
+      "lufs": -17.7,
+      "dbtp": -2.9
+    },
+    "th-boss-0-b5f51484b8.mp3": {
+      "kind": "voice",
+      "bytes": 142105,
+      "sha256": "b5f51484b8f1ecd000227d9f2251134a1cc4fa83d7616ff325d1531c2da14374",
+      "duration": 17.700227,
+      "lufs": -17.6,
+      "dbtp": -3.1
+    },
+    "en-boss-0-cd08ba36c8.mp3": {
+      "kind": "voice",
+      "bytes": 137089,
+      "sha256": "cd08ba36c81eda1a719ab1fc1f592d1527d4a72ef3ecd66fcda61dadf2e3c167",
+      "duration": 17.067302,
+      "lufs": -17.6,
+      "dbtp": -3.3
+    },
+    "th-boss-1-a6eeb0dff4.mp3": {
+      "kind": "voice",
+      "bytes": 129984,
+      "sha256": "a6eeb0dff49d3fe98a5f0e97ccf24f46df1360e3c9ff099072a01569aa533a3c",
+      "duration": 16.186259,
+      "lufs": -17.8,
+      "dbtp": -3.4
+    },
+    "en-boss-1-160092f869.mp3": {
+      "kind": "voice",
+      "bytes": 127267,
+      "sha256": "160092f8694acee02bbcb62460bbe8cd6021a32dd37c212c9227a1c67aa7079a",
+      "duration": 15.845374,
+      "lufs": -17.6,
+      "dbtp": -3.4
+    },
+    "th-boss-2-915658ac9b.mp3": {
+      "kind": "voice",
+      "bytes": 104697,
+      "sha256": "915658ac9b774d972e5ca1444b694d96014d550af97e6957153f59455c2b36cd",
+      "duration": 13.026372,
+      "lufs": -17.8,
+      "dbtp": -3.4
+    },
+    "en-boss-2-a809f6531d.mp3": {
+      "kind": "voice",
+      "bytes": 112639,
+      "sha256": "a809f6531d05210ea6145fdef2ad2f89320252c8da8aa7c1efe506c4872a1a09",
+      "duration": 14.016417,
+      "lufs": -17.6,
+      "dbtp": -3
+    },
+    "th-commander-0-aae611d061.mp3": {
+      "kind": "voice",
+      "bytes": 94875,
+      "sha256": "aae611d0612956e41f3a5f194e93ecf43b6f26f219bce8aee471bdfce2bd9e8a",
+      "duration": 11.790159,
+      "lufs": -17.8,
+      "dbtp": -2.4
+    },
+    "en-commander-0-b4e6865bae.mp3": {
+      "kind": "voice",
+      "bytes": 88606,
+      "sha256": "b4e6865baeb5106dd282a341a2891129de6c218136f76e876be9d6ec5397cd5b",
+      "duration": 11.012857,
+      "lufs": -17.7,
+      "dbtp": -3.4
+    },
+    "th-forge-0-3b59ec9596.mp3": {
+      "kind": "voice",
+      "bytes": 113892,
+      "sha256": "3b59ec95963e84c3734a2af086ecac2e93817ab3bfe7169d3730e12982c2a859",
+      "duration": 14.169184,
+      "lufs": -17.7,
+      "dbtp": -3.3
+    },
+    "en-forge-0-5ab93d5461.mp3": {
+      "kind": "voice",
+      "bytes": 124341,
+      "sha256": "5ab93d54615430e62c2838714fff0dbeef144550d5f35a8f25a1c4348ca8870b",
+      "duration": 15.483197,
+      "lufs": -17.7,
+      "dbtp": -3.3
+    },
+    "th-forge-1-8571aee41e.mp3": {
+      "kind": "voice",
+      "bytes": 112012,
+      "sha256": "8571aee41e78eceff2d4eadba361842bb6e654406f99eb9b7a80aef729600dff",
+      "duration": 13.934785,
+      "lufs": -17.7,
+      "dbtp": -3.7
+    },
+    "en-forge-1-eea46d9353.mp3": {
+      "kind": "voice",
+      "bytes": 105742,
+      "sha256": "eea46d9353c85abcdbddcf8cc913b2373bff1967da8ce4c8b4216490bf943470",
+      "duration": 13.142517,
+      "lufs": -17.7,
+      "dbtp": -3.7
+    },
+    "th-forge-2-c105fe43f2.mp3": {
+      "kind": "voice",
+      "bytes": 111803,
+      "sha256": "c105fe43f27fb9e03763dafd13618229a57b9bd8468cd2e08011924b3b3b61b6",
+      "duration": 13.903719,
+      "lufs": -17.8,
+      "dbtp": -3.5
+    },
+    "en-forge-2-e448a38876.mp3": {
+      "kind": "voice",
+      "bytes": 109922,
+      "sha256": "e448a388766d56ed3f2faf284d9fa81ddc37fca9483c2cd34aca003cf9b52e1d",
+      "duration": 13.678299,
+      "lufs": -17.7,
+      "dbtp": -2.7
+    },
+    "th-forge-3-c8cd5a7cb6.mp3": {
+      "kind": "voice",
+      "bytes": 116191,
+      "sha256": "c8cd5a7cb6aead4befb76384197bf0b3f109df37fe5a787e49df6dd5d2665f69",
+      "duration": 14.460454,
+      "lufs": -17.8,
+      "dbtp": -2.9
+    },
+    "en-forge-3-024d0bf35c.mp3": {
+      "kind": "voice",
+      "bytes": 95920,
+      "sha256": "024d0bf35c4cca954ab17e58fac0f48c66416c6112b1255678efbbc7a4f0e7ed",
+      "duration": 11.918299,
+      "lufs": -17.7,
+      "dbtp": -3.1
+    },
+    "th-forge-4-dfdee06c66.mp3": {
+      "kind": "voice",
+      "bytes": 118490,
+      "sha256": "dfdee06c66c09993ebf12dcdce1433e63265a01257dc088f9fa94537cb74877b",
+      "duration": 14.753787,
+      "lufs": -17.6,
+      "dbtp": -3
+    },
+    "en-forge-4-1feb5226d9.mp3": {
+      "kind": "voice",
+      "bytes": 127058,
+      "sha256": "1feb5226d9606777493140ee684d0349a50f3fae42881bff679739730af096e5",
+      "duration": 15.805329,
+      "lufs": -17.7,
+      "dbtp": -2.8
+    },
+    "th-forge-5-e81ab2156d.mp3": {
+      "kind": "voice",
+      "bytes": 122043,
+      "sha256": "e81ab2156db51599cae7cb7d6573dabc05722ba49e384d4737ea92af8f88e7b9",
+      "duration": 15.19678,
+      "lufs": -17.7,
+      "dbtp": -3.1
+    },
+    "en-forge-5-d7152a193a.mp3": {
+      "kind": "voice",
+      "bytes": 109922,
+      "sha256": "d7152a193a39f2eff1ed3ca6503096fddc572667ede8da836859252c267fa04b",
+      "duration": 13.684082,
+      "lufs": -17.7,
+      "dbtp": -3.2
+    },
+    "th-forge-6-30a8e7bed9.mp3": {
+      "kind": "voice",
+      "bytes": 119535,
+      "sha256": "30a8e7bed9b5d0708c72bcef9f936f88e4f8b69f9174ea724c285f0c24dd9e6a",
+      "duration": 14.883628,
+      "lufs": -17.7,
+      "dbtp": -3.4
+    },
+    "en-forge-6-932555cb9a.mp3": {
+      "kind": "voice",
+      "bytes": 113474,
+      "sha256": "932555cb9a724a723e31e5eb0bcef5ee8b87167d8add1e928f18c9c0dff3fc86",
+      "duration": 14.118322,
+      "lufs": -17.7,
+      "dbtp": -3.3
+    },
+    "th-forge-7-0ce51918db.mp3": {
+      "kind": "voice",
+      "bytes": 133745,
+      "sha256": "0ce51918dbcd169e827183d142ad7ec6428d94b386ec1e98b96c965e25c69ad9",
+      "duration": 16.661134,
+      "lufs": -17.7,
+      "dbtp": -3.1
+    },
+    "en-forge-7-8f5725cdc6.mp3": {
+      "kind": "voice",
+      "bytes": 122043,
+      "sha256": "8f5725cdc6b5a07e67705b4603dd7df7cd13c6fd978667720caad6089138bb6d",
+      "duration": 15.193787,
+      "lufs": -17.7,
+      "dbtp": -3.2
+    },
+    "effects-3da39df287.mp3": {
+      "kind": "effect",
+      "bytes": 229146,
+      "sha256": "3da39df2878d618968ad7ff21fd56dc773720bf8ab1b96543d12a32de4f0b543",
+      "duration": 19.03746,
+      "lufs": -20.1,
+      "dbtp": -3.3
+    }
+  },
+  "items": {
+    "music.0": {
+      "asset": "theme-0-05838f3eba.mp3",
+      "cut": {
+        "start": 6.34,
+        "length": 30.97,
+        "fade": 0.81,
+        "bpm": 123.711,
+        "bars": 16
+      },
+      "spliceError": 0.0002824379194273442
+    },
+    "music.home": {
+      "asset": "theme-home-1e894133df.mp3",
+      "cut": {
+        "start": 4.94,
+        "length": 36.23,
+        "fade": 0.94,
+        "bpm": 106.195,
+        "bars": 16
+      },
+      "spliceError": 0.00035753173437955637
+    },
+    "music.1": {
+      "asset": "theme-1-0e50099494.mp3",
+      "cut": {
+        "start": 3.18,
+        "length": 33.1,
+        "fade": 0.86,
+        "bpm": 115.942,
+        "bars": 16
+      },
+      "spliceError": 0.0003746795495964345
+    },
+    "music.2": {
+      "asset": "theme-2-a01e9a9936.mp3",
+      "cut": {
+        "start": 5.94,
+        "length": 28.23,
+        "fade": 0.73,
+        "bpm": 136.364,
+        "bars": 16
+      },
+      "spliceError": 0.0010402994273578448
+    },
+    "music.3": {
+      "asset": "theme-3-4bc813fabe.mp3",
+      "cut": {
+        "start": 1.26,
+        "length": 34.29,
+        "fade": 0.89,
+        "bpm": 112.15,
+        "bars": 16
+      },
+      "spliceError": 0.00017439526934701234
+    },
+    "music.4": {
+      "asset": "theme-4-9f708140a7.mp3",
+      "cut": {
+        "start": 3.46,
+        "length": 32,
+        "fade": 0.83,
+        "bpm": 120,
+        "bars": 16
+      },
+      "spliceError": 0.00010845640537290186
+    },
+    "music.5": {
+      "asset": "theme-5-5a9717ab5a.mp3",
+      "cut": {
+        "start": 2.02,
+        "length": 35.56,
+        "fade": 0.92,
+        "bpm": 108.108,
+        "bars": 16
+      },
+      "spliceError": 0.0002102840656241804
+    },
+    "music.6": {
+      "asset": "theme-6-24415777e9.mp3",
+      "cut": {
+        "start": 3.06,
+        "length": 29.09,
+        "fade": 0.76,
+        "bpm": 131.868,
+        "bars": 16
+      },
+      "spliceError": 0.0005888917717242374
+    },
+    "music.7": {
+      "asset": "theme-7-1c56765436.mp3",
+      "cut": {
+        "start": 3.06,
+        "length": 30,
+        "fade": 0.78,
+        "bpm": 128.342,
+        "bars": 16,
+        "startBar": 6
+      },
+      "spliceError": 0.00023734170941354293
+    },
+    "music.8": {
+      "asset": "theme-8-68de2ad6d4.mp3",
+      "cut": {
+        "start": 0.22,
+        "length": 30,
+        "fade": 0.79,
+        "bpm": 126.316,
+        "bars": 16
+      },
+      "spliceError": 0.0005907744750570087
+    },
+    "music.9": {
+      "asset": "theme-9-c60a0edf5d.mp3",
+      "cut": {
+        "start": 0.74,
+        "length": 27.43,
+        "fade": 0.71,
+        "bpm": 140.351,
+        "bars": 16
+      },
+      "spliceError": 0.0010472750117631719
+    },
+    "music.10": {
+      "asset": "theme-10-d20ac5db1d.mp3",
+      "cut": {
+        "start": 3.9,
+        "length": 32,
+        "fade": 0.83,
+        "bpm": 120,
+        "bars": 16
+      },
+      "spliceError": 0
+    },
+    "music.11": {
+      "asset": "theme-11-fd01ccff6c.mp3",
+      "cut": {
+        "start": 4.7,
+        "length": 30,
+        "fade": 0.78,
+        "bpm": 127.66,
+        "bars": 16
+      },
+      "spliceError": 0.0003951811106028798
+    },
+    "music.boss": {
+      "asset": "theme-boss-64fa1617a8.mp3",
+      "cut": {
+        "start": 1.74,
+        "length": 26.67,
+        "fade": 0.69,
+        "bpm": 143.713,
+        "bars": 16
+      },
+      "spliceError": 0.0006114755799709997
+    },
+    "music.arena": {
+      "asset": "theme-arena-72f59fd628.mp3",
+      "cut": {
+        "start": 2.82,
+        "length": 29.09,
+        "fade": 0.76,
+        "bpm": 131.868,
+        "bars": 16
+      },
+      "spliceError": 0.00047244626455950127
+    },
+    "th.pip": {
+      "asset": "th-crew-0-eb123fc43b.mp3",
+      "duration": 1.843084,
+      "script": "อย่ากะพริบตานะ ถึงแล้ว!",
+      "match": false,
+      "heard": "อย่ากระพริบตานะ ถึงแล้ว"
+    },
+    "th.moss": {
+      "asset": "th-crew-0-eb123fc43b.mp3",
+      "duration": 2.163356,
+      "script": "อยู่หลังฉันไว้ ปลอดภัยแน่",
+      "match": true
+    },
+    "th.lumi": {
+      "asset": "th-crew-0-eb123fc43b.mp3",
+      "duration": 2.052608,
+      "script": "เจ็บตรงไหน ให้ดูหน่อยสิ",
+      "match": true
+    },
+    "th.gale": {
+      "asset": "th-crew-0-eb123fc43b.mp3",
+      "duration": 1.996667,
+      "script": "ลมมาแล้ว กางปีกเลย!",
+      "match": true
+    },
+    "th.fenn": {
+      "asset": "th-crew-0-eb123fc43b.mp3",
+      "duration": 1.307302,
+      "script": "ขอวิ่งนำสักรอบนะ!",
+      "match": true
+    },
+    "th.bao": {
+      "asset": "th-crew-0-eb123fc43b.mp3",
+      "duration": 1.777234,
+      "script": "อิ่มแล้ว ลุยต่อได้!",
+      "match": true
+    },
+    "en.pip": {
+      "asset": "en-crew-0-94dd1a3796.mp3",
+      "duration": 1.927823,
+      "script": "Don’t blink! Special delivery!",
+      "match": true
+    },
+    "en.moss": {
+      "asset": "en-crew-0-94dd1a3796.mp3",
+      "duration": 1.531791,
+      "script": "Stay behind my shell.",
+      "match": true
+    },
+    "en.lumi": {
+      "asset": "en-crew-0-94dd1a3796.mp3",
+      "duration": 1.145669,
+      "script": "Let me patch you up!",
+      "match": true
+    },
+    "en.gale": {
+      "asset": "en-crew-0-94dd1a3796.mp3",
+      "duration": 2.325918,
+      "script": "Spread your wings! Catch the wind!",
+      "match": true
+    },
+    "en.fenn": {
+      "asset": "en-crew-0-94dd1a3796.mp3",
+      "duration": 1.47585,
+      "script": "Bet I can beat the sunrise!",
+      "match": true
+    },
+    "en.bao": {
+      "asset": "en-crew-0-94dd1a3796.mp3",
+      "duration": 1.753288,
+      "script": "Lunch is over. Let’s roll!",
+      "match": true
+    },
+    "th.drip": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 2.221156,
+      "script": "ฝนมาพอดี ชื่นใจจัง!",
+      "match": true
+    },
+    "th.vesper": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 2.076553,
+      "script": "ได้ยินไหม เสียงสะท้อนน่ะ",
+      "match": true
+    },
+    "th.taiko": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 2.154376,
+      "script": "ซ้าย ขวา ไปพร้อมกัน!",
+      "match": true
+    },
+    "th.floe": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 2.046621,
+      "script": "ใจเย็น ๆ น้ำแข็งลื่นนะ",
+      "match": true
+    },
+    "th.rivet": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 2.107415,
+      "script": "น็อตตัวเดียว ก็แน่นแล้ว!",
+      "match": true
+    },
+    "th.nimbus": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 2.116395,
+      "script": "เมฆมาแล้ว ระวังฟ้าผ่า!",
+      "match": true
+    },
+    "th.kibo": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 1.310295,
+      "script": "ตามมาเลย รู้ทางลัด!",
+      "match": true
+    },
+    "th.clover": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 1.897891,
+      "script": "มาหลบฝนใต้ใบไม้นี่สิ",
+      "match": true
+    },
+    "th.zip": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 1.631497,
+      "script": "ชาร์จเต็มแล้ว ไปกันเลย!",
+      "match": true
+    },
+    "th.sol": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 1.989751,
+      "script": "ตะวันขึ้นแล้ว เปิดประตู!",
+      "match": true
+    },
+    "th.kite": {
+      "asset": "th-crew-1-3d3097e9f0.mp3",
+      "duration": 1.750295,
+      "script": "เห็นสายป่านแล้ว ตามมา!",
+      "match": true
+    },
+    "en.drip": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 1.817075,
+      "script": "A little rain works wonders!",
+      "match": true
+    },
+    "en.vesper": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 1.391111,
+      "script": "Did you hear that echo?",
+      "match": true
+    },
+    "en.taiko": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 2.089456,
+      "script": "Left, right, keep the beat!",
+      "match": true
+    },
+    "en.floe": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 2.346871,
+      "script": "Easy there. The ice is slick!",
+      "match": true
+    },
+    "en.rivet": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 2.209184,
+      "script": "One little screw. Good as new!",
+      "match": true
+    },
+    "en.nimbus": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 1.780227,
+      "script": "Heads up! Lightning cloud!",
+      "match": true
+    },
+    "en.kibo": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 1.824104,
+      "script": "Follow me! I know a shortcut!",
+      "match": true
+    },
+    "en.clover": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 1.666485,
+      "script": "There’s room under my leaf!",
+      "match": true
+    },
+    "en.zip": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 1.799116,
+      "script": "Battery full! Here we go!",
+      "match": true
+    },
+    "en.sol": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 2.167279,
+      "script": "Sunrise! Open the gates!",
+      "match": true
+    },
+    "en.kite": {
+      "asset": "en-crew-1-5679353c00.mp3",
+      "duration": 1.624785,
+      "script": "I’ve got the kite in sight!",
+      "match": true
+    },
+    "th.dot": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 2.133424,
+      "script": "เจาะรูตรงนี้ แกะง่ายเลย!",
+      "match": true
+    },
+    "th.plum": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 1.223492,
+      "script": "อมบ๊วยสักเม็ดไหม",
+      "match": true
+    },
+    "th.tide": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 2.08254,
+      "script": "เรือออกแล้ว จับดี ๆ!",
+      "match": true
+    },
+    "th.coral": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 2.402812,
+      "script": "ร้องด้วยกันไหม ลา ลา ลา!",
+      "match": true
+    },
+    "th.pepper": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 2.283084,
+      "script": "ทางโค้งเหรอ ของโปรดเลย!",
+      "match": true
+    },
+    "th.mali": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 2.031655,
+      "script": "มาลัยพวงนี้ ให้เธอนะ",
+      "match": true
+    },
+    "th.opal": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 2.080476,
+      "script": "ดาวดวงนั้นชี้ทางให้เรา",
+      "match": true
+    },
+    "th.toast": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 1.759274,
+      "script": "ขนมปังร้อน ๆ มาแล้ว!",
+      "match": true
+    },
+    "th.fern": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 2.037642,
+      "script": "เถาวัลย์ ช่วยจับไว้ที!",
+      "match": true
+    },
+    "th.loop": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 1.154649,
+      "script": "ตีลังกาอีกสักรอบ!",
+      "match": true
+    },
+    "th.basil": {
+      "asset": "th-crew-2-7d267c8ca8.mp3",
+      "duration": 2.351927,
+      "script": "ไฟแรง ๆ หอมฉุยเลย!",
+      "match": true
+    },
+    "en.dot": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 2.118458,
+      "script": "Punch here and tear along the dots!",
+      "match": true
+    },
+    "en.plum": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 1.69941,
+      "script": "A little plum for the road?",
+      "match": true
+    },
+    "en.tide": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 2.118458,
+      "script": "Hold tight! We’re casting off!",
+      "match": true
+    },
+    "en.coral": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 2.448639,
+      "script": "Sing with me! La la la!",
+      "match": true
+    },
+    "en.pepper": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 1.682381,
+      "script": "I love a sharp turn!",
+      "match": true
+    },
+    "en.mali": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 2.046621,
+      "script": "This jasmine garland is for you.",
+      "match": true
+    },
+    "en.opal": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 1.959819,
+      "script": "That star will guide us home.",
+      "match": true
+    },
+    "en.toast": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 2.471655,
+      "script": "Fresh bread! Hot from the oven!",
+      "match": true
+    },
+    "en.fern": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 2.345941,
+      "script": "Twisting vines, hold them still!",
+      "match": true
+    },
+    "en.loop": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 1.322268,
+      "script": "One more somersault!",
+      "match": true
+    },
+    "en.basil": {
+      "asset": "en-crew-2-8b65a1f1a8.mp3",
+      "duration": 2.429751,
+      "script": "Turn up the heat! Smells good!",
+      "match": true
+    },
+    "th.flint": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 2.498594,
+      "script": "สัญญาแล้ว ก็ต้องทำให้ได้",
+      "match": true
+    },
+    "th.wink": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 1.64254,
+      "script": "มองกล้องนะ ยิ้มหน่อย!",
+      "match": true
+    },
+    "th.taro": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 2.00771,
+      "script": "ผูกโบแน่นแล้ว ส่งได้เลย",
+      "match": false,
+      "heard": "ผูกโบว์แน่นแล้วส่งได้เลย"
+    },
+    "th.sable": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 2.070567,
+      "script": "คืนนี้ ขอเสียงดังอีกนิด!",
+      "match": true
+    },
+    "th.ember": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 1.507846,
+      "script": "จะเขียนชื่อเธอบนฟ้า!",
+      "match": true
+    },
+    "th.fizz": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 2.062517,
+      "script": "อุ๊ย ฟองล้นแก้วอีกแล้ว!",
+      "match": false,
+      "heard": "อุ้ย ฟองล้นแก้วอีกแล้ว"
+    },
+    "th.prism": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 2.004717,
+      "script": "เอียงอีกนิด เห็นรุ้งไหม",
+      "match": true
+    },
+    "th.sprout": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 1.896961,
+      "script": "แปลงผักบนหลัง โตแล้วนะ",
+      "match": true
+    },
+    "th.sesame": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 1.845283,
+      "script": "เมล็ดเดียว ก็พอแล้ว!",
+      "match": true
+    },
+    "th.honey": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 2.106485,
+      "script": "เหนื่อยไหม เติมน้ำผึ้งหน่อย",
+      "match": true
+    },
+    "th.puff": {
+      "asset": "th-crew-3-c3d4bcd27e.mp3",
+      "duration": 2.008639,
+      "script": "ฮัดเช้ย! เมฆหายไปไหน",
+      "match": true
+    },
+    "en.flint": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 2.295057,
+      "script": "I gave my word. I’ll keep it.",
+      "match": true
+    },
+    "en.wink": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 2.391769,
+      "script": "Smile! One, two, three!",
+      "match": true
+    },
+    "en.taro": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 1.78415,
+      "script": "Bow’s tied. Ready to go!",
+      "match": true
+    },
+    "en.sable": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 1.661429,
+      "script": "Let’s turn it up tonight!",
+      "match": true
+    },
+    "en.ember": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 1.85898,
+      "script": "I’ll write your name in sparks!",
+      "match": true
+    },
+    "en.fizz": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 1.920907,
+      "script": "Whoops! Too many bubbles!",
+      "match": true
+    },
+    "en.prism": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 2.480635,
+      "script": "One more tilt. See the rainbow?",
+      "match": true
+    },
+    "en.sprout": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 1.63356,
+      "script": "My little garden is growing!",
+      "match": true
+    },
+    "en.sesame": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 1.697347,
+      "script": "One seed is all it takes!",
+      "match": true
+    },
+    "en.honey": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 1.974785,
+      "script": "Long day? Try some honey.",
+      "match": true
+    },
+    "en.puff": {
+      "asset": "en-crew-3-c2f220c13f.mp3",
+      "duration": 2.22322,
+      "script": "Achoo! Where’d my cloud go?",
+      "match": true
+    },
+    "th.cocoa": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 1.326259,
+      "script": "อย่าลืมเงินทอนนะครับ",
+      "match": true
+    },
+    "th.arrow": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 1.852041,
+      "script": "นกนางนวล แข่งกันไหม!",
+      "match": true
+    },
+    "th.brass": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 1.657506,
+      "script": "ขึ้นครบแล้ว ไปกันเลย!",
+      "match": true
+    },
+    "th.aqua": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 2.256145,
+      "script": "หายใจลึก ๆ แล้วดำเลย",
+      "match": false,
+      "heard": "หายใจลึกลึกแล้วดำเลย"
+    },
+    "th.lotto": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 2.349864,
+      "script": "รอบนี้ ใช้ฝีมือล้วน ๆ!",
+      "match": true
+    },
+    "th.sumi": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 2.151383,
+      "script": "หมึกหยดเดียว ก็เห็นทางแล้ว",
+      "match": true
+    },
+    "th.khan": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 1.884989,
+      "script": "ฟังสิ หิมะกำลังตก",
+      "match": true
+    },
+    "th.dash": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 1.825125,
+      "script": "เห็นไฟฉันไหม ตามมา!",
+      "match": true
+    },
+    "th.larch": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 2.354921,
+      "script": "แค่ตอกทีเดียว ก็แน่นแล้ว!",
+      "match": true
+    },
+    "th.mint": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 2.528526,
+      "script": "ค่อย ๆ จิบ ชายังร้อนอยู่",
+      "match": true
+    },
+    "th.neon": {
+      "asset": "th-crew-4-c049320238.mp3",
+      "duration": 2.014626,
+      "script": "ไฟติดแล้ว เลี้ยวซ้ายเลย!",
+      "match": true
+    },
+    "en.cocoa": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 1.287279,
+      "script": "Don’t forget your change!",
+      "match": true
+    },
+    "en.arrow": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 1.142676,
+      "script": "Race you to the waves!",
+      "match": true
+    },
+    "en.brass": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 2.58839,
+      "script": "All aboard! Nobody left behind!",
+      "match": true
+    },
+    "en.aqua": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 2.161293,
+      "script": "Deep breath. Let’s dive!",
+      "match": true
+    },
+    "en.lotto": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 2.382245,
+      "script": "All skill. No luck needed!",
+      "match": true
+    },
+    "en.sumi": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 2.154014,
+      "script": "A drop of ink reveals the way.",
+      "match": true
+    },
+    "en.khan": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 2.313016,
+      "script": "Listen. The snow is falling.",
+      "match": true
+    },
+    "en.dash": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 1.975714,
+      "script": "Follow my light through the fog!",
+      "match": true
+    },
+    "en.larch": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 2.43068,
+      "script": "One tap. Solid as oak!",
+      "match": true
+    },
+    "en.mint": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 2.708118,
+      "script": "Small sips. The tea’s still hot.",
+      "match": true
+    },
+    "en.neon": {
+      "asset": "en-crew-4-d8f45cd1ca.mp3",
+      "duration": 1.855057,
+      "script": "Sign’s lit! Take a left!",
+      "match": true
+    },
+    "th.haze": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 1.876009,
+      "script": "พับฟ้าให้พอดีกระเป๋า",
+      "match": true
+    },
+    "th.cider": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 1.610544,
+      "script": "ได้ยินเสียงสวนของฉันไหม",
+      "match": true
+    },
+    "th.tuk": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 1.847007,
+      "script": "ขึ้นเลยพี่ ซอยนี้ถึงไว!",
+      "match": true
+    },
+    "th.brick": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 2.385782,
+      "script": "ข้ามเลย เดี๋ยวรอคนสุดท้าย",
+      "match": true
+    },
+    "th.lyra": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 1.936803,
+      "script": "ฟังเสียงพิณจากดวงดาวสิ",
+      "match": true
+    },
+    "th.miki": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 1.947846,
+      "script": "เจอรอยเท้าแล้ว ตามไปเลย!",
+      "match": true
+    },
+    "th.flare": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 1.520748,
+      "script": "ได้เวลาปล่อยโคมแล้ว!",
+      "match": true
+    },
+    "th.onyx": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 2.480635,
+      "script": "เห็นแล้ว ตรงขอบฟ้านั่นไง",
+      "match": true
+    },
+    "th.skip": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 1.718299,
+      "script": "ฮึบ! อีกเกาะเดียวก็ถึง",
+      "match": true
+    },
+    "th.marble": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 2.088526,
+      "script": "วงโย พร้อมไหม เดินหน้า!",
+      "match": true
+    },
+    "th.poppy": {
+      "asset": "th-crew-5-d5486ec400.mp3",
+      "duration": 2.345941,
+      "script": "หัวใจเป็นแผลเหรอ จะเย็บให้นะ",
+      "match": true
+    },
+    "en.haze": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 2.301043,
+      "script": "A sky that fits in your pocket.",
+      "match": true
+    },
+    "en.cider": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 1.798186,
+      "script": "Hear my orchard in this bottle?",
+      "match": true
+    },
+    "en.tuk": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 1.747302,
+      "script": "Hop in! I know a faster way!",
+      "match": true
+    },
+    "en.brick": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 1.992744,
+      "script": "Go ahead. I’ll wait for everyone.",
+      "match": true
+    },
+    "en.lyra": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 2.387846,
+      "script": "Hear my harp among the stars.",
+      "match": true
+    },
+    "en.miki": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 2.269048,
+      "script": "Footprints! Follow that trail!",
+      "match": true
+    },
+    "en.flare": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 1.981701,
+      "script": "Lanterns up! Light the night!",
+      "match": true
+    },
+    "en.onyx": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 2.342948,
+      "script": "There. Right on the horizon.",
+      "match": true
+    },
+    "en.skip": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 2.053537,
+      "script": "One hop! One island to go!",
+      "match": true
+    },
+    "en.marble": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 2.29898,
+      "script": "Band ready? Forward march!",
+      "match": true
+    },
+    "en.poppy": {
+      "asset": "en-crew-5-319d2fe971.mp3",
+      "duration": 1.870023,
+      "script": "I can mend a broken heart.",
+      "match": true
+    },
+    "th.tofu": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 1.860204,
+      "script": "เธอเข็น เดี๋ยวฉันตักเอง",
+      "match": true
+    },
+    "th.pearlie": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 2.327982,
+      "script": "ในเปลือกหอย มีเสียงคลื่นด้วย",
+      "match": true
+    },
+    "th.talon": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 2.121451,
+      "script": "ตรานี้ แกะด้วยมือเลยนะ",
+      "match": true
+    },
+    "th.wisp": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 1.382132,
+      "script": "ตามดาวดวงเล็กนั่นมา!",
+      "match": true
+    },
+    "th.atlas": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 2.708118,
+      "script": "ทุกเส้นทาง ข้าจำได้ดี",
+      "match": true
+    },
+    "th.sunnee": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 1.894898,
+      "script": "ตื่นได้แล้ว แดดมาแล้วนะ",
+      "match": true
+    },
+    "th.orbit": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 2.031655,
+      "script": "ดาวทุกดวง เข้าที่ได้!",
+      "match": true
+    },
+    "th.punch": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 1.311224,
+      "script": "คั้นสด ๆ สักแก้วไหม",
+      "match": true
+    },
+    "th.bolt": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 2.292063,
+      "script": "ไฟมาแล้ว สว่างทั่วซอย!",
+      "match": true
+    },
+    "th.dawn": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 2.62,
+      "script": "ข้ามคืนมา เพื่อส่งฉบับนี้",
+      "match": true
+    },
+    "th.post": {
+      "asset": "th-crew-6-4572b317f9.mp3",
+      "duration": 2.543492,
+      "script": "รอด้วยกัน เรากลับพร้อมกัน",
+      "match": true
+    },
+    "en.tofu": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 1.887982,
+      "script": "You push the cart. I’ll serve!",
+      "match": true
+    },
+    "en.pearlie": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 1.890975,
+      "script": "My shell says the tide is in.",
+      "match": true
+    },
+    "en.talon": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 1.917914,
+      "script": "Carved this seal myself.",
+      "match": true
+    },
+    "en.wisp": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 1.639546,
+      "script": "Follow that tiny star!",
+      "match": true
+    },
+    "en.atlas": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 2.13941,
+      "script": "I remember every road.",
+      "match": true
+    },
+    "en.sunnee": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 1.781156,
+      "script": "Rise and shine, sleepyhead!",
+      "match": true
+    },
+    "en.orbit": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 1.654512,
+      "script": "Planets, back in orbit!",
+      "match": true
+    },
+    "en.punch": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 1.661429,
+      "script": "Fresh juice! Want a glass?",
+      "match": true
+    },
+    "en.bolt": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 2.301043,
+      "script": "Power’s back! Light up the street!",
+      "match": true
+    },
+    "en.dawn": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 2.486621,
+      "script": "I flew all night for this letter.",
+      "match": true
+    },
+    "en.post": {
+      "asset": "en-crew-6-d3d653d268.mp3",
+      "duration": 2.854785,
+      "script": "We wait together. We go home together.",
+      "match": true
+    },
+    "th.boss-0": {
+      "asset": "th-boss-0-b5f51484b8.mp3",
+      "duration": 3.100227,
+      "script": "ปีกเล็กแค่นั้น จะฝ่าลมข้าเหรอ",
+      "match": true
+    },
+    "th.boss-1": {
+      "asset": "th-boss-0-b5f51484b8.mp3",
+      "duration": 3.142132,
+      "script": "แปดแขนของข้า รับได้ทุกซอง!",
+      "match": true
+    },
+    "th.boss-2": {
+      "asset": "th-boss-0-b5f51484b8.mp3",
+      "duration": 2.226213,
+      "script": "หนาวจนบินไม่ไหวแล้วสิ",
+      "match": true
+    },
+    "th.boss-3": {
+      "asset": "th-boss-0-b5f51484b8.mp3",
+      "duration": 3.115193,
+      "script": "หมึกของข้า จะกลบทุกถ้อยคำ",
+      "match": true
+    },
+    "th.boss-4": {
+      "asset": "th-boss-0-b5f51484b8.mp3",
+      "duration": 2.723084,
+      "script": "ติดหนึบแบบนี้ วิ่งไม่ออกละสิ!",
+      "match": false,
+      "heard": "ติดหนึบแบบนี้วิ่งไม่ออกล่ะสิ"
+    },
+    "th.boss-5": {
+      "asset": "th-boss-0-b5f51484b8.mp3",
+      "duration": 2.633288,
+      "script": "ทิ้งจดหมาย แล้วมาฟังเพลงสิ",
+      "match": true
+    },
+    "en.boss-0": {
+      "asset": "en-boss-0-cd08ba36c8.mp3",
+      "duration": 2.327982,
+      "script": "Those little wings against my wind?",
+      "match": true
+    },
+    "en.boss-1": {
+      "asset": "en-boss-0-cd08ba36c8.mp3",
+      "duration": 3.325646,
+      "script": "Eight arms! I’ll catch every letter!",
+      "match": true
+    },
+    "en.boss-2": {
+      "asset": "en-boss-0-cd08ba36c8.mp3",
+      "duration": 2.190295,
+      "script": "Too cold to fly, little one?",
+      "match": true
+    },
+    "en.boss-3": {
+      "asset": "en-boss-0-cd08ba36c8.mp3",
+      "duration": 3.193016,
+      "script": "My ink will swallow every word.",
+      "match": true
+    },
+    "en.boss-4": {
+      "asset": "en-boss-0-cd08ba36c8.mp3",
+      "duration": 2.161066,
+      "script": "Stuck in my syrup, are you?",
+      "match": true
+    },
+    "en.boss-5": {
+      "asset": "en-boss-0-cd08ba36c8.mp3",
+      "duration": 3.109206,
+      "script": "Drop the letter. Listen to my song.",
+      "match": true
+    },
+    "th.boss-6": {
+      "asset": "th-boss-1-a6eeb0dff4.mp3",
+      "duration": 2.836825,
+      "script": "ทุกทาง กลายเป็นน้ำแข็งแล้ว",
+      "match": true
+    },
+    "th.boss-7": {
+      "asset": "th-boss-1-a6eeb0dff4.mp3",
+      "duration": 1.953832,
+      "script": "ติ๊กต็อก หมดเวลาแล้ว!",
+      "match": true
+    },
+    "th.boss-8": {
+      "asset": "th-boss-1-a6eeb0dff4.mp3",
+      "duration": 2.51356,
+      "script": "โคมสุดท้าย เป็นของข้า!",
+      "match": true
+    },
+    "th.boss-9": {
+      "asset": "th-boss-1-a6eeb0dff4.mp3",
+      "duration": 3.391497,
+      "script": "เสียงคำรามข้า ดังกว่าฟ้าร้อง!",
+      "match": true
+    },
+    "th.boss-10": {
+      "asset": "th-boss-1-a6eeb0dff4.mp3",
+      "duration": 2.205261,
+      "script": "หลงทางกลางดาวหางหรือยัง",
+      "match": true
+    },
+    "th.boss-11": {
+      "asset": "th-boss-1-a6eeb0dff4.mp3",
+      "duration": 2.525193,
+      "script": "ไปรษณีย์ปิดแล้ว กลับไป!",
+      "match": true
+    },
+    "en.boss-6": {
+      "asset": "en-boss-1-160092f869.mp3",
+      "duration": 2.984422,
+      "script": "Every road is frozen solid.",
+      "match": true
+    },
+    "en.boss-7": {
+      "asset": "en-boss-1-160092f869.mp3",
+      "duration": 1.807166,
+      "script": "Tick tock. Time’s up!",
+      "match": true
+    },
+    "en.boss-8": {
+      "asset": "en-boss-1-160092f869.mp3",
+      "duration": 2.534512,
+      "script": "The last lantern belongs to me!",
+      "match": true
+    },
+    "en.boss-9": {
+      "asset": "en-boss-1-160092f869.mp3",
+      "duration": 2.821859,
+      "script": "My roar shakes the thunder!",
+      "match": true
+    },
+    "en.boss-10": {
+      "asset": "en-boss-1-160092f869.mp3",
+      "duration": 2.121451,
+      "script": "Lost among my comets yet?",
+      "match": true
+    },
+    "en.boss-11": {
+      "asset": "en-boss-1-160092f869.mp3",
+      "duration": 2.815873,
+      "script": "Post office closed. Turn back!",
+      "match": true
+    },
+    "th.boss-12": {
+      "asset": "th-boss-2-915658ac9b.mp3",
+      "duration": 1.555737,
+      "script": "ฝากกระเป๋าไว้กับข้าสิ",
+      "match": true
+    },
+    "th.boss-13": {
+      "asset": "th-boss-2-915658ac9b.mp3",
+      "duration": 2.444717,
+      "script": "กลีบบัวทุกกลีบ มีกับดัก",
+      "match": true
+    },
+    "th.boss-14": {
+      "asset": "th-boss-2-915658ac9b.mp3",
+      "duration": 2.459683,
+      "script": "ข้าจะย้อนเวลา อีกครั้ง",
+      "match": true
+    },
+    "th.boss-15": {
+      "asset": "th-boss-2-915658ac9b.mp3",
+      "duration": 2.302562,
+      "script": "ขบวนนี้ ไม่ให้ใครผ่าน!",
+      "match": true
+    },
+    "th.boss-16": {
+      "asset": "th-boss-2-915658ac9b.mp3",
+      "duration": 1.77424,
+      "script": "ลอยขึ้นไปให้หมดเลย!",
+      "match": true
+    },
+    "th.boss-17": {
+      "asset": "th-boss-2-915658ac9b.mp3",
+      "duration": 1.729342,
+      "script": "เจ้าจำลายมือนี้ได้ไหม",
+      "match": true
+    },
+    "en.boss-12": {
+      "asset": "en-boss-2-a809f6531d.mp3",
+      "duration": 1.70322,
+      "script": "Leave that satchel with me.",
+      "match": true
+    },
+    "en.boss-13": {
+      "asset": "en-boss-2-a809f6531d.mp3",
+      "duration": 2.205261,
+      "script": "Every petal hides a trap.",
+      "match": true
+    },
+    "en.boss-14": {
+      "asset": "en-boss-2-a809f6531d.mp3",
+      "duration": 2.932608,
+      "script": "Time turns back, once more.",
+      "match": true
+    },
+    "en.boss-15": {
+      "asset": "en-boss-2-a809f6531d.mp3",
+      "duration": 2.381859,
+      "script": "Nobody crosses my parade!",
+      "match": true
+    },
+    "en.boss-16": {
+      "asset": "en-boss-2-a809f6531d.mp3",
+      "duration": 2.06458,
+      "script": "Up you go! All of you!",
+      "match": true
+    },
+    "en.boss-17": {
+      "asset": "en-boss-2-a809f6531d.mp3",
+      "duration": 1.968798,
+      "script": "Do you remember this handwriting?",
+      "match": true
+    },
+    "th.commander-counter": {
+      "asset": "th-commander-0-aae611d061.mp3",
+      "duration": 2.238186,
+      "script": "อ่านแผนออกแล้ว เปลี่ยนขบวน!",
+      "match": true
+    },
+    "th.commander-rush": {
+      "asset": "th-commander-0-aae611d061.mp3",
+      "duration": 2.259138,
+      "script": "ตั้งตัวช้าไป บุกเลย!",
+      "match": true
+    },
+    "th.commander-stack": {
+      "asset": "th-commander-0-aae611d061.mp3",
+      "duration": 2.549478,
+      "script": "ยืนชิดกันแบบนี้ เข้าทางเลย!",
+      "match": true
+    },
+    "th.commander-boss": {
+      "asset": "th-commander-0-aae611d061.mp3",
+      "duration": 1.274376,
+      "script": "เปิดทางให้หัวหน้า!",
+      "match": true
+    },
+    "th.commander-win": {
+      "asset": "th-commander-0-aae611d061.mp3",
+      "duration": 2.8039,
+      "script": "คราวนี้เธออ่านเกมขาดจริง ๆ",
+      "match": true
+    },
+    "en.commander-counter": {
+      "asset": "en-commander-0-b4e6865bae.mp3",
+      "duration": 2.564444,
+      "script": "I see your plan. Switch formation!",
+      "match": true
+    },
+    "en.commander-rush": {
+      "asset": "en-commander-0-b4e6865bae.mp3",
+      "duration": 1.876009,
+      "script": "Too slow! Move in!",
+      "match": true
+    },
+    "en.commander-stack": {
+      "asset": "en-commander-0-b4e6865bae.mp3",
+      "duration": 2.316009,
+      "script": "All in one place? Perfect!",
+      "match": true
+    },
+    "en.commander-boss": {
+      "asset": "en-commander-0-b4e6865bae.mp3",
+      "duration": 1.733265,
+      "script": "Make way for the boss!",
+      "match": true
+    },
+    "en.commander-win": {
+      "asset": "en-commander-0-b4e6865bae.mp3",
+      "duration": 1.85805,
+      "script": "You read me like a letter.",
+      "match": true
+    },
+    "th.forge-runner": {
+      "asset": "th-forge-0-3b59ec9596.mp3",
+      "duration": 1.888912,
+      "script": "เขียนชื่อฉันแล้ว วิ่งเลยนะ!",
+      "match": true
+    },
+    "th.forge-guard": {
+      "asset": "th-forge-0-3b59ec9596.mp3",
+      "duration": 2.585397,
+      "script": "เธอสร้างฉันมา ฉันจะดูแลเธอ",
+      "match": true
+    },
+    "th.forge-medic": {
+      "asset": "th-forge-0-3b59ec9596.mp3",
+      "duration": 2.292063,
+      "script": "มีฉันแล้ว ไม่ต้องกลัวเจ็บนะ",
+      "match": true
+    },
+    "th.forge-area": {
+      "asset": "th-forge-0-3b59ec9596.mp3",
+      "duration": 2.196281,
+      "script": "คำเดียวของเธอ ปลุกพายุได้!",
+      "match": true
+    },
+    "th.forge-ace": {
+      "asset": "th-forge-0-3b59ec9596.mp3",
+      "duration": 2.462676,
+      "script": "เธอให้ปีกฉัน ฉันจะบินให้ดู!",
+      "match": true
+    },
+    "th.forge-trick": {
+      "asset": "th-forge-0-3b59ec9596.mp3",
+      "duration": 1.983764,
+      "script": "นึกภาพไว้สิ เดี๋ยวทำให้ดู!",
+      "match": true
+    },
+    "en.forge-runner": {
+      "asset": "en-forge-0-5ab93d5461.mp3",
+      "duration": 2.209184,
+      "script": "You wrote me to life. Let’s run!",
+      "match": true
+    },
+    "en.forge-guard": {
+      "asset": "en-forge-0-5ab93d5461.mp3",
+      "duration": 2.172336,
+      "script": "You made me. I’ve got your back.",
+      "match": true
+    },
+    "en.forge-medic": {
+      "asset": "en-forge-0-5ab93d5461.mp3",
+      "duration": 2.546485,
+      "script": "I’m here. Let me help you heal!",
+      "match": true
+    },
+    "en.forge-area": {
+      "asset": "en-forge-0-5ab93d5461.mp3",
+      "duration": 2.076553,
+      "script": "Your words can raise a storm!",
+      "match": true
+    },
+    "en.forge-ace": {
+      "asset": "en-forge-0-5ab93d5461.mp3",
+      "duration": 3.088254,
+      "script": "You gave me wings. Watch me fly!",
+      "match": true
+    },
+    "en.forge-trick": {
+      "asset": "en-forge-0-5ab93d5461.mp3",
+      "duration": 2.630295,
+      "script": "Your idea, my magic. Watch this!",
+      "match": true
+    },
+    "th.forge-runner-1": {
+      "asset": "th-forge-1-8571aee41e.mp3",
+      "duration": 1.519819,
+      "script": "ขอส่งฉบับแรกให้เธอนะ",
+      "match": true
+    },
+    "th.forge-guard-1": {
+      "asset": "th-forge-1-8571aee41e.mp3",
+      "duration": 2.259138,
+      "script": "หลบหลังฉัน เดี๋ยวเปิดทางให้!",
+      "match": true
+    },
+    "th.forge-medic-1": {
+      "asset": "th-forge-1-8571aee41e.mp3",
+      "duration": 2.112472,
+      "script": "มีแผลตรงไหน บอกฉันได้เลย",
+      "match": true
+    },
+    "th.forge-area-1": {
+      "asset": "th-forge-1-8571aee41e.mp3",
+      "duration": 2.648254,
+      "script": "มากันเป็นฝูง งั้นขอลองหน่อย!",
+      "match": true
+    },
+    "th.forge-ace-1": {
+      "asset": "th-forge-1-8571aee41e.mp3",
+      "duration": 2.14839,
+      "script": "บนฟ้านั่น เห็นชัดเลย!",
+      "match": true
+    },
+    "th.forge-trick-1": {
+      "asset": "th-forge-1-8571aee41e.mp3",
+      "duration": 2.486621,
+      "script": "เกราะหนาแค่ไหน ก็มีจุดอ่อน",
+      "match": true
+    },
+    "en.forge-runner-1": {
+      "asset": "en-forge-1-eea46d9353.mp3",
+      "duration": 1.636553,
+      "script": "My first delivery is for you!",
+      "match": true
+    },
+    "en.forge-guard-1": {
+      "asset": "en-forge-1-eea46d9353.mp3",
+      "duration": 2.241179,
+      "script": "Behind me! I’ll make a path!",
+      "match": true
+    },
+    "en.forge-medic-1": {
+      "asset": "en-forge-1-eea46d9353.mp3",
+      "duration": 1.322268,
+      "script": "Show me where it hurts.",
+      "match": true
+    },
+    "en.forge-area-1": {
+      "asset": "en-forge-1-eea46d9353.mp3",
+      "duration": 2.468662,
+      "script": "A whole crowd? My specialty!",
+      "match": true
+    },
+    "en.forge-ace-1": {
+      "asset": "en-forge-1-eea46d9353.mp3",
+      "duration": 2.759932,
+      "script": "Clear skies. I can see them all!",
+      "match": true
+    },
+    "en.forge-trick-1": {
+      "asset": "en-forge-1-eea46d9353.mp3",
+      "duration": 1.953832,
+      "script": "Every shell has a weak spot.",
+      "match": true
+    },
+    "th.forge-runner-2": {
+      "asset": "th-forge-2-c105fe43f2.mp3",
+      "duration": 2.167279,
+      "script": "หมึกยังไม่ทันแห้ง ก็ถึงแล้ว!",
+      "match": true
+    },
+    "th.forge-guard-2": {
+      "asset": "th-forge-2-c105fe43f2.mp3",
+      "duration": 2.456689,
+      "script": "ทุกซองอยู่กับฉัน ปลอดภัยแน่",
+      "match": true
+    },
+    "th.forge-medic-2": {
+      "asset": "th-forge-2-c105fe43f2.mp3",
+      "duration": 1.99966,
+      "script": "ขอแบ่งกำลังใจให้ครึ่งหนึ่งนะ",
+      "match": true
+    },
+    "th.forge-area-2": {
+      "asset": "th-forge-2-c105fe43f2.mp3",
+      "duration": 2.253152,
+      "script": "เปิดซองทีเดียว ลมมาเป็นพายุ!",
+      "match": true
+    },
+    "th.forge-ace-2": {
+      "asset": "th-forge-2-c105fe43f2.mp3",
+      "duration": 2.316009,
+      "script": "ฟ้ากว้างแค่ไหน ก็มองเห็นเธอ",
+      "match": true
+    },
+    "th.forge-trick-2": {
+      "asset": "th-forge-2-c105fe43f2.mp3",
+      "duration": 1.950839,
+      "script": "หมึกนิดเดียว ติดหนึบเลย!",
+      "match": true
+    },
+    "en.forge-runner-2": {
+      "asset": "en-forge-2-e448a38876.mp3",
+      "duration": 1.914921,
+      "script": "Delivered before the ink dries!",
+      "match": true
+    },
+    "en.forge-guard-2": {
+      "asset": "en-forge-2-e448a38876.mp3",
+      "duration": 1.965805,
+      "script": "Every letter is safe with me.",
+      "match": true
+    },
+    "en.forge-medic-2": {
+      "asset": "en-forge-2-e448a38876.mp3",
+      "duration": 2.154376,
+      "script": "Here. Have half my courage.",
+      "match": true
+    },
+    "en.forge-area-2": {
+      "asset": "en-forge-2-e448a38876.mp3",
+      "duration": 2.424694,
+      "script": "One envelope, one mighty gust!",
+      "match": true
+    },
+    "en.forge-ace-2": {
+      "asset": "en-forge-2-e448a38876.mp3",
+      "duration": 2.028662,
+      "script": "I could spot you in any sky.",
+      "match": true
+    },
+    "en.forge-trick-2": {
+      "asset": "en-forge-2-e448a38876.mp3",
+      "duration": 2.429751,
+      "script": "A drop of ink. Now they’re stuck!",
+      "match": true
+    },
+    "th.forge-runner-3": {
+      "asset": "th-forge-3-c8cd5a7cb6.mp3",
+      "duration": 2.390839,
+      "script": "เส้นชัยอยู่ไหน จะไปให้ถึง!",
+      "match": true
+    },
+    "th.forge-guard-3": {
+      "asset": "th-forge-3-c8cd5a7cb6.mp3",
+      "duration": 2.112472,
+      "script": "ไปด้วยกัน จะได้ไม่ต้องกลัว",
+      "match": true
+    },
+    "th.forge-medic-3": {
+      "asset": "th-forge-3-c8cd5a7cb6.mp3",
+      "duration": 2.405805,
+      "script": "พกยามาด้วย พร้อมดูแลทุกคน!",
+      "match": true
+    },
+    "th.forge-area-3": {
+      "asset": "th-forge-3-c8cd5a7cb6.mp3",
+      "duration": 2.172336,
+      "script": "ฝูงใหญ่เหรอ เดี๋ยวจัดการเอง!",
+      "match": true
+    },
+    "th.forge-ace-3": {
+      "asset": "th-forge-3-c8cd5a7cb6.mp3",
+      "duration": 2.35585,
+      "script": "ฉันเฝ้าฟ้า เธอดูทางนะ",
+      "match": true
+    },
+    "th.forge-trick-3": {
+      "asset": "th-forge-3-c8cd5a7cb6.mp3",
+      "duration": 2.263061,
+      "script": "มองดี ๆ นะ หายแวบเลย!",
+      "match": true
+    },
+    "en.forge-runner-3": {
+      "asset": "en-forge-3-024d0bf35c.mp3",
+      "duration": 1.654512,
+      "script": "Show me the finish line!",
+      "match": true
+    },
+    "en.forge-guard-3": {
+      "asset": "en-forge-3-024d0bf35c.mp3",
+      "duration": 1.600635,
+      "script": "We’re braver together.",
+      "match": true
+    },
+    "en.forge-medic-3": {
+      "asset": "en-forge-3-024d0bf35c.mp3",
+      "duration": 1.591655,
+      "script": "First aid for everyone!",
+      "match": true
+    },
+    "en.forge-area-3": {
+      "asset": "en-forge-3-024d0bf35c.mp3",
+      "duration": 1.555737,
+      "script": "You picked the right courier!",
+      "match": true
+    },
+    "en.forge-ace-3": {
+      "asset": "en-forge-3-024d0bf35c.mp3",
+      "duration": 2.445646,
+      "script": "I’ll watch the skies. You take the road.",
+      "match": true
+    },
+    "en.forge-trick-3": {
+      "asset": "en-forge-3-024d0bf35c.mp3",
+      "duration": 2.310023,
+      "script": "Watch closely. Here’s my trick!",
+      "match": true
+    },
+    "th.forge-ink-lute": {
+      "asset": "th-forge-4-dfdee06c66.mp3",
+      "duration": 2.454626,
+      "script": "ดีดซึงที ลมก็เต้นตาม!",
+      "match": true
+    },
+    "th.forge-ink-flute": {
+      "asset": "th-forge-4-dfdee06c66.mp3",
+      "duration": 2.235193,
+      "script": "ตามเสียงขลุ่ย มาทางนี้เลย!",
+      "match": true
+    },
+    "th.forge-ink-drum": {
+      "asset": "th-forge-4-dfdee06c66.mp3",
+      "duration": 2.244172,
+      "script": "กลองยาวมาแล้ว โยกกันหน่อย!",
+      "match": true
+    },
+    "th.forge-ink-khaen": {
+      "asset": "th-forge-4-dfdee06c66.mp3",
+      "duration": 2.744036,
+      "script": "ฟังเสียงแคนสิ คิดถึงบ้านเลย",
+      "match": true
+    },
+    "th.forge-ink-ranat": {
+      "asset": "th-forge-4-dfdee06c66.mp3",
+      "duration": 2.205261,
+      "script": "ระนาดเอกมาแล้ว รัวให้ดู!",
+      "match": true
+    },
+    "th.forge-ink-chime": {
+      "asset": "th-forge-4-dfdee06c66.mp3",
+      "duration": 2.110408,
+      "script": "ฉิ่ง ฉับ! ก้าวตามจังหวะนะ!",
+      "match": true
+    },
+    "en.forge-ink-lute": {
+      "asset": "en-forge-4-1feb5226d9.mp3",
+      "duration": 2.717098,
+      "script": "One strum and the wind starts dancing!",
+      "match": true
+    },
+    "en.forge-ink-flute": {
+      "asset": "en-forge-4-1feb5226d9.mp3",
+      "duration": 2.205261,
+      "script": "Hear my flute? Follow the tune!",
+      "match": true
+    },
+    "en.forge-ink-drum": {
+      "asset": "en-forge-4-1feb5226d9.mp3",
+      "duration": 2.385782,
+      "script": "Here come the drums! Let’s dance!",
+      "match": true
+    },
+    "en.forge-ink-khaen": {
+      "asset": "en-forge-4-1feb5226d9.mp3",
+      "duration": 2.558458,
+      "script": "Those bamboo pipes sound like home.",
+      "match": true
+    },
+    "en.forge-ink-ranat": {
+      "asset": "en-forge-4-1feb5226d9.mp3",
+      "duration": 2.852721,
+      "script": "Two mallets! Watch those keys fly!",
+      "match": true
+    },
+    "en.forge-ink-chime": {
+      "asset": "en-forge-4-1feb5226d9.mp3",
+      "duration": 2.325918,
+      "script": "Tiny cymbals! Step to the beat!",
+      "match": true
+    },
+    "th.forge-ink-lotus": {
+      "asset": "th-forge-5-e81ab2156d.mp3",
+      "duration": 2.702132,
+      "script": "กลีบบัวกลีบนี้ เขียนถึงเธอ",
+      "match": true
+    },
+    "th.forge-ink-tea": {
+      "asset": "th-forge-5-e81ab2156d.mp3",
+      "duration": 2.134354,
+      "script": "ส่งให้ทัน ก่อนชาจะเย็น!",
+      "match": true
+    },
+    "th.forge-ink-silk": {
+      "asset": "th-forge-5-e81ab2156d.mp3",
+      "duration": 2.199274,
+      "script": "ผูกโบไหมไทย ให้เธอเลยนะ",
+      "match": false,
+      "heard": "ผูกโบว์ไหมไทยให้เธอเลยนะ"
+    },
+    "th.forge-ink-parasol": {
+      "asset": "th-forge-5-e81ab2156d.mp3",
+      "duration": 2.549478,
+      "script": "เข้ามาสิ ร่มนี้พอสำหรับสองคน",
+      "match": true
+    },
+    "th.forge-ink-lantern": {
+      "asset": "th-forge-5-e81ab2156d.mp3",
+      "duration": 2.774898,
+      "script": "แสงโคมดวงนี้ พาเรากลับบ้าน",
+      "match": true
+    },
+    "th.forge-ink-boat": {
+      "asset": "th-forge-5-e81ab2156d.mp3",
+      "duration": 2.076553,
+      "script": "เรือหางยาวมาแล้ว ขึ้นเลย!",
+      "match": true
+    },
+    "en.forge-ink-lotus": {
+      "asset": "en-forge-5-d7152a193a.mp3",
+      "duration": 2.176259,
+      "script": "I wrote to you on a lotus petal.",
+      "match": true
+    },
+    "en.forge-ink-tea": {
+      "asset": "en-forge-5-d7152a193a.mp3",
+      "duration": 2.397755,
+      "script": "Special delivery! Tea’s still hot!",
+      "match": true
+    },
+    "en.forge-ink-silk": {
+      "asset": "en-forge-5-d7152a193a.mp3",
+      "duration": 2.181315,
+      "script": "A silk bow, just for you!",
+      "match": true
+    },
+    "en.forge-ink-parasol": {
+      "asset": "en-forge-5-d7152a193a.mp3",
+      "duration": 1.971791,
+      "script": "My parasol has room for two!",
+      "match": true
+    },
+    "en.forge-ink-lantern": {
+      "asset": "en-forge-5-d7152a193a.mp3",
+      "duration": 2.083469,
+      "script": "This lantern will guide us home.",
+      "match": true
+    },
+    "en.forge-ink-boat": {
+      "asset": "en-forge-5-d7152a193a.mp3",
+      "duration": 2.113401,
+      "script": "Hop in! My longtail boat is ready!",
+      "match": true
+    },
+    "th.forge-ink-hornbill": {
+      "asset": "th-forge-6-30a8e7bed9.mp3",
+      "duration": 2.815873,
+      "script": "ปากใหญ่แบบนี้ คาบได้สองซอง!",
+      "match": true
+    },
+    "th.forge-ink-redpanda": {
+      "asset": "th-forge-6-30a8e7bed9.mp3",
+      "duration": 2.366893,
+      "script": "หนาวไหม เอาหางฟู ๆ ไปห่มสิ",
+      "match": false,
+      "heard": "หนาวไหม เอาหางฟูฟูไปห่มสิ"
+    },
+    "th.forge-ink-elephant": {
+      "asset": "th-forge-6-30a8e7bed9.mp3",
+      "duration": 2.429751,
+      "script": "ยื่นซองมาสิ ใช้งวงรับเอง!",
+      "match": true
+    },
+    "th.forge-ink-whale": {
+      "asset": "th-forge-6-30a8e7bed9.mp3",
+      "duration": 2.366893,
+      "script": "ฟังสิ วาฬกำลังร้องเพลง",
+      "match": false,
+      "heard": "ฟังสิ วานกำลังร้องเพลง"
+    },
+    "th.forge-ink-dog": {
+      "asset": "th-forge-6-30a8e7bed9.mp3",
+      "duration": 1.968798,
+      "script": "ได้กลิ่นหมึกแล้ว ทางนี้เลย!",
+      "match": true
+    },
+    "th.forge-ink-pangolin": {
+      "asset": "th-forge-6-30a8e7bed9.mp3",
+      "duration": 2.175329,
+      "script": "ม้วนเป็นลูกบอล แล้วกลิ้งเลย!",
+      "match": true
+    },
+    "en.forge-ink-hornbill": {
+      "asset": "en-forge-6-932555cb9a.mp3",
+      "duration": 2.610272,
+      "script": "Big beak, two letters at a time!",
+      "match": true
+    },
+    "en.forge-ink-redpanda": {
+      "asset": "en-forge-6-932555cb9a.mp3",
+      "duration": 2.086463,
+      "script": "Cold? Borrow my fluffy tail!",
+      "match": true
+    },
+    "en.forge-ink-elephant": {
+      "asset": "en-forge-6-932555cb9a.mp3",
+      "duration": 2.124444,
+      "script": "Pass it here! I’ll use my trunk!",
+      "match": true
+    },
+    "en.forge-ink-whale": {
+      "asset": "en-forge-6-932555cb9a.mp3",
+      "duration": 2.463605,
+      "script": "Listen! The whales are singing!",
+      "match": true
+    },
+    "en.forge-ink-dog": {
+      "asset": "en-forge-6-932555cb9a.mp3",
+      "duration": 2.179478,
+      "script": "I smell fresh ink! This way!",
+      "match": true
+    },
+    "en.forge-ink-pangolin": {
+      "asset": "en-forge-6-932555cb9a.mp3",
+      "duration": 1.893968,
+      "script": "Curl up tight and roll away!",
+      "match": true
+    },
+    "th.forge-ink-buffalo": {
+      "asset": "th-forge-7-0ce51918db.mp3",
+      "duration": 2.860771,
+      "script": "ลุยโคลนเหรอ ของถนัดเจ้าทุย!",
+      "match": true
+    },
+    "th.forge-ink-monkey": {
+      "asset": "th-forge-7-0ce51918db.mp3",
+      "duration": 2.346871,
+      "script": "โหนอีกกิ่งเดียว ก็ถึงบ้านเธอ!",
+      "match": true
+    },
+    "th.forge-ink-betta": {
+      "asset": "th-forge-7-0ce51918db.mp3",
+      "duration": 2.824853,
+      "script": "ดูครีบฉันสิ พลิ้วเหมือนผ้าไหมเลย",
+      "match": true
+    },
+    "th.forge-ink-crocodile": {
+      "asset": "th-forge-7-0ce51918db.mp3",
+      "duration": 2.645011,
+      "script": "ยิ้มหน่อยสิ ฉันมีฟันให้ดูเพียบ!",
+      "match": true
+    },
+    "th.forge-ink-owl": {
+      "asset": "th-forge-7-0ce51918db.mp3",
+      "duration": 2.553401,
+      "script": "ดึกแค่ไหน ก็มองเห็นเลขที่บ้าน",
+      "match": true
+    },
+    "th.forge-ink-turtle": {
+      "asset": "th-forge-7-0ce51918db.mp3",
+      "duration": 2.670136,
+      "script": "ช้าแต่ชัวร์ ส่งถึงมือแน่นอน!",
+      "match": true
+    },
+    "en.forge-ink-buffalo": {
+      "asset": "en-forge-7-8f5725cdc6.mp3",
+      "duration": 2.657234,
+      "script": "Muddy trail? Buffalo coming through!",
+      "match": true
+    },
+    "en.forge-ink-monkey": {
+      "asset": "en-forge-7-8f5725cdc6.mp3",
+      "duration": 1.882925,
+      "script": "One more swing to your doorstep!",
+      "match": true
+    },
+    "en.forge-ink-betta": {
+      "asset": "en-forge-7-8f5725cdc6.mp3",
+      "duration": 2.87873,
+      "script": "See my fins? They flow like silk!",
+      "match": true
+    },
+    "en.forge-ink-crocodile": {
+      "asset": "en-forge-7-8f5725cdc6.mp3",
+      "duration": 2.58932,
+      "script": "Smile! I’ve got teeth to spare!",
+      "match": true
+    },
+    "en.forge-ink-owl": {
+      "asset": "en-forge-7-8f5725cdc6.mp3",
+      "duration": 2.070567,
+      "script": "I can read your address in the dark.",
+      "match": true
+    },
+    "en.forge-ink-turtle": {
+      "asset": "en-forge-7-8f5725cdc6.mp3",
+      "duration": 2.354921,
+      "script": "Slow and steady, right on time!",
+      "match": true
+    },
+    "effect.tap": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.135011
+    },
+    "effect.switch": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.25
+    },
+    "effect.fail": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.34
+    },
+    "effect.deploy": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.284512
+    },
+    "effect.hit": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.174739
+    },
+    "effect.hit2": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.17
+    },
+    "effect.hit3": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.19
+    },
+    "effect.heal": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.797324
+    },
+    "effect.shield": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.509002
+    },
+    "effect.perfect": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.7
+    },
+    "effect.warning": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.794331
+    },
+    "effect.victory": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 1.42
+    },
+    "effect.defeat": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 1.436893
+    },
+    "effect.summon": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.981927
+    },
+    "effect.evolve": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 1.56
+    },
+    "effect.forge": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 1.28
+    },
+    "effect.reward": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.529955
+    },
+    "effect.post": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.397007
+    },
+    "effect.boost": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.972948
+    },
+    "effect.burst": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.839229
+    },
+    "effect.bell": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.468073
+    },
+    "effect.phase": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 1.063719
+    },
+    "effect.tower": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.55
+    },
+    "effect.letter": {
+      "asset": "effects-3da39df287.mp3",
+      "duration": 0.722494
+    }
+  }
+}

@@ -1,0 +1,108 @@
+// Real taps, isolated storage. Force the offline path without changing RPC config.
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+import {startPractice} from './dev.mjs'
+import {rehearsal} from '../public/js/express-archive.js'
+const app=await startPractice()
+const {flightPass}=await import('../server/express.js')
+let browser
+try{
+ browser=await chromium.launch({channel:process.env.PW_BROWSER||'chrome',args:['--mute-audio']})
+ const page=await browser.newPage({viewport:{width:320,height:580},hasTouch:true,isMobile:true})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
+ const tap=async cmd=>page.locator((await page.locator('dialog[open]').count()?'dialog[open] ':'')+'[data-do="'+cmd+'"]').first().tap({timeout:5000})
+ await page.route('**/api/post',route=>route.request().postDataJSON().op==='express'
+   ?route.fulfill({json:{error:'offline'}}):route.continue())
+ await page.goto(app.url+'/?lang=th')
+ await tap('takeoff:express')
+ await page.locator('.ex-card').waitFor()
+ assert.equal(await page.locator('.ex-card').evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1),true)
+ await tap('ex-info:1')
+ assert.match(await page.locator('#popup').innerText(),/37876272/)
+ await tap('ex-info:2')
+ assert.match(await page.locator('#popup').innerText(),/481484566/)
+ await tap('ex-info:3')
+ assert.match(await page.locator('#popup').innerText(),/37879893/)
+ await tap('close')
+ await tap('language:en')
+ await tap('ex-leg:1')
+ await tap('ex-fly:guide')
+ await tap('speed')
+ await tap('speed')
+ for(let n=0;n<7;n++){
+  const next=page.locator('[data-do].teach:enabled')
+  await next.tap({timeout:16000})
+ }
+ await page.waitForSelector('#ex-status',{timeout:16000})
+ assert.match(await page.locator('#ex-status').innerText(),/^Practice · no signature$/)
+ assert.equal(await page.locator('[data-do="ex-wallet"]').count(),0)
+ assert.equal(await page.locator('.ex-card').evaluate(el=>el.scrollHeight<=el.clientHeight+1),true)
+ await tap('ex-watch')
+ await page.locator('.watching').waitFor()
+ await tap('pause')
+ await tap('leave')
+ await page.locator('#ex-status').waitFor()
+ await tap('ex-next')
+ await tap('ex-fly:free')
+ await tap('act:5')
+ await tap('pause')
+ await tap('leave')
+ await page.locator('.ex-card').waitFor()
+ // A lost guest cookie must recover in place without asking the player to
+ // replay the course. Use our memory store, with no deployment signing key.
+ await page.unroute('**/api/post')
+ let opens=0,finishes=0
+ await page.route('**/api/post',route=>{
+   const data=route.request().postDataJSON()
+   if(data.op==='express')return route.fulfill({json:{board:{...rehearsal,pass:flightPass(rehearsal)}}})
+   if(data.op==='open')opens++
+   if(data.op==='express-finish')finishes++
+   return route.continue()
+ })
+ await tap('ex-refresh')
+ await page.locator('.ex-card').waitFor()
+ await page.context().clearCookies()
+ await tap('ex-fly:guide')
+ for(let i=0;i<6;i++)await page.locator('[data-do].teach:enabled').tap({timeout:18000})
+ await page.getByText('Replay matched · signing unavailable').waitFor({timeout:18000})
+ assert.equal(opens,1)
+ assert.equal(finishes,2)
+ // Only a local provider stub is present. Refuse every call outside the preview.
+ const {default:ticket}=await import('../docs/evidence/express-2026-12-15.json',{with:{type:'json'}})
+ let stalled=false
+ await page.route('**/api/post',route=>{
+  if(route.request().postDataJSON().op!=='express-check')return route.continue()
+  const stamp=stalled?{address:'0x'+'a'.repeat(40),txHash:'0x'+'c'.repeat(64),status:'offline',confirmed:false,url:'https://kubscan.com/'}:null
+  return route.fulfill({json:{...ticket,stamp}})
+ })
+ await page.addInitScript(()=>{
+  const replies={eth_chainId:'0x60',eth_requestAccounts:['0x'+'a'.repeat(40)],
+    eth_estimateGas:'0x5600',eth_gasPrice:'0x6fc23ac00',eth_getCode:'0x'}
+  window.walletCalls=[]
+  window.ethereum={request:async({method,params})=>{
+   window.walletCalls.push(method)
+   if(method==='eth_estimateGas')window.preview=params[0]
+   if(!(method in replies))throw Error('Unexpected request')
+   return replies[method]
+  }}
+ })
+ await page.goto(app.url+'/?lang=en&express='+ticket.record.id)
+ await tap('ex-wallet')
+ await tap('ex-estimate')
+ await page.locator('[data-do="ex-send"]').waitFor({timeout:6000})
+ const tx=await page.evaluate(()=>window.preview)
+ assert.equal(tx.from,tx.to)
+ assert.equal(tx.data,'0x50575331'+ticket.seal.digest.slice(2))
+ assert.equal(tx.value,'0x0')
+ await tap('close')
+ assert.equal(await page.evaluate(()=>window.walletCalls.includes('eth_sendTransaction')),false)
+ stalled=true
+ await page.reload()
+ await tap('ex-wallet')
+ await page.locator('[data-do="ex-confirm"]').waitFor()
+ assert.equal(await page.locator('[data-do="ex-estimate"]').count(),0)
+ assert.deepEqual(errors,[])
+ console.log('PASS · offline 320px, 3 sources, Thai → English, guided return, unsigned, replay, free assist, exit, guest retry, stamp review and RPC outage')
+}finally{await browser?.close();await app.close()}

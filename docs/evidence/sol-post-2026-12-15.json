@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-15T03:45:58.607Z",
+  "kubRpc": "https://rpc.kubchain.io",
+  "kub": {
+    "number": 37876272,
+    "timestamp": 1797267601,
+    "hash": "0x0b99af5a157f3168778080aed9f5e738a3a75a3479ddacac47ce7608bf11f8ad"
+  },
+  "solanaRpcs": [
+    "https://api.mainnet.solana.com",
+    "https://api.mainnet-beta.solana.com",
+    "https://solana-rpc.publicnode.com"
+  ],
+  "commitment": "finalized",
+  "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "parent": {
+    "slot": 481484565,
+    "blockHeight": 459487849,
+    "blockTime": 1797267600,
+    "blockhash": "6j5MfRREPvVGcN1o55tCBXFoPgzk2txNwT7364Mm6yky",
+    "parentSlot": 481484564,
+    "previousBlockhash": "4mEQjBA18JNLZWzsidiSXfwWgrTJPFMRTpC8Ps7W1FuL"
+  },
+  "block": {
+    "slot": 481484566,
+    "blockHeight": 459487850,
+    "blockTime": 1797267601,
+    "blockhash": "25Whd23dWnsNz7BxsPiXdwrWvyaQxaHJ5vymZzTFeUJC",
+    "parentSlot": 481484565,
+    "previousBlockhash": "6j5MfRREPvVGcN1o55tCBXFoPgzk2txNwT7364Mm6yky"
+  }
+}

@@ -1,0 +1,1769 @@
+{
+  "seed": 20261215,
+  "start": "2026-12-15",
+  "revision": "59de61ea6db276b8afad1125ee43025db003c0619c2b619a8d8e6acef06f42c4",
+  "price": {
+    "parts": {
+      "level": {
+        "coin": 36799,
+        "thread": 0,
+        "plume": 0
+      },
+      "rank": {
+        "coin": 4905,
+        "thread": 0,
+        "plume": 45
+      },
+      "gear": {
+        "coin": 6516,
+        "thread": 78,
+        "plume": 0
+      },
+      "evolve": {
+        "coin": 1500,
+        "thread": 10,
+        "plume": 25
+      }
+    },
+    "unit": {
+      "coin": 49720,
+      "thread": 88,
+      "plume": 70
+    },
+    "all": {
+      "coin": 3579840,
+      "thread": 6336,
+      "plume": 5040
+    },
+    "free": 26,
+    "directStamps": 25490
+  },
+  "checks": {
+    "guaranteeAt": 15,
+    "duplicate": {
+      "coin": 200,
+      "stamp": 12,
+      "plume": 1,
+      "thread": 1
+    },
+    "gapDays": 59,
+    "repeat": {
+      "coin": 200,
+      "stamp": 3,
+      "plume": 2,
+      "thread": 1
+    },
+    "fullBookTrainingTasks": []
+  },
+  "evolution": {
+    "battles": [
+      {
+        "id": 0,
+        "tier": 0,
+        "mode": "tower",
+        "variant": 1,
+        "won": true,
+        "stars": 3,
+        "time": 716,
+        "score": 2948,
+        "digest": "9e3311af",
+        "grants": {
+          "coin": 350,
+          "stamp": 18,
+          "plume": 2,
+          "thread": 3
+        },
+        "inputs": [
+          [
+            0,
+            11
+          ],
+          [
+            54,
+            8
+          ],
+          [
+            225,
+            7
+          ],
+          [
+            396,
+            10
+          ],
+          [
+            576,
+            7
+          ]
+        ]
+      },
+      {
+        "id": 14,
+        "tier": 0,
+        "mode": "raid",
+        "variant": 0,
+        "won": true,
+        "stars": 3,
+        "time": 1445,
+        "score": 4288,
+        "digest": "72cbb06a",
+        "grants": {
+          "coin": 350,
+          "stamp": 18,
+          "plume": 3,
+          "thread": 3
+        },
+        "inputs": [
+          [
+            0,
+            11
+          ],
+          [
+            126,
+            7
+          ],
+          [
+            270,
+            10
+          ],
+          [
+            441,
+            8
+          ],
+          [
+            477,
+            7
+          ],
+          [
+            810,
+            7
+          ],
+          [
+            837,
+            10
+          ],
+          [
+            873,
+            8
+          ],
+          [
+            1188,
+            7
+          ]
+        ]
+      }
+    ],
+    "before": {
+      "coin": 2161,
+      "stamp": 398,
+      "plume": 37,
+      "thread": 10
+    },
+    "after": {
+      "coin": 661,
+      "stamp": 398,
+      "plume": 12,
+      "thread": 0
+    }
+  },
+  "assumptions": {
+    "flightOverheadSeconds": 30,
+    "managementSeconds": 2,
+    "branches": 7
+  },
+  "journeys": [
+    {
+      "plan": {
+        "id": "skilled",
+        "perDay": 50
+      },
+      "throughDay": 12,
+      "replayed": 600,
+      "checksum": "63e7c20e9cffd418bdf52da01d61208fe07bd2a453b9146f818b2335c92d80cb",
+      "calibration": {
+        "boss": {
+          "samples": 18,
+          "wins": 18
+        },
+        "repeat": {
+          "samples": 36,
+          "wins": 34
+        }
+      },
+      "hour": {
+        "day": 2,
+        "active": 2,
+        "attempts": 53,
+        "won": 53,
+        "clears": 51,
+        "stars": 152,
+        "floor": 1,
+        "owned": 30,
+        "evolved": 6,
+        "max": 0,
+        "pulls": 36,
+        "hires": 0,
+        "avgLv": 22.8,
+        "coin": 35,
+        "stamp": 42,
+        "plume": 133,
+        "thread": 2,
+        "next": {
+          "unit": 17,
+          "kind": "level",
+          "cost": {
+            "coin": 488
+          }
+        },
+        "fightSeconds": 1433,
+        "commands": 295
+      },
+      "days": {
+        "1": {
+          "day": 1,
+          "active": 1,
+          "attempts": 50,
+          "won": 50,
+          "clears": 48,
+          "stars": 143,
+          "floor": 1,
+          "owned": 30,
+          "evolved": 6,
+          "max": 0,
+          "pulls": 34,
+          "hires": 0,
+          "avgLv": 21.8,
+          "coin": 42,
+          "stamp": 47,
+          "plume": 125,
+          "thread": 0,
+          "next": {
+            "unit": 17,
+            "kind": "level",
+            "cost": {
+              "coin": 361
+            }
+          }
+        },
+        "7": {
+          "day": 7,
+          "active": 7,
+          "attempts": 350,
+          "won": 345,
+          "clears": 331,
+          "stars": 926,
+          "floor": 7,
+          "owned": 59,
+          "evolved": 6,
+          "max": 0,
+          "pulls": 124,
+          "hires": 0,
+          "avgLv": 51.2,
+          "coin": 1012,
+          "stamp": 49,
+          "plume": 125,
+          "thread": 134,
+          "next": {
+            "unit": 1,
+            "kind": "level",
+            "cost": {
+              "coin": 1367
+            }
+          }
+        },
+        "30": {
+          "day": 30,
+          "active": 30,
+          "attempts": 1500,
+          "won": 1454,
+          "clears": 540,
+          "stars": 1509,
+          "floor": 12,
+          "owned": 72,
+          "evolved": 13,
+          "max": 13,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 58,
+          "stamp": 63,
+          "plume": 136,
+          "thread": 122,
+          "next": {
+            "unit": 11,
+            "kind": "level",
+            "cost": {
+              "coin": 118
+            }
+          }
+        },
+        "90": {
+          "day": 90,
+          "active": 90,
+          "attempts": 4500,
+          "won": 4261,
+          "clears": 540,
+          "stars": 1509,
+          "floor": 12,
+          "owned": 72,
+          "evolved": 33,
+          "max": 32,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 49,
+          "stamp": 55,
+          "plume": 134,
+          "thread": 121,
+          "next": {
+            "unit": 32,
+            "kind": "rank",
+            "cost": {
+              "coin": 205,
+              "plume": 1
+            }
+          }
+        },
+        "180": {
+          "day": 180,
+          "active": 180,
+          "attempts": 9000,
+          "won": 8508,
+          "clears": 540,
+          "stars": 1509,
+          "floor": 12,
+          "owned": 72,
+          "evolved": 63,
+          "max": 62,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 371,
+          "stamp": 14,
+          "plume": 126,
+          "thread": 135,
+          "next": {
+            "unit": 62,
+            "kind": "level",
+            "cost": {
+              "coin": 1261
+            }
+          }
+        },
+        "365": {
+          "day": 365,
+          "active": 365,
+          "attempts": 18250,
+          "won": 17244,
+          "clears": 540,
+          "stars": 1509,
+          "floor": 12,
+          "owned": 72,
+          "evolved": 72,
+          "max": 72,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 2146233,
+          "stamp": 37709,
+          "plume": 14031,
+          "thread": 21971,
+          "next": "records"
+        }
+      },
+      "first": {
+        "evolved": {
+          "day": 1,
+          "wins": 6,
+          "attempts": 6
+        },
+        "normal": {
+          "day": 4,
+          "wins": 188,
+          "attempts": 191
+        },
+        "hard": {
+          "day": 8,
+          "wins": 376,
+          "attempts": 384
+        },
+        "oneMax": {
+          "day": 10,
+          "wins": 474,
+          "attempts": 483
+        },
+        "sixMax": {
+          "day": 11,
+          "wins": 500,
+          "attempts": 509
+        },
+        "legend": {
+          "day": 12,
+          "wins": 564,
+          "attempts": 579
+        },
+        "fullBook": {
+          "day": 17,
+          "wins": 814,
+          "attempts": 835
+        },
+        "allMax": {
+          "day": 209,
+          "wins": 9845,
+          "attempts": 10407
+        }
+      },
+      "ranges": {
+        "fullBook": {
+          "reached": 7,
+          "days": [
+            17,
+            17
+          ]
+        },
+        "allMax": {
+          "reached": 7,
+          "days": [
+            207,
+            209
+          ]
+        },
+        "max180": [
+          62,
+          63
+        ]
+      },
+      "noLateExchange": {
+        "fromDay": 13,
+        "retainedEarlySales": {
+          "stamp": 0,
+          "thread": 43,
+          "plume": 109
+        },
+        "max365": 72,
+        "allMaxDay": 249,
+        "through": 365
+      },
+      "end": {
+        "day": 365,
+        "attempts": 18250,
+        "max": 72,
+        "longestGap": 0,
+        "peakLoss": 4,
+        "peakWinsNoTraining": 5,
+        "claims": 1225,
+        "exchanges": {
+          "stamp": 467,
+          "thread": 1113,
+          "plume": 765
+        },
+        "duplicates": 98,
+        "limits": {
+          "coin": 9817,
+          "thread": 34,
+          "plume": 0
+        },
+        "funds": {
+          "battle": {
+            "coin": 4893593,
+            "stamp": 81580,
+            "plume": 33007,
+            "thread": 50418
+          },
+          "claim": {
+            "coin": 236040,
+            "stamp": 20483,
+            "plume": 1213,
+            "thread": 0
+          },
+          "pull": {
+            "coin": 23700,
+            "stamp": -11884,
+            "plume": 145,
+            "thread": 145
+          },
+          "hire": {
+            "coin": 0,
+            "stamp": -6070,
+            "plume": 0,
+            "thread": 0
+          },
+          "exchange": {
+            "coin": 571540,
+            "stamp": -46700,
+            "plume": -15300,
+            "thread": -22260
+          },
+          "upgrade": {
+            "coin": -3579840,
+            "stamp": 0,
+            "plume": -5040,
+            "thread": -6336
+          }
+        }
+      }
+    },
+    {
+      "plan": {
+        "id": "casual",
+        "perDay": 20
+      },
+      "throughDay": 40,
+      "replayed": 800,
+      "checksum": "dddd475cb4ec88880bd59e7d0f7b2cf60bf7e27e531ec9434c93f6242797379e",
+      "calibration": {
+        "boss": {
+          "samples": 18,
+          "wins": 18
+        },
+        "repeat": {
+          "samples": 36,
+          "wins": 27
+        }
+      },
+      "hour": {
+        "day": 3,
+        "active": 3,
+        "attempts": 49,
+        "won": 46,
+        "clears": 40,
+        "stars": 110,
+        "floor": 3,
+        "owned": 29,
+        "evolved": 6,
+        "max": 0,
+        "pulls": 33,
+        "hires": 0,
+        "avgLv": 21.3,
+        "coin": 323,
+        "stamp": 97,
+        "plume": 135,
+        "thread": 0,
+        "next": {
+          "unit": 1,
+          "kind": "level",
+          "cost": {
+            "coin": 510
+          }
+        },
+        "fightSeconds": 1648,
+        "commands": 282
+      },
+      "days": {
+        "1": {
+          "day": 1,
+          "active": 1,
+          "attempts": 20,
+          "won": 20,
+          "clears": 18,
+          "stars": 51,
+          "floor": 1,
+          "owned": 21,
+          "evolved": 3,
+          "max": 0,
+          "pulls": 20,
+          "hires": 0,
+          "avgLv": 15,
+          "coin": 3067,
+          "stamp": 81,
+          "plume": 153,
+          "thread": 5,
+          "next": {
+            "unit": 3,
+            "kind": "evolve",
+            "cost": {
+              "coin": 1500,
+              "plume": 25,
+              "thread": 10
+            }
+          }
+        },
+        "7": {
+          "day": 7,
+          "active": 7,
+          "attempts": 140,
+          "won": 129,
+          "clears": 115,
+          "stars": 302,
+          "floor": 7,
+          "owned": 43,
+          "evolved": 6,
+          "max": 0,
+          "pulls": 64,
+          "hires": 0,
+          "avgLv": 33.8,
+          "coin": 624,
+          "stamp": 54,
+          "plume": 134,
+          "thread": 66,
+          "next": {
+            "unit": 16,
+            "kind": "level",
+            "cost": {
+              "coin": 630
+            }
+          }
+        },
+        "30": {
+          "day": 30,
+          "active": 30,
+          "attempts": 600,
+          "won": 508,
+          "clears": 450,
+          "stars": 1121,
+          "floor": 30,
+          "owned": 68,
+          "evolved": 7,
+          "max": 6,
+          "pulls": 132,
+          "hires": 8,
+          "avgLv": 60,
+          "coin": 326,
+          "stamp": 649,
+          "plume": 107,
+          "thread": 116,
+          "next": {
+            "unit": 4,
+            "kind": "level",
+            "cost": {
+              "coin": 422
+            }
+          }
+        },
+        "90": {
+          "day": 90,
+          "active": 90,
+          "attempts": 1800,
+          "won": 1412,
+          "clears": 540,
+          "stars": 1336,
+          "floor": 40,
+          "owned": 72,
+          "evolved": 14,
+          "max": 13,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 86,
+          "stamp": 19,
+          "plume": 116,
+          "thread": 124,
+          "next": {
+            "unit": 11,
+            "kind": "level",
+            "cost": {
+              "coin": 557
+            }
+          }
+        },
+        "180": {
+          "day": 180,
+          "active": 180,
+          "attempts": 3600,
+          "won": 2764,
+          "clears": 540,
+          "stars": 1336,
+          "floor": 40,
+          "owned": 72,
+          "evolved": 23,
+          "max": 22,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 493,
+          "stamp": 23,
+          "plume": 117,
+          "thread": 117,
+          "next": {
+            "unit": 22,
+            "kind": "gear",
+            "cost": {
+              "coin": 809,
+              "thread": 10
+            }
+          }
+        },
+        "365": {
+          "day": 365,
+          "active": 365,
+          "attempts": 7300,
+          "won": 5548,
+          "clears": 540,
+          "stars": 1336,
+          "floor": 40,
+          "owned": 72,
+          "evolved": 43,
+          "max": 42,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 270,
+          "stamp": 83,
+          "plume": 123,
+          "thread": 137,
+          "next": {
+            "unit": 42,
+            "kind": "gear",
+            "cost": {
+              "coin": 657,
+              "thread": 8
+            }
+          }
+        }
+      },
+      "first": {
+        "evolved": {
+          "day": 1,
+          "wins": 6,
+          "attempts": 6
+        },
+        "normal": {
+          "day": 12,
+          "wins": 203,
+          "attempts": 240
+        },
+        "hard": {
+          "day": 25,
+          "wins": 409,
+          "attempts": 486
+        },
+        "oneMax": {
+          "day": 28,
+          "wins": 469,
+          "attempts": 550
+        },
+        "sixMax": {
+          "day": 30,
+          "wins": 495,
+          "attempts": 586
+        },
+        "fullBook": {
+          "day": 40,
+          "wins": 617,
+          "attempts": 784
+        },
+        "legend": {
+          "day": 40,
+          "wins": 620,
+          "attempts": 788
+        },
+        "allMax": {
+          "day": 632,
+          "wins": 9623,
+          "attempts": 12634
+        }
+      },
+      "ranges": {
+        "fullBook": {
+          "reached": 7,
+          "days": [
+            40,
+            40
+          ]
+        },
+        "allMax": {
+          "reached": 7,
+          "days": [
+            627,
+            633
+          ]
+        },
+        "max180": [
+          22,
+          23
+        ]
+      },
+      "noLateExchange": {
+        "fromDay": 41,
+        "retainedEarlySales": {
+          "stamp": 3,
+          "thread": 46,
+          "plume": 109
+        },
+        "max365": 36,
+        "allMaxDay": null,
+        "through": 730
+      },
+      "end": {
+        "day": 632,
+        "attempts": 12640,
+        "max": 72,
+        "longestGap": 0,
+        "peakLoss": 10,
+        "peakWinsNoTraining": 5,
+        "claims": 1900,
+        "exchanges": {
+          "stamp": 644,
+          "thread": 997,
+          "plume": 559
+        },
+        "duplicates": 98,
+        "limits": {
+          "coin": 9600,
+          "thread": 30,
+          "plume": 0
+        },
+        "funds": {
+          "battle": {
+            "coin": 2614200,
+            "stamp": 53176,
+            "plume": 14963,
+            "thread": 26235
+          },
+          "claim": {
+            "coin": 339800,
+            "stamp": 28976,
+            "plume": 1241,
+            "thread": 0
+          },
+          "pull": {
+            "coin": 23700,
+            "stamp": -11884,
+            "plume": 145,
+            "thread": 145
+          },
+          "hire": {
+            "coin": 0,
+            "stamp": -6070,
+            "plume": 0,
+            "thread": 0
+          },
+          "exchange": {
+            "coin": 602080,
+            "stamp": -64400,
+            "plume": -11180,
+            "thread": -19940
+          },
+          "upgrade": {
+            "coin": -3579840,
+            "stamp": 0,
+            "plume": -5040,
+            "thread": -6336
+          }
+        }
+      }
+    },
+    {
+      "plan": {
+        "id": "direct",
+        "perDay": 20,
+        "noPull": true
+      },
+      "throughDay": 40,
+      "replayed": 800,
+      "checksum": "5692f75b60497e500e91e18ad4f2f6465b93d76179e814b16476191bba72c7c0",
+      "calibration": {
+        "boss": {
+          "samples": 18,
+          "wins": 18
+        },
+        "repeat": {
+          "samples": 36,
+          "wins": 27
+        }
+      },
+      "hour": {
+        "day": 3,
+        "active": 3,
+        "attempts": 49,
+        "won": 46,
+        "clears": 40,
+        "stars": 109,
+        "floor": 3,
+        "owned": 21,
+        "evolved": 6,
+        "max": 0,
+        "pulls": 0,
+        "hires": 11,
+        "avgLv": 20,
+        "coin": 263,
+        "stamp": 121,
+        "plume": 130,
+        "thread": 0,
+        "next": {
+          "unit": 0,
+          "kind": "rank",
+          "cost": {
+            "coin": 290,
+            "plume": 2
+          }
+        },
+        "fightSeconds": 1685,
+        "commands": 239
+      },
+      "days": {
+        "1": {
+          "day": 1,
+          "active": 1,
+          "attempts": 20,
+          "won": 20,
+          "clears": 18,
+          "stars": 50,
+          "floor": 1,
+          "owned": 15,
+          "evolved": 2,
+          "max": 0,
+          "pulls": 0,
+          "hires": 7,
+          "avgLv": 12.5,
+          "coin": 3719,
+          "stamp": 317,
+          "plume": 155,
+          "thread": 8,
+          "next": {
+            "unit": 16,
+            "kind": "evolve",
+            "cost": {
+              "coin": 1500,
+              "plume": 25,
+              "thread": 10
+            }
+          }
+        },
+        "7": {
+          "day": 7,
+          "active": 7,
+          "attempts": 140,
+          "won": 131,
+          "clears": 117,
+          "stars": 308,
+          "floor": 7,
+          "owned": 37,
+          "evolved": 6,
+          "max": 0,
+          "pulls": 0,
+          "hires": 18,
+          "avgLv": 31,
+          "coin": 216,
+          "stamp": 300,
+          "plume": 124,
+          "thread": 16,
+          "next": {
+            "unit": 1,
+            "kind": "level",
+            "cost": {
+              "coin": 708
+            }
+          }
+        },
+        "30": {
+          "day": 30,
+          "active": 30,
+          "attempts": 600,
+          "won": 514,
+          "clears": 456,
+          "stars": 1136,
+          "floor": 30,
+          "owned": 61,
+          "evolved": 6,
+          "max": 0,
+          "pulls": 0,
+          "hires": 35,
+          "avgLv": 59.3,
+          "coin": 424,
+          "stamp": 319,
+          "plume": 122,
+          "thread": 126,
+          "next": {
+            "unit": 0,
+            "kind": "level",
+            "cost": {
+              "coin": 1331
+            }
+          }
+        },
+        "90": {
+          "day": 90,
+          "active": 90,
+          "attempts": 1800,
+          "won": 1411,
+          "clears": 540,
+          "stars": 1337,
+          "floor": 40,
+          "owned": 70,
+          "evolved": 12,
+          "max": 11,
+          "pulls": 0,
+          "hires": 44,
+          "avgLv": 60,
+          "coin": 440,
+          "stamp": 408,
+          "plume": 117,
+          "thread": 139,
+          "next": {
+            "unit": 9,
+            "kind": "gear",
+            "cost": {
+              "coin": 581,
+              "thread": 7
+            }
+          }
+        },
+        "180": {
+          "day": 180,
+          "active": 180,
+          "attempts": 3600,
+          "won": 2763,
+          "clears": 540,
+          "stars": 1337,
+          "floor": 40,
+          "owned": 72,
+          "evolved": 22,
+          "max": 21,
+          "pulls": 0,
+          "hires": 46,
+          "avgLv": 60,
+          "coin": 213,
+          "stamp": 28,
+          "plume": 120,
+          "thread": 130,
+          "next": {
+            "unit": 21,
+            "kind": "level",
+            "cost": {
+              "coin": 1092
+            }
+          }
+        },
+        "365": {
+          "day": 365,
+          "active": 365,
+          "attempts": 7300,
+          "won": 5547,
+          "clears": 540,
+          "stars": 1337,
+          "floor": 40,
+          "owned": 72,
+          "evolved": 42,
+          "max": 41,
+          "pulls": 0,
+          "hires": 46,
+          "avgLv": 60,
+          "coin": 705,
+          "stamp": 12,
+          "plume": 134,
+          "thread": 133,
+          "next": {
+            "unit": 41,
+            "kind": "level",
+            "cost": {
+              "coin": 997
+            }
+          }
+        }
+      },
+      "first": {
+        "evolved": {
+          "day": 1,
+          "wins": 7,
+          "attempts": 7
+        },
+        "normal": {
+          "day": 12,
+          "wins": 204,
+          "attempts": 231
+        },
+        "hard": {
+          "day": 24,
+          "wins": 408,
+          "attempts": 475
+        },
+        "oneMax": {
+          "day": 32,
+          "wins": 529,
+          "attempts": 627
+        },
+        "sixMax": {
+          "day": 34,
+          "wins": 558,
+          "attempts": 676
+        },
+        "legend": {
+          "day": 40,
+          "wins": 619,
+          "attempts": 788
+        },
+        "fullBook": {
+          "day": 108,
+          "wins": 1667,
+          "attempts": 2141
+        },
+        "allMax": {
+          "day": 646,
+          "wins": 9821,
+          "attempts": 12901
+        }
+      },
+      "ranges": {
+        "fullBook": {
+          "reached": 7,
+          "days": [
+            107,
+            108
+          ]
+        },
+        "allMax": {
+          "reached": 7,
+          "days": [
+            641,
+            646
+          ]
+        },
+        "max180": [
+          21,
+          21
+        ]
+      },
+      "noLateExchange": {
+        "fromDay": 41,
+        "retainedEarlySales": {
+          "stamp": 0,
+          "thread": 42,
+          "plume": 100
+        },
+        "max365": 35,
+        "allMaxDay": null,
+        "through": 730
+      },
+      "end": {
+        "day": 646,
+        "attempts": 12920,
+        "max": 72,
+        "longestGap": 0,
+        "peakLoss": 10,
+        "peakWinsNoTraining": 7,
+        "claims": 1924,
+        "exchanges": {
+          "stamp": 578,
+          "thread": 1016,
+          "plume": 564
+        },
+        "duplicates": 0,
+        "limits": {
+          "coin": 9795,
+          "thread": 38,
+          "plume": 0
+        },
+        "funds": {
+          "battle": {
+            "coin": 2667775,
+            "stamp": 54070,
+            "plume": 15263,
+            "thread": 26803
+          },
+          "claim": {
+            "coin": 341800,
+            "stamp": 29090,
+            "plume": 1197,
+            "thread": 0
+          },
+          "pull": {
+            "coin": 0,
+            "stamp": 0,
+            "plume": 0,
+            "thread": 0
+          },
+          "hire": {
+            "coin": 0,
+            "stamp": -25490,
+            "plume": 0,
+            "thread": 0
+          },
+          "exchange": {
+            "coin": 573400,
+            "stamp": -57800,
+            "plume": -11280,
+            "thread": -20320
+          },
+          "upgrade": {
+            "coin": -3579840,
+            "stamp": 0,
+            "plume": -5040,
+            "thread": -6336
+          }
+        }
+      }
+    },
+    {
+      "plan": {
+        "id": "returning",
+        "perDay": 8,
+        "breaks": true
+      },
+      "throughDay": 234,
+      "replayed": 760,
+      "checksum": "718af31e596f92f720adcef9d5e501b98cf46f24a5a3e64de8a1aca4c7e54c89",
+      "calibration": {
+        "boss": {
+          "samples": 18,
+          "wins": 17
+        },
+        "repeat": {
+          "samples": 36,
+          "wins": 31
+        }
+      },
+      "hour": {
+        "day": 15,
+        "active": 7,
+        "attempts": 51,
+        "won": 51,
+        "clears": 39,
+        "stars": 111,
+        "floor": 6,
+        "owned": 30,
+        "evolved": 6,
+        "max": 0,
+        "pulls": 38,
+        "hires": 0,
+        "avgLv": 23,
+        "coin": 347,
+        "stamp": 50,
+        "plume": 139,
+        "thread": 0,
+        "next": {
+          "unit": 17,
+          "kind": "level",
+          "cost": {
+            "coin": 510
+          }
+        },
+        "fightSeconds": 1484,
+        "commands": 317
+      },
+      "days": {
+        "1": {
+          "day": 1,
+          "active": 1,
+          "attempts": 8,
+          "won": 8,
+          "clears": 6,
+          "stars": 18,
+          "floor": 1,
+          "owned": 15,
+          "evolved": 1,
+          "max": 0,
+          "pulls": 13,
+          "hires": 0,
+          "avgLv": 10,
+          "coin": 3044,
+          "stamp": 65,
+          "plume": 111,
+          "thread": 6,
+          "next": {
+            "unit": 17,
+            "kind": "evolve",
+            "cost": {
+              "coin": 1500,
+              "plume": 25,
+              "thread": 10
+            }
+          }
+        },
+        "7": {
+          "day": 7,
+          "active": 3,
+          "attempts": 24,
+          "won": 24,
+          "clears": 18,
+          "stars": 52,
+          "floor": 3,
+          "owned": 22,
+          "evolved": 5,
+          "max": 0,
+          "pulls": 24,
+          "hires": 0,
+          "avgLv": 19.2,
+          "coin": 58,
+          "stamp": 35,
+          "plume": 123,
+          "thread": 1,
+          "next": {
+            "unit": 0,
+            "kind": "level",
+            "cost": {
+              "coin": 252
+            }
+          }
+        },
+        "30": {
+          "day": 30,
+          "active": 9,
+          "attempts": 72,
+          "won": 72,
+          "clears": 54,
+          "stars": 152,
+          "floor": 9,
+          "owned": 35,
+          "evolved": 6,
+          "max": 0,
+          "pulls": 46,
+          "hires": 0,
+          "avgLv": 28,
+          "coin": 75,
+          "stamp": 53,
+          "plume": 120,
+          "thread": 39,
+          "next": {
+            "unit": 2,
+            "kind": "level",
+            "cost": {
+              "coin": 510
+            }
+          }
+        },
+        "90": {
+          "day": 90,
+          "active": 33,
+          "attempts": 264,
+          "won": 257,
+          "clears": 191,
+          "stars": 514,
+          "floor": 33,
+          "owned": 58,
+          "evolved": 6,
+          "max": 0,
+          "pulls": 110,
+          "hires": 0,
+          "avgLv": 48.7,
+          "coin": 5,
+          "stamp": 91,
+          "plume": 129,
+          "thread": 130,
+          "next": {
+            "unit": 0,
+            "kind": "level",
+            "cost": {
+              "coin": 876
+            }
+          }
+        },
+        "180": {
+          "day": 180,
+          "active": 71,
+          "attempts": 568,
+          "won": 549,
+          "clears": 411,
+          "stars": 1066,
+          "floor": 71,
+          "owned": 71,
+          "evolved": 7,
+          "max": 6,
+          "pulls": 132,
+          "hires": 11,
+          "avgLv": 60,
+          "coin": 733,
+          "stamp": 1140,
+          "plume": 133,
+          "thread": 127,
+          "next": {
+            "unit": 4,
+            "kind": "rank",
+            "cost": {
+              "coin": 800,
+              "plume": 8
+            }
+          }
+        },
+        "365": {
+          "day": 365,
+          "active": 151,
+          "attempts": 1208,
+          "won": 1115,
+          "clears": 540,
+          "stars": 1339,
+          "floor": 92,
+          "owned": 72,
+          "evolved": 13,
+          "max": 12,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 309,
+          "stamp": 24,
+          "plume": 131,
+          "thread": 133,
+          "next": {
+            "unit": 10,
+            "kind": "level",
+            "cost": {
+              "coin": 1226
+            }
+          }
+        },
+        "730": {
+          "day": 730,
+          "active": 307,
+          "attempts": 2456,
+          "won": 2197,
+          "clears": 540,
+          "stars": 1339,
+          "floor": 92,
+          "owned": 72,
+          "evolved": 22,
+          "max": 21,
+          "pulls": 132,
+          "hires": 12,
+          "avgLv": 60,
+          "coin": 377,
+          "stamp": 85,
+          "plume": 117,
+          "thread": 117,
+          "next": {
+            "unit": 21,
+            "kind": "gear",
+            "cost": {
+              "coin": 809,
+              "thread": 10
+            }
+          }
+        }
+      },
+      "first": {
+        "evolved": {
+          "day": 1,
+          "wins": 6,
+          "attempts": 6
+        },
+        "normal": {
+          "day": 87,
+          "wins": 242,
+          "attempts": 249
+        },
+        "oneMax": {
+          "day": 148,
+          "wins": 443,
+          "attempts": 459
+        },
+        "sixMax": {
+          "day": 155,
+          "wins": 470,
+          "attempts": 486
+        },
+        "hard": {
+          "day": 160,
+          "wins": 481,
+          "attempts": 498
+        },
+        "fullBook": {
+          "day": 181,
+          "wins": 550,
+          "attempts": 569
+        },
+        "legend": {
+          "day": 234,
+          "wins": 722,
+          "attempts": 760
+        }
+      },
+      "ranges": {
+        "fullBook": {
+          "reached": 7,
+          "days": [
+            181,
+            181
+          ]
+        },
+        "allMax": {
+          "reached": 0,
+          "days": []
+        },
+        "max180": [
+          6,
+          6
+        ]
+      },
+      "noLateExchange": {
+        "fromDay": 235,
+        "retainedEarlySales": {
+          "stamp": 43,
+          "thread": 53,
+          "plume": 117
+        },
+        "max365": 11,
+        "allMaxDay": null,
+        "through": 730
+      },
+      "end": {
+        "day": 730,
+        "attempts": 2456,
+        "max": 21,
+        "longestGap": 15,
+        "peakLoss": 5,
+        "peakWinsNoTraining": 4,
+        "claims": 990,
+        "exchanges": {
+          "stamp": 207,
+          "thread": 210,
+          "plume": 207
+        },
+        "duplicates": 98,
+        "limits": {
+          "coin": 2180,
+          "thread": 25,
+          "plume": 0
+        },
+        "funds": {
+          "battle": {
+            "coin": 695502,
+            "stamp": 21562,
+            "plume": 4532,
+            "thread": 6071
+          },
+          "claim": {
+            "coin": 192600,
+            "stamp": 16877,
+            "plume": 1114,
+            "thread": 0
+          },
+          "pull": {
+            "coin": 23700,
+            "stamp": -11884,
+            "plume": 145,
+            "thread": 145
+          },
+          "hire": {
+            "coin": 0,
+            "stamp": -6070,
+            "plume": 0,
+            "thread": 0
+          },
+          "exchange": {
+            "coin": 178560,
+            "stamp": -20700,
+            "plume": -4140,
+            "thread": -4200
+          },
+          "upgrade": {
+            "coin": -1091185,
+            "stamp": 0,
+            "plume": -1540,
+            "thread": -1903
+          }
+        }
+      }
+    }
+  ],
+  "comparisons": {
+    "tactics": {
+      "ids": [
+        16,
+        22,
+        38,
+        49,
+        59,
+        80,
+        89,
+        107,
+        128,
+        141,
+        161,
+        179
+      ],
+      "perPolicy": 36,
+      "wins": {
+        "auto": 0,
+        "timed": 25,
+        "trained": 31,
+        "under": 25
+      }
+    },
+    "leaders": {
+      "routes": [
+        [
+          7,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          59,
+          0
+        ],
+        [
+          95,
+          1
+        ],
+        [
+          128,
+          1
+        ],
+        [
+          179,
+          2
+        ]
+      ],
+      "winsById": [
+        5,
+        5,
+        4,
+        4,
+        5,
+        5,
+        4,
+        4,
+        5,
+        5,
+        4,
+        5,
+        4,
+        3,
+        5,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        3,
+        4,
+        5,
+        4,
+        3,
+        4,
+        4,
+        5,
+        4,
+        3,
+        4,
+        6,
+        6,
+        4,
+        3,
+        5,
+        3,
+        4,
+        4,
+        4,
+        5,
+        3,
+        5,
+        3,
+        4,
+        6,
+        3,
+        4,
+        5,
+        4,
+        4,
+        5,
+        5,
+        3,
+        4,
+        3,
+        4,
+        5,
+        4,
+        4,
+        5,
+        4,
+        4,
+        5,
+        3,
+        5,
+        5,
+        3
+      ],
+      "alternateById": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        5,
+        6,
+        5,
+        4,
+        5,
+        4,
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        4,
+        5,
+        6,
+        4,
+        4,
+        5,
+        4,
+        5,
+        5,
+        4,
+        5,
+        4,
+        5,
+        4,
+        5,
+        4,
+        5,
+        5,
+        3
+      ],
+      "byRarity": [
+        {
+          "n": 14,
+          "won": 61,
+          "played": 84
+        },
+        {
+          "n": 31,
+          "won": 131,
+          "played": 186
+        },
+        {
+          "n": 19,
+          "won": 77,
+          "played": 114
+        },
+        {
+          "n": 8,
+          "won": 31,
+          "played": 48
+        }
+      ]
+    }
+  }
+}

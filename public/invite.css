@@ -1,0 +1,75 @@
+/* Airmail tickets use the same ink, paper, buttons and portraits as the dock. */
+.loan-dialog .dialog-body,.loan-offer{
+ background:repeating-linear-gradient(120deg,#e34b3c 0 11px,#fff9e8 11px 20px,#23659d 20px 31px,#fff9e8 31px 40px) top/100% 6px no-repeat,
+ linear-gradient(155deg,#fffef2,var(--paper) 78%);
+}
+.loan-dialog .dialog-head .round{min-width:44px;min-height:44px}
+.loan-dialog .dialog-head h2{font-size:clamp(18px,5.5vw,23px)}
+.loan-dialog .dialog-body{padding:23px 18px 17px}
+.loan-ticket,.loan-info,.loan-scan,.loan-offer{display:grid;gap:10px;align-items:center}
+.loan-info,.loan-leader{min-width:0}
+.loan-info p,.loan-record p,.loan-offer p{text-wrap:balance}
+.loan-leader{gap:14px}
+.loan-leader .face{width:clamp(54px,16vw,76px);outline:2px dashed #ba7f40;outline-offset:3px;margin:5px}
+.loan-leader small{font-weight:800;color:#1b5878;line-height:1.4}
+.loan-leader h2,.loan-dialog .loan-leader h3{font-size:clamp(21px,6vw,27px);overflow-wrap:anywhere}
+.loan-leader h2 span,.loan-leader h3 span{font-size:.74em;color:var(--dim);white-space:nowrap}
+.loan-scan{justify-items:center;gap:5px;align-content:center}
+.loan-scan canvas{width:205px;max-width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ink),0 4px 0 #1326492e;border-radius:12px}
+.loan-scan b{font:600 1.08rem var(--display);letter-spacing:.09em}
+.loan-actions,.loan-record{display:flex;align-items:center;gap:10px}
+.loan-actions .btn{padding-inline:8px;min-height:47px;font-size:1rem}
+.loan-record{border-top:2px dashed #b19d79;padding-top:10px;margin-top:5px}
+.loan-record .btn{flex:none;min-height:44px}
+.loan-record p,.loan-offer p{font-size:.86rem;line-height:1.5}
+.loan-record p{color:var(--dim)}
+#loan-link{width:100%;min-width:0}
+.loan-offer{padding-top:20px}
+#friend-offer:empty,#friends-box:empty{display:none}
+.friend-entry h3{overflow-wrap:anywhere}
+@media(max-width:400px){
+ .loan-record{flex-direction:column;gap:6px;align-items:stretch}
+ .loan-record p{font-size:.82rem}
+ .loan-actions .btn{gap:5px;padding-inline:4px}
+}
+@media(max-width:360px),(max-height:670px){
+ .loan-dialog .dialog-body{padding:16px 13px 12px}
+ .loan-ticket,.loan-info{gap:7px}
+ .loan-scan canvas{width:164px}
+ .loan-leader .face{width:54px}
+ .loan-leader{gap:10px}
+ .loan-leader small{font-size:.8rem}
+ .loan-dialog .loan-info p{font-size:.86rem}
+ .loan-dialog .loan-leader h3{font-size:21px}
+ .loan-actions .btn{font-size:.94rem}
+ .loan-record{padding-top:6px}
+}
+@media(max-width:539px) and (max-height:620px){
+ .loan-dialog .dialog-head{padding:4px 12px}
+ .loan-dialog .dialog-body{padding:14px 12px 10px}
+ .loan-dialog .loan-leader .face{width:44px}
+ .loan-ticket{gap:4px}
+ .loan-info,.loan-record{gap:5px}
+ .loan-actions .btn{min-height:44px}
+}
+@media(min-width:540px) and (max-height:700px){
+ #popup.loan-dialog{width:min(660px,calc(100vw - var(--left) - var(--right) - 26px))}
+ .loan-dialog .dialog-head{padding:4px 12px}
+ .loan-ticket{grid-template-columns:minmax(0,1fr) auto;gap:8px 18px}
+ .loan-scan{grid-column:2;grid-row:1/5;align-self:center}
+ .loan-info,.loan-actions,.loan-record,#loan-link{grid-column:1}
+ .loan-record p{font-size:.8rem;line-height:1.38}
+ .loan-record .btn{padding-inline:8px}
+ .loan-actions .btn{min-height:44px}
+ .loan-offer{grid-template-columns:minmax(0,1fr) auto}
+ .loan-offer p{grid-column:1}
+ .loan-offer .btn{grid-column:2;grid-row:1/3}
+}
+@media(min-width:540px) and (max-height:350px){
+ .loan-dialog .dialog-body{padding:14px 12px 10px}
+ .loan-dialog .dialog-head h2{font-size:18px}
+ .loan-ticket,.loan-info{row-gap:3px}
+ .loan-record .btn,.loan-dialog .loan-info p{font-size:.8rem}
+ .loan-actions{margin-top:3px}
+ .loan-dialog .loan-leader .face{width:44px}
+}
