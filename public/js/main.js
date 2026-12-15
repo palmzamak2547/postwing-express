@@ -75,6 +75,7 @@ function warm(){
    if(!takingOff&&query.get('stage')==='1'&&S.view==='title')await mod.enter('stage')
    if(!takingOff&&query.get('judge')==='1'&&S.view==='title')await mod.enter('judge')
    if(!takingOff&&query.get('express')&&S.view==='title')await mod.enter('express')
+   if(!takingOff&&query.get('merge')==='1'&&S.view==='title')await mod.enter('merge')
    if(query.get('lab')==='1'&&S.view==='title')await mod.enter('lab')
    if(query.get('proof')&&S.view==='title')await mod.enter('proof')
  }).catch(e=>console.warn('Warm-up:',e.message?.slice(0,120)))

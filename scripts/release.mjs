@@ -18,7 +18,14 @@ for(const [file,source] of Object.entries(client)){
    if(!client[path])throw Error('missing worker '+path)
  }
 }
-for(const page of ['watch','book','team'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
+for(const page of ['watch','book','team','kub'])client[page+'.js']=readFileSync('public/'+page+'.js','utf8')
+const relayId=process.env.PUBLIC_REOWN_PROJECT_ID
+if(relayId){
+ if(!/^[a-f0-9]{32}$/.test(relayId))throw Error('Invalid Reown public project ID')
+ const relay=await build({...opts,entryPoints:['scripts/kub-relay.js'],target:'es2021',platform:'browser'})
+ client['kub-relay.js']=relay.outputFiles[0].text
+ client['kub.html']=client['kub.html'].replace('data-relay=""','data-relay="'+relayId+'"')
+}
 if(!client['js/rethink.js'])throw Error('practice worker entry required')
 // Preload transitive title/game imports alongside the critical art on a cold network.
 const graph=bundle.metafile.outputs,initial=new Set(),title=new Set()

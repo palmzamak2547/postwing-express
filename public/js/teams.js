@@ -4,6 +4,7 @@ import {lineup,ROSTER,fromBook,rankTitle,gearTitles,gearHint,teamPower,CLASSES} 
 import {ROLES,bonuses,BONDS,LEADERS} from './battle.js'
 import {cueFor} from './fight.js'
 import {transact} from './net.js'
+import {lineage,familyActions} from './merge-view.js'
 import {trainingDetail} from './training-detail.js'
 import {HIRE,cost,canPay,trainingQuotes,GEAR,MAX_LEVEL,MAX_GEAR,MAX_RANK,EVOLVE_LEVEL} from './economy.js'
 const rarity=u=>html`<div class="rarity rank-${u.rarity}">${stars(u.rarity,u.rarity)}<span>${tr(rankTitle[u.rarity])}</span></div>`
@@ -133,6 +134,8 @@ function details(u){
  <p class="biography">${esc(tr(u.bio))}</p>
  <button data-do="bark:${id}" class="speak">${icon('sound')}${esc(sound.line(cueFor(u)))}</button>
  ${have?button('passport:'+id,t('สมุดเดินทาง','Flight book'),'trim frost full','post'):''}
+ ${p.merges?.[id]?html`${lineage(p,id)}${familyActions(id)}
+  ${button('go:merge:'+p.merges[id].parents.join(':'),t('ดูคู่ที่ผสม','View parents'),'trim full','sparkle')}`:''}
  <div class="row">${have?button('place:'+id,inTeam?t('เปลี่ยนตำแหน่ง','Move in team'):t('เข้าทีม','Join squad'),'gold grow','team'):button('adopt:'+id,t('ปลดล็อก','Recruit')+' '+coins({stamp:HIRE[u.rarity-1]}),'gold grow','plus')}
  ${have&&(u.evolved||p.forged[id])?button('go:notary:'+id,'KUB','frost','kub'):''}</div>
  </div></div>

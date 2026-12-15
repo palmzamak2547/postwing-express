@@ -205,6 +205,7 @@ async function init(){
  el('score').textContent=data.flight.score.toLocaleString('en-US')+' คะแนน จากบล็อก #'+data.flight.block
  el('digest').textContent=data.flight.digest
  el('ticket').href='/?express='+id
+ el('mobile-wallet').href='/kub.html?id='+id
  const addr=query.get('address')||state.address||data.saved?.address
  const receipt=query.get('tx')||state.registerHash||data.saved?.txHash
  if(address(addr))el('address').value=addr

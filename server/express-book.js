@@ -1,6 +1,6 @@
 // Build unsigned requests and verify existing receipts. No wallet or write RPC.
 import { decodeEventLog, decodeFunctionResult, encodeFunctionData, getAddress, getContractAddress,
-  isAddress, keccak256, toHex, zeroAddress } from 'viem'
+  isAddress, keccak256, toEventSelector, toHex, zeroAddress } from 'viem'
 import { canonical, HASH, ZERO } from '../chain/protocol.js'
 import { verifyMainSeal } from './main-seal.js'
 import { bookArtifact as book } from './express-book-artifact.js'
@@ -142,6 +142,103 @@ export async function verifyBookTx(input) {
       requireProof(entry.recorded && entry.submitter === from && entry.score === expected.score)
       checkEvent(receipt,address,seal,entry)
       Object.assign(fields,{digest:seal.digest,score:entry.score,holder:entry.holder})
+    }
+    return result('confirmed',fields)
+  } catch (e) { return result(e instanceof Offline?'offline':'invalid') }
+}
+
+// WalletConnect may return the outer relay transaction. The calldata is a
+// consistency check, never proof by itself that the inner call succeeded.
+const registered = toEventSelector(book.abi.find(item=>item.name==='Registered'))
+function mobileCall(tx,target,data) {
+  const to = addressOf(tx.to)
+  if (to === target) {
+    requireProof(tx.input === data)
+    return {to,wrapped:false}
+  }
+  requireProof(typeof tx.input === 'string' && tx.input.length % 2 === 0 && /^0x[0-9a-f]+$/.test(tx.input))
+  const start = tx.input.indexOf(data.slice(2),10)
+  const dest = tx.input.indexOf(target.slice(2).toLowerCase(),10)
+  requireProof(start >= 10 && start % 2 === 0 && dest >= 10 && dest % 2 === 0 && dest+40 <= start)
+  return {to,wrapped:true,envelope:tx.input.slice(10,start)}
+}
+
+// The CREATE2 proxy emits no deployment event. For relayed calls prove that
+// the pinned runtime first appeared in this block, not on a later transaction
+// replaying an old payload. An RPC without recent state must fail closed.
+async function inspectCreation(signal,plan,address,factory,tx,wrapped) {
+  const block = tx.blockNumber
+  const historical = wrapped ? [
+    ['eth_getCode',[address,toHex(quantity(block)-1)]], ['eth_getCode',[address,block]]
+  ] : []
+  const [header,code,proxy,...history] = await batch(signal,
+    ['eth_getBlockByNumber',[block,wrapped]], ['eth_getCode',[address,'latest']],
+    ['eth_getCode',[factory,block]], ...historical)
+  requireProof(proxy === plan.factoryCode && keccak256(code) === book.runtimeHash)
+  if (wrapped) {
+    requireProof(history[0] === '0x' && history[1] === code)
+    // Multiple relays can race to deploy the same book, even in one block.
+    // A successful *outer* transaction alone can't identify which relay won.
+    const candidates = header.transactions.filter(t=>t.input.includes(plan.data.slice(2)))
+    requireProof(candidates.length === 1 && candidates[0].hash === tx.hash &&
+      candidates[0].input === tx.input && addressOf(candidates[0].to) === addressOf(tx.to))
+    return {header:{...header,transactions:header.transactions.map(t=>t.hash)}}
+  }
+  return {header}
+}
+
+// plan is constructed by the server, never supplied by a client. Only the
+// registration event and immutable entry identify a smart-account submitter.
+export async function verifyMobileTx(input) {
+  const {kind,record,seal,plan} = input ?? {}
+  const txHash = typeof input?.txHash === 'string' && hash(input.txHash.toLowerCase()) ? input.txHash.toLowerCase() : null
+  const result = (status,extra={})=>({kind,status,confirmed:status==='confirmed',txHash,
+    url:txHash && SCAN+'/tx/'+txHash,...extra})
+  try {
+    requireProof(txHash && ['deploy','register'].includes(kind))
+    const deploy = kind === 'deploy', factory = addressOf(plan.factory), address = addressOf(plan.address)
+    const salt = plan.data.slice(0,66)
+    requireProof(/^0x[0-9a-f]{64}$/.test(salt) && plan.data === salt+book.data.slice(2) &&
+      address === getContractAddress({opcode:'CREATE2',from:factory,salt,bytecodeHash:book.initHash}))
+    const expected = deploy ? plan : await bookRegister(record,seal)
+    const wallet = input.from == null ? null : addressOf(input.from)
+    const signal = AbortSignal.timeout(6000)
+    const [tx,receipt,head] = await batch(signal,['eth_getTransactionByHash',[txHash]],
+      ['eth_getTransactionReceipt',[txHash]],['eth_blockNumber'])
+    if (tx === null && receipt === null) return result('pending')
+    requireProof(tx.hash === txHash && tx.value === '0x0' && mainnet(tx))
+    const signer = addressOf(tx.from)
+    const {to,wrapped,envelope} = mobileCall(tx,deploy?factory:address,expected.data)
+    if (!wrapped && wallet) requireProof(wallet === signer)
+    if (wrapped && deploy && wallet && to !== wallet) {
+      // A consistency check only. Never attribute deployment to a supplied
+      // wallet based on calldata; the returned signer remains the outer EOA.
+      const pos = envelope.indexOf(wallet.slice(2).toLowerCase())
+      requireProof(pos >= 0 && pos % 2 === 0)
+    }
+    if (!receipt) return result('pending')
+    requireProof(receipt.transactionHash === txHash && receipt.status === '0x1' &&
+      addressOf(receipt.from) === signer && addressOf(receipt.to) === to && receipt.contractAddress == null &&
+      receipt.blockNumber === tx.blockNumber && hash(tx.blockHash) && receipt.blockHash === tx.blockHash &&
+      receipt.transactionIndex === tx.transactionIndex)
+    const blockNumber = quantity(receipt.blockNumber), index = quantity(receipt.transactionIndex)
+    const confirmations = quantity(head)-blockNumber+1
+    requireProof(blockNumber > 0 && confirmations >= 1)
+    if (confirmations < 3) return result('pending',{blockNumber,confirmations})
+    const entry = deploy ? await inspectCreation(signal,plan,address,factory,tx,wrapped) :
+      await inspect(signal,address,expected.digest,receipt.blockNumber)
+    const {header} = entry
+    requireProof(header?.hash === receipt.blockHash && header.number === receipt.blockNumber &&
+      header.transactions[index] === txHash)
+    const fields = {address,addressUrl:explorer(address),from:signer,blockNumber,confirmations}
+    if (!deploy) {
+      requireProof(entry.recorded && entry.score === expected.score && (wrapped || entry.submitter === signer) &&
+        (!wallet || entry.submitter === wallet))
+      const logs = receipt.logs.filter(log=>log.topics?.[0] === registered && addressOf(log.address) === address)
+      requireProof(logs.length === 1 && logs[0].transactionIndex === receipt.transactionIndex &&
+        logs[0].topics.length === 4 && logs[0].data.length === 2+6*64)
+      checkEvent({...receipt,logs},address,seal,entry)
+      Object.assign(fields,{from:entry.submitter,digest:seal.digest,score:entry.score,holder:entry.holder})
     }
     return result('confirmed',fields)
   } catch (e) { return result(e instanceof Offline?'offline':'invalid') }

@@ -1,0 +1,36 @@
+body{min-height:100svh;background:linear-gradient(170deg,#105196 0%,#1681c8 44%,#abe5fa 100%)}
+main,header{max-width:480px;width:calc(100% - 28px)}
+header{padding:12px 2px 9px}
+header img{display:block}
+.pass{overflow:hidden;padding:0}
+.view{padding:28px 20px 17px;background:linear-gradient(76deg,#071e46f2 4%,#0c245266 57%,#00163008 85%),url(/art/sky-s.webp) 70% 45%/cover;color:white}
+.view span{color:#ffe080;letter-spacing:.07em;font-size:13px;font-weight:900}
+.view h1{font-size:clamp(27px,7vw,36px)}
+.view a{color:white;font-weight:780}
+.inside{padding:16px 19px 0;border-top:3px solid var(--navy)}
+ol{display:flex;gap:9px;padding:0;margin:0 0 20px;counter-reset:n}
+li{flex:1;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:#4b5d70;border-bottom:3px solid #ced8dc;padding:0 0 10px;counter-increment:n}
+li::before{content:counter(n);display:grid;place-items:center;border:2px solid;border-radius:50%;width:23px;height:23px;flex:none}
+li[aria-current]{color:#123c72;border-color:#f6ad16}
+li[aria-current]::before{background:#ffcd4a}
+li.done{color:#00664b;border-color:#169774}
+li.done::before{content:'✓';background:#cef6db}
+h2{margin:0 0 12px;line-height:1.4}
+.line{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.line strong{font-variant-numeric:tabular-nums}
+.line,small,p,details{font-size:14px}
+.line+p,small{color:#41546e}
+#message:not(:empty){border-radius:12px;color:#0f5072;background:#e3f4fc;padding:10px 12px;margin:10px 0;font-size:15px}
+#message.error:not(:empty){color:#8c230c;background:#ffe5d1}
+#next,.primary{width:100%;min-height:52px;display:grid;place-items:center;font-size:18px}
+#pending{display:block;margin:12px 0}
+#options .row{margin-bottom:12px;font-size:15px}
+#options small{display:block;margin-bottom:10px}
+details{padding:16px 0;margin:14px 0 0}
+code{font-size:13px}
+footer{text-align:center}
+footer a{font-size:14px;color:#0b294f}
+.text{background:none;border:none;box-shadow:none;text-decoration:underline;color:#355478;font-size:14px;margin:0 auto 12px}
+#proof,#recovery{padding-bottom:17px}
+#proof p{margin:16px 0 8px}
+@media(max-width:360px){.inside{padding:13px 13px 0}.view{padding:20px 14px 15px}li,#options .row{font-size:13px}#options button{padding:10px}}

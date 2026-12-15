@@ -1,0 +1,266 @@
+import {S,t,tr,html,esc,idOf,go,view,on,present,button,icon,dialog,toast,popup,query,$} from './ui.js'
+import {fromBook} from './roster.js'
+import {faceOf,header,unitLabel} from './shell.js'
+import {defaultPair,MERGE_LIMIT} from './merge.js'
+import {connected,initNetwork,sync,transact,sessionRequest} from './net.js'
+import {dayNumber} from './events.js'
+
+function pair(){
+ const ids=defaultPair(S.p,idOf(S.args[0]),idOf(S.args[1]))
+ if(S.args[2]?.hero)ids[1]=S.args[2].hero.id
+ return ids
+}
+const records=p=>Object.entries(p.merges||{}).filter(([id])=>p.forged[id]&&p.units[id])
+const typeName=n=>t('แบบที่ ','Type ')+n
+const name=id=>tr(fromBook(S.p,id).name)
+const stampTypes=[1,2,3,4,5]
+const remaining=p=>Math.max(0,MERGE_LIMIT-(p.mergeDay?.day===dayNumber()?p.mergeDay.count:0))
+const parentsText=r=>r.parents.map((key,i)=>(key===r.guest?.id?tr(r.guest.name):name(key))+' '+(i?100-r.share:r.share)+'%').join(' + ')
+
+export function lineage(p,id){
+ const r=p.merges[id]
+ return html`<div class="merge-receipt">
+   ${stampTypes.includes(r.variant)?html`<strong>${typeName(r.variant)}</strong>`:''}
+   <b>${esc(parentsText(r))}</b>
+   ${r.guest?html`<small class="merge-credit">${t('ยืม ','Borrowed ')}${esc(tr(r.guest.name))} ${t('จาก','from')} ${esc(r.guest.owner)}</small>`:''}
+   ${r.first===true?html`<small class="merge-first">${icon('crown')}${t('คนแรกที่พบ','First to discover')}</small>`:''}
+  </div>`
+}
+export function familyActions(id){
+ const r=S.p.merges[id]
+ const seal=r.recipe&&!S.judge?html`<a class="btn trim frost merge-seal" href="/kub.html?family=${encodeURIComponent(id)}">${icon('kub')}${t('ประทับตรา KUB','Seal on KUB')}</a>`:''
+ return html`<div class="merge-links">${seal}${button('merge-share:'+id,t('แชร์','Share'),'trim','share')}</div>`
+}
+on('merge-share',id=>{
+ if(!S.p.merges?.[id])return
+ const leader=id===S.p.team[0]&&!S.judge
+ const invite=leader?html`
+   <div class="merge-consent">
+    <b>${t('ชวนผสมกับ','Invite a friend to merge with')} ${esc(name(id))}</b>
+    <p>${t('ใครก็ตามที่มีลิงก์เห็นรหัสเพื่อนของคุณ ผสมฟรีและเก็บลูกไว้ได้ หัวหน้ายังอยู่กับคุณ','Anyone with the link can see your friend code, merge for free and keep the child. You keep your captain.')}</p>
+    <small>${t('ลิงก์หมดอายุใน 24 ชม. หรือเมื่อเปลี่ยนหัวหน้า','Expires in 24 hours or when you change captains.')}</small>
+    ${button('merge-invite:'+id,t('สร้างลิงก์ชวนผสม','Create invite link'),'gold','team')}
+   </div>`:html`<p class="small muted">${t('ตั้งเป็นหัวหน้าทีมเพื่อชวนเพื่อนมาผสม','Make this courier your captain to invite a friend.')}</p>`
+ dialog(t('แชร์','Share'),html`${button('merge-share-result:'+id,t('แชร์ผล','Share result'),'frost','share')}${invite}`)
+})
+on('merge-invite',async id=>{
+ if(S.judge||id!==S.p.team[0]||!S.p.merges?.[id])throw Error('unit')
+ const trigger=popup.querySelector('[data-do^="merge-invite:"]')
+ const {invite}=await sessionRequest({op:'merge-invite',id})
+ if(!trigger?.isConnected||!popup.open||id!==S.p.team[0])return
+ if(typeof invite!=='string'||!invite)throw Error('expired')
+ // Never forward an incoming invitation, friend code or sign-in parameters.
+ const url=new URL('/',location.origin)
+ url.searchParams.set('merge','1')
+ url.hash=new URLSearchParams({invite}).toString()
+ dialog(t('ชวนผสม','Merge invitation'),html`
+  <div class="merge-result">${faceOf(fromBook(S.p,id))}<h2>${esc(name(id))}</h2></div>
+  <label for="merge-url">${t('ลิงก์ใช้ได้ 24 ชม. หรือจนเปลี่ยนหัวหน้า','Valid for 24 hours or until your captain changes.')}</label>
+  <input id="merge-url" type="url" readonly value="${esc(url.href)}">
+  ${navigator.share?button('merge-send-invite',t('แชร์ลิงก์','Share link'),'gold','share'):''}
+  ${button('merge-copy-invite',t('คัดลอกลิงก์','Copy link'),navigator.share?'frost':'gold','copy')}`)
+})
+on('merge-copy-invite',async()=>{
+ const field=$('merge-url')
+ if(!field)return
+ try{await navigator.clipboard.writeText(field.value);toast(t('คัดลอกลิงก์แล้ว','Link copied'))}
+ catch{field.focus();field.select();toast(t('แตะค้างเพื่อคัดลอก','Touch and hold to copy'))}
+})
+on('merge-send-invite',async()=>{
+ const url=$('merge-url')?.value
+ if(!url||!navigator.share)return
+ try{await navigator.share({title:'POSTWING',url})}
+ catch(e){if(e.name!=='AbortError')toast(t('ลองคัดลอกลิงก์แทน','Try copying the link'))}
+})
+on('merge-share-result',async id=>{
+ const r=S.p.merges?.[id]
+ if(!r)return
+ const text=['POSTWING',name(id)+(r.variant?'  '+typeName(r.variant):''),parentsText(r)].join('\n')
+ if(navigator.share){
+   try{await navigator.share({title:'POSTWING',text});return}
+   catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(text);toast(t('คัดลอกผลแล้ว','Result copied'))}
+ catch{dialog(t('แชร์ผลผสม','Share result'),html`<p class="selectable merge-copy">${esc(text)}</p>`)}
+})
+
+// The unopened letter is static artwork. Only saved discoveries supply portraits.
+const letter=()=>html`<svg viewBox="0 0 218 116" class="merge-letter" aria-hidden="true" fill="none" stroke="#102345" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5">
+ <g fill="#fffef0"><path d="M55 43 6 26Q6 44 21 49L14 48Q16 62 31 65L25 65Q32 79 56 77Z"/><path d="M163 43 212 26Q212 44 197 49L204 48Q202 62 187 65L193 65Q186 79 162 77Z"/></g>
+ <g fill="#ffcb3e"><path d="m37 4 3 9 8 3-8 3-3 9-3-9-8-3 8-3Z"/><path d="m183 75 4 10 9 4-9 4-4 10-4-10-9-4 9-4Z"/></g>
+ <g transform="rotate(-6 109 58)"><rect x="49" y="19" width="120" height="86" rx="10" fill="#e9a246"/>
+ <rect x="49" y="14" width="120" height="86" rx="10" fill="#fff2cd"/>
+ <path d="M53 96 109 53 165 96" stroke="#bf803a"/>
+ <path d="M50 24Q50 14 59 14H159Q168 14 168 24L109 67Z" fill="#ffcb4d"/>
+ <path d="M60 24 109 58 158 24" stroke="#ffe89a" stroke-width="4"/>
+ <circle cx="109" cy="65" r="23" fill="#ca382e"/><circle cx="109" cy="62" r="21" fill="#ff6251"/>
+ <path d="M101 56C101 43 126 47 115 59Q109 63 109 66M109 74v.5" stroke="#fff8cc" stroke-width="6"/></g>
+</svg>`
+function stamps(all){
+ const groups=stampTypes.map(n=>all.filter(([,r])=>r.variant===n))
+ return html`<div class="merge-album">
+  <div class="merge-caption"><b>${t('ตราที่ค้นพบ','Stamps found')}</b><b>${groups.filter(g=>g.length).length}/5</b></div>
+  <div class="merge-stamps">${groups.map((group,i)=>{
+   const n=i+1,found=group.length>0
+   const label=typeName(n)+(found?t(' ดูผลผสม',' View results'):t(' ยังไม่พบ',' Undiscovered'))
+   return html`<button class="merge-stamp ${found?'found':''}" data-do="merge-stamp:${n}" aria-label="${label}" aria-haspopup="dialog">
+    ${found?faceOf(fromBook(S.p,group.at(-1)[0])):html`<span aria-hidden="true">?</span>`}
+    <b>${n}</b></button>`
+  }).join('')}</div></div>`
+}
+on('merge-stamp',key=>{
+ const group=records(S.p).filter(([,r])=>r.variant===+key)
+ const list=group.map(([id,r])=>html`<button class="merge-found" data-do="merge-open:${id}">
+   ${faceOf(fromBook(S.p,id))}<span><b>${esc(name(id))}</b><small>${esc(parentsText(r))}</small></span>${icon('next')}
+  </button>`).join('')
+ dialog(typeName(key),list||html`<p>${t('ยังไม่เจอตรานี้ ลองผสมคู่ใหม่ดูนะ','Still sealed. Try a new pair to find this stamp.')}</p>`)
+})
+function openDiscovery(id){
+ if(!S.p.merges?.[id])return
+ const u=fromBook(S.p,id)
+ dialog(t('ผลผสม','Your discovery'),html`
+   <div class="merge-result">${faceOf(u)}<h2>${esc(tr(u.name))}</h2>${unitLabel(u)}</div>
+   ${lineage(S.p,id)}${familyActions(id)}
+   ${button('go:person:'+id,t('ดูเพื่อน','View courier'),'gold','team')}`)
+}
+on('merge-open',openDiscovery)
+
+function inviteScreen(message,error=''){
+ const retry=['guest','offline','rate'].includes(error)
+ present('workshop merge-page',html`<div class="special-art"><img src="/art/forge.webp" alt=""></div>
+  ${header(t('คำชวนผสม','Merge invite'),'go:merge','')}
+  <div class="merge-wrap scroll"><div class="panel merge-card merge-wait">
+    ${letter()}<h2 class="merge-notice" role="status">${message}</h2>
+    ${retry?button('merge-retry',t('ลองอีกครั้ง','Retry'),'gold','replay'):''}
+    ${button('merge-exit',t('ผสมกับเพื่อนในทีม','Merge with my crew'),'frost','team')}
+  </div></div>`)
+}
+function inviteError(code){
+ const text=code==='friend'?t('นี่คือลิงก์ของคุณเอง','This is your own invite'):
+  code==='offline'||code==='guest'?t('ต่อเน็ตเพื่อเปิดคำชวน','Go online to open this invite'):
+  code==='rate'?t('ลองอีกครั้งในอีกสักครู่','Try again in a moment'):
+  t('คำชวนนี้ใช้ไม่ได้แล้ว','This invite is no longer valid')
+ inviteScreen(text,code)
+}
+async function previewInvite(token){
+ const args=S.args
+ const active=()=>S.view==='merge'&&S.args===args
+ inviteScreen(t('กำลังเปิดคำชวน','Opening invite'))
+ try{
+   if(!token)throw Error('expired')
+   await initNetwork()
+   if(!active())return
+   if(!connected()&&!await sync())throw Error('offline')
+   if(!active())return
+   const {hero,owner}=await sessionRequest({op:'merge-preview',invite:token})
+   if(!hero?.id||!owner)throw Error('expired')
+   if(active())go('merge',undefined,hero.id,{token,hero,owner})
+ }catch(e){if(active())inviteError(e.message)}
+}
+on('merge-retry',()=>previewInvite(S.args[2]?.token))
+on('merge-exit',()=>go('merge'))
+view('merge',()=>{
+ const fragment=new URLSearchParams(location.hash.slice(1))
+ if(query.get('merge')==='1'&&fragment.has('invite')){
+   const token=fragment.get('invite')
+   const url=new URL(location.href)
+   url.hash=''
+   history.replaceState(history.state,'',url)
+   go('merge',undefined,undefined,{token})
+   return
+ }
+ const invitation=S.args[2]
+ if(invitation&&!invitation.hero){void previewInvite(invitation.token);return}
+ const p=S.p,ids=pair(),all=records(p)
+ if(!invitation&&S.args.length>=2){
+   const historical=all.find(([,r])=>r.guest&&r.parents.every(id=>S.args.slice(0,2).map(idOf).includes(id)))
+   if(historical){go('merge');openDiscovery(historical[0]);return}
+ }
+ const existing=all.find(([,r])=>ids.every(id=>r.parents.includes(id)))?.[0]
+ const full=Object.keys(p.forged).length>=40,left=remaining(p)
+ const parent=slot=>{
+   if(slot===1&&invitation){
+    const {hero,owner}=invitation
+    return html`<div class="merge-guest">${faceOf(hero)}<b>${esc(tr(hero.name))}</b><small>${esc(owner)}</small></div>`
+   }
+   const id=ids[slot],u=fromBook(p,id)
+   return html`<button type="button" data-do="merge-parent:${slot}" aria-haspopup="dialog">
+    ${faceOf(u)}<b>${esc(tr(u.name))}</b><small>${t('เปลี่ยน','Change')}</small></button>`
+ }
+ const action=existing?button('merge-open:'+existing,t('ดูผลเดิม','View discovery'),'gold punch','post'):
+   S.judge?button('normal',t('กลับบัญชีจริง','Leave demo'),'gold punch','home'):
+   !connected()?button('merge-sync',t('เชื่อมต่ออีกครั้ง','Reconnect'),'gold punch','replay'):
+   full?button('go:team',t('ดูทีม','View crew'),'gold punch','team'):
+   !left?button('go:team:book',t('ดูสมุดสะสม','View collection'),'gold punch','post'):
+   button('merge-confirm',t('ผสมแล้วเปิดซอง','Merge & reveal'),'gold punch','sparkle')
+ const note=existing?t('คู่นี้เคยผสมแล้ว','Already discovered'):
+   S.judge?t('ผสมได้ในบัญชีจริง','Merge outside demo mode'):
+   !connected()?t('ต่อเน็ตเพื่อเปิดซอง','Go online to merge'):
+   full?t('ช่องสร้างเพื่อนเต็มแล้ว','Your forge is full'):
+   !left?t('วันนี้ครบ 5 คู่แล้ว พรุ่งนี้ลองใหม่ได้','Five today. Come back tomorrow.'):
+   invitation?t('ผสมฟรี ลูกอยู่กับคุณ','Free. Keep the child.'):
+   t('เพื่อนทั้งสองยังอยู่','Keep both couriers')
+ present('workshop merge-page',html`<div class="special-art"><img src="/art/forge.webp" alt=""><div class="magic-dust"></div></div>
+  ${header(invitation?t('ผสมกับเพื่อน','Friend merge'):t('ผสมเพื่อน','Merge couriers'),invitation?'go:merge':'go:forge',button('merge-help',t('วิธีผสม','How it works'),'trim frost','info'))}
+  <div class="merge-wrap scroll"><div class="panel merge-card">
+   <div class="merge-mystery">${letter()}${stamps(all)}</div>
+   <div class="merge-controls">
+    <div class="merge-pair">${parent(0)}${icon('plus')}${parent(1)}</div>
+    <div class="merge-caption"><span>${note}</span><b>${t('วันนี้เหลือ ','Left today ')}${left}/${MERGE_LIMIT}</b></div>
+    ${action}
+    ${invitation?button('merge-exit',t('เลือกคู่ในทีมแทน','Pick from my crew'),'trim frost','team'):''}
+    ${!S.judge&&!connected()?html`<p class="muted small">${t('เล่นแบบผู้เยี่ยมชมได้ ไม่ต้องต่อกระเป๋า','Guests welcome. No wallet needed.')}</p>`:''}
+   </div>
+  </div></div>`)
+ // A quick tap on the title can beat the guest session response.
+ if(!S.judge&&S.connecting&&!connected()){
+  const args=S.args
+  initNetwork().then(()=>{
+   if(S.view==='merge'&&S.args===args&&connected()&&!popup.open)go('merge',...args)
+  }).catch(()=>{})
+ }
+})
+on('merge-help',()=>dialog(t('วิธีผสม','How it works'),html`
+ <p>${t('เลือกเพื่อนสองตัวแล้วเปิดซอง ลุ้นตราหนึ่งในห้าแบบ','Pick two couriers. Open the envelope to discover one of five stamps.')}</p>
+ <p>${t('ผสมฟรีวันละ 5 คู่ ดูผลเดิมได้ทุกเมื่อโดยไม่เสียสิทธิ์','Merge five new pairs a day for free. Revisiting a pair costs no turns.')}</p>
+ <p>${t('ลูกจะเป็นหัวหน้าทีมและผสมต่อได้ เพื่อนเดิมเก็บเลเวลกับอุปกรณ์ไว้','The new captain can merge again. Both parents keep their levels and gear.')}</p>`))
+on('merge-parent',slot=>{
+ if(S.args[2]&&slot==='1')return
+ const ids=pair()
+ const options=Object.keys(S.p.units).map(idOf).filter(id=>id!==ids[1-slot])
+ dialog(t('เลือกเพื่อน','Pick a courier'),html`<div class="merge-picker">${options.map(id=>{
+   const u=fromBook(S.p,id)
+   return html`<button type="button" data-do="merge-pick:${slot}:${id}" aria-pressed="${id===ids[slot]}">${faceOf(u)}<b>${esc(tr(u.name))}</b>${unitLabel(u)}</button>`
+ }).join('')}</div>`)
+})
+on('merge-pick',(slot,key)=>{
+ if(S.args[2]&&slot==='1')return
+ const ids=pair()
+ ids[slot]=idOf(key)
+ go('merge',...ids,S.args[2])
+})
+on('merge-sync',async()=>{
+ const args=S.args,ok=await sync()
+ if(S.view!=='merge'||S.args!==args)return
+ go('merge',...args)
+ if(!ok)toast(t('ยังออฟไลน์อยู่ เปิดดูตราที่เก็บไว้ได้','Offline. You can still view saved stamps.'))
+})
+on('merge-confirm',async()=>{
+ const previous=S.p.team.slice(),args=S.args
+ if(S.judge||!connected()){go('merge',...args);return}
+ try{
+  const cmd={type:'merge',ids:pair()}
+  if(args[2]?.hero)cmd.invite=args[2].token
+  const {id}=await transact(cmd)
+  if(S.view==='merge'&&S.args===args)go('reveal',{type:'merge',unit:fromBook(S.p,id),previous})
+ }catch(e){
+  if(args[2]?.hero&&['expired','friend','unit'].includes(e.message)){
+   if(S.view==='merge'&&S.args===args)inviteError(e.message)
+   return
+  }
+  if(S.view==='merge'&&S.args===args)go('merge',...args)
+  if(e.message==='offline'||e.message==='guest')toast(t('ต่อเน็ตแล้วลองเปิดซองอีกครั้ง','Reconnect to open your envelope.'))
+  else if(e.message==='limit')toast(Object.keys(S.p.forged).length>=40?t('ช่องสร้างเพื่อนเต็มแล้ว','Your forge is full'):t('วันนี้ผสมครบ 5 คู่แล้ว','Daily merge limit reached.'))
+  else throw e
+ }
+})

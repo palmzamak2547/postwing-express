@@ -1,5 +1,6 @@
 import {awardSeal,changeBinding} from './flightbook.js'
-import {ROSTER,fromBook,lineup,resolveUnit} from './roster.js'
+import {ROSTER,fromBook,lineup,resolveUnit,ownsUnit as known} from './roster.js'
+import {FORGE_LIMIT,isMergeId} from './merge.js'
 import {MAX_LEVEL,MAX_RANK,MAX_GEAR,START,STARTERS,HIRE,GEAR,EXCHANGES,emptyUnit,improve,canPay,earn,pay,reward,duplicate,draw,SUMMON_COST,recruitment,missionReward,featReward} from './economy.js'
 import {dayNumber,seasonFor,weekFor,calendar,routeFor} from './events.js'
 import {text} from './battle/catalog.js'
@@ -111,12 +112,23 @@ function recruit(p,id){
  else p.units[id]=emptyUnit()
  return {id,owned,bonus}
 }
-const known=(p,id)=>((Number.isInteger(id)&&!!ROSTER[id])||(typeof id==='string'&&/^f[a-z0-9]{4,18}$/.test(id)&&Object.hasOwn(p.forged,id)))&&Object.hasOwn(p.units,id)
 export function validateTeam(p,ids){
  if(!Array.isArray(ids)||ids.length!==5||new Set(ids).size!==5||!ids.every(id=>known(p,id)))throw Error('unit')
  return [...ids]
 }
 export function assignForge(p,spec){
+ if(isMergeId(spec?.id))throw Error('unit')
+ return addCourier(p,spec)
+}
+export function forgeCourier(p,spec){
+ if(p.demo)return assignForge(p,spec)
+ const count=p.forgeDay?.day===p.day?p.forgeDay.count:0
+ if(count>=FORGE_LIMIT)throw Error('limit')
+ const info=assignForge(p,spec)
+ p.forgeDay={day:p.day,count:count+1}
+ return info
+}
+export function addCourier(p,spec){
  if(!/^f[a-z0-9]{4,18}$/.test(spec?.id)||Object.hasOwn(p.units,spec.id))throw Error('unit')
  if(Object.keys(p.forged).length>=40)throw Error('limit')
  p.forged[spec.id]=spec
@@ -131,6 +143,7 @@ export function assignForge(p,spec){
 export function change(p,cmd,random){
  const {type,id}=cmd
  switch(type){
+   case 'merge':throw Error('offline')
    case 'cover':
     if(!known(p,id))throw Error('unit')
     return changeBinding(p,id,cmd.index)

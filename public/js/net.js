@@ -1,5 +1,5 @@
 import {S,$,local,save,toast,t,handlers} from './ui.js'
-import {newProfile,change,syncDay,assignForge,recheck,settle} from './progress.js'
+import {newProfile,change,syncDay,forgeCourier,recheck,settle} from './progress.js'
 import {setBalance} from './roster.js'
 import {dayNumber,calendar} from './events.js'
 import {assemble,parseKit,cleanText} from './forge.js'
@@ -10,7 +10,7 @@ let queue=Array.isArray(saved?.queue)?saved.queue:[]
 let current=saved?.live||{},session=false,busy=Promise.resolve(),booted=false
 const duplicate=x=>JSON.parse(JSON.stringify(x))
 const entropy=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('')
-const locked=new Set(['friend','recover','mint','pair','ranked','concede','pull','defense','withdraw'])
+const locked=new Set(['friend','recover','mint','pair','ranked','concede','pull','defense','withdraw','merge'])
 const assistant=id=>id?S.links?.find(c=>c.id===id)?.hero:null
 const ping=()=>handlers.get('afterSync')?.()
 export function nowCalendar(){return calendar(dayNumber(),S.anchor,current)}
@@ -47,7 +47,7 @@ function localAction(p,cmd){
    const {g,res}=recheck(p,cmd,cal,assistant(cmd.req?.helper))
    return settle(p,g,res)
  }
- if(cmd.type==='forge')return assignForge(p,assemble(cmd.kit,cmd.id,p.forged))
+ if(cmd.type==='forge')return forgeCourier(p,assemble(cmd.kit,cmd.id,p.forged))
  if(cmd.type==='pull'&&!p.demo)throw Error('offline')
  return change(p,cmd,p.demo?()=>crypto.getRandomValues(new Uint32Array(1))[0]/0x100000000:null)
 }
@@ -187,7 +187,7 @@ export function transact(cmd){
  if(S.judge){
    return Promise.resolve().then(()=>{
     if(!S.judge||!S.p.demo)throw Error('guest')
-    if(['mint','recover','pair','ranked','concede','friend'].includes(cmd.type))throw Error('guest')
+    if(['mint','recover','pair','ranked','concede','friend','merge'].includes(cmd.type))throw Error('guest')
     const p=duplicate(S.p),info=localAction(p,cmd)
     S.p=p;return info
    })

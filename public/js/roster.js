@@ -35,6 +35,7 @@ export function resolveUnit(id,progress={},spec=null,balance=tweaks){
  return {...row,...v,id,level,rank,evolved,gear,gearType}
 }
 export function fromBook(p,id){return resolveUnit(id,p.units[id],p.forged[id])}
+export const ownsUnit=(p,id)=>((Number.isInteger(id)&&!!ROSTER[id])||(typeof id==='string'&&/^f[a-z0-9]{4,18}$/.test(id)&&Object.hasOwn(p.forged,id)))&&Object.hasOwn(p.units,id)
 export function lineup(p,ids=p.team){return ids.map(id=>fromBook(p,id))}
 export function teamPower(units){return Math.round(units.reduce((t,u)=>t+100*((u.level-1)*.026+1+u.gear*.019+(u.evolved?.23:0)+(u.rank-1)*.01),0))}
 

@@ -96,11 +96,13 @@ async function validate(){
 }
 await Promise.all(Array.from({length:8},validate))
 const files=readdirSync('public',{recursive:true}).map(k=>k.replaceAll('\\','/')).filter(k=>/\.(js|css|html|svg|webmanifest|woff2|png|mp3|webp|json)$/.test(k)&&k!=='sw.js'&&k!=='express.png'&&k!=='watch.html'&&k!=='watch.js').sort()
+// Never cache pairing code or the signing page in the offline game.
+const cached=files.filter(f=>!/^kub(?:-relay)?\.(js|html|css)$/.test(f))
 const exists=key=>files.includes(key)
 for(const item of ['js/main.js','index.html','art/wordmark.svg','app.webmanifest','art/sky.webp','art/port.webp','art/summon.webp','art/forge.webp','art/dispatch.webp',...Array.from({length:12},(_,i)=>'art/isle'+i+'.webp'),...Array.from({length:8},(_,i)=>'art/crew'+i+'.webp')])if(!exists(item))throw Error('Missing '+item)
 const html=readFileSync('public/index.html','utf8')
 for(const ref of html.matchAll(/(?:href|src|srcset|content)="\/([^"?#]+)"/g))if(!exists(ref[1]))throw Error('Missing '+ref[1])
 const sw=readFileSync('scripts/sw.js','utf8')
 const checksum=md(files.map(k=>k+':'+md(readFileSync('public/'+k))).join('\n')+sw).slice(0,18)
-writeFileSync('public/sw.js','const VERSION="'+checksum+'",FILES='+JSON.stringify(files.map(k=>'/'+k))+'\n'+sw)
+writeFileSync('public/sw.js','const VERSION="'+checksum+'",FILES='+JSON.stringify(cached.map(k=>'/'+k))+'\n'+sw)
 console.log('POSTWING',remote?'production':'local',checksum,files.length,'paths,',Object.keys(map).length,'verified media')

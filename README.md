@@ -6,6 +6,8 @@
 
 ## Twin Sky Express  AI Arcade 2026
 
+[เปิดซองปริศนา](https://postwing.vercel.app/?merge=1) เลือกเพื่อนสองตัว ลุ้นหนึ่งในห้าตรา แล้วพาลูกลงสนามหรือชวนอีกคนมาผสมผ่านลิงก์ 24 ชั่วโมง เล่นฟรีก่อน เลือกบันทึกสายตระกูลภายหลังได้ ดู [ระบบผสมและ KUB Wallet บนมือถือ](docs/MOBILE.md)
+
 [แข่งรอบสด](https://postwing.vercel.app/?express=1)  [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html)  [เทรลเลอร์](pitch/POSTWING-First-Flight.mp4)  [เดโม 1 รอบ](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html)  [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
 
 เปิดขาไปแล้วแตะปุ่มที่สว่างทั้งหกครั้ง ส่งห้าฉบับให้ทันก่อนสะพานแตก จากนั้นเล่นอิสระหรือส่งใบผลให้เพื่อนแข่งสนามเดิม อ่าน [กติกาและจุดแก้](docs/EXPRESS.md) กับ [คู่มือตรวจผล](docs/VERIFY-EXPRESS.md) และ [สัญญา ExpressBook](docs/EXPRESS-BOOK.md)

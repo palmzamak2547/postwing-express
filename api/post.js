@@ -1,12 +1,13 @@
 import {createHmac,randomBytes,randomInt,timingSafeEqual} from 'node:crypto'
-import {creatorTrail,createPlayer,loadPlayer,commitPlayer,cards,defenders,leaderboard,reserve} from '../server/store.js'
+import {creatorTrail,createPlayer,loadPlayer,commitPlayer,cards,defenders,leaderboard,reserve,proof} from '../server/store.js'
 import {isPID,isPlayer,assert,world,status,cardFor,lookup,mint,campaign,pairing,ranked,pushReceipt} from '../server/matches.js'
 import {forge} from '../server/ai.js'
 import {expressRequest} from '../server/express.js'
+import {familyRequest} from '../server/family-api.js'
 import {trial} from '../server/trial.js'
 import {simulateReceipt} from '../server/receipt-lab.js'
-import {assignForge,newProfile,syncDay,change} from '../public/js/progress.js'
-import {assemble} from '../public/js/forge.js'
+import {newProfile,syncDay,change} from '../public/js/progress.js'
+import {forgeParent,mergeCourier,mergeRequest} from '../server/merge.js'
 import {dayNumber,dayString,seasonFor} from '../public/js/events.js'
 
 const dictionary='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -25,7 +26,7 @@ function cookie(res,id){
  res.setHeader('Set-Cookie','pw1='+value+'.'+mac('session',value)+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+max+(process.env.VERCEL?'; Secure':''))
 }
 const stateView=({id,state,rev})=>{
- const {_recent,...p}=state
+ const {_recent,_genes,_leaderRev,...p}=state
  return {id,p,rev,accepted:_recent||[]}
 }
 async function openPlayer(req,res,id,net,body){
@@ -62,6 +63,7 @@ async function mutate(row,body){
  if(rev!==row.rev)return {...stateView(row),error:'conflict'}
  assert(!p.demo)
  syncDay(p,dayNumber())
+ const leader=p.team[0]
  let outcome={},replacement=null
  switch(cmd.type){
    case 'recover':{
@@ -69,7 +71,8 @@ async function mutate(row,body){
     replacement=mac('account',id+suffix)
     outcome.info={code:[id,...suffix.match(/.{4}/g)].join('-')};break
    }
-   case 'forge':outcome.info=assignForge(p,assemble(cmd.kit,cmd.id,p.forged));break
+   case 'forge':outcome.info=forgeParent(p,cmd);break
+   case 'merge':outcome=await mergeCourier(p,id,cmd,mac,proof,loadPlayer);break
    case 'friend':{
     assert(isPlayer(cmd.id)&&cmd.id!==id,'friend')
     assert(p.friends.length<40||p.friends.includes(cmd.id),'limit')
@@ -85,6 +88,7 @@ async function mutate(row,body){
    case 'mint':outcome=await mint(p,id,cmd);break
    default:outcome.info=change(p,cmd,random)
  }
+ if(leader!==p.team[0])p._leaderRev=row.rev+1
  p._recent=[key,...(p._recent||[])].slice(0,64)
  row.rev=await commitPlayer(id,row.rev,p,cardFor(p,id),outcome.record||null,replacement)
  const info=outcome.info||{}
@@ -129,6 +133,11 @@ async function handle(req,res){
  if(body.op==='open')return openPlayer(req,res,id,net,body)
  if(body.op==='login')return signIn(res,body,net)
  assert(id,'guest')
+ if(body.op==='merge-invite'||body.op==='merge-preview'){
+   assert(await reserve('invite.'+id,40,60),'rate')
+   return mergeRequest(body,id,mac,loadPlayer)
+ }
+ if(body.op==='family')return familyRequest(body,id)
  if(body.op==='design')return forge(body.description,id,net)
  if(body.op==='arena'){
    const [players,board]=await Promise.all([defenders(id,24),leaderboard(seasonFor(dayNumber()),30)])

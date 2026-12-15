@@ -14,6 +14,9 @@ import { bookDeploy, bookRegister, bookStatus, verifyBookTx } from '../server/ex
 import { SIGNER } from '../chain/protocol.js'
 import { USDT } from '../server/kub-usdt.js'
 import ticket from '../docs/evidence/express-2026-12-15.json' with {type:'json'}
+import {mobilePlan,plan,recoverMobile} from '../server/mobile-plan.js'
+import {verifyMobileTx} from '../server/express-book.js'
+import solc from 'solc'
 
 const {record,seal} = ticket
 const {abi} = bookArtifact
@@ -68,7 +71,7 @@ async function localNode(t) {
     if (mock.offline) throw Error('offline')
     const calls = JSON.parse(options.body)
     assert.ok(calls.every(c=>['eth_getTransactionByHash','eth_getTransactionReceipt','eth_getBlockByNumber',
-      'eth_getCode','eth_chainId','eth_blockNumber','eth_call'].includes(c.method)))
+      'eth_getCode','eth_chainId','eth_blockNumber','eth_call','eth_estimateGas','eth_getBalance','eth_getLogs','eth_gasPrice'].includes(c.method)))
     const replies = await post(calls)
     for (const reply of replies) {
       const {method,params} = calls.find(c=>c.id===reply.id)
@@ -175,6 +178,43 @@ test('ExpressBook verifies a real signed public flight on isolated Anvil chain 9
   const holder = await send(tx(call.data,other))
   await rpc('anvil_mine',['0x2'])
   assert.equal((await verifyBookTx({...registerCheck,txHash:holder.txHash,address:other})).holder,true)
+  // Exercise the real factory bytecode and a smart-account envelope entirely
+  // on loopback. Both txs are sent by a relayer distinct from the submitter.
+  await rpc('anvil_setCode',[plan.factory,plan.factoryCode])
+  const source='pragma solidity ^0.8.0; contract Wallet {event Forwarded(); function exec(address target,bytes calldata payload) external { (bool ok,)=target.call(payload); require(ok); emit Forwarded(); }}'
+  const result=JSON.parse(solc.compile(JSON.stringify({language:'Solidity',sources:{'Wallet.sol':{content:source}},
+    settings:{evmVersion:'istanbul',outputSelection:{'*':{'*':['abi','evm.bytecode.object']}}}})))
+  const wrapper=result.contracts['Wallet.sol'].Wallet
+  const wallet=(await send(tx('0x'+wrapper.evm.bytecode.object))).receipt.contractAddress
+  await rpc('anvil_setBalance',[wallet,'0xDE0B6B3A7640000'])
+  const via=({to,data})=>send(tx(encodeFunctionData({abi:wrapper.abi,functionName:'exec',args:[to,data]}),wallet))
+  const a=await mobilePlan(ticket,wallet)
+  assert.equal(a.stage,'deploy')
+  assert.equal(a.address,'0x8435fe6A346811e63311682833e77eE8A8E81B9A')
+  assert.equal(a.tx.to,plan.factory)
+  const d=await via(a.tx)
+  assert.equal((await mobilePlan(ticket,wallet)).stage,'confirming')
+  await rpc('anvil_mine',['0x2'])
+  const deploymentProof=await verifyMobileTx({kind:'deploy',plan,txHash:d.txHash,...ticket})
+  assert.equal(deploymentProof.confirmed,true,JSON.stringify(deploymentProof))
+  const b=await mobilePlan(ticket,wallet)
+  assert.equal(b.stage,'register')
+  assert.equal(b.tx.to,plan.address)
+  const saved=await via(b.tx)
+  const c=await mobilePlan(ticket,wallet)
+  assert.equal(c.stage,'recorded')
+  assert.equal((await recoverMobile(ticket,c)).confirmed,false)
+  await rpc('anvil_mine',['0x2'])
+  const verifiedMobile=await recoverMobile(ticket,await mobilePlan(ticket))
+  assert.equal(verifiedMobile.txHash,saved.txHash)
+  assert.equal(verifiedMobile.confirmed,true,JSON.stringify(verifiedMobile))
+  assert.equal(verifiedMobile.from.toLowerCase(),wallet)
+  assert.equal(verifiedMobile.score,2902)
+  assert.equal(verifiedMobile.holder,true)
+  t.diagnostic('CREATE2 via local wrapper '+d.used+' register '+saved.used)
+  mock.edit=(x,m,p)=>{if(m==='eth_getCode'&&p[0]===plan.factory)x.result='0x01'}
+  await assert.rejects(mobilePlan(ticket,wallet))
+  mock.edit=null
   for (const [action,{estimated,used}] of Object.entries({deployment,registration,holder})) {
     t.diagnostic(action+' gas on local Istanbul, estimated '+estimated+', used '+used)
   }

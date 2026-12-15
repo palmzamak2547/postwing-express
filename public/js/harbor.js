@@ -10,6 +10,9 @@ import {ISLANDS,stage} from './stages.js'
 import {PITY,SUMMON_COST,RATES,HIRE,EXCHANGES} from './economy.js'
 import {missions,pendingCount,achievements,achievementCount} from './progress.js'
 import {transact,design,switchJudge,nowCalendar} from './net.js'
+import {lineage,familyActions} from './merge-view.js'
+import {FORGE_LIMIT} from './merge.js'
+import {dayNumber} from './events.js'
 const chip=(cmd,name,glyph,cls='',extra='')=>html`<button class="harbor-short ${cls}" data-do="${cmd}"><span>${icon(glyph)}${extra}</span>${name}</button>`
 const chooseNext=p=>p.unlocked[0]
 const chipTitle=(msg,id,num)=>html`<span class="supply-label">${icon(id)}${msg} <b>${fmt(num)}</b></span>`
@@ -153,7 +156,7 @@ view('forge',()=>{
  const hints=forgeExamples.map(tr)
  const prefill=S.draft||''
  present('workshop forge-page',html`<div class="special-art"><img src="/art/forge.webp" alt=""><div class="magic-dust"></div>${inkFrame()}</div>
- ${header(t('โรงพิมพ์เวทมนตร์','Magic letterpress'),'go:home',round('forge-help',t('วิธีสร้าง','How it works'),'info'))}
+ ${header(t('โรงพิมพ์เวทมนตร์','Magic letterpress'),'go:home',button('go:merge',t('ผสมเพื่อน','Merge'),'gold trim','sparkle'))}
  <div class="work-card-wrap scroll"><div class="panel work-card stack">
  <div class="row press-choices">${printName()}<button type="button" class="cast-book" data-do="ink-job" id="ink-job" aria-haspopup="dialog">${jobChip('')}</button>${printChoice()}</div>
  <label for="dream">${t('บอกหน้าตาและพลังที่อยากได้','Describe a look and a power.')}</label>
@@ -190,13 +193,17 @@ on('example',i=>{
 on('create',async()=>{
  const input=$('dream')
  if(!input||S.making)return
+ if(!S.judge&&S.p.forgeDay?.day===dayNumber()&&S.p.forgeDay.count>=FORGE_LIMIT){
+   toast(t('วันนี้สร้างครบแล้ว พรุ่งนี้ลองใหม่ได้','Daily forge limit reached. Try tomorrow.'))
+   return
+ }
  const raw=input.value.trim()||tr(forgeExamples[1]),job=ownJob()
  cleanText(raw)
  const origin=S.judge
  S.making=true
  if(!input.value.trim()){input.value=raw;input.dispatchEvent(new Event('change'))}
  input.blur();input.disabled=true
- const choices=[...root.querySelectorAll('.sample-chips button,.cast-book,#ink-name,#create-btn,#ink-privacy')]
+ const choices=[...root.querySelectorAll('.sample-chips button,.cast-book,#ink-name,#create-btn,#ink-privacy,[data-do="go:merge"]')]
  for(const c of choices)c.disabled=true
  const btn=$('create-btn'),original=btn.innerHTML
  btn.innerHTML=html`<i class="spinner"></i> ${t('กำลังลงหมึก…','Mixing ink…')}`
@@ -217,6 +224,9 @@ on('create',async()=>{
    sound.preload(cueFor(u))
    go('reveal',{type:'forge',unit:u,engine:data.engine,previous,job,draft:fitRole(parseKit(raw),job),match:describeMatch(raw,data.kit)})
    if(asked&&!u.callSign&&input.dataset.pick!=='0')toast(t('ชื่อนี้ไม่มีในสมุดหรือถูกใช้แล้ว เราตั้งชื่อใหม่ให้','That name was unavailable. We picked a new one.'))
+ }catch(e){
+   if(e.message!=='limit')throw e
+   toast(Object.keys(S.p.forged).length>=40?t('ช่องสร้างเพื่อนเต็มแล้ว','Your forge is full'):t('วันนี้สร้างครบแล้ว พรุ่งนี้ลองใหม่ได้','Daily forge limit reached. Try tomorrow.'))
  }finally{
    S.making=false
    if(btn.isConnected){for(const c of choices)c.disabled=false;input.disabled=false;btn.innerHTML=original;root.querySelector('.workshop')?.classList.remove('firing')}
@@ -259,7 +269,7 @@ on('pull',async n=>{
    go('reveal',{type:'summon',unit:fromBook(S.p,best.id),rolls,best})
  }finally{opening=false;host?.classList.remove('firing')}
 })
-const calls={forge:['เพื่อนใหม่มาแล้ว!','Meet your courier!'],summon:['จดหมายมาถึงแล้ว!','Special delivery!'],evolve:['ปีกใหม่ของฉัน!','New wings!'],hire:['ยินดีต้อนรับ!','Welcome aboard!']}
+const calls={merge:['เพื่อนลูกผสม!','Meet your hybrid!'],forge:['เพื่อนใหม่มาแล้ว!','Meet your courier!'],summon:['จดหมายมาถึงแล้ว!','Special delivery!'],evolve:['ปีกใหม่ของฉัน!','New wings!'],hire:['ยินดีต้อนรับ!','Welcome aboard!']}
 const engineNames={record:['ตัวอย่างที่บันทึกไว้','Recorded example'],model:['AI สด','Live AI'],cache:['AI จากคลัง','Cached AI'],local:['ชุดสร้างในเครื่อง','Local kit']}
 // Never store or echo the prompt. The local projection is a second bounded
 // classification and only lives for the duration of the reveal screen.
@@ -313,10 +323,10 @@ export function inkDecisions(data){
 }
 view('reveal',data=>{
  const {type,unit:u,engine,rolls,best}=data
- const forge=type==='forge',ev=type==='evolve'
+ const forge=type==='forge',ev=type==='evolve',merged=type==='merge'
  const cue=cueFor(u)
  const onRoute=forge&&!S.judge&&S.p.unlocked[0]>0
- const next=forge?button('launch:campaign:0:0:forge',onRoute?t('ลองบินด่าน 1–1','Try on 1–1'):t('ส่งลงสนาม','Try on the lane'),'punch gold','send'):button('go:person:'+u.id,t('ดูเพื่อน','View courier'),'gold punch','team')
+ const next=forge||merged?button('launch:campaign:0:0:forge',onRoute?t('ลองบินด่าน 1–1','Try on 1–1'):t('ส่งลงสนาม','Try on the lane'),'punch gold','send'):button('go:person:'+u.id,t('ดูเพื่อน','View courier'),'gold punch','team')
  const name=best?.owned?t('เพื่อนฝากของมา!','A gift from a friend!'):t(...calls[type])
  const list=rolls?.length>1?html`<div class="reveal-list">${rolls.map(r=>html`<button data-do="go:person:${r.id}">${avatar(ROSTER[r.id])}<small>${r.owned?t('ซ้ำ','Dupe'):t('ใหม่','New')}</small></button>`).join('')}</div>`:''
  const perks={}
@@ -326,15 +336,15 @@ view('reveal',data=>{
  <div class="reveal-hero"><h1>${name}</h1><div class="new-actor">${unitCanvas(u,'showcase')}<div class="floor-shine"></div></div>
  <button class="hero-say" data-do="bark:${u.id}" aria-label="${t('ฟังเสียง','Listen')} ${esc(sound.line(cue))}">${icon('sound')}${esc(sound.line(cue))}</button></div>
  <div class="reveal-text panel stack"><div class="row"><h2>${esc(tr(u.name))}</h2>${unitLabel(u)}</div>
- ${forge&&inkSummary(data)||html`<div class="row"><span class="rarity rank-${u.rarity}">${stars(u.rarity,u.rarity)}${tr(rankTitle[u.rarity])}</span>${forge?html`<button type="button" class="badge ink-reason" data-do="ink-decisions" aria-label="${t(...engineNames[engine])} ${t('ดูวิธีเลือกท่า','See how the talent was chosen')}">${icon('info')}${t(...engineNames[engine])}</button>`:ev?badge('crown',t('ร่างพิเศษ','Evolved')):''}</div>`}
+ ${merged?lineage(S.p,u.id):forge&&inkSummary(data)||html`<div class="row"><span class="rarity rank-${u.rarity}">${stars(u.rarity,u.rarity)}${tr(rankTitle[u.rarity])}</span>${forge?html`<button type="button" class="badge ink-reason" data-do="ink-decisions" aria-label="${t(...engineNames[engine])} ${t('ดูวิธีเลือกท่า','See how the talent was chosen')}">${icon('info')}${t(...engineNames[engine])}</button>`:ev?badge('crown',t('ร่างพิเศษ','Evolved')):''}</div>`}
  ${forge?matchedText(data.match):''}
- <p><b>${tr(TALENTS[u.skill].name)}</b> ${tr(trainingDetail(u).desc)}</p>
+ ${merged?html`<div class="merge-traits"><b>${tr(TALENTS[u.skill].name)}</b><span>HP ${u.hp}</span><span>${t('โจมตี','ATK')} ${u.atk}</span></div>${familyActions(u.id)}`:html`<p><b>${tr(TALENTS[u.skill].name)}</b> ${tr(trainingDetail(u).desc)}</p>`}
  ${forge?html`<p class="muted small">${tr(u.bio)} ${S.judge?t('เป็นหัวหน้าแล้ว','Now leading.'):html`<span class="ink-lead">${t('เป็นหัวหน้าทีมแล้ว','Now leading')} <button type="button" data-do="keep-team">${icon('replay')}${t('คืนทีมเดิม','Restore team')}</button></span>`}</p>`:''}
  ${list}${Object.keys(perks).length?html`<div class="reward-line">${coins(perks)}</div>`:''}
- ${next}<div class="row">${forge||ev?button('go:notary:'+u.id,S.judge?t('ตัวอย่างตรา','Sample stamp'):t('ตรา KUB','KUB proof'),'grow frost','kub'):button('go:summon',t('เปิดอีก','Open more'),'grow','summon')}
+ ${next}<div class="row">${merged?button('go:merge',t('ผสมต่อ','Merge again'),'grow frost','sparkle'):forge||ev?button('go:notary:'+u.id,S.judge?t('ตัวอย่างตรา','Sample stamp'):t('ตรา KUB','KUB proof'),'grow frost','kub'):button('go:summon',t('เปิดอีก','Open more'),'grow','summon')}
  ${button('go:home',t('กลับฐาน','Home'),'grow','','data-back')}</div>
  </div></div></div>`)
- sound.fx(forge?'forge':ev?'evolve':'summon');sound.voice(cue,{force:true})
+ sound.fx(forge||merged?'forge':ev?'evolve':'summon');sound.voice(cue,{force:true})
  motion()
 })
 on('keep-team',()=>{

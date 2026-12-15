@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>POSTWING บันทึกคะแนนบน KUB</title>
+<meta name="theme-color" content="#0d3765"><meta name="robots" content="noindex">
+<link rel="icon" href="/art/favicon.png"><link rel="stylesheet" href="/venue.css"><link rel="stylesheet" href="/kub.css">
+<script src="/kub.js" type="module"></script>
+</head>
+<body data-relay="">
+<header><a href="/?express=1"><img src="/art/wordmark.svg" alt="POSTWING" width="137" height="44"></a><a id="team" href="/team.html#mainnet">ชุดส่งงาน ›</a></header>
+<main>
+<section class="pass">
+<div class="view"><span>KUB MAINNET 96</span><h1>สมุดคะแนน</h1><a id="ticket" href="/?express=1">ตรวจใบส่ง</a></div>
+<div class="inside">
+<ol><li id="one">สร้างสัญญา</li><li id="two">บันทึกคะแนน</li></ol>
+<h2 id="step">กำลังตรวจเครือข่าย</h2>
+<div id="cost" hidden>
+<div class="line"><span>ค่าแก๊สขั้นนี้โดยประมาณ</span><strong id="gas"></strong></div>
+<div class="line" id="balance-line" hidden><span>ยอดคงเหลือ</span><strong id="balance"></strong></div>
+<p>โอน 0 KUB ไม่มีการอนุมัติ USDT<br>ตรวจค่าธรรมเนียมสุดท้ายในกระเป๋าก่อนเซ็น</p>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<a id="pending" hidden target="_blank" rel="noopener">ดูรายการใน KUB Scan ↗</a>
+<button id="next" hidden></button>
+<a id="pair" class="primary" hidden>เปิดแอป KUB Wallet</a>
+<a id="native" hidden>เปิดด้วยลิงก์แอปโดยตรง</a>
+<button id="disconnect" class="text" hidden>เลิกเชื่อมกระเป๋า</button>
+<div id="options" hidden>
+<p id="how">คัดลอกลิงก์ไปเปิดในเบราว์เซอร์ของกระเป๋าที่มี KUB หรือส่งให้เพื่อนในทีม</p>
+<div class="row"><button id="copy" class="minor">คัดลอกลิงก์</button><a id="metamask">เปิด MetaMask ↗</a></div>
+<small>Wallet ใน Builder Hub ใช้ Privy ส่วน 5 tKUB ใช้ได้เฉพาะ Testnet</small>
+</div>
+<div id="proof" hidden>
+<label>Contract address</label><code id="address"></code><button class="minor" id="copy-address">คัดลอกที่อยู่</button>
+<label>Tx hash จากเกม</label><code id="hash"></code><button class="minor" id="copy-hash">คัดลอกแฮช</button>
+<p><a id="scan" target="_blank" rel="noopener">เปิด KUB Scan ↗</a></p>
+<a class="primary" id="finish">ไปชุดส่งงาน</a>
+</div>
+<details id="details"><summary>ตรวจปลายทางและค่าธรรมเนียม</summary>
+<label>สัญญาของทีม <span id="predicted">(คำนวณล่วงหน้า)</span></label><code id="pred"></code>
+<div id="factory-block"><label>ตัวสร้างสัญญา CREATE2</label><code id="factory"></code></div>
+<div id="who" hidden><label>กระเป๋าที่เชื่อม</label><code id="account"></code></div>
+<div id="discovery" hidden><label>รหัสผู้ค้นพบคนแรก</label><code id="finder"></code></div>
+<p id="purpose">ขั้นแรกสร้าง ExpressBook ครั้งเดียว ขั้นต่อไปบันทึกคะแนนและสถานะผู้ถือ USDT ข้อมูลเผยแพร่ถาวร แต่ละขั้นมีค่าแก๊ส แอปอาจคิดเพิ่ม และรายการที่ล้มเหลวอาจเสียค่าธรรมเนียม</p>
+<a id="source" href="https://github.com/palmzamak2547/postwing-express/blob/main/chain/ExpressBook.sol" target="_blank" rel="noopener">ตรวจซอร์สสัญญา ↗</a>
+</details>
+<div id="recovery" hidden><label id="lookup-label" for="lookup">แฮชบันทึกคะแนนจาก KUB Scan</label><input id="lookup" type="text" autocomplete="off" placeholder="0x…"><button id="recover" class="minor">ตรวจแฮช</button></div>
+<button id="release" hidden class="text">ตรวจประวัติในกระเป๋าแล้ว ไม่มีรายการค้าง</button>
+</div>
+</section>
+<footer><a id="manual" href="/book.html">ใช้สัญญาอื่นหรือตรวจรายการเดิม</a></footer>
+</main></body></html>

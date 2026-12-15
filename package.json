@@ -13,7 +13,7 @@
     "dev": "node scripts/dev.mjs",
     "dev:services": "node --env-file=.env.local scripts/local.mjs",
     "test:chain": "node scripts/test-chain.mjs",
-    "test:browser": "node scripts/test-browser.mjs && node scripts/test-express-browser.mjs && node scripts/test-venue-browser.mjs",
+    "test:browser": "node scripts/test-browser.mjs && node scripts/test-express-browser.mjs && node scripts/test-venue-browser.mjs && node scripts/test-mobile-browser.mjs && node scripts/test-merge-browser.mjs",
     "check": "npm test && npm run build && npm run test:chain",
     "bundle": "node scripts/release.mjs"
   },
@@ -25,6 +25,7 @@
   "devDependencies": {
     "@foundry-rs/anvil": "1.7.1",
     "@openzeppelin/contracts": "5.4.0",
+    "@walletconnect/sign-client": "2.26.2",
     "esbuild": "0.28.2",
     "jsqr": "^1.4.0",
     "lighthouse": "^13.8.0",

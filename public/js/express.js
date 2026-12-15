@@ -93,7 +93,7 @@ view('ex-board',(board,leg,practice)=>{
  <div class="ex-links ex-quiet">${button('ex-info:0',t('เบื้องหลังด่าน','Route design'),'','sparkle')}
  ${button('ex-history',t('สมุดตรา','Stamp book'),'','stamp')}</div>
  </div></article>
- <div class="ex-rail">${button('go:forge',t('สร้างเพื่อน','AI forge'),'navy','forge')}${button(S.leaveShow?'go:lab':'go:notary','KUB Testnet','navy','kub')}${button('go:home',t('หน้าหลัก','Home'),'navy','home')}</div>`)
+ <div class="ex-rail">${button('go:forge',t('สร้างเพื่อน','AI forge'),'navy','forge')}${button('go:merge',t('ผสมเพื่อน','Merge'),'navy','sparkle')}${button('go:home',t('หน้าหลัก','Home'),'navy','home')}</div>`)
  sound.music('home')
 })
 on('ex-history',()=>{
@@ -169,7 +169,7 @@ view('ex-result',run=>{
  ${button('ex-watch',t('ดูรีเพลย์','Replay'),'frost','replay')}</div>
  ${!win||!tip?'':html`<p class="ex-fine ex-tip">${icon('sparkle')} ${esc(tr(tip))}</p>`}
  </div></article>
- <div class="ex-rail">${button('go:express',t('สนามวันนี้','Today’s route'),'navy','compass')}${button('go:forge',t('สร้างเพื่อน','AI forge'),'navy','forge')}${button('go:home',t('หน้าหลัก','Home'),'navy','home')}</div>`,'go:express')
+ <div class="ex-rail">${button('go:express',t('สนามวันนี้','Today’s route'),'navy','compass')}${button('go:merge',t('ผสมเพื่อน','Merge'),'navy','sparkle')}${button('go:home',t('หน้าหลัก','Home'),'navy','home')}</div>`,'go:express')
  renderStatus(run)
 })
 function renderStatus(run){
@@ -193,7 +193,7 @@ function renderStatus(run){
  ${stamp?jump(stamp.url,stamp.confirmed?t('บันทึกแฮชแล้ว','Hash recorded'):t('รอยืนยันแฮช','Hash pending')):''}
  </div>
  <div class="ex-links">${button('ex-share',t('ท้าเพื่อน','Challenge a friend'),'navy','send')}${button('ex-wallet',t('เพิ่มตรา','Add seal'),'','stamp')}</div>
- <a class="ex-record" href="/book.html?id=${record.id}">${icon('kub')}${t('บันทึกบน KUB (เสียค่าแก๊ส)','Record on KUB (gas fee)')}${icon('next')}</a>`
+ <a class="ex-record" href="/kub.html?id=${record.id}">${icon('kub')}${t('บันทึกบน KUB (เสียค่าแก๊ส)','Record on KUB (gas fee)')}${icon('next')}</a>`
 }
 on('ex-next',()=>{const {leg,board,practice}=S.args[0];go('ex-board',board,1-leg,practice)})
 on('ex-race',()=>{
