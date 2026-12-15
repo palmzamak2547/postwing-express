@@ -213,7 +213,7 @@ function inviteError(code){
  const text=code==='friend'?t('นี่คือลิงก์ของคุณเอง','This is your own invite'):
   code==='offline'||code==='guest'?t('เชื่อมต่ออินเทอร์เน็ตเพื่อยืมตัวละคร','Go online to open this invite'):
   code==='rate'?t('ลองอีกครั้งในอีกสักครู่','Try again in a moment'):
-  t('คำชวนนี้ใช้ไม่ได้แล้ว','This invite is no longer valid')
+  t('ลิงก์นี้ใช้ไม่ได้แล้ว ขอให้เพื่อนส่งลิงก์ใหม่ได้เลย','This invite ended. Ask your friend for a new link.')
  inviteScreen(text,code)
 }
 async function previewInvite(token){
@@ -236,6 +236,7 @@ on('merge-exit',()=>go('merge'))
 function workshopArt(){
  return html`<picture><source media="(max-aspect-ratio: 4/5) and (max-width: 640px)" srcset="/art/workshop.webp"><img src="/art/forge.webp" fetchpriority="high" alt=""></picture>`
 }
+let showRegistry=query.get('registry')==='1'
 view('merge',()=>{
  const fragment=new URLSearchParams(location.hash.slice(1))
  if(query.get('merge')==='1'&&fragment.has('invite')){
@@ -267,28 +268,35 @@ view('merge',()=>{
  const action=existing?button('merge-open:'+existing,t('ดูลูกผสมของคู่นี้','See this hybrid'),'gold punch','post'):
    S.judge?button('normal',t('ออกจากโหมดทดลอง','Leave demo'),'gold punch','home'):
    !connected()?button('merge-sync',t('เชื่อมต่ออีกครั้ง','Reconnect'),'gold punch','replay'):
-   full?button('go:team',t('ดูทีม','View crew'),'gold punch','team'):
+   full?button('go:team',t('ดูทีม','View team'),'gold punch','team'):
    !left?button('go:team:book',t('ดูสมุดสะสม','View collection'),'gold punch','post'):
    button('merge-confirm',t('ผสมตัวละคร','Merge couriers'),'gold punch','sparkle')
- const note=existing?t('คู่นี้ผสมไปแล้ว','Already merged'):
+ const note=existing?t('คู่นี้เคยผสมแล้ว ดูผลเดิมได้ฟรี','You’ve merged this pair. View the result for free.'):
    S.judge?t('ออกจากโหมดทดลองก่อนผสม','Exit the demo to merge'):
    !connected()?t('ต้องออนไลน์จึงจะผสมได้','Go online to merge'):
    full?t('เก็บตัวที่สร้างและผสมครบ 40 ตัวแล้ว','Collection full (40/40)'):
-   !left?t('วันนี้ผสมครบแล้ว พรุ่งนี้ผสมได้อีก','Five today. Come back tomorrow.'):
-   invitation?t('คุณจะได้ลูกผสมฟรี','You keep the hybrid'):
-   t('ตัวเดิมทั้งคู่ยังอยู่','Keep both parents')
+   !left?t('ผสมครบแล้ว ลองใหม่หลังเที่ยงคืน','You can merge again at midnight in Bangkok.'):
+   invitation?t('คุณได้ลูกผสม เพื่อนยังเก็บตัวเดิมไว้','You keep the hybrid. Your friend keeps their courier.'):
+   t('ตัวเดิมยังอยู่ทั้งคู่','You keep both parents')
  present('workshop merge-page',html`<div class="special-art">${workshopArt()}<div class="magic-dust"></div></div>
-  ${header(invitation?t('ยืมตัวละครมาผสม','Borrow & merge'):t('ผสมตัวละคร','Merge couriers'),invitation?'go:merge':'go:forge',button('language:'+t('en','th'),t('EN','ไทย'),'trim frost')+button('merge-help',t('วิธีผสม','Help'),'trim frost','info'))}
+  ${header(invitation?t('ยืมมาผสม','Borrow to merge'):t('ผสมตัวละคร','Merge couriers'),invitation?'go:merge':'go:forge',button('language:'+t('en','th'),t('EN','ไทย'),'trim frost')+button('merge-help',t('วิธีผสม','Help'),'trim frost','info'))}
   <div class="merge-wrap scroll"><div class="panel merge-card">
    <div class="merge-mystery">${letter()}${stamps(all)}</div>
    <div class="merge-controls">
     <div class="merge-pair">${parent(0)}${icon('plus')}${parent(1)}</div>
-    <div class="merge-caption"><span>${note}</span><b>${t('วันนี้เหลือ ','Left today ')}${left}/${MERGE_LIMIT}</b></div>
+    <div class="merge-caption"><span>${note}</span><b>${t('วันนี้เหลือ ','')}${left}${t(' คู่',' left today')}</b></div>
     ${action}
-    ${invitation?button('merge-exit',t('เลือกจากตัวละครของฉัน','Use my own team'),'trim frost','team'):''}
+    ${invitation?button('merge-exit',t('เลือกจากตัวละครของฉัน','Use my own couriers'),'trim frost','team'):''}
     ${!S.judge&&!connected()?html`<p class="muted small">${t('เล่นได้โดยไม่ต้องสมัครบัญชีหรือเชื่อมกระเป๋า','Guests welcome. No wallet needed.')}</p>`:''}
    </div>
   </div></div>`)
+ if(showRegistry&&!invitation&&!S.judge&&!S.connecting){
+  showRegistry=false
+  const choices=all.filter(([,r])=>r.recipe)
+  if(choices.length===1)openDiscovery(choices[0][0])
+  else if(choices.length)dialog(t('เลือกลูกผสม','Pick a hybrid'),choices.map(([id])=>html`<button class="merge-found" data-do="merge-open:${id}">${faceOf(fromBook(p,id))}<span>${esc(name(id))}</span>${icon('next')}</button>`).join(''))
+  else toast(t('ผสมตัวละครก่อน แล้วกด “บันทึกลง KUB”','Merge two couriers first, then choose Save on KUB.'))
+ }
  // A quick tap on the title can beat the guest session response.
  if(!S.judge&&S.connecting&&!connected()){
   const args=S.args
@@ -298,8 +306,8 @@ view('merge',()=>{
  }
 })
 on('merge-help',()=>dialog(t('วิธีผสม','How it works'),html`
- <p>${t('เลือกตัวละคร 2 ตัวเพื่อลุ้นลูกผสม 1 ใน 5 แบบ แม้หน้าตาเหมือนกัน แต่ละตัวมีรหัสต่างกัน จึงอาจได้ลูกคนละแบบ','Pick two couriers to discover one of five hybrid types. Even identical-looking couriers have unique IDs and can produce different results.')}</p>
- <p>${t('ผสมฟรีวันละ 5 คู่ แต่ละคู่ผสมได้ครั้งเดียว กดดูผลเดิมได้ฟรี','Merge up to five pairs a day for free. Each pair can merge once. View past results anytime.')}</p>
+ <p>${t('เลือกตัวละคร 2 ตัวเพื่อลุ้นลูกผสม 1 ใน 5 แบบ แม้หน้าตาเหมือนกัน แต่ละตัวมีรหัสต่างกัน จึงอาจได้ลูกคนละแบบ','Pick two couriers to get one of five hybrid types. Each courier has a unique ID, so even lookalikes can give you different hybrids.')}</p>
+ <p>${t('ผสมฟรีวันละ 5 คู่ เริ่มนับใหม่ตอนเที่ยงคืนตามเวลาไทย เลือกคู่เดิมเพื่อดูผลได้โดยไม่เสียสิทธิ์','Merge up to five pairs a day for free. Your limit resets at midnight in Bangkok. Viewing an old result doesn’t use a turn.')}</p>
  <p>${t('ลูกผสมจะเป็นหัวหน้าทีมทันทีและนำไปผสมต่อได้ ตัวเดิมทั้งคู่ยังอยู่ เลเวลและอุปกรณ์ยังครบ','Your hybrid becomes captain and can merge again. You keep both parents, their levels and their gear.')}</p>`))
 on('merge-parent',slot=>{
  if(S.args[2]&&slot==='1')return
@@ -336,8 +344,8 @@ on('merge-confirm',async()=>{
    return
   }
   if(S.view==='merge'&&S.args===args)go('merge',...args)
-  if(e.message==='offline'||e.message==='guest')toast(t('เช็กอินเทอร์เน็ตแล้วลองผสมอีกครั้ง','Reconnect to open your envelope.'))
-  else if(e.message==='limit')toast(Object.keys(S.p.forged).length>=40?t('เก็บตัวที่สร้างและผสมครบ 40 ตัวแล้ว','Collection full (40/40)'):t('วันนี้ผสมครบ 5 คู่แล้ว','Daily merge limit reached.'))
+  if(e.message==='offline'||e.message==='guest')toast(t('เช็กอินเทอร์เน็ตแล้วลองผสมอีกครั้ง','Check your connection and try merging again.'))
+  else if(e.message==='limit')toast(Object.keys(S.p.forged).length>=40?t('เก็บตัวที่สร้างและผสมครบ 40 ตัวแล้ว','Collection full (40/40)'):t('วันนี้ผสมครบ 5 คู่แล้ว','That’s five pairs today. Try again tomorrow.'))
   else throw e
  }
 })

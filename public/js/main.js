@@ -32,11 +32,11 @@ on('about',()=>{
  const a=S.anchor
  const fresh=a?.number&&a.day===new Date(Date.now()+25200000).toISOString().slice(0,10)
  dialog(icon('kub')+' KUB Testnet',html`
- <p>${t('ทุกคนได้เล่นด่านเดียวกัน เกมจะเปลี่ยนด่านทุกเที่ยงคืนตามเวลาไทย โดยใช้ข้อมูลจาก KUB Testnet','The first block of the Bangkok day seeds a shared challenge. Everyone starts from the same public record.')}</p>
+ <p>${t('ทุกคนได้เล่นด่านเดียวกัน เกมจะเปลี่ยนด่านทุกเที่ยงคืนตามเวลาไทย โดยใช้ข้อมูลจาก KUB Testnet','Everyone gets the same daily challenge. It changes at midnight in Bangkok using the first KUB Testnet block of the day.')}</p>
  ${a?.number?html`<div class="panel proof-card stack"><b>${fresh?t('บล็อกวันนี้','Today’s block'):t('ข้อมูลล่าสุดที่บันทึกไว้','Last saved block')} ${esc(a.day)}</b>
  <a class="big" href="https://testnet.kubscan.com/block/${Number(a.number)}" target="_blank" rel="noopener">#${Number(a.number)} ↗</a>
  <span class="small break selectable">${esc(a.hash)}</span></div>`:html`<p>${t('กำลังโหลดด่านวันนี้ ระหว่างนี้เล่นด่านฝึกได้','Waiting for the day’s block. Training is always available.')}</p>`}
- <p class="muted">${t('เล่นได้โดยไม่ต้องเชื่อมกระเป๋า เกมจะตรวจผลให้อัตโนมัติ ถ้าเลือกสร้าง NFT ต้องรอให้เครือข่ายยืนยันก่อน','The server replays and signs match results. A mint needs an on-chain transaction receipt. No wallet is needed to play.')}</p>
+ <p class="muted">${t('เล่นได้โดยไม่ต้องเชื่อมกระเป๋า เกมจะตรวจผลให้อัตโนมัติ ถ้าเลือกสร้าง NFT ต้องรอให้เครือข่ายยืนยันก่อน','You can play without a wallet. The game checks your score by replaying your moves. If you choose to mint an NFT, wait for the network to confirm it.')}</p>
  ${button('takeoff:daily',t('ด่านประจำวัน','Daily challenge'),'gold','compass')}`)
 })
 view('title',()=>{

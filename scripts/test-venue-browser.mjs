@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
+import {eventScore} from '../public/event-score.js'
 import {startPractice} from './dev.mjs'
 const app=await startPractice()
 let browser
@@ -11,9 +12,23 @@ try{
  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
  const tap=async id=>page.locator('#'+id).tap({timeout:4500})
  const layout=async()=>assert.deepEqual(await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,[...document.images].every(i=>i.naturalWidth>0)]),[true,true])
+ const checkEvent=async r=>{
+  assert.deepEqual(r.request().postDataJSON(),{op:'express-book',id:eventScore.id,action:'register',address:eventScore.address,txHash:eventScore.txHash})
+  await r.fulfill({json:{receipt:{...eventScore,confirmed:true}}})
+ }
+ await page.route('**/api/post',checkEvent)
  await page.goto(app.url+'/team.html')
+ await page.locator('#proof textarea').last().waitFor()
+ assert.equal(await page.locator('#proof textarea').last().inputValue(),eventScore.txHash)
+ assert.equal(await page.locator('#mainnet a.primary').getAttribute('href'),'https://kubscan.com/tx/'+eventScore.txHash)
+ await page.evaluate(()=>document.fonts.ready)
+ for(const width of [320,360]){
+  await page.setViewportSize({width,height:740})
+  assert.ok(await page.locator('#proof textarea').evaluateAll(nodes=>nodes.every(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1)))
+ }
+ await page.unroute('**/api/post',checkEvent)
  await layout()
- const values=await page.locator('textarea').evaluateAll(nodes=>nodes.map(n=>n.value.length))
+ const values=await page.locator('textarea:not(#proof textarea)').evaluateAll(nodes=>nodes.map(n=>n.value.length))
  assert.deepEqual(values.map((n,i)=>n>0&&n<=[60,120,1000,150,150,150,150,400,600,400,44,400][i]),Array(12).fill(true))
  await page.locator('#intro button').first().tap()
  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'POSTWING Twin Sky Express')
@@ -35,8 +50,16 @@ try{
  assert.equal(await page.locator('section').count(),6)
  await page.locator('video').evaluate(v=>{v.muted=true;return v.play()})
  await page.waitForFunction(()=>document.querySelector('video').currentTime>0.08)
+ // Exercise the manual address form without any cached registration from a previous test.
+ const fresh=async r=>{
+  const response=await r.fetch()
+  const data=await response.json()
+  await r.fulfill({response,json:{...data,saved:null}})
+ }
+ await page.route('**/api/post',fresh)
  await page.goto(app.url+'/book.html')
  await page.locator('#flight').waitFor({timeout:5000})
+ await page.unroute('**/api/post',fresh)
  assert.match(await page.locator('#score').innerText(),/2,902/)
  await tap('check')
  assert.match(await page.locator('#notice').innerText(),/0x/)

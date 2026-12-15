@@ -143,6 +143,11 @@
 .ex-s3 i .face{width:100%;border:0;box-shadow:none;background-color:transparent;border-radius:50%;overflow:hidden}
 .ex-goal,.ex-tally,.ex-record{display:flex;gap:8px;justify-content:space-between;align-items:center}
 .ex-goal{flex-wrap:wrap;margin-top:6px}
+.ex-rules{display:grid;gap:.6em;padding-left:1.5em;line-height:1.5}
+.ex-rules li::marker{font-weight:900;color:#125992}
+.ex-pad .ex-race-result{color:#125868;font-weight:800}
+.ex-coach,.ex-rules li{text-wrap:pretty}
+.ex-goal span{white-space:normal}
 .ex-goal span{font-size:14px;color:#53637a}
 .ex-pad .ex-coach{margin-top:-4px;margin-bottom:6px}
 .ex-quiet{border-top:1.5px dashed #c7a575;padding-top:6px}

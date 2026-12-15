@@ -415,6 +415,17 @@
 #ink-privacy{display:flex;text-align:left;align-items:center;gap:6px;line-height:1.32;font-weight:650;padding:1px 0;min-height:32px;color:#44526d}
 #ink-privacy .icon{color:#124f8c;flex:none;width:17px;height:17px}
 #ink-privacy:hover span{text-decoration:underline}
+#create-btn small{font:750 clamp(11px,3.1vw,14px)/1.38 var(--text);color:#4b351e;border-left:1px solid #80522877;padding-left:.65em}
+#create-btn{gap:.45em}
+#create-btn small{white-space:nowrap}
+@media(max-width:365px){
+ .forge-page #create-btn{font-size:16px;padding-inline:6px}
+ .forge-page #create-btn .icon{width:1.1em}
+}
+.merge-controls>.merge-caption{row-gap:2px}
+.merge-controls>.merge-caption b{margin-left:auto}
+:lang(th) .merge-controls>.merge-caption,:lang(th) .forge-page #ink-privacy{line-height:1.45}
+.reveal-merge .ink-lead{font-size:.88rem;justify-content:center}
 @media(max-height:365px) and (orientation:landscape){
  #ink-privacy{font-size:11px;gap:4px;line-height:1.19;min-height:28px}
  #ink-privacy .icon{width:15px;height:15px}

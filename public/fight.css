@@ -254,7 +254,15 @@
 }
 
 .step-study #deploy-11.teach{position:relative}
-.step-study #deploy-11.teach:before{bottom:auto;top:105%;rotate:180deg;pointer-events:none}
+.step-study #deploy-11.teach:before{left:auto;right:calc(100% + 8px);bottom:auto;top:50%;translate:0 -50%;rotate:-90deg;animation-name:guide-auto;pointer-events:none}
+@keyframes guide-auto{to{translate:-6px -50%}}
 .step-study [id^="deploy-"]:disabled{filter:none;opacity:.72}
 .step-study .teach:before{pointer-events:none}
+/* During a prompted tap, show the name in the same place as the cost. */
+@media(max-width:1249px){
+ .slot.teach .slot-caption{background:#ffed80;color:#122544;text-shadow:none}
+ .slot.teach .slot-caption>span{display:block;padding:1px 2px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.35}
+ .slot.teach .slot-caption>b{display:none}
+}
+:lang(th) .coach-tip,:lang(th) #alert-label{line-height:1.45;letter-spacing:normal}
 

@@ -19,6 +19,21 @@ const valid=(x,msg=t('ข้อมูลไม่ตรงกับเกม ร
 const units=n=>{const x=BigInt(n);return Number(x)/1e18<.000001&&x>0n?'<0.000001 KUB':Number(x)/1e18+' KUB'}
 const scan=h=>'https://kubscan.com/tx/'+h
 let wallet,from,view,pending,busy=false,timer,approved,relayWallet=false,kubProvider,revision=0
+const remembered='pw.kub.returning'
+let polls=0,triedRestore=false
+const injected=()=>kubProvider||window.ethereum
+const android=/Android/i.test(navigator.userAgent)
+function remember(enabled){
+ try{if(enabled)localStorage.setItem(remembered,'1');else localStorage.removeItem(remembered)}catch{}
+}
+function launch(url='https://applink.kubwallet.com/'){
+ // Android link goes only to KUB Wallet. No pairing key on a signing link.
+ const target='intent://'+url.slice(8)+'#Intent;scheme=https;package=com.bbt.bitkubnext;end'
+ if(android&&!document.hidden&&navigator.userActivation?.isActive){
+  const a=document.createElement('a');a.href=target;a.click()
+ }
+ return target
+}
 const msg=(value='',error=false)=>{text('message',value);el('message').classList.toggle('error',error)}
 const announce=event=>{
  const d=event.detail
@@ -27,7 +42,7 @@ const announce=event=>{
 window.addEventListener('eip6963:announceProvider',announce)
 window.dispatchEvent(new Event('eip6963:requestProvider'))
 function store(p){
- pending=p
+ pending=p;polls=0
  try{
   if(p)localStorage.setItem(key,JSON.stringify(p))
   else localStorage.removeItem(key)
@@ -39,6 +54,7 @@ function button(label,fn){
  show('next')
 }
 function changed(){
+ remember(false)
  revision++;from=null;wallet=null;view=null;relayWallet=false
  show('who',false);show('disconnect',false);show('balance-line',false)
  if(!busy&&!pending&&!approved)run(refresh)
@@ -48,6 +64,7 @@ function failure(e){
  if(declined&&pending&&!pending.hash)store(null)
  const message=declined?t('ยกเลิกในกระเป๋าแล้ว','Cancelled in your wallet.'):e instanceof WalletNotice?e.message:t('เชื่อมต่อไม่ได้ ตรวจเครือข่ายหรือเปิดหน้านี้อีกครั้ง','Could not connect. Check your network or reopen the page.')
  view=null;show('pair',false);show('native',false)
+ el('pair').removeAttribute('href');el('native').removeAttribute('href')
  if(pending)waiting()
  else{button(t('ตรวจอีกครั้ง','Try again'),refresh);show('options',!wallet)}
  msg(message,true)
@@ -98,47 +115,77 @@ async function read(){
 async function identity(provider,connect=false){
  const accounts=await provider.request({method:connect?'eth_requestAccounts':'eth_accounts'})
  valid(addr(accounts?.[0]),t('เชื่อมกระเป๋าอีกครั้ง','Reconnect your wallet.'))
- if(Number(await provider.request({method:'eth_chainId'}))!==96&&connect){
+ let network=Number(await provider.request({method:'eth_chainId'}))
+ if(network!==96&&connect){
   try{await provider.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x60'}]})}
   catch(e){
    if(Number(e.code)!==4902)throw e
    await provider.request({method:'wallet_addEthereumChain',params:[{chainId:'0x60',chainName:'KUB Mainnet',
     nativeCurrency:{name:'KUB',symbol:'KUB',decimals:18},rpcUrls:['https://rpc.bitkubchain.io'],blockExplorerUrls:['https://kubscan.com']}]})
   }
+  network=Number(await provider.request({method:'eth_chainId'}))
  }
- valid(Number(await provider.request({method:'eth_chainId'}))===96,t('เลือก KUB Mainnet 96 ก่อนเซ็น','Switch to KUB Mainnet (96) before signing.'))
+ valid(network===96,t('เลือก KUB Mainnet 96 ก่อนเซ็น','Switch to KUB Mainnet (96) before signing.'))
  return accounts[0].toLowerCase()
+}
+async function restore(){
+ // Only a previously approved local session may bypass Connect. Never pair or sign here.
+ triedRestore=true
+ let provider,expired=false,limit
+ const version=revision
+ try{
+  if(localStorage.getItem(remembered)!=='1')return false
+  const resume=async()=>{
+   const {openWallet}=await import('/kub-relay.js')
+   if(expired)return
+   provider=await openWallet(relay,null,()=>{if(wallet===provider)changed()},true)
+   if(expired){provider?.detach?.();return}
+   if(provider)return identity(provider)
+   remember(false)
+  }
+  const address=await Promise.race([resume(),new Promise(resolve=>{limit=setTimeout(resolve,2200)})])
+  if(!address||version!==revision||injected()?.request)return false
+  wallet=provider;from=address;relayWallet=true
+  return true
+ }catch{return false}
+ finally{expired=true;clearTimeout(limit);if(provider&&wallet!==provider)provider.detach?.()}
 }
 async function connect(){
  msg(t('กำลังเชื่อมต่อกระเป๋า…','Connecting your wallet…'))
- const injection=kubProvider||window.ethereum
+ const injection=injected()
  const useRelay=!injection?.request
  let provider=injection
  if(useRelay){
   valid(relay,t('คัดลอกลิงก์นี้ไปเปิดในแอปกระเป๋า','Open this link in your wallet browser.'))
   const {openWallet}=await import('/kub-relay.js')
   provider=await openWallet(relay,(url,native)=>{
+   valid(url.startsWith('https://applink.kubwallet.com/wc?uri=')&&!url.includes('#'))
    show('next',false);show('options',false)
    el('pair').href=url;el('native').href=native;show('pair');show('native')
    msg(t('เปิดแอปแล้วกดอนุญาตให้เชื่อมต่อ จากนั้นกลับมาหน้านี้ ถ้าลิงก์หมดอายุ ให้โหลดหน้าเว็บใหม่','Approve the connection in the app, then return here. Reload the page if the link expires.'))
-  },changed)
+   launch(url)
+  },()=>{if(wallet===provider)changed()})
  }
  show('pair',false);show('native',false)
  el('pair').removeAttribute('href');el('native').removeAttribute('href')
  const address=await identity(provider,true)
  wallet=provider;from=address;relayWallet=useRelay
+ if(useRelay)remember(true)
  if(!useRelay)for(const name of ['accountsChanged','chainChanged','disconnect'])provider.on?.(name,()=>{if(wallet===provider)changed()})
  await refresh()
 }
+const pollDelay=()=>[2000,3000,4500,7500,12000][Math.min(polls++,4)]
 function waitLater(){
  clearTimeout(timer)
- timer=setTimeout(()=>{if(!document.hidden&&!approved)run(refresh)},12000)
+ if(approved||document.hidden)return
+ const delay=pollDelay()
+ timer=setTimeout(()=>{if(!document.hidden&&!approved)run(refresh)},delay)
 }
 function waiting(){
  show('cost',false);show('release',true);show('options',false)
  show('pending',!!pending.hash)
  if(pending.hash)el('pending').href=scan(pending.hash)
- msg(pending.hash?t('รอเครือข่ายยืนยันครบ 3 บล็อก เกมจะตรวจให้ทุก 12 วินาที','Waiting for 3 confirmations. Checking every 12 seconds.'):t('ตรวจประวัติในกระเป๋าก่อนทำต่อ อย่าเพิ่งส่งซ้ำ','Check your wallet history before continuing. Don’t send again yet.'))
+ msg(pending.hash?t('รอให้ครบ 3 บล็อก เกมจะตรวจให้อัตโนมัติ','Waiting for 3 confirmations. We’ll check automatically.'):t('ตรวจประวัติในกระเป๋าก่อนทำต่อ อย่าเพิ่งส่งซ้ำ','Check your wallet history before continuing. Don’t send again yet.'))
  text('step',pending.stage==='deploy'?t('กำลังตรวจสัญญา','Checking contract…'):family?t('กำลังตรวจข้อมูลลูกผสม','Checking hybrid…'):t('กำลังตรวจคะแนน','Checking score…'))
  show('recovery',pending.stage==='register'&&!pending.hash)
  button(t('ตรวจสถานะ','Check status'),refresh);waitLater()
@@ -185,17 +232,18 @@ async function refresh(){
  if(pending){
   waiting();return
  }
+ if(!wallet&&!injected()?.request&&relay&&!triedRestore&&await restore())return refresh()
  const deploy=m.stage==='deploy'
  text('step',deploy?(family?t('สร้างสมุดสายตระกูล','Create a family registry'):t('สร้างสัญญาสำหรับบันทึกคะแนน','Create a score contract')):family?t('บันทึกข้อมูลลูกผสม','Save hybrid details'):t('บันทึกคะแนนจากเกม','Save your score'))
  show('cost');text('gas',units(m.fee));show('balance-line',!!from);show('who',!!from)
  show('disconnect',!!wallet&&relayWallet)
  if(!wallet){
-  const injected=kubProvider||window.ethereum?.request
+  const hasWallet=injected()?.request
   msg(deploy?t('ครั้งแรกต้องเซ็น 2 ครั้ง ครั้งแรกสร้างสัญญาให้ทีม ครั้งที่สองบันทึกคะแนน','Two signatures are needed the first time. Create the team contract, then sign again to save the score.'):t('ทีมสร้างสัญญาแล้ว เหลือเซ็นเพื่อบันทึกคะแนน','Your team has a contract. Sign once to save your score.'))
   if(family)msg(deploy?t('เก็บลูกผสมไว้เล่นได้ฟรี ถ้าจะบันทึกลง KUB ครั้งแรกต้องเซ็น 2 ครั้ง เพื่อสร้างสมุดแล้วบันทึกข้อมูล','Keep your hybrid for free. To record it on KUB, sign to create the registry, then sign again to save your hybrid.'):t('บันทึกรหัสพ่อแม่ ลูก และคนที่ค้นพบคนแรกไว้บน KUB ถาวร','Permanently record the parents, hybrid and first discoverer on KUB.'))
-  if(injected||relay)button(kubProvider||!injected?t('เชื่อม KUB Wallet','Connect KUB Wallet'):t('เชื่อมกระเป๋า','Connect wallet'),connect)
+  if(hasWallet||relay)button(kubProvider||!hasWallet?t('เชื่อม KUB Wallet','Connect KUB Wallet'):t('เชื่อมกระเป๋า','Connect wallet'),connect)
   else show('next',false)
-  show('options',!injected&&!relay)
+  show('options',!hasWallet&&!relay)
   return
  }
  valid(m.balance!==null,t('บัญชีเปลี่ยน กรุณาตรวจใหม่','Account changed. Check again.'))
@@ -208,6 +256,31 @@ async function refresh(){
  view=m
  msg(t('จาก ','From ')+from.slice(0,6)+'…'+from.slice(-4)+t(' ไป ',' to ')+m.tx.to.slice(0,6)+'…'+m.tx.to.slice(-4))
  button(deploy?t('เซ็นสร้างสัญญา','Sign to create contract'):family?t('เซ็นประทับตรา','Sign to save hybrid'):t('เซ็นบันทึกคะแนน','Sign to save score'),sign)
+}
+// A mobile OS may suspend Chrome before the wallet returns its reply. On resume
+// race the pending reply with a verified, read-only chain result. Never replay a send.
+async function sendViaApp(provider,request,sent){
+ let timer,checking=false,resolveStatus,done=false
+ const recovered=new Promise(resolve=>{resolveStatus=resolve})
+ const resume=()=>{
+  clearTimeout(timer)
+  if(document.hidden||done)return
+  const check=async()=>{
+   if(checking||done||document.hidden||!pending||pending.hash)return
+   checking=true
+   try{
+    const m=await read()
+    if(done||!pending)return
+    if(m.stage==='recorded'||(pending.stage==='deploy'&&m.stage==='register'))return resolveStatus({status:m})
+   }catch{/* A temporary RPC failure never authorizes a second request. */}
+   finally{checking=false}
+   if(!done&&!document.hidden)timer=setTimeout(check,pollDelay())
+  }
+  timer=setTimeout(check,500)
+ }
+ document.addEventListener('visibilitychange',resume)
+ try{return await Promise.race([provider.request(request,sent).then(result=>({result})),recovered])}
+ finally{done=true;clearTimeout(timer);document.removeEventListener('visibilitychange',resume)}
 }
 async function sign(){
  const before=view,provider=wallet,sender=from,session=revision
@@ -226,7 +299,21 @@ async function sign(){
  store({stage:before.stage,from:sender})
  view=null
  msg(relayWallet?t('เปิด KUB Wallet ตรวจค่าแก๊สและเซ็นรายการ จากนั้นกลับมาที่ Chrome','Open KUB Wallet, review the gas fee and sign. Then return to Chrome.'):t('ตรวจรายละเอียดและค่าแก๊สในกระเป๋า','Review the details and gas fee in your wallet.'))
- const result=await provider.request({method:'eth_sendTransaction',params:[tx]})
+ const request={method:'eth_sendTransaction',params:[tx]}
+ let reply
+ const sent=()=>{
+  if(session!==revision||provider!==wallet)return
+  el('recheck').href=location.href;show('recheck')
+  if(android){
+   show('next',false)
+   el('resume').href=launch();show('resume')
+  }
+ }
+ try{reply=relayWallet?await sendViaApp(provider,request,sent):{result:await provider.request(request)}}
+ finally{show('resume',false);show('recheck',false)}
+ if(reply.status?.receipt?.confirmed)return finish(reply.status.receipt)
+ if(reply.status)return refresh()
+ const {result}=reply
  valid(hash(result),t('ยังไม่พบรหัสธุรกรรม ตรวจประวัติในกระเป๋าก่อนส่งซ้ำ','Transaction hash unavailable. Check your wallet history before trying again.'))
  store({...pending,hash:result})
  waiting()
@@ -271,7 +358,12 @@ async function init(){
   const {receipt}=await api('register',{txHash,address:book})
   valid(receipt.confirmed,t('ยังยืนยันรายการจากรหัสนี้ไม่ได้','Could not verify this transaction yet.'));finish(receipt)
  })
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!approved)run(refresh)})
+ if(id!==sample&&relay&&!injected()?.request)void import('/kub-relay.js').catch(()=>{})
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){clearTimeout(timer);return}
+  polls=0
+  if(!busy&&!approved)run(refresh)
+ })
  await refresh()
 }
 run(init)

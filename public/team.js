@@ -1,8 +1,9 @@
+import {eventScore} from './event-score.js'
 const get=id=>document.getElementById(id)
 let index=0
 function field(id,name,value,cap=0){
  const box=document.createElement('div'),row=document.createElement('div'),label=document.createElement('label'),button=document.createElement('button'),area=document.createElement('textarea')
- area.id='value'+(++index);area.readOnly=true;area.value=value;area.rows=value.length<30?1:Math.min(5,Math.max(2,Math.ceil(value.length/39)))
+ area.id='value'+(++index);area.readOnly=true;area.value=value;area.rows=id==='proof'?Math.ceil(value.length/18):value.length<30?1:Math.min(5,Math.max(2,Math.ceil(value.length/39)))
  label.htmlFor=area.id;label.textContent=name
  if(cap){
   const count=document.createElement('small')
@@ -33,23 +34,32 @@ field('sol','หลักฐาน Solana ที่อยู่พยาน','5e
 field('usdt','การใช้ USDT ในเกม','การโอน Bridged USDT ที่ยืนยันบน KUB ปลดล็อกผู้ช่วยฟรีหนึ่งครั้งต่อรอบให้ทุกคน เลขท้ายแฮชเลือกหนึ่งในแปดตัว ตัวอย่างวันงานได้โฟล ผู้ถือที่ยืนยันกระเป๋าได้รับลายซองทองบนใบรับรองคะแนน ExpressBook ตรวจยอดผู้บันทึกอีกครั้งด้วย balanceOf เพื่อเก็บตรา โดยไม่เพิ่มคะแนนหรือขอสิทธิ์โอน',400)
 async function proof(){
  const q=new URLSearchParams(location.search)
- const id=q.get('id')||'QXHAEQXDTMB8BCTA9J'
+ const id=q.get('id')||eventScore.id
  if(!/^[A-Z2-9]{18}$/.test(id))throw Error('invalid')
  const address=q.get('address'),txHash=q.get('tx')
  const incoming=/^0x[a-f0-9]{40}$/i.test(address)&&/^0x[a-f0-9]{64}$/i.test(txHash)
  const btn=document.querySelector('#mainnet a.primary')
  btn.href=(incoming?'/book.html?':'/kub.html?')+new URLSearchParams(incoming?{id,address,tx:txHash}:{id})
  if(q.has('id'))get('proof').textContent='ผลการเล่น '+id+' ใช้รหัสธุรกรรมบันทึกคะแนนหลังยืนยันครบ 3 บล็อก'
+ if(id===eventScore.id)btn.textContent='ดูผลการบันทึกคะแนน'
  const api=async(action,params={})=>{
   const response=await fetch('/api/post',{method:'POST',headers:{'Content-Type':'application/json','X-Postwing':'1'},body:JSON.stringify({op:'express-book',action,id,...params}),signal:AbortSignal.timeout(12000)})
   if(!response.ok)throw Error('offline')
   return response.json()
  }
- const saved=incoming?{address,txHash}:(await api('prepare')).saved
+ const isEvent=id===eventScore.id&&!q.has('address')&&!q.has('tx')
+ const saved=incoming?{address,txHash}:isEvent?{address:eventScore.address,txHash:eventScore.txHash}:(await api('prepare')).saved
  if(!saved)return
  const {receipt}=await api('register',saved)
  if(!receipt?.confirmed)throw Error('unconfirmed')
- get('proof').textContent='ยืนยันคะแนนรอบ '+id+' แล้ว เทียบที่อยู่กับสัญญาของทีมก่อนใช้'
+ if(receipt.address.toLowerCase()!==saved.address.toLowerCase()||receipt.txHash.toLowerCase()!==saved.txHash.toLowerCase())throw Error('mismatch')
+ const own=receipt.address===eventScore.address&&receipt.txHash===eventScore.txHash&&id===eventScore.id
+ get('proof').textContent=own?'บันทึก 2,902 คะแนนแล้ว ไม่ต้องเซ็นซ้ำ':'ยืนยันคะแนนรอบ '+id+' แล้ว เทียบที่อยู่กับสัญญาของทีมก่อนใช้'
+ if(own){
+  btn.href='https://kubscan.com/tx/'+eventScore.txHash
+  btn.textContent='ดูธุรกรรมใน KUB Scan ↗'
+  btn.target='_blank';btn.rel='noopener'
+ }
  field('proof','Contract address',receipt.address)
  field('proof','ธุรกรรมจากเกม',receipt.txHash)
 }

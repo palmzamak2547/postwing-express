@@ -122,11 +122,11 @@ on('claim',async id=>{
  dialog(t('รับรางวัลแล้ว ','Rewards claimed ×')+n+t(' รายการ',''),html`<div class="reward-line">${coins(grants,true)}</div>${button('close',t('ตกลง','Great!'),'gold','check')}`)
 })
 const designNotice=()=>S.prefs.localInk?
- t('เก็บข้อความไว้ในเครื่อง คนอื่นเห็นจังหวัดที่ใส่ได้','Text stays here. Province is public.'):
- t('เกมอาจส่งข้อความให้ DeepSeek อย่าใส่ข้อมูลส่วนตัว คนอื่นเห็นจังหวัดได้','DeepSeek may see this text. Skip personal details. Places you name are public.')
-const modelChoice=()=>html`<button class="option" data-do="ink-switch" role="switch" aria-checked="${!!S.prefs.localInk}"${S.making?' disabled':''}>${t('ใช้เฉพาะคำที่เกมรู้จักในเครื่อง','Keep my description on this device')}<span class="toggle ${S.prefs.localInk?'on':''}"></span></button>`
+ t('เก็บคำบรรยายไว้ในเครื่อง คนอื่นเห็นจังหวัดที่เลือกได้','Your description stays on this device. The province is public.'):
+ t('DeepSeek อาจเห็นข้อความนี้ อย่าใส่ข้อมูลส่วนตัว คนอื่นเห็นจังหวัดได้','DeepSeek may see your text. Omit personal details. Your courier’s province is public.')
+const modelChoice=()=>html`<button class="option" data-do="ink-switch" role="switch" aria-checked="${!!S.prefs.localInk}"${S.making?' disabled':''}>${t('เก็บคำบรรยายไว้ในเครื่องนี้เท่านั้น','Keep my description on this device')}<span class="toggle ${S.prefs.localInk?'on':''}"></span></button>`
 const ownJob=()=>Object.hasOwn(ROLES,$('dream')?.dataset.job)?$('dream').dataset.job:''
-const jobTitle=code=>code?tr(ROLES[code].name):t('เลือกสาย','Pick role')
+const jobTitle=code=>code?tr(ROLES[code].name):t('เลือกสาย','Pick a role')
 function jobChip(code){
  return icon(code||'team')+'<span>'+jobTitle(code)+'</span>'+icon('next')
 }
@@ -155,17 +155,25 @@ on('job-pick',choice=>{
 view('forge',()=>{
  const hints=forgeExamples.map(tr)
  const prefill=S.draft||''
+ const left=Math.max(0,FORGE_LIMIT-(S.p.forgeDay?.day===dayNumber()?S.p.forgeDay.count:0))
  present('workshop forge-page',html`<div class="special-art"><img src="/art/forge.webp" alt=""><div class="magic-dust"></div>${inkFrame()}</div>
  ${header(t('สร้างตัวละคร','Create a courier'),'go:home',button('go:merge',t('ผสมตัวละคร','Merge'),'gold trim','sparkle'))}
  <div class="work-card-wrap scroll"><div class="panel work-card stack">
  <div class="row press-choices">${printName()}<button type="button" class="cast-book" data-do="ink-job" id="ink-job" aria-haspopup="dialog">${jobChip('')}</button>${printChoice()}</div>
- <label for="dream">${t('อยากได้ตัวละครแบบไหน','What should your courier look like and do?')}</label>
+ <label for="dream">${t('อยากได้ตัวอะไร ทำอะไรได้บ้าง','What should your courier look like and do?')}</label>
  <textarea rows="2" id="dream" autocomplete="off" aria-describedby="ink-privacy" maxlength="160" placeholder="${esc(hints[1])}">${esc(prefill)}</textarea>
- <div class="sample-chips">${[t('แมวสายฟ้า','Bolt cat'),t('ช้างหมอ','Elephant medic'),t('มังกรโล่','Guardian dragon'),t('นกฮูกดีดซึง','Owl bard'),t('ช้างสุรินทร์','Surin silk')].map((v,i)=>html`<button data-do="example:${i}" aria-label="${v}"><span class="sample-long">${v}</span><span class="sample-short" aria-hidden="true">${t(['แมว','ช้าง','มังกรโล่','นกฮูก','สุรินทร์'][i],['Cat','Medic','Dragon','Owl','Surin'][i])}</span></button>`).join('')}</div>
+ <div class="sample-chips">${[t('แมวสายฟ้า','Bolt cat'),t('ช้างหมอ','Elephant medic'),t('มังกรโล่','Guardian dragon'),t('นกฮูกดีดซึง','Owl bard'),t('ช้างสุรินทร์','Surin silk')].map((v,i)=>html`<button data-do="example:${i}" aria-label="${v}"><span class="sample-long">${v}</span><span class="sample-short" aria-hidden="true">${t(['แมว','ช้าง','มังกรโล่','นกฮูก','สุรินทร์'][i],['Cat','Elephant','Dragon','Owl','Surin'][i])}</span></button>`).join('')}</div>
  <button type="button" id="ink-privacy" class="muted work-note" data-do="forge-help" aria-haspopup="dialog">${icon('info')} <span>${designNotice()}</span></button>
- ${button('create',t('สร้างตัวละคร','Create courier'),'gold punch','forge','id="create-btn"')}
+ ${button('create',html`<span id="create-action"></span>${S.judge?'':html`<small>${t('เหลือ ','')}${left}${t(' ตัว',' left today')}</small>`}`,'gold punch','forge','id="create-btn"')}
  </div></div>`)
  const input=$('dream')
+ const labelAction=()=>{
+   const label=$('create-action')
+   if(label)label.textContent=input.value.trim()?t('สร้างตัวละคร','Create courier'):t('สร้างตัวนี้','Create this one')
+ }
+ input.addEventListener('input',labelAction)
+ input.addEventListener('change',labelAction)
+ labelAction()
  sketchPad()
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('create-btn')?.click()}})
  sound.music('home')
@@ -179,12 +187,11 @@ on('ink-switch',()=>{
 })
 on('forge-help',()=>dialog(t('วิธีสร้างตัวละคร','How to create a courier'),html`
  ${modelChoice()}
- <p class="small">${t('อย่าใส่ข้อมูลส่วนตัว เกมอาจส่งคำบรรยายให้ DeepSeek ถ้าเปิดตัวเลือกนี้ ข้อความจะอยู่ในเครื่อง เกมจะส่งเฉพาะข้อมูลตัวละครที่สร้างเสร็จ คนอื่นจะเห็นจังหวัดเมื่อคุณแชร์','Leave out personal details. DeepSeek may receive your description unless you turn this on. Your courier still syncs. Anyone you share it with can see its province.')}</p>
- <p>${t('ลองพิมพ์ว่า “ช้างสีชมพูที่รักษาเพื่อนได้” เกมจะเลือกหน้าตาและสกิลที่ใกล้เคียงที่สุด ถ้าอยากได้สายไหนเป็นพิเศษ ให้แตะเลือกสายเอง','Try one sentence, like a pink elephant healing friends. The kit matches species, colors, roles, moves and traits. A hat or move may have a close substitute. Pick a role to keep it fixed.')}</p>
- <p>${t('ใส่บ้านเกิดหรือเครื่องดนตรีได้ เช่น “นกเงือกจากตรังชอบเป่าขลุ่ย”','Try a fictional hometown and pattern, like a Surin elephant with ikat or a hornbill from Trang carrying an umbrella. Try a sueng, flute, long drum, khaen, ranat or ching cymbals.')}</p>
- <p>${t('ตัวใหม่จะเป็นหัวหน้าทีมทันที กด “ใช้ทีมเดิม” เพื่อเปลี่ยนกลับได้ สร้างฟรีวันละ 5 ตัว เก็บตัวที่สร้างและผสมได้รวม 40 ตัว','Your new courier becomes captain. Tap “Restore team” to switch back. Create 5 per day and keep up to 40 created and merged couriers in total.')}</p>
- <p>${t('ถ้าออฟไลน์ เกมจะเลือกจากคำที่รู้จักในเครื่อง','Offline, a local dictionary interprets your idea.')}</p>
- ${button('close',t('กลับไปสร้างตัวละคร','Create'),'gold','forge')}`))
+ <p class="small">${t('เปิดตัวเลือกนี้เพื่อเก็บคำบรรยายไว้ในเครื่อง เกมยังบันทึกตัวละครและแสดงจังหวัดที่เลือก','Turn this on to keep your words private. The game still saves your courier and shows its province.')}</p>
+ <p>${t('ลองพิมพ์ว่า “ช้างสีชมพูที่รักษาเพื่อนได้” ถ้าอยากกำหนดหน้าที่เอง ให้แตะ “เลือกสาย”','Try “a pink elephant who heals friends.” Tap “Pick a role” to choose its job.')}</p>
+ <p>${t('ตัวใหม่จะเป็นหัวหน้าทีม แตะ “ใช้ทีมเดิม” เพื่อเปลี่ยนกลับได้','Your courier becomes captain. Tap “Restore team” to switch back.')}</p>
+ <p>${t('สร้างฟรีวันละ 5 ตัว รวมตัวอย่างด้วย เก็บตัวที่สร้างและผสมได้รวม 40 ตัว','Create up to 5 a day, including examples. You can keep 40 created and merged couriers in total.')}</p>
+ ${button('close',t('กลับไปออกแบบ','Back to design'),'gold','forge')}`))
 on('example',i=>{
  const input=$('dream')
  if(!input||S.making||!forgeExamples[+i])return
@@ -194,7 +201,7 @@ on('create',async()=>{
  const input=$('dream')
  if(!input||S.making)return
  if(!S.judge&&S.p.forgeDay?.day===dayNumber()&&S.p.forgeDay.count>=FORGE_LIMIT){
-   toast(t('วันนี้สร้างครบ 5 ตัวแล้ว พรุ่งนี้สร้างได้อีก','Daily forge limit reached. Try tomorrow.'))
+   toast(t('วันนี้สร้างครบ 5 ตัวแล้ว พรุ่งนี้สร้างได้อีก','You’ve created five couriers today. Try again tomorrow.'))
    return
  }
  const raw=input.value.trim()||tr(forgeExamples[1]),job=ownJob()
@@ -226,7 +233,7 @@ on('create',async()=>{
    if(asked&&!u.callSign&&input.dataset.pick!=='0')toast(t('ชื่อนี้ใช้ไม่ได้ เกมเลือกชื่อใหม่ให้แล้ว','That name was unavailable. We picked a new one.'))
  }catch(e){
    if(e.message!=='limit')throw e
-   toast(Object.keys(S.p.forged).length>=40?t('เก็บตัวที่สร้างและผสมครบ 40 ตัวแล้ว','Your collection is full (40/40)'):t('วันนี้สร้างครบ 5 ตัวแล้ว พรุ่งนี้สร้างได้อีก','Daily forge limit reached. Try tomorrow.'))
+   toast(Object.keys(S.p.forged).length>=40?t('เก็บตัวที่สร้างและผสมครบ 40 ตัวแล้ว','Your collection is full (40/40)'):t('วันนี้สร้างครบ 5 ตัวแล้ว พรุ่งนี้สร้างได้อีก','You’ve created five couriers today. Try again tomorrow.'))
  }finally{
    S.making=false
    if(btn.isConnected){for(const c of choices)c.disabled=false;input.disabled=false;btn.innerHTML=original;root.querySelector('.workshop')?.classList.remove('firing')}
@@ -303,7 +310,7 @@ export function inkDecisions(data){
  const recognized=engine==='record'?t('ลองเทียบว่าเมื่อเจอคำว่า “พันแผล” เกมกับ DeepSeek เลือกสกิลต่างกันยังไง ตัวอย่างนี้มาจากเกมวันที่ 15 ธ.ค. 2569','In a live run on 15 Dec 2026, DeepSeek interpreted a Thai request for an owl who bandages friends.'):
   engine==='model'?t('DeepSeek เลือกจากคำบรรยายของคุณ แล้วเกมตรวจอีกครั้ง','DeepSeek interpreted this sentence. The game checked its choices.'):
   engine==='cache'?t('เกมใช้แบบที่ DeepSeek เคยเลือกให้คำบรรยายนี้ แล้วตรวจอีกครั้ง','The game rechecked a saved DeepSeek design for this sentence.'):
-  t('เกมเลือกสกิลจากคำที่รู้จักในเครื่อง ใช้ชุดสกิลเดียวกับ AI','This device matched your words against the same kit the AI uses.')
+  t('เกมเลือกสกิลจากคำที่รู้จักในเครื่อง ใช้ชุดสกิลเดียวกับ AI','The game matched your words with skills on this device.')
  const values=inkValues()
  const learned=engine!=='local'
  const changed=values.some(([,label])=>label(d)!==label(u))
@@ -325,8 +332,8 @@ view('reveal',data=>{
  const {type,unit:u,engine,rolls,best}=data
  const forge=type==='forge',ev=type==='evolve',merged=type==='merge'
  const cue=cueFor(u)
- const onRoute=forge&&!S.judge&&S.p.unlocked[0]>0
- const next=forge||merged?button('launch:campaign:0:0:forge',onRoute?t('ลองเล่นด่าน 1–1','Play stage 1–1'):t('ส่งลงสนาม','Play stage 1–1'),'punch gold','send'):button('go:person:'+u.id,t('ดูตัวละคร','View courier'),'gold punch','team')
+ const captain=S.judge?t('เป็นหัวหน้าทีมแล้ว','Your new captain'):html`<span class="ink-lead">${t('เป็นหัวหน้าทีมแล้ว','Your new captain')} <button type="button" data-do="keep-team">${icon('replay')}${t('ใช้ทีมเดิม','Restore team')}</button></span>`
+ const next=forge||merged?button('launch:campaign:0:0:forge',t('เล่นด่าน 1–1','Play stage 1–1'),'punch gold','send'):button('go:person:'+u.id,t('ดูตัวละคร','View courier'),'gold punch','team')
  const name=best?.owned?t('ได้ตัวซ้ำ รับของแทน!','Duplicate rewards!'):t(...calls[type])
  const list=rolls?.length>1?html`<div class="reveal-list">${rolls.map(r=>html`<button data-do="go:person:${r.id}">${avatar(ROSTER[r.id])}<small>${r.owned?t('ซ้ำ','Owned'):t('ใหม่','New')}</small></button>`).join('')}</div>`:''
  const perks={}
@@ -338,8 +345,8 @@ view('reveal',data=>{
  <div class="reveal-text panel stack"><div class="row"><h2>${esc(tr(u.name))}</h2>${unitLabel(u)}</div>
  ${merged?lineage(S.p,u.id):forge&&inkSummary(data)||html`<div class="row"><span class="rarity rank-${u.rarity}">${stars(u.rarity,u.rarity)}${tr(rankTitle[u.rarity])}</span>${forge?html`<button type="button" class="badge ink-reason" data-do="ink-decisions" aria-label="${t(...engineNames[engine])} ${t('ดูวิธีเลือกสกิล','See how this skill was chosen')}">${icon('info')}${t(...engineNames[engine])}</button>`:ev?badge('crown',t('ร่างพิเศษ','Evolved')):''}</div>`}
  ${forge?matchedText(data.match):''}
- ${merged?html`<div class="merge-traits"><b>${tr(TALENTS[u.skill].name)}</b><span>HP ${u.hp}</span><span>${t('โจมตี','ATK')} ${u.atk}</span></div>${familyActions(u.id)}`:html`<p><b>${tr(TALENTS[u.skill].name)}</b> ${tr(trainingDetail(u).desc)}</p>`}
- ${forge?html`<p class="muted small">${esc(tr(displayBio(u)))} ${S.judge?t('เป็นหัวหน้าแล้ว','Now leading.'):html`<span class="ink-lead">${t('เป็นหัวหน้าทีมแล้ว','Now leading')} <button type="button" data-do="keep-team">${icon('replay')}${t('ใช้ทีมเดิม','Restore team')}</button></span>`}</p>`:''}
+ ${merged?html`<div class="merge-traits"><b>${tr(TALENTS[u.skill].name)}</b><span>HP ${u.hp}</span><span>${t('โจมตี','ATK')} ${u.atk}</span></div>${captain}${familyActions(u.id)}`:html`<p><b>${tr(TALENTS[u.skill].name)}</b> ${tr(trainingDetail(u).desc)}</p>`}
+ ${forge?html`<p class="muted small">${esc(tr(displayBio(u)))} ${captain}</p>`:''}
  ${list}${Object.keys(perks).length?html`<div class="reward-line">${coins(perks)}</div>`:''}
  ${next}<div class="row">${merged?button('go:merge',t('ผสมต่อ','Merge again'),'grow frost','sparkle'):forge||ev?button('go:notary:'+u.id,S.judge?t('ตัวอย่างใบรับรอง','Sample certificate'):t('ใบรับรอง KUB','KUB certificate'),'grow frost','kub'):button('go:summon',t('เปิดอีก','Open more'),'grow','summon')}
  ${button('go:home',t('หน้าหลัก','Home'),'grow','','data-back')}</div>

@@ -147,7 +147,7 @@ view('invite',(relay=false)=>{
    <p>${t('สแกนแล้วกด “แข่งกับเวลา” อย่าลืมกดตัวช่วย','Scan, tap “Race the clock” and use Assist.')}</p>`:
    html`<img src="/art/wordmark.svg" width="684" height="217" class="invite-mark" alt="POSTWING">
    <h1>${t('ใครจะส่งได้ไวกว่า 17.7 วินาที?','Can you beat 17.7 seconds?')}</h1>
-   <p>${t('สแกนแล้วแตะ “เล่นอิสระ” เรียกตัวช่วย USDT ฟรีได้ 1 ครั้ง','Scan to play. Tap USDT for one free assist.')}</p>`}
+   <p>${t('สแกนแล้วเลือก “เล่นอิสระ” แตะตัวช่วยได้ฟรีรอบละ 1 ครั้ง','Scan and choose Free play. You get one free Assist.')}</p>`}
   </section>
   <a class="invite-link" target="_blank" rel="noopener noreferrer" aria-label="${relay?t('เปิดด่านนกเงือกจากตรังในแท็บใหม่','Open the Trang relay in a new tab'):t('เปิดเกมในแท็บใหม่','Open the game in a new tab')}" href="${relay?publicRelay:publicExpress}"><img width="350" height="350" id="invite-code" alt="${relay?t('QR แข่งกับข้าวนิลจัง','QR for the Onyx Bee race'):'QR'}"><b>${relay?t('ด่านนกเงือกจากตรัง','Trang relay'):'postwing.vercel.app'}</b></a>
   <div class="invite-actions">${button('show-restart',t('ซ้อมอีกครั้ง','Practice again'),'trim navy','replay')}${button('show-invite-swap',relay?t('QR สองฟ้า','Express QR'):t('แข่ง 13.13 วิ','Race 13.13s'),'trim sea','swords','id="show-swap" aria-keyshortcuts="R"')}${button('show-play',t('เล่นเกม','Play now'),'trim gold','play')}</div>

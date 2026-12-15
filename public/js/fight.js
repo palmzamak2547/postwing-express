@@ -97,8 +97,7 @@ class Flight{
    if(args.challenge?.express&&g.helper){
      const assist=$('deploy-5')
      assist.classList.add('ex-assist')
-     assist.querySelector('span:nth-child(2)').textContent='USDT'
-     assist.title=assist.ariaLabel=tr(g.helper.name)+' USDT [F]'
+     assist.title=assist.ariaLabel=words(5)+t(' เรียก ',' to call ')+tr(g.helper.name)+t(' ฟรี 1 ครั้ง',' once for free')+' [F]'
    }
    if(this.beat){
      const label=document.createElement('span')
@@ -122,7 +121,7 @@ class Flight{
    if(this.beat)this.signal(t('รอแถบเป็นสีเขียวแล้วแตะ ','When the bar turns green, tap ')+words(this.beat.code),4,8,'tip')
    else if(this.plan)this.cuePlan()
    else if(this.raceReady)this.signal(t('เริ่มจับเวลาเมื่อกดปุ่มแรก','Your first move starts the timer'),g.stage.limit,4,'tip')
-   else if(this.guided===1)this.guide(1,t('แตะมอสให้ไปกันศัตรู','Tap Moss to block enemies.'))
+   else if(this.guided===1)this.guide(1,t('แตะมอสเพื่อขวางศัตรู','Tap Moss to block enemies.'))
    else if(this.guided===4)this.guide(0,t('แตะ','Send')+' '+tr(g.team[0].name)+t(' ลงสนามเลย!',' into battle!'))
    else if(g.enemy&&!watch)this.signal(t('ใครส่งครบ 5 ฉบับก่อนชนะ ถ้าเสมอให้ดูเวลายึดสะพาน','Deliver 5 letters first. Hold the bridge to win a tie.'),4.3,1)
    else if(g.nextStamp&&!watch)this.signal((g.stage.postmark?.bonus?t('รับตราพิเศษด้วย','Earn a bonus stamp with'):t('เก็บตราแรกด้วย','Earn a stamp with'))+' '+words(g.nextStamp)+t(' ตอนแถบเป็นสีเขียว',' when the bar turns green'),3.1,2)
@@ -152,8 +151,16 @@ class Flight{
    const g=this.g,n=g.inputs.length,next=this.plan[n]
    if(!next||next[0]!==g.tick||g.outcome!=='playing')return
    const i=next[1]
-   const action=i<5?tr(g.team[i].name):i===11?(g.auto?t('ปิดออโต้','Auto off'):t('เปิดออโต้','Auto on')):i===5&&this.args.challenge.express?'USDT':words(i)
-   this.planHint=(n+1)+'/'+this.plan.length+' '+action
+   // The stage pauses here. Match the button label and give one reason for the tap.
+   const action=i<5?tr(g.team[i].name):i===11?t('ออโต้','Auto'):words(i)
+   const why=i<5?'':i===11?(g.auto?t('เพื่อปิดการส่งอัตโนมัติ',' to send couriers yourself'):t('เพื่อส่งตัวละครอัตโนมัติ',' to send couriers automatically')):
+     i===5?t('เพื่อเรียก',' to call ')+tr(g.helper.name)+(this.args.challenge.express?t('มาช่วยฟรี',' for free'):''):
+     i===6?t('ให้พลังงานฟื้นเร็วขึ้น',' to refill Energy faster'):
+     i===7?t('เพื่อป้องกันทีม',' to shield your team'):
+     i===8?t('เพื่อผลักศัตรูถอยไป',' to push enemies back'):
+     i===9?t('เพื่อฟื้นพลังชีวิตให้ทีม',' to restore team HP'):
+     t('เพื่อโจมตีศัตรูทั้งแถว',' to hit a line of enemies')
+   this.planHint=t('แตะ “','Tap ')+action+t('” ','')+why
    this.priority=0
    this.guide(i,this.planHint)
    this.priority=10
@@ -178,23 +185,24 @@ class Flight{
    }
    if(!act(g,i)){
      const a=controls(g)[i]
-     if(!a.wait){
+     if(i===5&&g.usedHelper)this.signal(t('ใช้ตัวช่วยไปแล้ว รอบหน้าเรียกได้อีก','Assist already used. You get one per round.'),1.8,2)
+     else if(!a.wait){
        if(i===6&&g.income===MAX_INCOME)this.signal(t('เร่งพลังถึงขั้นสูงสุดแล้ว','Boost is at max level'),1,1)
        else if(a.cost>g.energy)this.signal(t('ขาดพลังงานอีก ','Need ')+Math.ceil(a.cost-g.energy)+t('',' more Energy'),1,1)
      }
      sound.fx('fail',.27);return
    }
    if(this.raceReady){this.raceReady=false;this.clearGuidance();this.last=performance.now()}
-   if(i===11){sound.fx('switch');this.signal(g.auto?t('เปิดออโต้แล้ว กดสกิลเองได้เลย','Auto deploys. You tap skills.'):t('ปิดออโต้แล้ว เลือกส่งตัวละครเอง','Auto off. Tap a courier to deploy.'),1.65,3)}
+   if(i===11){sound.fx('switch');this.signal(g.auto?t('ออโต้ส่งตัวละครให้ คุณกดสกิลเอง','Auto sends couriers. You control skills.'):t('ปิดออโต้แล้ว แตะตัวละครเพื่อส่งลงสนาม','Auto is off. Tap a courier to send them.'),1.65,3)}
    if(i===this.inputMarker){
      this.clearGuidance()
      if(this.guided===1){
        this.guided=2
-       this.guide(0,t('แตะปิ๊ปให้วิ่งไปส่งจดหมาย','Tap Pip to deliver a letter.'))
+       this.guide(0,t('แตะปิ๊ปเพื่อส่งจดหมาย','Tap Pip to deliver a letter.'))
      }else if(this.guided===2||this.guided===4){
        this.guided=this.guided===2?3:0
        if(!g.auto)act(g,11)
-       this.signal(t('เกมจะส่งตัวละครให้ รอแถบสีเขียวแล้วกางโล่','Auto is on. Tap Guard when the bar turns green.'),3.2,3)
+       this.signal(t('ออโต้ส่งตัวละครให้ พอแถบเป็นสีเขียวให้แตะกางโล่','Auto sends couriers. Tap Guard when the bar turns green.'),3.2,3)
      }else this.guided=0
    }
    this.feed()
@@ -319,13 +327,13 @@ class Flight{
    const c=this.args.challenge
    if(this.plan){
      const next=this.plan[g.inputs.length]
-     const text=this.inputMarker>=0?this.planHint:next?
-       t('กดปุ่มต่อไปใน ','Next tap in ')+Math.ceil((next[0]-g.tick)/HZ)+t(' วิ','s'):
-       t('แตะครบแล้ว!','All steps complete!')
+     const text=this.inputMarker>=0?t('ขั้นที่ ','Step ')+(g.inputs.length+1)+'/'+this.plan.length:next?
+       t('อีก ','Next in ')+Math.ceil((next[0]-g.tick)/HZ)+t(' วิ','s'):
+       t('ดูทีมส่งจดหมายต่อได้เลย','Watch your team')
      uiText($('battle-title'),text)
    }else if(c&&!g.nextStamp){
      const sent=c.splits.filter(tick=>tick<=g.tick).length
-     const label=c.kind==='usage'&&!g.usedHelper?t('กดปุ่มตัวช่วย','Tap Assist'):c.label
+     const label=c.kind==='usage'&&!g.usedHelper?t('แตะตัวช่วย','Tap Assist'):c.label
      uiText($('battle-title'),label+(c.splits.length?' '+t('คู่แข่ง ','Rival ')+sent+'/'+g.target:''))
    }
    $('alert').hidden=!guard
@@ -484,10 +492,10 @@ class Flight{
    this.pause=true
    sound.pause(true)
    const details=skillInfo()
-   if(this.args.challenge?.express&&this.g.helper)details[0]=t('เรียกตัวช่วย USDT ได้ฟรีรอบละ 1 ครั้ง','Tap USDT for a free assist once per round.')
+   if(this.args.challenge?.express&&this.g.helper)details[0]=t('แตะตัวช่วยเพื่อเรียกเพื่อนร่วมทีมฟรีรอบละ 1 ครั้ง เกมใช้ข้อมูล USDT เพื่อเลือกตัวช่วย','Call a helper once per round for free. A public USDT transfer picks the helper.')
    dialog(t('พักเกม','Paused'),html`<div class="row">${button('close',t('เล่นต่อ','Resume'),'gold grow','play')}${button('leave',t('ออก','Leave'),'','home')}</div>
     ${!this.watch?button('restart',t('เริ่มใหม่','Restart'),'frost','replay'):''}
-    <p>${this.g.enemy?t('ใครส่งครบ 5 ฉบับก่อนชนะ หมดเวลาให้ดูจำนวนจดหมาย แล้วเทียบเวลาคุมสะพาน ถ้ายังเสมอ ฝ่ายรับชนะ','First to deliver 5 letters wins. If time runs out, the team with more letters wins. If tied, whoever held the bridge longer wins. An exact tie goes to the defender.'):t('แตะตัวละครเพื่อส่งลงสนาม เมื่อวิ่งถึงปลายทางจะส่งจดหมายได้ ป้องกันฐานไว้จนส่งครบ ถ้ามีบอสต้องปราบด้วย','Tap a courier to deploy them. Each courier who reaches the far end delivers a letter. Protect your base, deliver enough letters and beat any boss.')}</p>
+    <p>${this.g.enemy?t('ใครส่งครบ 5 ฉบับก่อนชนะ หมดเวลาให้ดูจำนวนจดหมาย แล้วเทียบเวลาคุมสะพาน ถ้ายังเสมอ ฝ่ายรับชนะ','First to deliver 5 letters wins. If time runs out, the team with more letters wins. If tied, whoever held the bridge longer wins. An exact tie goes to the defender.'):t('แตะตัวละครเพื่อส่งลงสนาม เมื่อวิ่งถึงปลายทางจะส่งจดหมายได้ ป้องกันฐานไว้จนส่งครบ ถ้ามีบอสต้องปราบด้วย','Tap a courier to send them across. Each one who makes it delivers a letter. Protect your base and beat any boss.')}</p>
     ${this.g.stage.postmark?html`<h3>${t('ตราผ่านทาง','Stamps')} ${this.g.stamps}/${this.g.stage.postmark.order.length}</h3>
     <b>${this.g.stage.postmark.order.map(words).join(' → ')}</b>
     <p>${t('เก็บตราตามลำดับโดยกดสกิลที่แสดงตอนแถบเป็นสีเขียว ถ้าสกิลยังไม่พร้อม ให้กางโล่แล้วรอจังหวะถัดไป','Tap the skill shown when the bar turns green to earn a stamp. If it’s not ready, tap Guard and try again on the next warning.')}</p>
@@ -503,7 +511,7 @@ view('flight',args=>{
  const f=S.flying=new Flight(args)
  if(args.spotlight&&S.leaveShow&&!f.watch){
    for(const key of [6,1,11])f.do(key)
-   f.signal(t('เปิดออโต้แล้ว กดสกิลเองได้เลย','Auto deploys. You tap skills.'),3.4,3)
+   f.signal(t('ออโต้ส่งตัวละครให้ คุณกดสกิลเอง','Auto sends couriers. You control skills.'),3.4,3)
    const lineup=document.createElement('small')
    lineup.className='learn-goal'
    lineup.textContent=t('ด่าน 12–15 ใช้ทีมตัวอย่างแล้ว','12–15 Demo team selected')

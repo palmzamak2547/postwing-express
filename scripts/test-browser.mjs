@@ -25,6 +25,11 @@ try{
   await tap('takeoff:start')
   for(const slot of [1,0,7]){
     await page.locator('#deploy-'+slot+'.teach').waitFor({timeout:25000})
+    if(slot<5){
+      const label=page.locator('#deploy-'+slot+' .slot-caption>span')
+      assert.equal(await label.isVisible(),true)
+      assert.ok((await page.locator('#signal').innerText()).includes(await label.innerText()))
+    }
     await tap('act:'+slot)
   }
   await page.locator('.result-view').waitFor({timeout:30000})
@@ -34,7 +39,10 @@ try{
   assert.equal(before.queue.length,0)
   await page.reload()
   await tap('takeoff:forge')
+  await page.locator('#create-action').waitFor()
+  assert.equal(await page.locator('#create-action').innerText(),'สร้างตัวนี้')
   await page.fill('#dream','แมวสีส้มชอบกินข้าวเหนียวมะม่วง คอยรักษาเพื่อนที่บาดเจ็บ')
+  assert.equal(await page.locator('#create-action').innerText(),'สร้างตัวละคร')
   await tap('create')
   await page.locator('.reveal').waitFor({timeout:15000})
   const after=await bag()

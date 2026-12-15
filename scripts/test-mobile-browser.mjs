@@ -1,6 +1,7 @@
 // No wallet extensions, external RPC calls or money. The browser requests are
 // intercepted before the local API; the smart-contract path runs in Anvil tests.
 import {chromium} from 'playwright'
+import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {startPractice} from './dev.mjs'
 import {plan} from '../server/mobile-plan.js'
@@ -127,6 +128,96 @@ try{
  assert.equal(await $('finish').getAttribute('href'),'/?merge=1')
  assert.equal(await $('address').textContent(),familyPlan.address)
  await snap('family-sealed')
+ // Run the real pairing adapter against a local fake SignClient. No external pairing or sends.
+ const phone=await browser.newPage({viewport:{width:360,height:740},hasTouch:true,isMobile:true,userAgent:'Android Chrome'})
+ phone.setDefaultTimeout(6500)
+ phone.on('pageerror',e=>errors.push(e.message))
+ await phone.route('**/kub.html*',r=>r.fulfill({contentType:'text/html',body:readFileSync('public/kub.html','utf8').replace('data-relay=""','data-relay="'+'a'.repeat(32)+'"')}))
+ const stub=`
+ const events=new Map()
+ const s={topic:'fake',expiry:9999999999,namespaces:{eip155:{accounts:['eip155:96:${wallet}'],methods:['eth_sendTransaction']}}}
+ window.intents=[]
+ const click=HTMLAnchorElement.prototype.click
+ HTMLAnchorElement.prototype.click=function(){
+  if(this.protocol==='intent:'){window.intents.push(this.href);return}
+  return click.call(this)
+ }
+ const SignClient={init:async()=>({
+  on(k,fn){events.set(k,fn)},off(k){events.delete(k)},
+  session:{getAll(){return localStorage.demo==='expired'?[{...s,expiry:1}]:localStorage.demo?[s]:[]},get(){return s}},
+  async connect(){
+   localStorage.pairs=+(localStorage.pairs||0)+1
+   return {uri:'wc:'+'b'.repeat(64)+'@2?symKey=fake',approval:()=>new Promise(done=>{window.accept=()=>{localStorage.demo='yes';done(s)}})}
+  },
+  async request(e){
+   localStorage.sends=+(localStorage.sends||0)+1
+   events.get('session_request_sent')({...e,topic:'other'})
+   events.get('session_request_sent')(e)
+   return new Promise(done=>{window.signNow=()=>done('${hash}')})
+  }
+ })}
+ `
+ await phone.route('**/kub-relay.js',r=>r.fulfill({contentType:'text/javascript',body:readFileSync('scripts/kub-relay.js','utf8').replace("import {SignClient} from '@walletconnect/sign-client'",stub)}))
+ stage='register'
+ let hideReceipt=false
+ await phone.route('**/api/post',r=>{
+  const mobile=fixture()
+  if(hideReceipt)delete mobile.receipt
+  return r.fulfill({json:{mobile}})
+ })
+ const next=phone.locator('#next')
+ const open=()=>phone.goto(app.url+'/kub.html')
+ const ready=()=>phone.getByRole('button',{name:'Sign to save score'}).waitFor()
+ const connected=async()=>{
+  await phone.getByRole('button',{name:'Connect KUB Wallet'}).tap()
+  await phone.locator('#pair').waitFor()
+  assert.match(await phone.evaluate(()=>window.intents[0]),/^intent:\/\/applink\.kubwallet\.com\/wc\?uri=wc%3A.*package=com\.bbt\.bitkubnext;end$/)
+  await phone.evaluate(()=>window.accept())
+  await ready()
+ }
+ await open();await connected()
+ await open();await ready()
+ assert.deepEqual(await phone.evaluate(()=>[localStorage.pairs,localStorage.sends,window.intents.length]),['1',undefined,0])
+ await phone.evaluate(()=>{localStorage.demo='expired'})
+ await open()
+ await phone.getByRole('button',{name:'Connect KUB Wallet'}).waitFor()
+ assert.equal(await phone.evaluate(()=>localStorage.pairs),'1')
+ await connected()
+ await next.tap();await phone.locator('#resume').waitFor()
+ assert.deepEqual(await phone.evaluate(()=>window.intents.slice(1)),['intent://applink.kubwallet.com/#Intent;scheme=https;package=com.bbt.bitkubnext;end'])
+ assert.equal(await phone.locator('#recheck').isVisible(),true)
+ await phone.evaluate(()=>window.signNow())
+ await phone.locator('#pending').waitFor()
+ stage='recorded'
+ await phone.locator('#proof').waitFor({timeout:5000})
+ assert.equal(await phone.evaluate(()=>localStorage.sends),'1')
+ await phone.reload()
+ await phone.locator('#proof').waitFor()
+ assert.equal(await phone.evaluate(()=>localStorage.sends),'1')
+ // Simulate returning from the app without a WalletConnect callback.
+ stage='register'
+ await open();await ready()
+ await next.tap();await phone.locator('#resume').waitFor()
+ stage='recorded'
+ await phone.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))
+ await phone.locator('#proof').waitFor({timeout:4000})
+ await phone.evaluate(()=>window.signNow())
+ assert.equal(await phone.evaluate(()=>localStorage.sends),'2')
+ assert.equal(await phone.locator('#next').isVisible(),false)
+ assert.equal(await phone.evaluate(id=>localStorage.getItem('pw.kub.96.'+id),record.id),null)
+ // A wallet may time out even though the state is updated and the log lookup is still pending.
+ stage='register'
+ await open();await ready()
+ await next.tap();await phone.locator('#resume').waitFor()
+ stage='recorded';hideReceipt=true
+ await phone.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))
+ await phone.locator('#recovery').waitFor({timeout:4000})
+ assert.equal(await phone.locator('#proof').isVisible(),false)
+ assert.equal(await phone.locator('#resume').isVisible(),false)
+ hideReceipt=false
+ await phone.locator('#proof').waitFor({timeout:5000})
+ assert.equal(await phone.evaluate(()=>localStorage.sends),'3')
+ await phone.close()
  assert.deepEqual(errors,[])
  console.log('PASS KUB Wallet discovery, balance, rejection, resume, score and family, tamper guards, proof and reload')
 }finally{await browser?.close();await app.close()}

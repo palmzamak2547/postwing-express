@@ -24,10 +24,12 @@ h2{margin:0 0 12px;line-height:1.4}
 #message.error:not(:empty){color:#8c230c;background:#ffe5d1}
 #next,.primary{width:100%;min-height:52px;display:grid;place-items:center;font-size:18px}
 #pending{display:block;margin:12px 0}
+#recheck,#native{display:grid;place-items:center;min-height:44px;margin-top:6px}
 #options .row{margin-bottom:12px;font-size:15px}
 #options small{display:block;margin-bottom:10px}
 details{padding:16px 0;margin:14px 0 0}
 code{font-size:13px}
+#proof code{font-size:14px;word-break:break-all;text-wrap:balance}
 footer{text-align:center}
 footer a{font-size:14px;color:#0b294f}
 .text{background:none;border:none;box-shadow:none;text-decoration:underline;color:#355478;font-size:14px;margin:0 auto 12px}

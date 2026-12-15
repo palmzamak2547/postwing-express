@@ -8,6 +8,8 @@
 
 ## Twin Sky Express  AI Arcade 2026
 
+บันทึก[2,902 คะแนน](https://kubscan.com/tx/0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659) ใน [ExpressBook](https://kubscan.com/address/0x8435fe6A346811e63311682833e77eE8A8E81B9A) บน KUB Mainnet บล็อก 37892570 แล้ว [ดูรอบที่เล่น](https://postwing.vercel.app/?express=QXHAEQXDTMB8BCTA9J&lang=en) หรือคัดลอกหลักฐานจาก [ชุดส่งงาน](https://postwing.vercel.app/team.html#mainnet) ได้โดยไม่ต้องต่อกระเป๋า การบันทึกลูกผสมใช้สัญญา FamilyBook แยกต่างหาก
+
 [เปิดซองปริศนา](https://postwing.vercel.app/?merge=1) เลือกเพื่อนสองตัว ลุ้นหนึ่งในห้าตรา แล้วพาลูกลงสนามหรือชวนอีกคนมาผสมผ่านลิงก์ 24 ชั่วโมง เล่นฟรีก่อน เลือกบันทึกสายตระกูลภายหลังได้ ดู [ระบบผสมและ KUB Wallet บนมือถือ](docs/MOBILE.md)
 
 [แข่งรอบสด](https://postwing.vercel.app/?express=1)  [ซ้อมตามโจทย์](https://postwing.vercel.app/pitch.html)  [เทรลเลอร์](pitch/POSTWING-First-Flight.mp4)  [เดโม 1 รอบ](https://drive.google.com/file/d/1_Tvv7BUP3cqG_LJi6vd5TCIdzdHLzhKr/view)  [ตรวจใบกับสัญญา](https://postwing.vercel.app/book.html)  [ซอร์สสำหรับกรรมการ](https://github.com/palmzamak2547/postwing-express)
@@ -39,7 +41,7 @@ npm run dev
 
 เปิด [บัตรคิว](pitch/START.html) หรือพิมพ์ [ฉบับ A4](pitch/START.pdf) สำหรับซ้อม อ่าน [บทพูดและคำถาม](PITCH.md) แล้วเช็ก [ผังระบบ](pitch/Architecture.pdf) ก่อนพบกรรมการ เตรียม [เทรลเลอร์ 36 วินาที](pitch/POSTWING-First-Flight-720.mp4) และ [เกมหลัก 79 วินาที](pitch/POSTWING.mp4) ไว้ในเครื่องด้วย รายการ [ต่อยอดตามโจทย์](docs/EXTEND.md) บอกจุดแก้และเวลาโดยประมาณ
 
-**สถานะเชน** เกมใช้บล็อกจริงของ KUB Testnet ทำโจทย์รายวัน มีใบรับรอง EIP-712 และเรียกสัญญาในสถานะจำลองของโหนดได้ ยังไม่มีการเผยแพร่สัญญาถาวรหรือธุรกรรมมินต์ ดู [หลักฐานและข้อจำกัด](chain/README.md) กับ [ขั้นตอนเมื่อมีแก๊สทดสอบ](chain/KUB-RUNBOOK.md)
+**สถานะของเกมฐานบน Testnet** เกมใช้บล็อกจริงของ KUB Testnet ทำโจทย์รายวัน มีใบรับรอง EIP-712 และเรียกสัญญาในสถานะจำลองของโหนดได้ ยังไม่มีการเผยแพร่สัญญาถาวรหรือธุรกรรมมินต์ ดู [หลักฐานและข้อจำกัด](chain/README.md) กับ [ขั้นตอนเมื่อมีแก๊สทดสอบ](chain/KUB-RUNBOOK.md)
 
 ## เชื่อมบริการสำหรับทีมพัฒนาเมื่อจำเป็น
 
