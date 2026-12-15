@@ -7,6 +7,7 @@ The 17.73 second guided run is the one registered on KUB. The two timing experim
 ## Evidence
 
 - [Machine-readable project index](https://postwing.vercel.app/project.json)
+- [Timestamped team report from the read-only verifier](https://postwing.vercel.app/verification.json)
 - [JSON Schema, version 1](https://postwing.vercel.app/project.schema.json)
 - [Review page with no JavaScript required](https://postwing.vercel.app/evidence.html)
 - [Signed flight, 2,902 points](https://postwing.vercel.app/evidence/express-2026-12-15.json)

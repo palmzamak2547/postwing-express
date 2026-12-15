@@ -22,7 +22,7 @@ test('the public project index covers all criteria and refers to actual sources 
  assert.equal(index.schemaVersion,schema.properties.schemaVersion.const)
  assert.deepEqual(index.criteria.map(c=>c.id),['kub','gameplay','ai','demo','solana','usdt'])
  const llms=file('public/llms.txt').toString()
- assert.ok(llms.startsWith('# '+index.name+'\n'))
+ assert.equal(llms.split(/\r?\n/,1)[0],'# '+index.name)
  for(const c of index.criteria){
   assert.ok(c.claim.length&&c.source.length&&c.evidence.length)
   for(const path of c.source)assert.ok(statSync(new URL('../'+path,import.meta.url)).isFile())
@@ -87,6 +87,28 @@ test('the evidence download routes match the checked-in files byte for byte',asy
    assert.equal(await response.text(),file('public'+path).toString())
   }
  }finally{await app.close()}
+})
+
+test('the timestamped verifier report references the same receipts and results',()=>{
+ const snapshot=json('public/verification.json')
+ assert.match(snapshot.source,/^https:\/\/github\.com\/palmzamak2547\/postwing-express\/tree\/[a-f0-9]{40}$/)
+ assert.equal(snapshot.command,index.verification.live)
+ assert.ok(Number.isFinite(Date.parse(snapshot.checkedAt)))
+ assert.ok(file('public/llms.txt').includes(index.links.verificationReport))
+ assert.ok(file('public/evidence.html').includes(snapshot.checkedAt))
+ const {report}=snapshot
+ assert.equal(report.mode,'live')
+ assert.equal(report.rpc,'read-only')
+ assert.equal(report.ok,true)
+ assert.equal(report.checks.length,8)
+ assert.ok(report.checks.every(x=>x.status==='verified'))
+ const rpc=report.checks.filter(c=>c.source==='rpc')
+ assert.deepEqual(rpc.map(c=>[c.chainId,c.address,c.txHash,c.blockNumber]),
+  index.chain.transactions.map(c=>[index.chain.chainId,c.address,c.txHash,c.block]))
+ assert.equal(rpc[0].score,index.run.points)
+ assert.equal(rpc[2].tokenId,index.chain.stamp.tokenId)
+ assert.equal(rpc[2].imageMatches,true)
+ assert.deepEqual(report.checks.filter(c=>c.source==='simulation').map(c=>c.ticks),index.experiment.finishTicks)
 })
 
 test('verification output represents local checks and unqueried receipts separately',()=>{

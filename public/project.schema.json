@@ -198,7 +198,8 @@
         "trailer",
         "guide",
         "source",
-        "rules"
+        "rules",
+        "verificationReport"
       ],
       "properties": {
         "play": {
@@ -230,6 +231,10 @@
           "pattern": "^https://[^\\s]+$"
         },
         "rules": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "verificationReport": {
           "type": "string",
           "pattern": "^https://[^\\s]+$"
         }

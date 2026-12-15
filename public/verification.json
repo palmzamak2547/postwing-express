@@ -1,0 +1,108 @@
+{
+  "project": "https://postwing.vercel.app/project.json",
+  "source": "https://github.com/palmzamak2547/postwing-express/tree/50824e2be806eebd7635bf8d77c3838784958234",
+  "checkedAt": "2026-12-15T08:02:58.7799338Z",
+  "command": "node scripts/verify-evidence.mjs --live",
+  "report": {
+    "ok": true,
+    "mode": "live",
+    "rpc": "read-only",
+    "checks": [
+      {
+        "name": "signed-flight",
+        "source": "fixture",
+        "file": "docs/evidence/express-2026-12-15.json",
+        "network": "KUB Mainnet",
+        "chainId": 96,
+        "id": "QXHAEQXDTMB8BCTA9J",
+        "digest": "0x0b8cbc4fc8f470552334e57c9394de15249423326f95a478c6d69091bb7b08ae",
+        "blockNumber": 37876272,
+        "solanaSlot": 481484566,
+        "replay": "win",
+        "status": "verified"
+      },
+      {
+        "name": "solana-witness",
+        "source": "fixture",
+        "file": "docs/evidence/express-sol-2026-12-15.json",
+        "network": "Solana mainnet-beta",
+        "id": "CNHDUF369REUMEV6YM",
+        "parent": "QXHAEQXDTMB8BCTA9J",
+        "slot": 481484566,
+        "replay": "win",
+        "signature": "off-chain",
+        "status": "verified"
+      },
+      {
+        "name": "team-plan",
+        "source": "replay",
+        "ticks": 532,
+        "hz": 30,
+        "seconds": 17.73,
+        "score": 2902,
+        "delivered": 5,
+        "status": "verified"
+      },
+      {
+        "name": "gust-4",
+        "source": "simulation",
+        "gustSecond": 4,
+        "ticks": 578,
+        "hz": 30,
+        "seconds": 19.27,
+        "score": 2892,
+        "delivered": 5,
+        "status": "verified"
+      },
+      {
+        "name": "gust-7",
+        "source": "simulation",
+        "gustSecond": 7,
+        "ticks": 500,
+        "hz": 30,
+        "seconds": 16.67,
+        "score": 2907,
+        "delivered": 5,
+        "status": "verified"
+      },
+      {
+        "name": "expressbook-score",
+        "source": "rpc",
+        "network": "KUB Mainnet",
+        "chainId": 96,
+        "address": "0x8435fe6A346811e63311682833e77eE8A8E81B9A",
+        "txHash": "0xa359104674cec8a89cd001e4398cec3120889acc89d22d06fbcdd5791d254659",
+        "blockNumber": 37892570,
+        "score": 2902,
+        "digest": "0x0b8cbc4fc8f470552334e57c9394de15249423326f95a478c6d69091bb7b08ae",
+        "status": "verified"
+      },
+      {
+        "name": "familybook-creation",
+        "source": "rpc",
+        "network": "KUB Mainnet",
+        "chainId": 96,
+        "address": "0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676",
+        "txHash": "0x65191936b711a6da38fa3310e6fd798d8cdbd0e224cd3504eacae4307323c4f1",
+        "blockNumber": 37893487,
+        "currentRuntimeHash": "0x8c6ff6278034ef975114c2fa7f165b7c0560519c674e119b6403c2833ec2d9b7",
+        "status": "verified"
+      },
+      {
+        "name": "familybook-mint",
+        "source": "rpc",
+        "network": "KUB Mainnet",
+        "chainId": 96,
+        "address": "0x5f3A9D5bbb5EFDd05d0aD44feF719FD679F49676",
+        "txHash": "0xbb85ecfa94ae1f70c89fbe6837c8ad3ef64ba61b74cb29d5fdb02d97a9511875",
+        "blockNumber": 37893494,
+        "tokenId": "0x3be53353d1494d59a5b0bb833b8c3969aef38393bd76a55d22052d644ccab243",
+        "variant": 1,
+        "share": 48,
+        "imageMatches": true,
+        "status": "verified"
+      }
+    ]
+  },
+  "notice": "Team verification snapshot. Checks marked rpc queried KUB Mainnet at the recorded time. This file is a report, not an independent proof of finality. Run the command against the linked source to check again."
+}

@@ -1,6 +1,6 @@
 # POSTWING หน่วยส่งสารข้ามฟ้า
 
-[เล่นรอบแข่งขัน](https://postwing.vercel.app/?express=1&lang=en)  [ตรวจผลโดยไม่ใช้กระเป๋า](https://postwing.vercel.app/evidence.html)  [Project JSON](public/project.json)  [JSON Schema](public/project.schema.json)  [llms.txt](public/llms.txt)
+[เล่นรอบแข่งขัน](https://postwing.vercel.app/?express=1&lang=en)  [ตรวจผลโดยไม่ใช้กระเป๋า](https://postwing.vercel.app/evidence.html)  [Project JSON](public/project.json)  [ผลตรวจพร้อมเวลา](public/verification.json)  [JSON Schema](public/project.schema.json)  [llms.txt](public/llms.txt)
 
 **Check the event build** with Node.js 24. The public [evidence index](https://postwing.vercel.app/project.json) maps the four base criteria and two optional integrations to code, signed records and demo links. Twin Sky Express extends a pre-existing campaign. The guided score and the first stamp are on KUB Mainnet. Solana contributes block data and a signed message. Bridged USDT activity selects a free assist. The game takes no USDT payment.
 
@@ -10,7 +10,7 @@ node scripts/verify-evidence.mjs
 node scripts/verify-evidence.mjs --live
 ```
 
-ผลเป็น JSON บรรทัดเดียว ออฟไลน์ตรวจไฟล์ ลายเซ็น และการเล่นซ้ำ 5 ข้อ อีก 3 ข้อมีสถานะ `skipped` จนกว่าจะเปิด `--live` เพื่ออ่าน KUB โดยไม่ใช้กระเป๋า รหัสออก 0 เมื่อผ่านตามโหมดที่เลือก, 1 เมื่อข้อมูลผิดหรือโหลดไม่ได้, 2 เมื่อใช้ตัวเลือกผิด และ 3 เมื่อยังยืนยันกับเครือข่ายไม่ได้ ดู [วิธีตรวจเพิ่มเติม](docs/VERIFY-EXPRESS.md) และ [ข้อจำกัด](docs/evidence/venue.md)
+[รายงานที่ทีมเก็บไว้](https://postwing.vercel.app/verification.json) ระบุเวลาที่อ่าน KUB และรุ่นซอร์สที่ใช้ ถ้าตรวจใหม่จะได้ผลเป็น JSON บรรทัดเดียว ออฟไลน์ตรวจไฟล์ ลายเซ็น และการเล่นซ้ำ 5 ข้อ อีก 3 ข้อมีสถานะ `skipped` จนกว่าจะเปิด `--live` เพื่ออ่าน KUB โดยไม่ใช้กระเป๋า รหัสออก 0 เมื่อผ่านตามโหมดที่เลือก, 1 เมื่อข้อมูลผิดหรือโหลดไม่ได้, 2 เมื่อใช้ตัวเลือกผิด และ 3 เมื่อยังยืนยันกับเครือข่ายไม่ได้ ดู [วิธีตรวจเพิ่มเติม](docs/VERIFY-EXPRESS.md) และ [ข้อจำกัด](docs/evidence/venue.md)
 
 ## เกมหลัก
 

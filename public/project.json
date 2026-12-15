@@ -16,7 +16,8 @@
     "trailer": "https://postwing.vercel.app/watch.html",
     "guide": "https://postwing.vercel.app/evidence.html",
     "source": "https://github.com/palmzamak2547/postwing-express",
-    "rules": "https://builder-hub-three.vercel.app/llms-full.txt"
+    "rules": "https://builder-hub-three.vercel.app/llms-full.txt",
+    "verificationReport": "https://postwing.vercel.app/verification.json"
   },
   "game": {
     "languages": [
